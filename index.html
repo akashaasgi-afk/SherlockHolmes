@@ -1207,14 +1207,25 @@ footer p{color:#a99f86;font-size:1rem;line-height:1.5;}
 .gd-step{display:flex;align-items:center;justify-content:space-between;gap:1rem;}
 .gd-step button{width:48px;height:48px;background:#1b1b1b;border:1px solid rgba(245,240,232,.3);color:var(--parchment);font-size:1.5rem;cursor:pointer;}
 .gd-step output{font-size:1.15rem;text-align:center;}
+.gd-steps{list-style:none;margin:0 0 2rem;display:grid;grid-template-columns:repeat(4,1fr);gap:1.2rem;counter-reset:g;}
+.gd-steps li{border-top:4px solid var(--gold);padding-top:.7rem;counter-increment:g;}
+.gd-steps b{display:block;font-size:1.15rem;color:var(--parchment);}.gd-steps b::before{content:counter(g) ". ";}
+.gd-steps span{color:#bdb4a0;line-height:1.45;}
+.gd-time{font-variant-numeric:tabular-nums;color:var(--gold-light);font-weight:600;}
+.gd-clue{list-style:none;margin:1rem 0;}
+.gd-clue li{padding:.6rem 0;border-bottom:1px solid rgba(245,240,232,.14);line-height:1.45;font-size:1.1rem;}
+.gd-clue li{display:flex;gap:.8rem;}.gd-clue b{flex:none;min-width:4.2rem;letter-spacing:.3em;font-variant-numeric:lining-nums tabular-nums;color:var(--gold-light);font-size:1.25rem;}
+.gd-an{display:flex;flex-wrap:wrap;gap:.6rem;margin:1rem 0;}
+.gd-an button{min-height:48px;padding:.5rem 1.1rem;background:#1b1b1b;color:var(--parchment);border:1px solid rgba(245,240,232,.35);font:600 1.05rem 'Crimson Pro',serif;cursor:pointer;}
+.gd-an button:disabled{opacity:.35;cursor:default;}
 .gd-hash{font:400 .86rem/1.5 ui-monospace,Menlo,Consolas,monospace;overflow-wrap:anywhere;background:#141414;padding:.7rem .8rem;margin:.35rem 0 .9rem;color:#e8dfc8;}
 .gd details{border-top:1px solid rgba(184,149,42,.3);}
 .gd details:last-of-type{border-bottom:1px solid rgba(184,149,42,.3);}
 .gd summary{cursor:pointer;padding:1rem 0;font:600 1.15rem 'Crimson Pro',serif;color:var(--gold-light);}
 .gd details ul,.gd details ol{margin:0 0 1.2rem 1.3rem;line-height:1.6;font-size:1.06rem;}
 .gd details li{margin-bottom:.45rem;}
-.gd a{color:var(--gold-light);}
-@media(max-width:820px){.gd-top,.gd-two{grid-template-columns:minmax(0,1fr);}.gd-figs{grid-template-columns:1fr 1fr;}}
+.gd a{color:var(--gold-light);}.gd a.sh-go{color:#0d0d0d;}
+@media(max-width:820px){.gd-top,.gd-two{grid-template-columns:minmax(0,1fr);}.gd-figs,.gd-steps{grid-template-columns:1fr 1fr;}}
 </style>
 
 <section id="grand-draw" class="gd">
@@ -1249,49 +1260,59 @@ footer p{color:#a99f86;font-size:1rem;line-height:1.5;}
   </div>
 
   <div id="gd-enter" class="gd">
-  <h3>Solve two questions to enter</h3>
-  <p>The same two levels for free and paid entries.</p>
-  <div class="gd-two">
-    <form class="gd-card" id="gd-q1"><h3>Level 1: Bulgarian history</h3><p class="gd-qt"></p><label for="gd-a1">Your answer</label><input id="gd-a1" autocomplete="off" maxlength="60"><button class="gd-btn">Check answer</button><p class="gd-msg" aria-live="polite"></p></form>
-    <form class="gd-card locked" id="gd-q2"><h3>Level 2: A riddle from nature</h3><p class="gd-qt">Opens after level 1.</p><label for="gd-a2">Your answer</label><input id="gd-a2" autocomplete="off" maxlength="60" disabled><button class="gd-btn" disabled>Check answer</button><p class="gd-msg" aria-live="polite"></p></form>
+  <ol class="gd-steps">
+    <li><b>Pay</b><span>£2 for 1 number or £10 for 20.</span></li>
+    <li><b>Solve two puzzles</b><span>One try at each, five minutes each.</span></li>
+    <li><b>Get your numbers</b><span>Only if both answers are right.</span></li>
+    <li><b>Watch the draw</b><span>The balls pick one number.</span></li>
+  </ol>
+
+  <div class="gd-card">
+    <h3>Know this before you pay</h3>
+    <p>There are only two puzzles, and you need no special knowledge, just logic. They are not easy: this is a test of skill, and many people will miss one. If you miss, you get no numbers and your payment is not returned. It still goes into the round, and 60% of it goes to the prize.</p>
+    <p style="margin-top:.8rem">So practise first. It is free, and you can do it as often as you like.</p>
+    <div class="gd-row" style="flex-wrap:wrap"><button type="button" class="gd-btn ghost" id="gd-p1" style="width:auto">Practise the strongbox</button><button type="button" class="gd-btn ghost" id="gd-p2" style="width:auto">Practise the forest</button></div>
+    <div id="gd-prac"></div>
+    <p class="gd-msg" id="gd-score" aria-live="polite"></p>
+  </div>
+
+  <div class="gd-card" id="gd-gift" style="margin-top:1.5rem">
+    <h3>Included with every entry, even if you miss</h3>
+    <p>We check your family name against the government's list of unclaimed estates and email you what we find. The list is public and anyone can search it free on GOV.UK. We do the search for you. A matching name is a clue, not proof that you are an heir.</p>
+    <a class="sh-go" href="#heirs">How we trace missing heirs</a>
   </div>
 
   <div class="gd-card" id="gd-odds" style="margin-top:3.5rem">
     <h3>What is my chance?</h3>
-    <p>No round is open, so this is an example. In a real round the count of numbers will be shown here before anyone pays.</p>
+    <p>No round is open, so this is an example for people who solved both puzzles. In a real round the count of numbers will be shown here before anyone pays.</p>
     <div class="gd-two" style="margin-top:0">
       <div><label for="gd-on">Numbers in the draw</label><select id="gd-on"><option>100</option><option selected>1000</option><option>5000</option><option>20000</option></select></div>
-      <div><label for="gd-ok">Numbers you hold</label><select id="gd-ok"><option value="1">1 (a free number or one paid)</option><option value="20">20</option><option value="40">40</option></select></div>
+      <div><label for="gd-ok">Numbers you hold</label><select id="gd-ok"><option value="1">1</option><option value="20">20</option><option value="40">40</option></select></div>
     </div>
     <p id="gd-oo" aria-live="polite" style="margin-top:1.1rem;font-size:1.3rem;color:var(--gold-light)"></p>
     <p>The count keeps growing until the round closes, so the chance of each number gets smaller.</p>
   </div>
 
-  <h3 style="margin-top:3.5rem">Two ways in, one equal chance</h3>
-  <p>You do not have to pay. A free number and a paid number have exactly the same chance.</p>
-  <div class="gd-two">
-    <form class="gd-card" id="gd-free" novalidate>
-      <h3>Enter free by email</h3>
-      <p>One free number per person in each draw. We email it to you.</p>
+  <h3 style="margin-top:3.5rem">Try the whole path</h3>
+  <p>This is a demonstration. Nothing is charged, sent or saved.</p>
+  <div class="gd-card" id="gd-play" style="margin-top:1.2rem">
+    <form id="gd-form" novalidate>
+      <div class="gd-pick" style="margin-top:0"><button type="button" data-p="1" aria-pressed="false"><b>£2</b>1 number</button><button type="button" data-p="20" aria-pressed="true"><b>£10</b>20 numbers</button></div>
+      <div class="gd-step"><button type="button" id="gd-less" aria-label="Fewer">−</button><output id="gd-sum"></output><button type="button" id="gd-more" aria-label="More">+</button></div>
+      <p class="gd-msg">Credit cards: no more than £250 per person each month. You can also set your own lower limit.</p>
       <label for="gd-name">Name</label><input id="gd-name" autocomplete="name">
       <label for="gd-mail">Email</label><input id="gd-mail" type="email" autocomplete="email">
+      <label for="gd-fam">Family name to check for unclaimed estates (optional)</label><input id="gd-fam" autocomplete="off" maxlength="60">
       <label for="gd-where">Where do you live?</label>
       <select id="gd-where"><option value="">Choose</option><option value="gb">England, Scotland or Wales</option><option value="ni">Northern Ireland</option><option value="xx">Another country</option></select>
       <label class="gd-check"><input type="checkbox" id="gd-18"><span>I am 18 or over. If I win, I will prove my age and address before the prize is paid.</span></label>
+      <label class="gd-check"><input type="checkbox" id="gd-know"><span>I understand: I pay first, I get one try at each puzzle, and if I miss one I get no numbers and no refund.</span></label>
       <label class="gd-check"><input type="checkbox" id="gd-pub"><span>Optional: if I win, you may show my first name and initial.</span></label>
-      <button class="gd-btn">Test the free entry form</button>
-      <p class="gd-msg" aria-live="polite"></p>
+      <button class="gd-btn">Continue without paying (demo)</button>
+      <p class="gd-msg" id="gd-fm" aria-live="polite"></p>
     </form>
-    <div class="gd-card">
-      <h3>Buy numbers</h3>
-      <p>Buy as many as you like. Each number is used only once.</p>
-      <div class="gd-pick"><button type="button" data-p="1" aria-pressed="false"><b>£2</b>1 number</button><button type="button" data-p="20" aria-pressed="true"><b>£10</b>20 numbers</button></div>
-      <div class="gd-step"><button type="button" id="gd-less" aria-label="Fewer">−</button><output id="gd-sum"></output><button type="button" id="gd-more" aria-label="More">+</button></div>
-      <button class="gd-btn" disabled>Payments are not open yet</button>
-      <p class="gd-msg">Credit cards: no more than £250 per person each month. You can also set your own lower limit.</p>
-    </div>
+    <div id="gd-stage" hidden></div>
   </div>
-
   </div>
   <div id="gd-check" class="gd">
     <p style="margin-bottom:1.2rem">Before a draw we lock the result inside a digital seal, a code that changes if anyone alters anything. After the draw we open it, and your own device can check it.</p>
@@ -1304,7 +1325,7 @@ footer p{color:#a99f86;font-size:1rem;line-height:1.5;}
     <ul style="margin:0 0 1.4rem 1.3rem;line-height:1.7;font-size:1.08rem">
       <li>The date of the draw and the winning number</li>
       <li>The prize, and the date it was paid</li>
-      <li>How many numbers were in the draw, free and paid</li>
+      <li>How many numbers were in the draw, and how many entries missed the puzzles</li>
       <li>The digital seal, so you can check the result yourself</li>
       <li>The winner's first name and initial, only if they agreed</li></ul>
   </div>
@@ -1317,13 +1338,15 @@ footer p{color:#a99f86;font-size:1rem;line-height:1.5;}
     <details><summary>Draft rules</summary><ol>
       <li><b>Organiser:</b> GaiaSpeak Ecosystem LLC, 30 N Gould St, Sheridan, Wyoming 82801, USA. Email <a href="mailto:info@gaiaspeakecosystem.com">info@gaiaspeakecosystem.com</a>.</li>
       <li><b>Who can enter:</b> people aged 18 or over who live in an open country.</li>
-      <li><b>Free entry:</b> by the form on this page, one number per person in each draw. No purchase is needed and paying does not improve the chance of any single number.</li>
-      <li><b>Paid entry:</b> £2 for one number or £10 for twenty.</li>
+            <li><b>Entry:</b> £2 for one number or £10 for twenty, paid before the puzzles are shown.</li>
+      <li><b>Test of skill:</b> each entry has two puzzles, with one try and five minutes for each. Numbers are issued only if both answers are right. An entry with a wrong or late answer gets no numbers and no refund.</li>
+      <li><b>Records:</b> we keep and publish how many entries passed and how many missed the puzzles.</li>
+      <li><b>Family name check:</b> every entry includes one check against the list of unclaimed estates on GOV.UK. It is a search of a public list, not legal advice or proof of a right to inherit.</li>
       <li><b>Closing:</b> each round lasts 30 days and closes at the date and time shown. The draw takes place whatever has been collected.</li>
       <li><b>Prize:</b> one winner receives 60% of all entry money in the round, or £50 if that is more.</li>
       <li><b>Draw:</b> one number is chosen at random from the valid numbers only. The balls then show that number.</li>
       <li><b>Winner:</b> we contact the winner by email. If they cannot be reached within 14 days, or do not meet these rules, another number is drawn.</li>
-      <li><b>Cancelled round:</b> if a draw cannot take place, all paid entries are refunded in full.</li>
+      <li><b>Cancelled round:</b> if a draw cannot take place, or nobody solves both puzzles, all entries are refunded in full.</li>
       <li><b>Complaints:</b> email us with your number. We keep a record of every entry and every draw.</li></ol></details>
     <details><summary>Keep it fun</summary><p style="margin-bottom:1.2rem">Most numbers do not win. Spend only what you can afford to lose. If it stops being fun, free and confidential help is available in Great Britain from the National Gambling Helpline on <a href="tel:08088020133">0808 8020 133</a>.</p></details>
   </div>
@@ -1452,39 +1475,59 @@ async function run(){
 }
 $('gd-run').onclick=run;
 
-/* ---------- two-level questions (server must check these before launch) ---------- */
-const H=[["In 811 the Byzantine emperor Nikephoros I was killed in battle in a mountain pass. Which Bulgarian ruler defeated him?",["krum"]],
-["Which Bulgarian ruler made Preslav his capital in place of Pliska?",["simeon","simeoni","simeonthegreat","symeon"]],
-["Which city was the capital of the Second Bulgarian Empire?",["tarnovo","velikotarnovo","turnovo","velikoturnovo","tirnovo"]],
-["In 1205 a Bulgarian ruler defeated the crusaders near Adrianople and captured Emperor Baldwin. Who was he?",["kaloyan","kaloian","ivanitsa"]],
-["Three brothers digging for clay in 1949 found nine vessels of solid gold. Which Bulgarian town gives the treasure its name?",["panagyurishte","panagiurishte","panagurishte"]],
-["Some of the oldest worked gold in the world was found in 1972 beside which Bulgarian city on the Black Sea?",["varna"]]];
-const Z=[["My fingerprints could fool a detective, yet I have no hands to steal with, only paws to climb. I sleep most of the day and dine on leaves that would poison you. Who am I?",["koala","koalabear"]],
-["Three hearts, blue blood, and no bones to stop me leaving through the smallest gap. Who am I?",["octopus"]],
-["I am no plant, though I rise from the forest floor. My true body is a web of threads in the dark, and you notice me only after rain. What am I?",["mushroom","fungus","fungi","mushrooms","toadstool"]],
-["Every year I lose my crown and grow a new one, but I have never sat on a throne. Who am I?",["deer","stag","reddeer","elk","moose","reindeer"]],
-["I shout into the dark and the darkness draws me a map. I have fur, not feathers, and yet I truly fly. Who am I?",["bat","bats"]],
-["I spin one thread nearly a kilometre long and sleep inside it. Emperors kept my secret for centuries. Who am I?",["silkworm","silkmoth","silkwormmoth"]]];
-const norm=s=>s.normalize('NFD').toLowerCase().replace(/[^a-z ]/g,'').replace(/\b(the|a|an|khan|tsar|king|emperor|i am|it is)\b/g,'').replace(/ /g,'');
-function near(a,b){if(a===b)return true;if(b.length<6||Math.abs(a.length-b.length)>1)return false;let i=0;while(i<a.length&&a[i]===b[i])i++;return a.slice(i+1)===b.slice(i+1)||a.slice(i)===b.slice(i+1)||a.slice(i+1)===b.slice(i);}
-let solved=false;
-function level(f,bank,done){let q=bank[rnd(bank.length)],miss=0;const t=f.querySelector('.gd-qt'),inp=f.querySelector('input'),m=f.querySelector('.gd-msg'),b=f.querySelector('button');
-  f.classList.remove('locked');inp.disabled=b.disabled=false;t.textContent=q[0];
-  f.onsubmit=e=>{e.preventDefault();const a=norm(inp.value);if(!a){m.className='gd-msg bad';m.textContent='Type an answer first.';return;}
-    if(q[1].some(x=>near(a,x))){m.className='gd-msg ok';m.textContent='Correct.';inp.disabled=b.disabled=true;done();}
-    else{miss++;m.className='gd-msg bad';if(miss%3===0){let n;do n=bank[rnd(bank.length)];while(n===q);q=n;t.textContent=q[0];inp.value='';m.textContent='Not that one either. Here is a new question.';}else m.textContent='Not quite. Try again.';}};}
-$('gd-q2').onsubmit=e=>e.preventDefault();
-level($('gd-q1'),H,()=>level($('gd-q2'),Z,()=>{solved=true;$('gd-q2').querySelector('.gd-msg').textContent='Correct. Both levels solved, so you can now test the entry form.';}));
+/* ---------- two skill puzzles (a server must make and check these before launch) ---------- */
+const mix=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=rnd(i+1);[a[i],a[j]]=[a[j],a[i]];}return a;};
+const CODES=[];for(let i=0;i<1000;i++){const t=String(i).padStart(3,'0');if(new Set(t).size===3)CODES.push(t);}
+const judge=(g,a)=>{let p=0,m=0;for(let i=0;i<3;i++)if(g[i]===a[i])p++;else if(a.includes(g[i]))m++;return p+','+m;};
+const SAY={'0,0':'no digit is correct','0,1':'one digit is correct, but in the wrong place','0,2':'two digits are correct, both in the wrong place','0,3':'all three digits are correct, but every one is in the wrong place','1,0':'one digit is correct and in the right place','1,1':'two digits are correct: one in the right place, one in the wrong place','1,2':'all three digits are correct, but only one is in the right place','2,0':'two digits are correct and in the right place'};
+/* add true clues until one answer is left, then drop every clue that is not needed */
+function build(all,ans,next,fits,max){for(;;){let cl=[],left=all;for(let i=0;i<60&&left.length>1;i++){const k=next(ans);if(!k)continue;const l=left.filter(x=>fits(k,x));if(l.length<left.length){cl.push(k);left=l;}}
+  if(left.length!==1)continue;for(const k of cl.slice()){const o=cl.filter(x=>x!==k);if(all.filter(x=>o.every(c=>fits(c,x))).length===1)cl=o;}if(cl.length<=max&&cl.length>=4)return mix(cl);}}
+function boxPuzzle(){const ans=CODES[rnd(CODES.length)],cl=build(CODES,ans,a=>{const g=CODES[rnd(CODES.length)],j=judge(g,a);return g===a||+j[0]===2||+j[0]+(+j[2])===3?null:{g,j};},(k,x)=>judge(k.g,x)===k.j,5);
+  return{ans,title:'The strongbox of Preslav',text:'A Bulgarian ruler locked his seal in a box with a three-digit code. All three digits are different. His guards tried these codes:',clues:cl.map(k=>[k.g,SAY[k.j]])};}
+const AN=['Fox','Owl','Hedgehog','Badger','Bat'];
+const PERMS=(function p(a){return a.length<2?[a]:a.flatMap((x,i)=>p(a.filter((_,j)=>j!==i)).map(r=>[x,...r]));})([0,1,2,3,4]);
+const at=(o,x)=>o.indexOf(x),nm=x=>'the '+AN[x].toLowerCase();
+const KIND={b:(o,x,y)=>at(o,x)<at(o,y),n:(o,x,y)=>Math.abs(at(o,x)-at(o,y))===1,g:(o,x,y)=>Math.abs(at(o,x)-at(o,y))===2,e:(o,x)=>at(o,x)!==0&&at(o,x)!==4};
+const cap=t=>t[0].toUpperCase()+t.slice(1);
+const TELL={b:(x,y)=>cap(nm(x))+' left some time before '+nm(y)+'.',n:(x,y)=>cap(nm(x))+' and '+nm(y)+' left one straight after the other, in some order.',g:(x,y)=>'Exactly one animal left between '+nm(x)+' and '+nm(y)+'.',e:x=>cap(nm(x))+' was neither first nor last.'};
+function woodPuzzle(){const ans=PERMS[rnd(120)],cl=build(PERMS,ans,a=>{const t='bnge'[rnd(4)],[x,y]=mix([0,1,2,3,4]);return KIND[t](a,x,y)?{t,x,y}:null;},(k,o)=>KIND[k.t](o,k.x,k.y),6);
+  return{ans,title:'The forest at dusk',text:'Five animals left their homes one at a time. In what order did they go?',clues:cl.map(k=>['',TELL[k.t](k.x,k.y)])};}
+/* shows one puzzle in host; calls done(true or false) once */
+const clock={};
+function ask(host,kind,done){
+  clearInterval(clock[host.id]);const wood=kind===2,z=wood?woodPuzzle():boxPuzzle(),end=Date.now()+300000;let over=false,seq=[];
+  host.hidden=false;host.innerHTML='<h3 tabindex="-1" style="margin-top:1.4rem">'+z.title+'</h3><p>Time left: <span class="gd-time">5:00</span></p><p>'+z.text+'</p><ul class="gd-clue">'+z.clues.map(k=>'<li>'+(k[0]?'<b>'+k[0]+'</b> ':'')+'<span>'+k[1]+'</span>'+'</li>').join('')+'</ul>'+
+    (wood?'<p>Tap them in order, first to last.</p><div class="gd-an">'+AN.map((n,i)=>'<button type="button" data-i="'+i+'">'+n+'</button>').join('')+'</div><p class="gd-seq" aria-live="polite">Your order: none yet</p><div class="gd-row"><button type="button" class="gd-btn" data-go disabled>Lock in my answer</button><button type="button" class="gd-btn ghost" data-clear>Clear</button></div>'
+     :'<label>Three-digit code<input inputmode="numeric" maxlength="3" autocomplete="off" style="margin-top:.3rem"></label><button type="button" class="gd-btn" data-go>Lock in my answer</button>')+'<p class="gd-msg" aria-live="polite"></p>';
+  const m=host.querySelector('.gd-msg'),go=host.querySelector('[data-go]'),tm=host.querySelector('.gd-time'),inp=host.querySelector('input');
+  const finish=(ok,late)=>{if(over)return;over=true;clearInterval(clock[host.id]);host.querySelectorAll('button,input').forEach(e=>e.disabled=true);m.className='gd-msg '+(ok?'ok':'bad');
+    m.textContent=ok?'Correct.':(late?'Time is up. ':'Not correct. ')+'The answer was '+(wood?z.ans.map(i=>AN[i]).join(', '):z.ans)+'.';done(ok);};
+  if(wood){const sh=()=>{host.querySelector('.gd-seq').textContent='Your order: '+(seq.map(i=>AN[i]).join(', ')||'none yet');host.querySelectorAll('[data-i]').forEach(b=>b.disabled=seq.includes(+b.dataset.i));go.disabled=seq.length<5;};
+    host.querySelectorAll('[data-i]').forEach(b=>b.onclick=()=>{seq.push(+b.dataset.i);sh();});host.querySelector('[data-clear]').onclick=()=>{seq=[];sh();};go.onclick=()=>finish(seq.join()===z.ans.join());}
+  else{const t=()=>{const v=inp.value.trim();if(!/^[0-9]{3}$/.test(v)){m.className='gd-msg bad';m.textContent='Type three digits. This did not use your try.';return;}finish(v===z.ans);};go.onclick=t;inp.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();t();}};}
+  clock[host.id]=setInterval(()=>{const l=Math.max(0,Math.ceil((end-Date.now())/1000));tm.textContent=Math.floor(l/60)+':'+String(l%60).padStart(2,'0');if(!l)finish(false,true);},500);
+  host.querySelector('h3').focus({preventScroll:true});const y=host.getBoundingClientRect().top;if(y<70||y>innerHeight*.5)scrollTo({top:scrollY+y-80,behavior:calm?'auto':'smooth'});
+}
+let won=0,tried=0;
+const practise=k=>ask($('gd-prac'),k,ok=>{tried++;if(ok)won++;$('gd-score').className='gd-msg';$('gd-score').textContent='Practice so far: '+won+' of '+tried+' solved.';});
+$('gd-p1').onclick=()=>practise(1);$('gd-p2').onclick=()=>practise(2);
 
-/* ---------- entry ---------- */
-$('gd-free').onsubmit=e=>{e.preventDefault();const m=e.target.querySelector('.gd-msg'),bad=t=>{m.className='gd-msg bad';m.textContent=t;},w=$('gd-where').value;
-  if(!solved)return bad('Solve both questions above first.');
+/* ---------- entry: pay first, then solve ---------- */
+$('gd-form').onsubmit=e=>{e.preventDefault();const m=$('gd-fm'),bad=t=>{m.className='gd-msg bad';m.textContent=t;},w=$('gd-where').value,st=$('gd-stage');
   if(!$('gd-name').value.trim())return bad('Enter your name.');
   if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test($('gd-mail').value))return bad('Enter a valid email address.');
   if(!w)return bad('Choose where you live.');
   if(w!=='gb')return bad('Your country is not on the opening list yet. You can watch, but you cannot enter.');
   if(!$('gd-18').checked)return bad('You must be 18 or over to enter.');
-  m.className='gd-msg ok';m.textContent='The form works. This is a demonstration, so nothing was sent or saved.';};
+  if(!$('gd-know').checked)return bad('Tick the box to show you know how the puzzles work.');
+  m.textContent='';$('gd-form').hidden=true;const n=packSize*qty;
+  const end=ok=>{const d=document.createElement('div');d.style.marginTop='1.4rem';
+    if(ok){const s=new Set();while(s.size<Math.min(n,20))s.add(1+rnd(N));d.innerHTML='<h3>Both solved. These would be your numbers:</h3><div class="gd-tix">'+[...s].sort((a,b)=>a-b).map(x=>'<span>'+pad(x)+'</span>').join('')+'</div>'+(n>20?'<p>And '+(n-20).toLocaleString('en-GB')+' more.</p>':'');}
+    else d.innerHTML='<h3>No numbers this time</h3><p>In a real round your payment would stay in the round.</p>';
+    const p=document.createElement('p');p.style.marginTop='.9rem';const fam=$('gd-fam').value.trim();p.textContent=fam?'Either way, we would check the family name '+fam+' against the list of unclaimed estates and email you the result.':'Either way, a family name check is included. You left that box empty.';
+    const b=document.createElement('button');b.type='button';b.className='gd-btn';b.textContent='Start again';b.onclick=()=>{st.hidden=true;st.innerHTML='';$('gd-form').hidden=false;};d.append(p,b);st.append(d);};
+  ask(st,1,ok=>{if(!ok)return end(false);const b=document.createElement('button');b.type='button';b.className='gd-btn';b.textContent='Go to puzzle 2';b.onclick=()=>ask(st,2,end);st.append(b);});};
 let packSize=20,qty=1;
 function sum(){const n=packSize*qty;$('gd-sum').textContent=n.toLocaleString('en-GB')+(n===1?' number':' numbers')+' for £'+(qty*(packSize===20?10:2)).toLocaleString('en-GB');}
 root.querySelectorAll('.gd-pick button').forEach(b=>b.onclick=()=>{packSize=+b.dataset.p;qty=1;root.querySelectorAll('.gd-pick button').forEach(x=>x.setAttribute('aria-pressed',x===b));sum();});
@@ -6424,7 +6467,7 @@ lawyers:['For lawyers','Apply to join the network','scale','legal',,['#sh-atty']
 'sherlock-chat':['Sherlock AI','Ask a question now, in English or Bulgarian.','chat','',,['#sherlock-chat']],
 draws:['Prize draws','Pick a draw to see how it works.','balls','',['grand-draw','property-competition','draw-day']],
 'grand-draw':['Grand Draw','Try the machine, then see how to enter','balls','draws',['draw-enter','draw-till','draw-check','draw-winners','draw-rules'],['#grand-draw']],
-'draw-enter':['Free or paid entry','Two questions, one equal chance','door','grand-draw',,['#gd-enter']],
+'draw-enter':['How to enter','Pay, solve two puzzles, get your numbers','door','grand-draw',,['#gd-enter']],
 'draw-till':['The open till','What came in and where it goes','till','grand-draw',,['#gd-till']],
 'draw-check':['Check the result','Test the seal yourself','seal','grand-draw',,['#gd-check']],
 'draw-winners':['Winners','Every real result, listed openly','cup','grand-draw',,['#gd-winners']],
@@ -6475,6 +6518,7 @@ for(const k in P){const p=P[k],d=document.createElement('div');d.className='sh-p
   const body=d.querySelector('.sh-body');
   N[k].forEach(e=>body.appendChild(e));
   if(p[4])d.firstChild.insertAdjacentHTML('beforeend',tiles(p[4]));
+  if(k==='heirs')body.insertAdjacentHTML('beforeend','<p class="sh-soon"><b>In the Grand Draw demo:</b> every entry will include a check of your family name against the list of unclaimed estates. <a href="#draw-enter">See how it works</a></p>');
   if(p[6])body.insertAdjacentHTML('beforeend',`<a class="sh-go" href="#contact" data-type="${p[6]}">Send an enquiry</a>`);
   app.appendChild(d);}
 [['legal','#sh-sos'],['lawyers','#sh-atty'],['sherlock-chat','#sherlock-chat .chat-container']].forEach(x=>{const e=$(x[1]);if(e&&SOON.has(x[0]))e.inert=true;});
