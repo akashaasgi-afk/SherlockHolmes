@@ -245,7 +245,7 @@ var cloudflare_worker_default = {
           const result = await supabaseRequest(
             env,
             "GET",
-            `/${body.table || "investigation_cases"}?select=*&limit=${body.limit || 30}&order=created_at.desc${body.filter ? "&" + body.filter : ""}`
+            `/${body.table || "investigation_cases"}?select=*&limit=${body.limit || 30}&order=${body.table === "telecom_intelligence" ? "updated_at" : "created_at"}.desc${body.filter ? "&" + body.filter : ""}`
           );
           return jsonResponse({ success: result.ok, data: result.data });
         }
@@ -308,7 +308,8 @@ Status: ${sent.ok ? "✅ Delivered" : "❌ Failed"}`
         }
         case "contact": {
           const { name, email, type, description } = body;
-          await supabaseRequest(env, "POST", "/investigation_cases", {
+          if (!name || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email || "")) return jsonResponse({ success: false, error: "Name and a valid email are required" }, 400);
+          const saved = await supabaseRequest(env, "POST", "/investigation_cases", {
             branch: type?.includes("Dubai") ? "Dubai" : type?.includes("USA") ? "USA" : "UK",
             source_channel: "website_contact",
             target_name: name,
@@ -325,7 +326,7 @@ ${description?.slice(0, 200)}`);
           await sendWhatsApp(env, `\u{1F4E9} New enquiry from ${name}
 Email: ${email}
 Service: ${type}`);
-          return jsonResponse({ success: true });
+          return saved.ok ? jsonResponse({ success: true }) : jsonResponse({ success: false, error: "The enquiry could not be saved" }, 500);
         }
         case "sos_emergency": {
           const { case_brief, anonymous, location } = body;
