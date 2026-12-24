@@ -531,6 +531,14 @@ nav .hamburger{background:none;border:0;padding:12px 8px;}
 .sh-c svg,.sh-b svg{display:block;width:100%;background:#191610;}
 .sh-c b{display:block;padding:.8rem .85rem 0;font:600 1.15rem/1.25 'Crimson Pro',serif;}
 .sh-c i{display:block;padding:.2rem .85rem .95rem;font:400 1rem/1.35 'Crimson Pro',serif;color:#bdb4a0;}
+.sh-c{position:relative;}
+.sh-tag{display:inline-block;margin:.75rem .85rem 0;background:#f5f0e8;color:#0d0d0d;font:600 .92rem/1 'Crimson Pro',serif;padding:.38rem .55rem;}
+.sh-tag.demo{background:var(--gold-light);}
+.sh-soon{border:1px solid var(--gold);background:rgba(184,149,42,.12);padding:1rem 1.1rem;margin-top:1.4rem;font-size:1.1rem;line-height:1.5;color:var(--parchment);}
+.sh-soon b{color:var(--gold-light);}
+.sh-soon a,.sh-next{color:var(--gold-light);}
+.sh-next{display:inline-flex;align-items:center;min-height:48px;margin-top:1.2rem;font-size:1.12rem;}
+.sh-body [inert]{opacity:.5;}
 .sh-bk{display:inline-flex;align-items:center;gap:.5rem;min-height:48px;color:var(--gold-light);text-decoration:none;font-size:1.08rem;margin:.5rem 0;}
 .sh-b{display:grid;grid-template-columns:minmax(0,1fr);gap:1.2rem;align-items:center;}
 .sh-b svg{max-height:210px;}
@@ -730,9 +738,9 @@ footer p{color:#a99f86;font-size:1rem;line-height:1.5;}
             <option>Process Serving</option>
             <option>Background Verification</option>
             <option>Distressed Asset Acquisition</option>
-            <option>USA — Tax Deed Surplus</option>
-            <option>USA — Life Insurance Recovery</option>
-            <option>USA — Probate Intestacy</option>
+            <option disabled>USA — Tax Deed Surplus (coming soon)</option>
+            <option disabled>USA — Life Insurance Recovery (coming soon)</option>
+            <option disabled>USA — Probate Intestacy (coming soon)</option>
             <option>Other / Unsure</option>
           </select>
         </div>
@@ -806,7 +814,7 @@ footer p{color:#a99f86;font-size:1rem;line-height:1.5;}
         <div id="sos-pulse-ring" style="position:absolute;inset:-10px;border-radius:50%;border:2px solid rgba(255,50,50,.4);animation:sos-pulse 2s infinite;pointer-events:none;"></div>
         <div id="sos-pulse-ring2" style="position:absolute;inset:-25px;border-radius:50%;border:1px solid rgba(255,50,50,.2);animation:sos-pulse 2s infinite .5s;pointer-events:none;"></div>
       </div>
-      <div id="sos-status-text" style="font-family:'Playfair Display',serif;font-size:1.1rem;color:rgba(245,240,232,.6);margin-bottom:1rem;">Press for immediate legal assistance</div>
+      <div id="sos-status-text" style="font-family:'Playfair Display',serif;font-size:1.1rem;color:rgba(245,240,232,.6);margin-bottom:1rem;">Not open yet</div>
       <div id="sos-queue-info" style="font-size:.85rem;color:rgba(245,240,232,.35);display:none;"></div>
     </div>
 
@@ -3092,7 +3100,7 @@ You know exactly what this company offers:
 
 7. DETECTIVE PORTAL — Secure internal system for registered investigators to manage cases, run AI research, send letters, and more.
 
-When someone arrives, greet them and ask what brought them here today. Then guide them naturally toward the right service. If they want to register for Legal Shield, direct them to scroll to the Legal Shield section and click Register. If they have a case, gather: case type, jurisdiction, urgency, contact details — then say the team will be in touch. Contact: Sherlockandholms@gmail.com — WhatsApp +255 774 611 837.`;
+When someone arrives, greet them and ask what brought them here today. Then guide them naturally toward the right service. STATUS RIGHT NOW: open services are enquiries for investigations outside the USA, account opening links and payments. Legal Shield, the lawyer network, the asset marketplace, the property competition, hospital monitoring and all USA investigations are COMING SOON and not open; Grand Draw is a demonstration only. Never register anyone, promise a lawyer or sell tickets for them. Say they are coming soon and offer to take an enquiry. If they have a case, gather: case type, jurisdiction, urgency, contact details — then say the team will be in touch. Contact: Sherlockandholms@gmail.com — WhatsApp +255 774 611 837.`;
 
 const SHERLOCK_SYSTEM_BG = `Ти си Шерлок, AI представител на Sherlock Holmes Investigations Ltd — клиентите се свързват с екипа онлайн, по телефон, WhatsApp или имейл. В момента няма офис за посещение; никога не давай адрес. Ти си първата точка за контакт на уебсайта. Задачата ти е да посрещнеш посетителите, да разбереш защо са дошли и да ги насочиш към правилната услуга или регистрация. Говори като топъл, прецизен професионалист. Само обикновен разговорен текст: без markdown, без заглавия, без тирета, без символи, без удебелен шрифт. Кратки отговори, един въпрос наведнъж.
 
@@ -3112,7 +3120,7 @@ const SHERLOCK_SYSTEM_BG = `Ти си Шерлок, AI представител 
 
 7. ДЕТЕКТИВСКИ ПОРТАЛ — Вътрешна система за регистрирани детективи — управление на дела, AI изследвания, изпращане на писма и др.
 
-Когато някой дойде, поздрави го и попитай какво го е довело тук. После го насочи към правилната услуга. Ако иска да се регистрира за Legal Shield, кажи му да превърти до секция Legal Shield и да натисне Регистрирай. Ако има дело, събери: тип, юрисдикция, спешност, контакти — после кажи, че екипът ще се свърже. Контакт: Sherlockandholms@gmail.com — WhatsApp +255 774 611 837.`;
+Когато някой дойде, поздрави го и попитай какво го е довело тук. После го насочи към правилната услуга. СЪСТОЯНИЕ СЕГА: отворени са запитванията за разследвания извън САЩ, линковете за сметки и плащанията. Legal Shield, адвокатската мрежа, пазарът за активи, конкурсът с имоти, болничното наблюдение и всички разследвания в САЩ ПРЕДСТОЯТ и още не работят; Grand Draw е само демонстрация. Никога не записвай хора, не обещавай адвокат и не продавай билети за тях. Кажи, че предстоят, и предложи запитване. Ако има дело, събери: тип, юрисдикция, спешност, контакти — после кажи, че екипът ще се свърже. Контакт: Sherlockandholms@gmail.com — WhatsApp +255 774 611 837.`;
 
 function setLang(lang) {
   chatLang = lang;
@@ -6384,7 +6392,7 @@ background:['Background checks','Identity, work and history','idc','investigatio
 recovery:['Asset recovery','Cars, homes and claims','key','investigations',,svc(7),7],
 process:['How we work','Five steps, start to finish','steps','investigations',,['#process']],
 contact:['Send an enquiry','Tell us what happened','form','investigations',,['#contact']],
-legal:['Legal Shield','Urgent legal help from one button.','shield','',['shield-included','lawyers'],['#sh-sosnote','#sh-sos']],
+legal:['Legal Shield','Legal help from one button.','shield','',['shield-included','lawyers'],['#sh-sosnote','#sh-sos']],
 'shield-included':['What is included','Six things it does for you','list','legal',,['#sh-feat']],
 lawyers:['For lawyers','Apply to join the network','scale','legal',,['#sh-atty']],
 'sherlock-chat':['Sherlock AI','Ask a question now, in English or Bulgarian.','chat','',,['#sherlock-chat']],
@@ -6404,11 +6412,16 @@ financial:['Banking','Accounts and ways to pay.','coin','',['open-account','cryp
 crypto:['Pay with crypto','Bitcoin and Ethereum','chain','financial',,['#financial .office-card:nth-child(2)']],
 paypal:['Pay with PayPal','Quick and familiar','card','financial',,['#financial .office-card:nth-child(3)']]
 };
+/* status: change here when a service opens */
+const SOON=new Set(['sherlock-chat','legal','shield-included','lawyers','marketplace','cars','homes','property-competition','draw-day']);
+const DEMO=new Set(['grand-draw','draw-enter','draw-till','draw-check','draw-rules']);
+P.coming=['Coming next','What we are building now. Each service opens when it is ready.','steps','',['sherlock-chat','grand-draw','legal','property-competition','marketplace']];
+const tag=k=>SOON.has(k)?'<span class="sh-tag">Coming soon</span>':(DEMO.has(k)?'<span class="sh-tag demo">Demo</span>':'');
 const HOME=['investigations','legal','sherlock-chat','draws','marketplace','financial'];
 const ALIAS={services:'investigations',offices:'',home:'',about:'',testimonials:'',contacts:''};
-const LINE={investigations:'Seven services',legal:'Urgent legal help','sherlock-chat':'Ask a question now',draws:'Grand Draw and property',marketplace:'Cars and property',financial:'Accounts and payments'};
+const LINE={investigations:'Seven services',legal:'Legal help from one button','sherlock-chat':'Ask a question now',draws:'Grand Draw and property',marketplace:'Cars and property',financial:'Accounts and payments'};
 const app=document.getElementById('sh-app');
-const tiles=a=>'<div class="sh-g">'+a.map(k=>`<a class="sh-c" href="#${k}">${pic(P[k][2])}<b>${P[k][0]}</b><i>${LINE[k]||P[k][1]}</i></a>`).join('')+'</div>';
+const tiles=a=>'<div class="sh-g">'+a.map(k=>`<a class="sh-c" href="#${k}">${pic(P[k][2])}${tag(k)}<b>${P[k][0]}</b><i>${LINE[k]||P[k][1]}</i></a>`).join('')+'</div>';
 
 /* tidy the original blocks before moving them */
 const $=s=>document.querySelector(s);
@@ -6428,15 +6441,16 @@ home.innerHTML=`<div class="sh-hero"><svg id="sh-lens" viewBox="0 0 380 230" rol
 <circle cx="322" cy="34" r="14" fill="#2b2a26"/><use href="#sh-city" fill="#1b1e27"/>
 <g clip-path="url(#sh-lc)"><rect width="380" height="230" fill="#3a2d0e"/><circle cx="322" cy="34" r="14" fill="${C}"/><use href="#sh-city" fill="#7a5f1c"/><g fill="#f4d976"><path d="M50 102h9v12h-9zM64 102h9v12h-9zM50 124h9v12h-9zM298 92h9v12h-9zM314 92h9v12h-9zM298 114h9v12h-9zM216 108h9v12h-9z"/></g><circle cx="144" cy="50" r="10" fill="${C}"/><path d="M144 50V43M144 50L149 53" stroke="${D}" stroke-width="1.6"/><g fill="none" stroke="${C}" stroke-width="2"><path d="M203 192C203 172 229 172 229 192M208 194C208 179 224 179 224 194M213 196C213 186 219 186 219 196M198 190C198 164 234 164 234 190"/></g><g fill="${C}"><ellipse cx="60" cy="178" rx="4" ry="7"/><ellipse cx="74" cy="164" rx="4" ry="7"/><ellipse cx="88" cy="178" rx="4" ry="7"/><circle cx="314" cy="137" r="5"/><path d="M306 156C306 143 322 143 322 156Z"/></g><path d="M262 196h20M272 186v20" stroke="${R}" stroke-width="4"/></g>
 <g id="sh-lg" fill="none" stroke="${G}" transform="translate(215 150)"><circle r="48" stroke-width="5"/><path d="M34 34L66 66" stroke-width="10" stroke-linecap="round"/></g></svg>
-<div class="sh-t"><h1 tabindex="-1">We find people, assets and answers.</h1><p class="sh-d">Missing heirs, missing people, company checks and asset recovery.</p><a class="sh-go" href="#sherlock-chat">Speak to Sherlock</a></div></div><div class="sh-in">${tiles(HOME)}</div>`;
+<div class="sh-t"><h1 tabindex="-1">We find people, assets and answers.</h1><p class="sh-d">Missing heirs, missing people, company checks and asset recovery.</p>${SOON.has('sherlock-chat')?'<a class="sh-go" href="#contact">Send an enquiry</a>':'<a class="sh-go" href="#sherlock-chat">Speak to Sherlock</a>'}</div></div><div class="sh-in">${tiles(HOME)}<a class="sh-next" href="#coming">See what is coming next</a></div>`;
 app.appendChild(home);
 for(const k in P){const p=P[k],d=document.createElement('div');d.className='sh-page';d.id='pg-'+k;d.hidden=true;
-  d.innerHTML=`<div class="sh-in"><a class="sh-bk" href="#${p[3]||'home'}"><span aria-hidden="true">←</span> ${p[3]?P[p[3]][0]:'All services'}</a><div class="sh-b">${pic(p[2])}<div><h1 tabindex="-1">${p[0]}</h1><p class="sh-d">${p[1]}</p></div></div><div class="sh-body"></div></div>`;
+  d.innerHTML=`<div class="sh-in"><a class="sh-bk" href="#${p[3]||'home'}"><span aria-hidden="true">←</span> ${p[3]?P[p[3]][0]:'All services'}</a><div class="sh-b">${pic(p[2])}<div><h1 tabindex="-1">${p[0]}</h1><p class="sh-d">${p[1]}</p></div></div>${SOON.has(k)?'<p class="sh-soon"><b>Coming soon.</b> This service is not open yet. You can already see what it will do. <a href="#contact">Send an enquiry</a> if you are interested.</p>':''}${k==='recovery'?'<p class="sh-soon"><b>USA services are coming soon.</b> We are not taking cases in the USA yet.</p>':''}<div class="sh-body"></div></div>`;
   const body=d.querySelector('.sh-body');
   N[k].forEach(e=>body.appendChild(e));
   if(p[4])d.firstChild.insertAdjacentHTML('beforeend',tiles(p[4]));
   if(p[6])body.insertAdjacentHTML('beforeend',`<a class="sh-go" href="#contact" data-type="${p[6]}">Send an enquiry</a>`);
   app.appendChild(d);}
+[['legal','#sh-sos'],['lawyers','#sh-atty'],['sherlock-chat','#sherlock-chat .chat-container']].forEach(x=>{const e=$(x[1]);if(e&&SOON.has(x[0]))e.inert=true;});
 
 /* routing */
 let cur=null,pt=null;
