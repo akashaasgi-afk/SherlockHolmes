@@ -1256,6 +1256,17 @@ footer p{color:#a99f86;font-size:1rem;line-height:1.5;}
     <form class="gd-card locked" id="gd-q2"><h3>Level 2: A riddle from nature</h3><p class="gd-qt">Opens after level 1.</p><label for="gd-a2">Your answer</label><input id="gd-a2" autocomplete="off" maxlength="60" disabled><button class="gd-btn" disabled>Check answer</button><p class="gd-msg" aria-live="polite"></p></form>
   </div>
 
+  <div class="gd-card" id="gd-odds" style="margin-top:3.5rem">
+    <h3>What is my chance?</h3>
+    <p>No round is open, so this is an example. In a real round the count of numbers will be shown here before anyone pays.</p>
+    <div class="gd-two" style="margin-top:0">
+      <div><label for="gd-on">Numbers in the draw</label><select id="gd-on"><option>100</option><option selected>1000</option><option>5000</option><option>20000</option></select></div>
+      <div><label for="gd-ok">Numbers you hold</label><select id="gd-ok"><option value="1">1 (a free number or one paid)</option><option value="20">20</option><option value="40">40</option></select></div>
+    </div>
+    <p id="gd-oo" aria-live="polite" style="margin-top:1.1rem;font-size:1.3rem;color:var(--gold-light)"></p>
+    <p>The count keeps growing until the round closes, so the chance of each number gets smaller.</p>
+  </div>
+
   <h3 style="margin-top:3.5rem">Two ways in, one equal chance</h3>
   <p>You do not have to pay. A free number and a paid number have exactly the same chance.</p>
   <div class="gd-two">
@@ -1285,6 +1296,17 @@ footer p{color:#a99f86;font-size:1rem;line-height:1.5;}
   <div id="gd-check" class="gd">
     <p style="margin-bottom:1.2rem">Before a draw we lock the result inside a digital seal, a code that changes if anyone alters anything. After the draw we open it, and your own device can check it.</p>
     <div id="gd-proof"><p>Run a practice draw first, then come back here.</p><a class="sh-go" href="#grand-draw">Go to the machine</a></div>
+  </div>
+
+  <div id="gd-winners" class="gd">
+    <div class="gd-card"><h3>No winners yet</h3><p>No real draw has taken place. Practice draws are never listed here.</p></div>
+    <h3 style="margin-top:2.4rem">What you will see after each draw</h3>
+    <ul style="margin:0 0 1.4rem 1.3rem;line-height:1.7;font-size:1.08rem">
+      <li>The date of the draw and the winning number</li>
+      <li>The prize, and the date it was paid</li>
+      <li>How many numbers were in the draw, free and paid</li>
+      <li>The digital seal, so you can check the result yourself</li>
+      <li>The winner's first name and initial, only if they agreed</li></ul>
   </div>
 
   <div id="gd-rules" class="gd">
@@ -1468,8 +1490,12 @@ function sum(){const n=packSize*qty;$('gd-sum').textContent=n.toLocaleString('en
 root.querySelectorAll('.gd-pick button').forEach(b=>b.onclick=()=>{packSize=+b.dataset.p;qty=1;root.querySelectorAll('.gd-pick button').forEach(x=>x.setAttribute('aria-pressed',x===b));sum();});
 $('gd-less').onclick=()=>{qty=Math.max(1,qty-1);sum();};$('gd-more').onclick=()=>{qty++;sum();};
 
+const gb=n=>n.toLocaleString('en-GB'),odds=()=>{const n=+$('gd-on').value,k=+$('gd-ok').value;$('gd-oo').textContent=gb(k)+' in '+gb(n)+(k>1?', the same as 1 in '+gb(+(n/k).toFixed(1)):'')+'. That is '+gb(+(k/n*100).toFixed(3))+'%.';};
+[...$('gd-on').options].forEach(o=>{o.value=o.text;o.text=gb(+o.text);});
+$('gd-on').onchange=$('gd-ok').onchange=odds;
+
 /* ---------- start ---------- */
-fill();deal();sum();for(let i=0;i<240;i++)step();draw();
+fill();deal();sum();odds();for(let i=0;i<240;i++)step();draw();
 new IntersectionObserver(es=>{visible=es[0].isIntersecting;if(visible)wake();}).observe(cv);
 })();
 </script>
@@ -6397,10 +6423,11 @@ legal:['Legal Shield','Legal help from one button.','shield','',['shield-include
 lawyers:['For lawyers','Apply to join the network','scale','legal',,['#sh-atty']],
 'sherlock-chat':['Sherlock AI','Ask a question now, in English or Bulgarian.','chat','',,['#sherlock-chat']],
 draws:['Prize draws','Pick a draw to see how it works.','balls','',['grand-draw','property-competition','draw-day']],
-'grand-draw':['Grand Draw','Try the machine, then see how to enter','balls','draws',['draw-enter','draw-till','draw-check','draw-rules'],['#grand-draw']],
+'grand-draw':['Grand Draw','Try the machine, then see how to enter','balls','draws',['draw-enter','draw-till','draw-check','draw-winners','draw-rules'],['#grand-draw']],
 'draw-enter':['Free or paid entry','Two questions, one equal chance','door','grand-draw',,['#gd-enter']],
 'draw-till':['The open till','What came in and where it goes','till','grand-draw',,['#gd-till']],
 'draw-check':['Check the result','Test the seal yourself','seal','grand-draw',,['#gd-check']],
+'draw-winners':['Winners','Every real result, listed openly','cup','grand-draw',,['#gd-winners']],
 'draw-rules':['Rules and countries','Who can enter, and how it ends','book','grand-draw',,['#gd-rules']],
 'property-competition':['Property competition','Homes around the world','house','draws',,['#property-competition']],
 'draw-day':['Results','Past and upcoming draws','cup','draws',,['#draw-day']],
@@ -6414,7 +6441,7 @@ paypal:['Pay with PayPal','Quick and familiar','card','financial',,['#financial 
 };
 /* status: change here when a service opens */
 const SOON=new Set(['sherlock-chat','legal','shield-included','lawyers','marketplace','cars','homes','property-competition','draw-day']);
-const DEMO=new Set(['grand-draw','draw-enter','draw-till','draw-check','draw-rules']);
+const DEMO=new Set(['grand-draw','draw-enter','draw-till','draw-check','draw-winners','draw-rules']);
 P.coming=['Coming next','What we are building now. Each service opens when it is ready.','steps','',['sherlock-chat','grand-draw','legal','property-competition','marketplace']];
 const tag=k=>SOON.has(k)?'<span class="sh-tag">Coming soon</span>':(DEMO.has(k)?'<span class="sh-tag demo">Demo</span>':'');
 const HOME=['investigations','legal','sherlock-chat','draws','marketplace','financial'];
