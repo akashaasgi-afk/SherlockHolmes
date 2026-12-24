@@ -684,7 +684,7 @@ footer p{color:#a99f86;font-size:1rem;line-height:1.5;}
         <div class="chat-header-info">
           <h3>Sherlock Holmes — Senior Investigator</h3>
           <p>Sherlock Holmes Investigations · London · Dubai · USA</p>
-          <div class="chat-status-live"><div class="dash-status-dot"></div> Online · Responding instantly</div>
+          <div class="chat-status-live"><div class="dash-status-dot"></div> English and Bulgarian</div>
         </div>
         <div class="chat-lang-toggle">
           <button class="lang-btn active" id="lang-en" onclick="setLang('en')">EN</button>
@@ -3212,6 +3212,13 @@ async function sendPublicMessage() {
   const system = chatLang === 'en' ? SHERLOCK_SYSTEM_EN : SHERLOCK_SYSTEM_BG;
   const reply = await callClaude(system, publicChatHistory, { session_id: sherlockSessionId });
   removeTypingIndicator();
+  if (/^⚠️|^No response received/.test(reply)) {
+    publicChatHistory.pop();
+    addChatMsg('sherlock', chatLang === 'en'
+      ? 'I cannot answer right now. Please use "Send an enquiry" at the bottom of this page and our team will read it.'
+      : 'В момента не мога да отговоря. Изпратете запитване от "Send an enquiry" най-долу на страницата и екипът ни ще го прочете.');
+    return;
+  }
   addChatMsg('sherlock', reply);
   publicChatHistory.push({ role: 'assistant', content: reply });
 }
