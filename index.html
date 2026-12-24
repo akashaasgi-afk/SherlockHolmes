@@ -618,7 +618,7 @@ footer p{color:#a99f86;font-size:1rem;line-height:1.5;}
       <p class="section-subtitle">Seven specialist disciplines. One uncompromising standard.</p>
     </div>
     <div class="services-grid">
-      <div class="service-card fade-in"><div class="service-number">01</div><div class="service-icon">⚖️</div><div class="service-name">Heir Tracing & Unclaimed Estates</div><div class="service-tagline">"Every estate has a rightful heir. We find them."</div><div class="service-desc">When a person dies intestate, their estate passes to the Crown unless rightful heirs can be identified. We trace living relatives through UK registries — Companies House, FreeBMD, Bona Vacantia, Duchy of Lancaster — and reconstruct family trees across multiple generations.</div><div class="service-fee">No Win · No Fee · 60% Contingency on Recovered Estate</div></div>
+      <div class="service-card fade-in"><div class="service-number">01</div><div class="service-icon">⚖️</div><div class="service-name">Heir Tracing & Unclaimed Estates</div><div class="service-tagline">"Every estate has a rightful heir. We find them."</div><div class="service-desc">When a person dies intestate, their estate passes to the Crown unless rightful heirs can be identified. We trace living relatives through UK registries — Companies House, FreeBMD, Bona Vacantia, Duchy of Lancaster — and reconstruct family trees across multiple generations.</div><div class="service-fee">No Win · No Fee · 20% Contingency on Recovered Estate</div></div>
       <div class="service-card fade-in"><div class="service-number">02</div><div class="service-icon">💍</div><div class="service-name">Matrimonial Surveillance</div><div class="service-tagline">"When silence speaks louder than words — we listen."</div><div class="service-desc">Before making life-altering decisions, you deserve facts. Our investigators conduct discreet covert surveillance with photographic and video evidence legally admissible in UK family courts. Fully RIPA and GDPR compliant. Results within 5–10 working days.</div><div class="service-fee">Fixed Daily Rate · Full Evidence Pack & Report Included</div></div>
       <div class="service-card fade-in"><div class="service-number">03</div><div class="service-icon">🧭</div><div class="service-name">Missing Persons Tracing</div><div class="service-tagline">"Found. Whatever it takes."</div><div class="service-desc">Whether you are searching for a lost family member, birth parent, or a debtor who has vanished — our investigators access address history, electoral roll records and field contacts to establish current whereabouts across UK, Europe, Gulf and USA.</div><div class="service-fee">Fixed Investigation Fee · Secure Location Report</div></div>
       <div class="service-card fade-in"><div class="service-number">04</div><div class="service-icon">🏢</div><div class="service-name">Corporate Due Diligence</div><div class="service-tagline">"Know who you're dealing with — before you sign anything."</div><div class="service-desc">In-depth checks on companies and principals: directorship history, CCJ records, beneficial ownership structures. Cross-referencing Companies House with Dubai DED, UAE courts, US SEC filings and international registries to reveal red flags.</div><div class="service-fee">Tiered Pricing · Report in 5 Working Days</div></div>
@@ -628,7 +628,7 @@ footer p{color:#a99f86;font-size:1rem;line-height:1.5;}
     </div>
     <div class="fee-banner fade-in">
       <div>
-        <div class="fee-banner-main">No Win · No Fee · 60% Contingency</div>
+        <div class="fee-banner-main">No Win · No Fee · 20% Contingency</div>
         <div class="fee-banner-sub">For estate tracing — you pay nothing unless we recover your inheritance</div>
       </div>
       <a href="#sherlock-chat" class="btn-primary">Speak to Sherlock AI Now</a>
@@ -3086,7 +3086,7 @@ const SHERLOCK_SYSTEM_EN = `You are Sherlock, the AI representative of Sherlock 
 
 You know exactly what this company offers:
 
-1. DETECTIVE SERVICES — Heir tracing and unclaimed estates (No Win No Fee, 60% contingency), matrimonial surveillance, missing persons tracing, corporate due diligence, process serving, background checks, distressed asset recovery (seized supercars and real estate from Dubai and USA banks).
+1. DETECTIVE SERVICES — Heir tracing and unclaimed estates (No Win No Fee, 20% contingency), matrimonial surveillance, missing persons tracing, corporate due diligence, process serving, background checks, distressed asset recovery (seized supercars and real estate from Dubai and USA banks).
 
 2. EMERGENCY LEGAL SHIELD — A subscription service: clients get a 24/7 emergency legal hotline with a real attorney assigned within minutes. Monthly or annual subscription. 30-day free trial. When the first SOS call is made, the subscription activates and billing begins. Registration is on this website under the Legal Shield section.
 
@@ -3106,7 +3106,7 @@ const SHERLOCK_SYSTEM_BG = `Ти си Шерлок, AI представител 
 
 Познаваш точно всички услуги на фирмата:
 
-1. ДЕТЕКТИВСКИ УСЛУГИ — Издирване на наследници и непотърсени наследства (No Win No Fee, 60% комисион), семейно наблюдение, издирване на изчезнали лица, корпоративна проверка, процесуално връчване, проверка на самоличност, дистресирани активи (изземнати суперколи и имоти от банки в Дубай и САЩ).
+1. ДЕТЕКТИВСКИ УСЛУГИ — Издирване на наследници и непотърсени наследства (No Win No Fee, 20% комисион), семейно наблюдение, издирване на изчезнали лица, корпоративна проверка, процесуално връчване, проверка на самоличност, дистресирани активи (изземнати суперколи и имоти от банки в Дубай и САЩ).
 
 2. EMERGENCY LEGAL SHIELD — Абонаментна услуга: клиентите получават 24/7 спешна правна линия с реален адвокат, назначен за минути. Месечен или годишен абонамент. 30-дневен безплатен пробен период. Когато клиентът направи първото SOS обаждане, абонаментът се активира и таксуването започва. Регистрацията е на уебсайта в секция Legal Shield.
 
@@ -3649,7 +3649,7 @@ async function generateLetter() {
   if (!heir || !ref) { showToast('Heir name and case ref required.'); return; }
   const box = document.getElementById('letter-output');
   box.innerHTML = '<span class="ai-thinking">✉️ Drafting letter...</span>';
-  box.textContent = await callClaude('You are Sherlock AI — letter writer for Sherlock Holmes Investigations. Write formal British English. Include: date, reference, proper salutation, body, GDPR mention, No Win No Fee 60% contingency, respond within 14 days, professional close. Address: Baker Street Business Centre, Marylebone, London NW1. Email: Sherlockandholms@gmail.com. WhatsApp: +255 774 611 837.',
+  box.textContent = await callClaude('You are Sherlock AI — letter writer for Sherlock Holmes Investigations. Write formal British English. Include: date, reference, proper salutation, body, GDPR mention, No Win No Fee 20% contingency, respond within 14 days, professional close. Address: Baker Street Business Centre, Marylebone, London NW1. Email: Sherlockandholms@gmail.com. WhatsApp: +255 774 611 837.',
     `Write ${document.getElementById('letter-type').value}: Heir: ${heir}, Address: ${document.getElementById('letter-addr').value||'[on file]'}, Ref: ${ref}, Deceased: ${document.getElementById('letter-deceased').value||'[Deceased]'}, Estate: ${document.getElementById('letter-estate').value||'a significant sum'}, Date: ${new Date().toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric'})}`);
 }
 
@@ -3660,7 +3660,7 @@ async function generateContract() {
   const box = document.getElementById('contract-output');
   box.innerHTML = '<span class="ai-thinking">📄 Generating contract...</span>';
   const div = document.getElementById('contract-division').value;
-  const matrix = div.includes('UK') ? '60% contingency: 25% Founder, 25% UK Partner, 10% Case Officer.' : div.includes('USA') ? '50% Executive Core, 40% US LEO Partner (hardcoded), 10% Case Officer.' : 'Net after bank settlement: 90% Firm, 10% Case Officer.';
+  const matrix = div.includes('UK') ? '20% contingency: 25% Founder, 25% UK Partner, 10% Case Officer.' : div.includes('USA') ? '50% Executive Core, 40% US LEO Partner (hardcoded), 10% Case Officer.' : 'Net after bank settlement: 90% Firm, 10% Case Officer.';
   box.textContent = await callClaude('Generate formal legally-structured engagement agreements in British English. Include: parties, scope, fee structure with exact percentages, confidentiality, GDPR, governing law England & Wales or UAE/DIFC, signature blocks.',
     `Division: ${div}, Client: ${client}, Ref: ${ref}, Value: ${document.getElementById('contract-value').value||'TBC'}, Matrix: ${matrix}, Notes: ${document.getElementById('contract-notes').value||'none'}, Date: ${new Date().toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric'})}`);
 }
