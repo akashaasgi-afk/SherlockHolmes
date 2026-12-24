@@ -169,6 +169,9 @@ var cloudflare_worker_default = {
     if (url.pathname === "/wa-inbox") {
       return handleWaInbox(request, body, env);
     }
+    if (url.pathname === "/estate-check") {
+      return handleEstateCheck(request, body, env);
+    }
     if (url.pathname === "/draw") {
       return handleDraw(body, env);
     }
@@ -1606,6 +1609,80 @@ async function sendTelegram(env, message) {
   }
 }
 __name(sendTelegram, "sendTelegram");
+/* ── ESTATE CHECK: family name against the GOV.UK unclaimed estates list ── */
+const ESTATE_PAGE = "https://www.gov.uk/government/statistical-data-sets/unclaimed-estates-list";
+let estateCache = null;
+const estateKey = (s) => String(s || "").normalize("NFD").toLowerCase().replace(/[^a-z\- ]/g, "").replace(/\s+/g, " ").trim();
+function parseCsv(text) {
+  const rows = []; let row = [], cell = "", q = false;
+  for (let i = 0; i < text.length; i++) {
+    const c = text[i];
+    if (q) { if (c === '"') { if (text[i + 1] === '"') { cell += '"'; i++; } else q = false; } else cell += c; }
+    else if (c === '"') q = true;
+    else if (c === ",") { row.push(cell); cell = ""; }
+    else if (c === "\n") { row.push(cell); rows.push(row); row = []; cell = ""; }
+    else if (c !== "\r") cell += c;
+  }
+  if (cell || row.length) { row.push(cell); rows.push(row); }
+  return rows;
+}
+async function loadEstates() {
+  if (estateCache && Date.now() - estateCache.at < 36e5) return estateCache;
+  try {
+    const meta = await fetch("https://www.gov.uk/api/content/government/statistical-data-sets/unclaimed-estates-list", { headers: { "User-Agent": "SherlockHolmesInvestigations/1.0 (info@gaiaspeakecosystem.com)" } });
+    if (!meta.ok) throw new Error("GOV.UK page " + meta.status);
+    const page = await meta.json();
+    const file = (page.details?.attachments || []).find((a) => /^https:\/\/assets\.publishing\.service\.gov\.uk\/.+\.csv$/i.test(a.url || ""));
+    if (!file) throw new Error("list file not found");
+    if (estateCache && estateCache.url === file.url) { estateCache.at = Date.now(); return estateCache; }
+    const res = await fetch(file.url);
+    if (!res.ok) throw new Error("list file " + res.status);
+    const raw = parseCsv(new TextDecoder("utf-8").decode(await res.arrayBuffer()).replace(/^\uFEFF/, ""));
+    const h = raw[0].map((x) => x.trim().toLowerCase());
+    const col = { ref: h.indexOf("bv reference"), first: h.indexOf("forename"), last: h.indexOf("surname"), died: h.indexOf("date of death"), place: h.indexOf("place of death") };
+    if (col.last < 0 || col.first < 0 || raw.length < 100) throw new Error("list format changed");
+    const get = (r, i) => i < 0 ? "" : String(r[i] || "").replace(/\s+/g, " ").trim();
+    const rows = raw.slice(1).filter((r) => get(r, col.last)).map((r) => ({ ref: get(r, col.ref), first: get(r, col.first), last: get(r, col.last), died: get(r, col.died), place: get(r, col.place), k: estateKey(get(r, col.last)) }));
+    estateCache = { at: Date.now(), url: file.url, updated: (page.details?.change_history || [])[0]?.public_timestamp || page.public_updated_at || null, rows };
+    return estateCache;
+  } catch (e) {
+    console.error("estate list:", e.message);
+    if (estateCache) return estateCache;
+    throw e;
+  }
+}
+async function handleEstateCheck(request, body, env) {
+  const name = String(body.surname || "").replace(/\s+/g, " ").trim(), key = estateKey(name);
+  if (name.length > 60 || key.replace(/[^a-z]/g, "").length < 2 || !/^[\p{L}\p{M}'’\- ]+$/u.test(name)) return jsonResponse({ success: false, error: "Type a family name in Latin letters." }, 400);
+  const email = String(body.email || "").trim().toLowerCase();
+  if (email && (email.length > 254 || !/^[^\s@,;<>"]+@[^\s@,;<>"]+\.[^\s@,;<>"]+$/.test(email))) return jsonResponse({ success: false, error: "Enter a valid email address." }, 400);
+  let list;
+  try { list = await loadEstates(); } catch (e) { return jsonResponse({ success: false, error: "The GOV.UK list cannot be read right now. Please try again later." }, 503); }
+  const hit = list.rows.filter((r) => r.k === key || r.k.split(/[- ]/).includes(key));
+  const out = { success: true, name, total: hit.length, updated: list.updated, listed: list.rows.length, matches: hit.slice(0, 20).map(({ k, ...r }) => r), email: "none" };
+  if (email) out.email = await sendEstateEmail(request, env, email, name, hit, list);
+  return jsonResponse(out);
+}
+async function sendEstateEmail(request, env, email, name, hit, list) {
+  const hash = async (s) => [...new Uint8Array(await crypto.subtle.digest("SHA-256", new TextEncoder().encode("estate|" + (env.DRAW_SECRET || "") + "|" + s)))].map((b) => b.toString(16).padStart(2, "0")).join("");
+  const eh = await hash(email), ih = await hash(request.headers.get("CF-Connecting-IP") || "unknown");
+  const since = encodeURIComponent(new Date(Date.now() - 864e5).toISOString());
+  const log = await sbFetch(env, "GET", `/estate_check_emails?select=email_hash,ip_hash&created_at=gte.${since}&limit=1000`);
+  if (!log.ok || !Array.isArray(log.data)) return "failed";
+  if (log.data.length >= 60 || log.data.filter((r) => r.email_hash === eh).length >= 3 || log.data.filter((r) => r.ip_hash === ih).length >= 5) return "limit";
+  const saved = await sbFetch(env, "POST", "/estate_check_emails", { email_hash: eh, ip_hash: ih });
+  if (!saved.ok) return "failed";
+  await sbFetch(env, "DELETE", `/estate_check_emails?created_at=lt.${encodeURIComponent(new Date(Date.now() - 30 * 864e5).toISOString())}`);
+  const x = (s) => String(s).replace(/[&<>"']/g, (c) => "&#" + c.charCodeAt(0) + ";");
+  const day = list.updated ? new Date(list.updated).toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "Europe/London" }) : "";
+  const td = 'style="padding:8px 10px 8px 0;border-bottom:1px solid #ddd;text-align:left;vertical-align:top"';
+  const table = hit.length ? `<table style="border-collapse:collapse;width:100%;font-size:15px"><tr><th ${td}>Name</th><th ${td}>Died</th><th ${td}>Place</th><th ${td}>Reference</th></tr>${hit.slice(0, 50).map((r) => `<tr><td ${td}>${x(r.first + " " + r.last)}</td><td ${td}>${x(r.died)}</td><td ${td}>${x(r.place)}</td><td ${td}>${x(r.ref)}</td></tr>`).join("")}</table>${hit.length > 50 ? `<p>The first 50 of ${hit.length} are shown. The full list is on GOV.UK.</p>` : ""}` : "";
+  const html = `<div style="font-family:Arial,sans-serif;font-size:16px;line-height:1.5;color:#1a1a1a;max-width:640px"><p>You asked us to check the family name <b>${x(name)}</b> against the government's list of unclaimed estates.</p><p><b>${hit.length ? hit.length + (hit.length === 1 ? " estate is" : " estates are") + " listed under this name." : "No estate is listed under this name today."}</b>${day ? " The list was last updated on " + day + "." : ""}</p>${table}<p>${hit.length ? "A matching name is a clue, not proof that you are related. Only certain relatives can inherit." : "Estates are added and removed often, so the answer can change."}</p>${hit.length ? `<p>If you recognise someone, you can claim directly yourself, without us: <a href="https://www.gov.uk/guidance/make-a-claim-to-a-deceased-persons-estate">how to claim on GOV.UK</a>.</p><p>If you would like help to prove the family link, we do that for 20% of what you receive, and nothing if you receive nothing: <a href="https://sherlock.gaiaspeakecosystem.com/#contact">send us an enquiry</a>.</p>` : `<p>To search again: <a href="https://sherlock.gaiaspeakecosystem.com/#heirs">check another name</a>.</p>`}<p style="font-size:13px;color:#555">Source: <a href="${ESTATE_PAGE}">Unclaimed estates list, GOV.UK</a>, Open Government Licence v3.0. The list may be incomplete. We are a private service, not part of the government. We sent this once because this address was typed into our website, and you are not on a mailing list. If it was not you, ignore this email.</p><p>Sherlock Holmes Investigations</p></div>`;
+  const sent = await sendEmail(env, { to: email, subject: hit.length ? `Unclaimed estates: ${hit.length} under the name ${name}` : `Unclaimed estates: nothing under the name ${name}`, html });
+  if (!sent.ok) console.error("estate email:", sent.error);
+  return sent.ok ? "sent" : "failed";
+}
+
 function detectProtocol(text) {
   const t = text.toLowerCase();
   if (t.includes("hospital") || t.includes("patient") || t.includes("bed") || t.includes("clinic") || t.includes("nurse")) return "tele_sitter";

@@ -1218,6 +1218,7 @@ footer p{color:#a99f86;font-size:1rem;line-height:1.5;}
 .gd-an{display:flex;flex-wrap:wrap;gap:.6rem;margin:1rem 0;}
 .gd-an button{min-height:48px;padding:.5rem 1.1rem;background:#1b1b1b;color:var(--parchment);border:1px solid rgba(245,240,232,.35);font:600 1.05rem 'Crimson Pro',serif;cursor:pointer;}
 .gd-an button:disabled{opacity:.35;cursor:default;}
+.es-l{list-style:none;margin:1rem 0;padding:0;}.es-l li{padding:.7rem 0;border-top:1px solid rgba(245,240,232,.18);line-height:1.45;}.es-l b{display:block;font-size:1.12rem;}.es-l span{display:block;color:#cfc6b2;}
 .gd-hash{font:400 .86rem/1.5 ui-monospace,Menlo,Consolas,monospace;overflow-wrap:anywhere;background:#141414;padding:.7rem .8rem;margin:.35rem 0 .9rem;color:#e8dfc8;}
 .gd details{border-top:1px solid rgba(184,149,42,.3);}
 .gd details:last-of-type{border-bottom:1px solid rgba(184,149,42,.3);}
@@ -1279,7 +1280,7 @@ footer p{color:#a99f86;font-size:1rem;line-height:1.5;}
   <div class="gd-card" id="gd-gift" style="margin-top:1.5rem">
     <h3>Included with every entry, even if you miss</h3>
     <p>We check your family name against the government's list of unclaimed estates and email you what we find. The list is public and anyone can search it free on GOV.UK. We do the search for you. A matching name is a clue, not proof that you are an heir.</p>
-    <a class="sh-go" href="#heirs">How we trace missing heirs</a>
+    <a class="sh-go" href="#heirs">Try the check now</a>
   </div>
 
   <div class="gd-card" id="gd-odds" style="margin-top:3.5rem">
@@ -1294,7 +1295,7 @@ footer p{color:#a99f86;font-size:1rem;line-height:1.5;}
   </div>
 
   <h3 style="margin-top:3.5rem">Try the whole path</h3>
-  <p>This is a demonstration. Nothing is charged, sent or saved.</p>
+  <p>This is a demonstration. Nothing is charged or saved, and no email is sent. If you type a family name, we really check it at the end.</p>
   <div class="gd-card" id="gd-play" style="margin-top:1.2rem">
     <form id="gd-form" novalidate>
       <div class="gd-pick" style="margin-top:0"><button type="button" data-p="1" aria-pressed="false"><b>£2</b>1 number</button><button type="button" data-p="20" aria-pressed="true"><b>£10</b>20 numbers</button></div>
@@ -1513,6 +1514,22 @@ let won=0,tried=0;
 const practise=k=>ask($('gd-prac'),k,ok=>{tried++;if(ok)won++;$('gd-score').className='gd-msg';$('gd-score').textContent='Practice so far: '+won+' of '+tried+' solved.';});
 $('gd-p1').onclick=()=>practise(1);$('gd-p2').onclick=()=>practise(2);
 
+/* ---------- family name check (real, through our server) ---------- */
+async function estateCheck(surname,email){let res,j;
+  try{res=await fetch('https://sherlockholmes.akashaasgi.workers.dev/estate-check',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({surname,email})});j=await res.json();}catch(e){throw new Error('The check could not reach our server. Please try again.');}
+  if(!j.success)throw new Error(j.error||'The check did not work. Please try again.');return j;}
+const estateLine=j=>{const d=j.updated?' List updated '+new Date(j.updated).toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric'})+'.':'';
+  return (j.total?j.total.toLocaleString('en-GB')+(j.total===1?' estate is':' estates are')+' listed under the name '+j.name+'.':'No estate is listed under the name '+j.name+' today.')+d;};
+function estateShow(box,j){box.replaceChildren();if(!j.total)return;const el=(t,x,c)=>{const e=document.createElement(t);if(x)e.textContent=x;if(c)e.className=c;return e;};
+  const ul=el('ul','','es-l');j.matches.forEach(m=>{const li=el('li');li.append(el('b',(m.first+' '+m.last).trim()),el('span',['Died '+(m.died||'date not given'),m.place||'place not given'].join(', ')),el('span','Reference '+m.ref));ul.append(li);});
+  const p=el('p',(j.total>j.matches.length?'The first '+j.matches.length+' are shown. ':'')+'A matching name is a clue, not proof that you are related. If you recognise someone, you can ');
+  const a=el('a','claim directly on GOV.UK');a.href='https://www.gov.uk/guidance/make-a-claim-to-a-deceased-persons-estate';a.target='_blank';a.rel='noopener';p.append(a,', or ask us to help prove the family link.');box.append(ul,p);}
+addEventListener('submit',async e=>{if(e.target.id!=='es-form')return;e.preventDefault();const m=$('es-msg'),b=e.target.querySelector('button'),o=$('es-out'),n=$('es-name').value.trim(),em=$('es-mail').value.trim();
+  const bad=t=>{m.className='gd-msg bad';m.textContent=t;};if(n.length<2)return bad('Type a family name.');if(em&&!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em))return bad('Enter a valid email address, or leave it empty.');
+  b.disabled=true;o.replaceChildren();m.className='gd-msg';m.textContent='Searching the list…';
+  try{const j=await estateCheck(n,em);m.textContent=estateLine(j)+({sent:' We sent a copy to '+em+'.',failed:' The copy could not be emailed. The result is below.',limit:' The email limit for today is reached, so no copy was sent.'}[j.email]||'');estateShow(o,j);}catch(x){bad(x.message);}
+  b.disabled=false;});
+
 /* ---------- entry: pay first, then solve ---------- */
 $('gd-form').onsubmit=e=>{e.preventDefault();const m=$('gd-fm'),bad=t=>{m.className='gd-msg bad';m.textContent=t;},w=$('gd-where').value,st=$('gd-stage');
   if(!$('gd-name').value.trim())return bad('Enter your name.');
@@ -1525,8 +1542,9 @@ $('gd-form').onsubmit=e=>{e.preventDefault();const m=$('gd-fm'),bad=t=>{m.classN
   const end=ok=>{const d=document.createElement('div');d.style.marginTop='1.4rem';
     if(ok){const s=new Set();while(s.size<Math.min(n,20))s.add(1+rnd(N));d.innerHTML='<h3>Both solved. These would be your numbers:</h3><div class="gd-tix">'+[...s].sort((a,b)=>a-b).map(x=>'<span>'+pad(x)+'</span>').join('')+'</div>'+(n>20?'<p>And '+(n-20).toLocaleString('en-GB')+' more.</p>':'');}
     else d.innerHTML='<h3>No numbers this time</h3><p>In a real round your payment would stay in the round.</p>';
-    const p=document.createElement('p');p.style.marginTop='.9rem';const fam=$('gd-fam').value.trim();p.textContent=fam?'Either way, we would check the family name '+fam+' against the list of unclaimed estates and email you the result.':'Either way, a family name check is included. You left that box empty.';
-    const b=document.createElement('button');b.type='button';b.className='gd-btn';b.textContent='Start again';b.onclick=()=>{st.hidden=true;st.innerHTML='';$('gd-form').hidden=false;};d.append(p,b);st.append(d);};
+    const p=document.createElement('p');p.style.marginTop='.9rem';const fam=$('gd-fam').value.trim();p.textContent=fam?'Checking the family name '+fam+'…':'Either way, a family name check is included. You left that box empty.';
+    const eo=document.createElement('div');if(fam)estateCheck(fam,'').then(j=>{p.textContent=estateLine(j);estateShow(eo,j);}).catch(e=>{p.textContent=e.message;});
+    const b=document.createElement('button');b.type='button';b.className='gd-btn';b.textContent='Start again';b.onclick=()=>{st.hidden=true;st.innerHTML='';$('gd-form').hidden=false;};d.append(p,eo,b);st.append(d);};
   ask(st,1,ok=>{if(!ok)return end(false);const b=document.createElement('button');b.type='button';b.className='gd-btn';b.textContent='Go to puzzle 2';b.onclick=()=>ask(st,2,end);st.append(b);});};
 let packSize=20,qty=1;
 function sum(){const n=packSize*qty;$('gd-sum').textContent=n.toLocaleString('en-GB')+(n===1?' number':' numbers')+' for £'+(qty*(packSize===20?10:2)).toLocaleString('en-GB');}
@@ -6518,7 +6536,7 @@ for(const k in P){const p=P[k],d=document.createElement('div');d.className='sh-p
   const body=d.querySelector('.sh-body');
   N[k].forEach(e=>body.appendChild(e));
   if(p[4])d.firstChild.insertAdjacentHTML('beforeend',tiles(p[4]));
-  if(k==='heirs')body.insertAdjacentHTML('beforeend','<p class="sh-soon"><b>In the Grand Draw demo:</b> every entry will include a check of your family name against the list of unclaimed estates. <a href="#draw-enter">See how it works</a></p>');
+  if(k==='heirs'){body.classList.add('gd');body.insertAdjacentHTML('beforeend',`<form class="gd-card" id="es-form" novalidate style="margin:1.6rem 0"><h3>Check your family name now</h3><p>Free. We search the government's list of unclaimed estates while you wait.</p><label for="es-name">Family name</label><input id="es-name" autocomplete="family-name" maxlength="60"><label for="es-mail">Email, if you want a copy (optional)</label><input id="es-mail" type="email" autocomplete="email" maxlength="254"><button class="gd-btn">Check the list</button><p class="gd-msg" id="es-msg" aria-live="polite"></p><div id="es-out"></div><p style="font-size:.98rem;color:#bdb4a0">We do not keep the name or the email address. Source: <a href="https://www.gov.uk/government/statistical-data-sets/unclaimed-estates-list" target="_blank" rel="noopener">GOV.UK</a>, Open Government Licence v3.0. We are a private service, not part of the government.</p></form><p class="sh-soon"><b>In the Grand Draw demo:</b> every entry includes this check. <a href="#draw-enter">See how it works</a></p>`);}
   if(p[6])body.insertAdjacentHTML('beforeend',`<a class="sh-go" href="#contact" data-type="${p[6]}">Send an enquiry</a>`);
   app.appendChild(d);}
 [['legal','#sh-sos'],['lawyers','#sh-atty'],['sherlock-chat','#sherlock-chat .chat-container']].forEach(x=>{const e=$(x[1]);if(e&&SOON.has(x[0]))e.inert=true;});
