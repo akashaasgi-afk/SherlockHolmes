@@ -1654,16 +1654,18 @@ async function loadEstates() {
 async function handleEstateCheck(request, body, env) {
   const name = String(body.surname || "").replace(/\s+/g, " ").trim(), key = estateKey(name);
   if (name.length > 60 || key.replace(/[^a-z]/g, "").length < 2 || !/^[\p{L}\p{M}'’\- ]+$/u.test(name)) return jsonResponse({ success: false, error: "Type a family name in Latin letters." }, 400);
-  const email = String(body.email || "").trim().toLowerCase();
-  if (email && (email.length > 254 || !/^[^\s@,;<>"]+@[^\s@,;<>"]+\.[^\s@,;<>"]+$/.test(email))) return jsonResponse({ success: false, error: "Enter a valid email address." }, 400);
+  const email = String(body.email || "").trim().toLowerCase(), okMail = email.length < 255 && /^[^\s@,;<>"]+@[^\s@,;<>"]+\.[^\s@,;<>"]+$/.test(email);
+  if ((email || body.enquiry) && !okMail) return jsonResponse({ success: false, error: "Enter a valid email address." }, 400);
   let list;
-  try { list = await loadEstates(); } catch (e) { return jsonResponse({ success: false, error: "The GOV.UK list cannot be read right now. Please try again later." }, 503); }
-  const hit = list.rows.filter((r) => r.k === key || r.k.split(/[- ]/).includes(key));
-  const out = { success: true, name, total: hit.length, updated: list.updated, listed: list.rows.length, matches: hit.slice(0, 20).map(({ k, ...r }) => r), email: "none" };
+  try { list = await loadEstates(); } catch (e) { list = null; }
+  if (!list && !body.enquiry) return jsonResponse({ success: false, error: "The GOV.UK list cannot be read right now. Please try again later." }, 503);
+  const hit = list ? list.rows.filter((r) => r.k === key || r.k.split(/[- ]/).includes(key)) : [];
+  if (body.enquiry) return saveEstateEnquiry(request, env, email, name, hit, list, body.enquiry);
+  const out = { success: true, name, total: hit.length, updated: list.updated, email: "none" };
   if (email) out.email = await sendEstateEmail(request, env, email, name, hit, list);
   return jsonResponse(out);
 }
-async function sendEstateEmail(request, env, email, name, hit, list) {
+async function estateLimit(request, env, email) {
   const hash = async (s) => [...new Uint8Array(await crypto.subtle.digest("SHA-256", new TextEncoder().encode("estate|" + (env.DRAW_SECRET || "") + "|" + s)))].map((b) => b.toString(16).padStart(2, "0")).join("");
   const eh = await hash(email), ih = await hash(request.headers.get("CF-Connecting-IP") || "unknown");
   const since = encodeURIComponent(new Date(Date.now() - 864e5).toISOString());
@@ -1673,12 +1675,35 @@ async function sendEstateEmail(request, env, email, name, hit, list) {
   const saved = await sbFetch(env, "POST", "/estate_check_emails", { email_hash: eh, ip_hash: ih });
   if (!saved.ok) return "failed";
   await sbFetch(env, "DELETE", `/estate_check_emails?created_at=lt.${encodeURIComponent(new Date(Date.now() - 30 * 864e5).toISOString())}`);
-  const x = (s) => String(s).replace(/[&<>"']/g, (c) => "&#" + c.charCodeAt(0) + ";");
+  return "ok";
+}
+async function saveEstateEnquiry(request, env, email, name, hit, list, q) {
+  const t = (v, n) => String(v || "").replace(/\s+/g, " ").trim().slice(0, n);
+  const who = t(q.name, 100), first = t(q.first, 60), born = t(q.born, 30), place = t(q.place, 100), link = t(q.link, 60), more = t(q.more, 800);
+  if (who.length < 2 || !link) return jsonResponse({ success: false, error: "Tell us your name and how you may be related." }, 400);
+  const lim = await estateLimit(request, env, email);
+  if (lim !== "ok") return jsonResponse({ success: false, error: lim === "limit" ? "The limit for today is reached. Please write to Sherlockandholms@gmail.com." : "The enquiry could not be saved. Please try again." }, lim === "limit" ? 429 : 500);
+  const f = estateKey(first).split(" ")[0], best = f ? hit.filter((r) => estateKey(r.first).split(/[- ]/).includes(f)) : [];
+  const line = (r) => `${r.first} ${r.last}, died ${r.died || "?"}, ${r.place || "?"}, ref ${r.ref}`;
+  const ref = "EST-" + Date.now();
+  const saved = await supabaseRequest(env, "POST", "/investigation_cases", {
+    branch: "UK", source_channel: "website_contact", target_name: who, asset_identifier: ref, market_value: 0, outstanding_debt: 0,
+    full_investigation_log: `ESTATE ENQUIRY from ${who} (${email})\nRelative: ${first || "?"} ${name}, born ${born || "?"}, place ${place || "?"}. Client says: ${link}.\nNotes: ${more || "none"}\nList updated: ${list ? list.updated : "GOV.UK list not available"}\nSame first name (${best.length}): ${best.slice(0, 20).map(line).join(" | ") || "none"}\nAll with this family name (${hit.length}): ${hit.slice(0, 60).map(line).join(" | ") || "none"}`
+  });
+  if (!saved.ok) return jsonResponse({ success: false, error: "The enquiry could not be saved. Please try again." }, 500);
+  const note = `NEW ESTATE ENQUIRY ${ref}\nFrom: ${who}\nRelative: ${first || "?"} ${name}\nSame first name on the list: ${best.length}. Same family name: ${hit.length}.\nOpen it in the portal.`;
+  await sendTelegram(env, note);
+  await sendWhatsApp(env, note);
+  return jsonResponse({ success: true, ref });
+}
+async function sendEstateEmail(request, env, email, name, hit, list) {
+  const lim = await estateLimit(request, env, email);
+  if (lim !== "ok") return lim;
+  const x = (s) => String(s).replace(/[&<>"']/g, (c) => "&#" + c.charCodeAt(0) + ";"), n = hit.length;
   const day = list.updated ? new Date(list.updated).toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "Europe/London" }) : "";
-  const td = 'style="padding:8px 10px 8px 0;border-bottom:1px solid #ddd;text-align:left;vertical-align:top"';
-  const table = hit.length ? `<table style="border-collapse:collapse;width:100%;font-size:15px"><tr><th ${td}>Name</th><th ${td}>Died</th><th ${td}>Place</th><th ${td}>Reference</th></tr>${hit.slice(0, 50).map((r) => `<tr><td ${td}>${x(r.first + " " + r.last)}</td><td ${td}>${x(r.died)}</td><td ${td}>${x(r.place)}</td><td ${td}>${x(r.ref)}</td></tr>`).join("")}</table>${hit.length > 50 ? `<p>The first 50 of ${hit.length} are shown. The full list is on GOV.UK.</p>` : ""}` : "";
-  const html = `<div style="font-family:Arial,sans-serif;font-size:16px;line-height:1.5;color:#1a1a1a;max-width:640px"><p>You asked us to check the family name <b>${x(name)}</b> against the government's list of unclaimed estates.</p><p><b>${hit.length ? hit.length + (hit.length === 1 ? " estate is" : " estates are") + " listed under this name." : "No estate is listed under this name today."}</b>${day ? " The list was last updated on " + day + "." : ""}</p>${table}<p>${hit.length ? "A matching name is a clue, not proof that you are related. Only certain relatives can inherit." : "Estates are added and removed often, so the answer can change."}</p>${hit.length ? `<p>If you recognise someone, you can claim directly yourself, without us: <a href="https://www.gov.uk/guidance/make-a-claim-to-a-deceased-persons-estate">how to claim on GOV.UK</a>.</p><p>If you would like help to prove the family link, we do that for 20% of what you receive, and nothing if you receive nothing: <a href="https://sherlock.gaiaspeakecosystem.com/#contact">send us an enquiry</a>.</p>` : `<p>To search again: <a href="https://sherlock.gaiaspeakecosystem.com/#heirs">check another name</a>.</p>`}<p style="font-size:13px;color:#555">Source: <a href="${ESTATE_PAGE}">Unclaimed estates list, GOV.UK</a>, Open Government Licence v3.0. The list may be incomplete. We are a private service, not part of the government. We sent this once because this address was typed into our website, and you are not on a mailing list. If it was not you, ignore this email.</p><p>Sherlock Holmes Investigations</p></div>`;
-  const sent = await sendEmail(env, { to: email, subject: hit.length ? `Unclaimed estates: ${hit.length} under the name ${name}` : `Unclaimed estates: nothing under the name ${name}`, html });
+  const p = 'style="margin:0 0 16px"';
+  const html = `<div style="font-family:Arial,sans-serif;font-size:16px;line-height:1.55;color:#1a1a1a;max-width:600px"><p ${p}>You asked us to check the family name <b>${x(name)}</b> for unclaimed estates.</p><p style="margin:0 0 16px;font-size:20px"><b>${n ? n + (n === 1 ? " possible match" : " possible matches") : "No match under this exact name"}</b></p><p ${p}>${n ? "This is a clue, not an answer. The same family name does not mean you are related, and only certain relatives can inherit." : "That does not close the question. Your relative may be listed under another family name, such as a maiden or married name, and the list changes often."}</p><p ${p}><b>To find out, tell us about your relative.</b> We compare the records, work out the family tree and tell you what they show, whether that is yes or no.</p><p style="margin:24px 0"><a href="https://sherlock.gaiaspeakecosystem.com/#heirs" style="background:#b8952a;color:#0d0d0d;padding:14px 22px;text-decoration:none;font-weight:bold;display:inline-block">${n ? "Find out if you are an heir" : "Tell us about your relative"}</a></p><p ${p}>You pay nothing up front. If you receive an inheritance through our work, our fee is 20% of what you receive. If you receive nothing, you pay nothing.</p><p style="font-size:13px;color:#555;margin:24px 0 0">Based on the <a href="${ESTATE_PAGE}" style="color:#555">unclaimed estates list on GOV.UK</a>${day ? ", updated " + day : ""}, Open Government Licence v3.0. The list is public and relatives can also claim directly from the government, without us. We are a private service, not part of the government. We sent this once because this address was typed into our website. You are not on a mailing list. If it was not you, ignore this email.</p><p style="font-size:13px;color:#555">Sherlock Holmes Investigations</p></div>`;
+  const sent = await sendEmail(env, { to: email, subject: n ? `${name}: ${n} possible ${n === 1 ? "match" : "matches"} in unclaimed estates` : `${name}: your unclaimed estates check`, html });
   if (!sent.ok) console.error("estate email:", sent.error);
   return sent.ok ? "sent" : "failed";
 }
