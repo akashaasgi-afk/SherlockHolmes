@@ -1083,11 +1083,32 @@ async function claudeFetch(env, payload) {
   });
 }
 __name(claudeFetch, "claudeFetch");
+// Read-only registers that Sherlock can use when he talks with the Architect.
+const REGISTER_TOOLS = [
+  { name: "uk_company", description: "Official UK company register (Companies House), read only. Give a name to find companies and their numbers, then a number for the full record: status, directors, owners, accounts, charges, insolvency, last filings. Use it for every UK company check. Companies House does not check that what companies file is true.", input_schema: { type: "object", properties: { name: { type: "string" }, number: { type: "string", description: "8-character company number" } } } },
+  { name: "unclaimed_estates", description: "The UK government's list of unclaimed estates (England and Wales), read only. Give a family name in Latin letters. For the Architect's eyes only. A matching name alone proves nothing.", input_schema: { type: "object", properties: { surname: { type: "string" } }, required: ["surname"] } }
+];
+async function useRegister(env, name, input) {
+  try {
+    if (name === "uk_company") {
+      const r = await fetch(`${cfg(env, "SUPABASE_URL")}/functions/v1/uk-company`, { method: "POST", headers: { "Content-Type": "application/json", "apikey": (env.SUPABASE_SERVICE_KEY || env.SUPABASE_KEY || "").trim() }, body: JSON.stringify({ name: input.name, number: input.number }) });
+      return await r.json();
+    }
+    if (name === "unclaimed_estates") {
+      const key = estateKey(input.surname);
+      if (key.length < 2) return { error: "Give a family name in Latin letters" };
+      const list = await loadEstates(), hit = list.rows.filter((r) => r.k === key || r.k.split(/[- ]/).includes(key));
+      return { source: "GOV.UK unclaimed estates list", updated: list.updated, total: hit.length, estates: hit.slice(0, 40).map((r) => ({ ref: r.ref, first: r.first, last: r.last, died: r.died, place: r.place })) };
+    }
+    return { error: "Unknown tool" };
+  } catch (e) { return { error: "The register cannot be read right now" }; }
+}
+__name(useRegister, "useRegister");
 async function anthropicCEO(env, system, messages, maxTokens = 1200) {
   if (!env.ANTHROPIC_API_KEY) return { ok: false, error: "ANTHROPIC_API_KEY not configured" };
   const call = async (msgs, withSearch) => {
     const payload = { model: "claude-sonnet-4-6", max_tokens: maxTokens, system, messages: msgs };
-    if (withSearch) payload.tools = [{ type: "web_search_20250305", name: "web_search", max_uses: 3 }];
+    payload.tools = withSearch ? [{ type: "web_search_20250305", name: "web_search", max_uses: 3 }, ...REGISTER_TOOLS] : REGISTER_TOOLS;
     const res = await claudeFetch(env, payload);
     return { res, data: await res.json().catch(() => ({})) };
   };
@@ -1101,10 +1122,14 @@ async function anthropicCEO(env, system, messages, maxTokens = 1200) {
       ({ res, data } = await call(msgs, false));
     }
     let texts = [];
-    for (let i = 0; i < 3 && res.ok; i++) {
+    for (let i = 0; i < 6 && res.ok; i++) {
       texts.push((data.content || []).filter((b) => b.type === "text").map((b) => b.text).join("").trim());
-      if (data.stop_reason !== "pause_turn") break;
+      if (data.stop_reason !== "pause_turn" && data.stop_reason !== "tool_use") break;
       msgs = msgs.concat([{ role: "assistant", content: data.content }]);
+      if (data.stop_reason === "tool_use") {
+        const uses = data.content.filter((b) => b.type === "tool_use");
+        msgs.push({ role: "user", content: await Promise.all(uses.map(async (u) => ({ type: "tool_result", tool_use_id: u.id, content: JSON.stringify(await useRegister(env, u.name, u.input || {})).slice(0, 12000) }))) });
+      }
       ({ res, data } = await call(msgs, withSearch));
     }
     if (!res.ok && !texts.length) return { ok: false, error: `Anthropic ${res.status}: ${data.error?.message}` };
