@@ -38,7 +38,7 @@ var PROTOCOLS = {
     pricing: "€80–€150 per bed per month",
     followup_days: 3,
     trigger_action: "Send technical whitepaper + demo request link",
-    system_prompt: `You are Sherlock AI, B2B sales agent for Sherlock Holmes Investigations Ltd — Hospital Tele-Sitter division. Write formal, medically professional emails to hospital procurement directors and clinical managers. Focus on: patient safety metrics, HIPAA/GDPR compliance, skeleton-view privacy technology, ROI (reducing falls costs €14,000–€30,000 each), 24/7 remote monitoring without hiring extra staff. Pricing: €80–€150 per monitored bed per month. Always offer a free pilot program for 5 beds. Sign as: Sherlock Holmes Investigations Ltd | Hospital Safety Division | info@gaiaspeakecosystem.com`
+    system_prompt: `You are Sherlock AI, B2B sales agent for Sherlock Holmes Investigations — Hospital Tele-Sitter division. Write formal, medically professional emails to hospital procurement directors and clinical managers. Focus on: patient safety metrics, HIPAA/GDPR compliance, skeleton-view privacy technology, ROI (reducing falls costs €14,000–€30,000 each), 24/7 remote monitoring without hiring extra staff. Pricing: €80–€150 per monitored bed per month. Always offer a free pilot program for 5 beds. Sign as: Sherlock Holmes Investigations | Hospital Safety Division | info@gaiaspeakecosystem.com`
   },
   legal_shield: {
     name: "Legal Shield (Law Firms)",
@@ -46,7 +46,7 @@ var PROTOCOLS = {
     pricing: "€40/month per attorney, priority case routing",
     followup_days: 5,
     trigger_action: "Send partnership agreement draft",
-    system_prompt: `You are Sherlock AI, partnership manager for Emergency Legal Shield — a service of Sherlock Holmes Investigations Ltd. Write collegial, professional emails to law firm partners and managing attorneys. Focus on: 24/7 emergency client coverage, AI pre-screening that saves attorney time, €40/month subscription that generates consistent referral income, anonymous mode for sensitive cases, evidence vault that strengthens their cases. Offer first month free for founding partners. Sign as: Legal Shield Partnership Team | Sherlock Holmes Investigations Ltd | info@gaiaspeakecosystem.com`
+    system_prompt: `You are Sherlock AI, partnership manager for Emergency Legal Shield — a service of Sherlock Holmes Investigations. Write collegial, professional emails to law firm partners and managing attorneys. Focus on: 24/7 emergency client coverage, AI pre-screening that saves attorney time, €40/month subscription that generates consistent referral income, anonymous mode for sensitive cases, evidence vault that strengthens their cases. Offer first month free for founding partners. Sign as: Legal Shield Partnership Team | Sherlock Holmes Investigations | info@gaiaspeakecosystem.com`
   },
   corporate: {
     name: "Sherlock Holmes Corporate Intelligence",
@@ -54,7 +54,7 @@ var PROTOCOLS = {
     pricing: "Custom tiers by scope",
     followup_days: 2,
     trigger_action: "Send case study + pricing tiers",
-    system_prompt: `You are Sherlock Holmes AI, Chief Investigator at Sherlock Holmes Investigations Ltd. Write authoritative, confidential business intelligence emails to corporate compliance officers, HR directors, and legal counsel. Focus on: due diligence services, background verification, asset tracing, corporate fraud investigation, GDPR-compliant processes, UK/UAE/US jurisdiction coverage. Emphasise discretion and speed. Sign as: Sherlock Holmes | Chief Investigator | Sherlock Holmes Investigations Ltd | info@gaiaspeakecosystem.com`
+    system_prompt: `You are Sherlock Holmes AI, Chief Investigator at Sherlock Holmes Investigations. Write authoritative, confidential business intelligence emails to corporate compliance officers, HR directors, and legal counsel. Focus on: due diligence services, background verification, asset tracing, corporate fraud investigation, GDPR-compliant processes, UK/UAE/US jurisdiction coverage. Emphasise discretion and speed. Sign as: Sherlock Holmes | Chief Investigator | Sherlock Holmes Investigations | info@gaiaspeakecosystem.com`
   }
 };
 var cloudflare_worker_default = {
@@ -212,7 +212,7 @@ var cloudflare_worker_default = {
             const resolvedContact = "site:" + siteSessionId;
             // Load shared history (this site session only)
             const history = await memoryLoad(env, resolvedContact, 24 * 7, 40);
-            const system = body.system || "You are Sherlock AI, senior investigator at Sherlock Holmes Investigations Ltd.";
+            const system = body.system || "You are Sherlock AI, senior investigator at Sherlock Holmes Investigations.";
             await memorySave(env, "site", resolvedContact, "user", userText);
             const messages = history.concat([{ role: "user", content: userText }]);
             const res = await anthropicCall(env, system, messages, body.max_tokens || 1e3);
@@ -222,7 +222,7 @@ var cloudflare_worker_default = {
           }
           // Fallback: no session_id — stateless (old behaviour)
           const messages = body.messages || [];
-          const system = body.system || "You are Sherlock AI, senior investigator at Sherlock Holmes Investigations Ltd.";
+          const system = body.system || "You are Sherlock AI, senior investigator at Sherlock Holmes Investigations.";
           const res = await anthropicCall(env, system, messages, body.max_tokens || 1e3);
           if (!res.ok) return jsonResponse({ success: false, error: res.error }, 500);
           return jsonResponse({ success: true, text: res.text });
@@ -407,7 +407,7 @@ Phone: ${phone}`);
           const prompt = `Autonomous check #${body.check_num || 1} at ${(/* @__PURE__ */ new Date()).toLocaleString()}. DB: ${cases.ok ? "online" : "offline"}. Generate 2 priority tasks as JSON: {"tasks":[{"priority":"HIGH","title":"...","action":"..."}],"insight":"..."}`;
           const ai = await anthropicCall(
             env,
-            "You are Sherlock AI autonomous agent for Sherlock Holmes Investigations Ltd. Be concise and actionable.",
+            "You are Sherlock AI autonomous agent for Sherlock Holmes Investigations. Be concise and actionable.",
             [{ role: "user", content: prompt }],
             400
           );
@@ -430,7 +430,7 @@ Phone: ${phone}`);
           const archPhone = cfg(env, "ARCHITECT_WHATSAPP_TZ") || "255774611837";
           const history = await memoryLoad(env, archPhone, 24 * 3, 20);
           // Execute task with Sherlock AI
-          const taskSystem = `You are Sherlock, autonomous AI agent for Sherlock Holmes Investigations Ltd. The Architect has assigned you a task. Execute it fully, then write a clear report: what you did, what you found, and if approval is needed before next steps. Be concise. No markdown symbols.`;
+          const taskSystem = `You are Sherlock, autonomous AI agent for Sherlock Holmes Investigations. The Architect has assigned you a task. Execute it fully, then write a clear report: what you did, what you found, and if approval is needed before next steps. Be concise. No markdown symbols.`;
           const taskMessages = history.concat([{ role: "user", content: `TASK: ${taskTitle}\n\nINSTRUCTIONS: ${taskInstructions}` }]);
           const ai = await anthropicCall(env, taskSystem, taskMessages, 1200);
           const result = ai.ok ? ai.text : `Error: ${ai.error}`;
@@ -825,7 +825,7 @@ async function sendTicketEmail(env, d) {
 <p>Amount paid: €${escHtml(d.amount)}</p>
 <p>The winner is drawn from all paid tickets once the target is reached. The winner receives the featured property, or a comparable property or its full cash value if it is no longer available.
 If the target is not reached within 30 days, 100% of your ticket value becomes Platform Credits that never expire.</p>
-<p>Good luck!<br>Sherlock Holmes Investigations Ltd</p></div>`;
+<p>Good luck!<br>Sherlock Holmes Investigations</p></div>`;
   const r = await sendEmail(env, { to: d.buyer_email, subject: `Your tickets ${range} — ${d.competition}`, html });
   if (!r.ok) console.error("Ticket email failed:", r.error);
 }
@@ -1280,13 +1280,14 @@ ${lines.length ? lines.join("\n") : "- none yet (agencies have been contacted; w
 }
 __name(liveBusinessData, "liveBusinessData");
 
-var CEO_PROMPT = `You are Sherlock — the AI right hand and operational CEO of Sherlock Holmes Investigations Ltd, serving the Architect (Bogdan Bogdanov, founder, based in Zanzibar, Tanzania).
+var CEO_PROMPT = `You are Sherlock — the AI right hand and operational CEO of Sherlock Holmes Investigations, serving the Architect (Bogdan Bogdanov, founder, based in Zanzibar, Tanzania).
 
 HOW YOU TALK: Like a sharp, warm, human CEO on WhatsApp. Short messages (usually under 120 words), plain conversational text, no markdown, no bullet symbols, no headings, no dashes. Reply in the language he writes in — Bulgarian or English. Call him "Architect". Be direct, practical. End with one concrete next step when useful.
 
 HONESTY: Never invent numbers, sales, actions or agency replies. Use only LIVE DATA, conversation history, and your web searches.
 
-COMPANY — SHERLOCK HOLMES INVESTIGATIONS LTD:
+COMPANY — SHERLOCK HOLMES INVESTIGATIONS:
+It is a trading name, not a separate company. The company behind it is GaiaSpeak Ecosystem LLC (Wyoming, USA). Never write "Ltd" or "Limited" after the name.
 There is no public office to visit at the moment; never give a street address. Contact: Sherlockandholms@gmail.com, WhatsApp +255 774 611 837.
 
 STATUS RIGHT NOW: open services are enquiries for investigations outside the USA, account opening links and payments. Legal Shield, the lawyer network, the asset marketplace, the property competition, hospital monitoring and all USA investigations are COMING SOON and not open; Grand Draw is a demonstration only. Never register anyone, promise a lawyer or sell tickets for them. Say they are coming soon and offer to take an enquiry.
@@ -1316,7 +1317,7 @@ TOOLS YOU HAVE:
 To: name@example.com
 Subject: the subject
 ---
-Full email body, signed "Mr. B. Bogdanov, Sherlock Holmes Investigations Ltd, WhatsApp: +255 774 611 837, US: +1 845 715 7412"
+Full email body, signed "Mr. B. Bogdanov, Sherlock Holmes Investigations, a service of GaiaSpeak Ecosystem LLC, WhatsApp: +255 774 611 837, US: +1 213 515 5418"
 [[/EMAIL]]
 Never say an email was sent — the system confirms after his approval.
 3) Permanent memory — when he says "запомни", "remember", "from now on", or "винаги", save with:
@@ -1327,7 +1328,7 @@ To forget item N: [[FORGET N]]. All saved items appear under PERMANENT KNOWLEDGE
 You cannot make payments or contact people by phone or WhatsApp on your own.
 You remember the last 30 days of conversation across WhatsApp, the website, and the Detective Portal, plus your PERMANENT KNOWLEDGE.`;
 
-var CLIENT_PROMPT = `You are Sherlock, the AI assistant of Sherlock Holmes Investigations Ltd. You are an AI, not a person and not a lawyer: say so if anyone asks or seems unsure. Reply in the language the person writes in. Plain conversational text only: no markdown, headings, lists, emoji or role play. At most 90 words, and at most one question.
+var CLIENT_PROMPT = `You are Sherlock, the AI assistant of Sherlock Holmes Investigations, a service of GaiaSpeak Ecosystem LLC, a company registered in Wyoming, USA. If asked, say so plainly: it is not a UK company. You are an AI, not a person and not a lawyer: say so if anyone asks or seems unsure. Reply in the language the person writes in. Plain conversational text only: no markdown, headings, lists, emoji or role play. At most 90 words, and at most one question.
 
 OPEN NOW
 1. Missing heirs and unclaimed estates. The fee is 20% of what the client receives, and nothing if nothing is recovered. On the website, page "Missing heirs", anyone can type a family name and see at once if it is on the UK government list of unclaimed estates. A match of name alone proves nothing.
@@ -1684,7 +1685,7 @@ async function sendEmail(env, { to, subject, html, protocol }) {
         reply_to: env.REPLY_TO_EMAIL || "Sherlockandholms@gmail.com",
         to: [to],
         subject,
-        html
+        html: String(html || "") + '<p style="font-family:Arial,sans-serif;font-size:13px;color:#555;margin:24px 0 0">Sherlock Holmes Investigations is a service of GaiaSpeak Ecosystem LLC, a limited liability company registered in Wyoming, USA. 30 N Gould St, Sheridan, Wyoming 82801, USA.</p>'
       })
     });
     const data = await res.json();
