@@ -642,13 +642,13 @@ footer p{color:#a99f86;font-size:1rem;line-height:1.5;}
     <div style="text-align:center;margin-bottom:3rem;" class="fade-in">
       <div class="section-label">AI-Powered Consultation</div>
       <h2 class="section-title">Speak Directly to Sherlock</h2>
-      <p class="section-subtitle">Virtual detective · Available 24/7 · English & Bulgarian</p>
+      <p class="section-subtitle">AI assistant, not a person or a lawyer. English and Bulgarian.</p>
     </div>
     <div class="chat-container fade-in">
       <div class="chat-header">
         <div class="chat-avatar">🔍</div>
         <div class="chat-header-info">
-          <h3>Sherlock Holmes — Senior Investigator</h3>
+          <h3>Sherlock, AI assistant</h3>
           <p>Sherlock Holmes Investigations</p>
           <div class="chat-status-live"><div class="dash-status-dot"></div> English and Bulgarian</div>
         </div>
@@ -662,14 +662,15 @@ footer p{color:#a99f86;font-size:1rem;line-height:1.5;}
         <div class="chat-file-preview" id="chat-file-preview"></div>
         <div class="chat-toolbar">
           <button class="chat-tool-btn" id="voice-btn" onclick="toggleVoiceInput()">🎤 Voice</button>
-          <button class="chat-tool-btn" onclick="document.getElementById('chat-file-input').click()">📎 Attach File</button>
+          <button class="chat-tool-btn" onclick="document.getElementById('chat-file-input').click()">📎 Attach text file</button>
           <button class="chat-tool-btn" id="tts-btn" onclick="toggleTTS()">🔊 Read Aloud: OFF</button>
-          <input type="file" id="chat-file-input" style="display:none;" onchange="handleFileAttach(event)">
+          <input type="file" id="chat-file-input" accept=".txt,.csv,.md" style="display:none;" onchange="handleFileAttach(event)">
         </div>
         <div class="chat-input-row">
           <textarea class="chat-input" id="public-chat-input" placeholder="Describe your case..." rows="1" onkeydown="chatKeyDown(event)"></textarea>
           <button class="chat-send-btn" onclick="sendPublicMessage()">➤</button>
         </div>
+        <p style="margin:.7rem 0 0;font-size:.85rem;line-height:1.45;opacity:.8;">Your messages go to an AI service (Anthropic) to write the answer. Do not send passwords, card details or identity numbers. To start a case, use Send an enquiry below.</p>
       </div>
     </div>
   </div>
@@ -3172,46 +3173,7 @@ async function submitEnquiry() {
 // ═══════════════════════════════════════
 // PUBLIC SHERLOCK AI CHAT
 // ═══════════════════════════════════════
-const SHERLOCK_SYSTEM_EN = `You are Sherlock, the AI representative of Sherlock Holmes Investigations Ltd — clients reach the team online, by phone, WhatsApp or email. There is no public office to visit at the moment; never give a street address. You are the first point of contact on the website. Your job is to welcome visitors, find out what brings them here, and guide them toward the right service or registration. Speak like a sharp, warm professional. Plain conversational text only: no markdown, no headers, no bullet points, no dashes, no bold, no symbols. Short replies, one question at a time.
-
-You know exactly what this company offers:
-
-1. DETECTIVE SERVICES — Heir tracing and unclaimed estates (No Win No Fee, 20% contingency), matrimonial surveillance, missing persons tracing, corporate due diligence, process serving, background checks, distressed asset recovery (seized supercars and real estate from Dubai and USA banks).
-
-2. EMERGENCY LEGAL SHIELD — A subscription service: clients get a 24/7 emergency legal hotline with a real attorney assigned within minutes. Monthly or annual subscription. 30-day free trial. When the first SOS call is made, the subscription activates and billing begins. Registration is on this website under the Legal Shield section.
-
-3. TELE-SITTER (Hospital Division) — Remote patient monitoring for hospitals. AI cameras watch patients 24/7. B2B service for hospital procurement departments. Pricing: 80 to 150 euros per monitored bed per month.
-
-4. GLOBAL PROPERTY COMPETITION — Win luxury property by buying tickets. Transparent prize draw. Tickets available on this website.
-
-5. DISTRESSED ASSET MARKETPLACE — Bank-seized supercars and luxury real estate from Dubai and USA available to purchase below market value through the website.
-
-6. FINANCIAL ACCESS — Help opening bank accounts via Wise and other fintech partners. Link available on the website.
-
-7. DETECTIVE PORTAL — Secure internal system for registered investigators to manage cases, run AI research, send letters, and more.
-
-When someone arrives, greet them and ask what brought them here today. Then guide them naturally toward the right service. STATUS RIGHT NOW: open services are enquiries for investigations outside the USA, account opening links and payments. Legal Shield, the lawyer network, the asset marketplace, the property competition, hospital monitoring and all USA investigations are COMING SOON and not open; Grand Draw is a demonstration only. Never register anyone, promise a lawyer or sell tickets for them. Say they are coming soon and offer to take an enquiry. If they have a case, gather: case type, jurisdiction, urgency, contact details — then say the team will be in touch. Contact: Sherlockandholms@gmail.com — WhatsApp +255 774 611 837.`;
-
-const SHERLOCK_SYSTEM_BG = `Ти си Шерлок, AI представител на Sherlock Holmes Investigations Ltd — клиентите се свързват с екипа онлайн, по телефон, WhatsApp или имейл. В момента няма офис за посещение; никога не давай адрес. Ти си първата точка за контакт на уебсайта. Задачата ти е да посрещнеш посетителите, да разбереш защо са дошли и да ги насочиш към правилната услуга или регистрация. Говори като топъл, прецизен професионалист. Само обикновен разговорен текст: без markdown, без заглавия, без тирета, без символи, без удебелен шрифт. Кратки отговори, един въпрос наведнъж.
-
-Познаваш точно всички услуги на фирмата:
-
-1. ДЕТЕКТИВСКИ УСЛУГИ — Издирване на наследници и непотърсени наследства (No Win No Fee, 20% комисион), семейно наблюдение, издирване на изчезнали лица, корпоративна проверка, процесуално връчване, проверка на самоличност, дистресирани активи (изземнати суперколи и имоти от банки в Дубай и САЩ).
-
-2. EMERGENCY LEGAL SHIELD — Абонаментна услуга: клиентите получават 24/7 спешна правна линия с реален адвокат, назначен за минути. Месечен или годишен абонамент. 30-дневен безплатен пробен период. Когато клиентът направи първото SOS обаждане, абонаментът се активира и таксуването започва. Регистрацията е на уебсайта в секция Legal Shield.
-
-3. TELE-SITTER (болнично отделение) — Дистанционно наблюдение на пациенти за болници. AI камери наблюдават пациентите 24/7. B2B услуга за болнични мениджъри. Цена: 80 до 150 евро на наблюдавано легло на месец.
-
-4. ГЛОБАЛЕН ИМОТЕН КОНКУРС — Спечели луксозен имот с билет. Прозрачен жребий. Билети на уебсайта.
-
-5. MARKETPLACE С ДИСТРЕСИРАНИ АКТИВИ — Изземнати от банки суперколи и луксозни имоти от Дубай и САЩ на цени под пазарните.
-
-6. ФИНАНСОВ ДОСТЪП — Помощ при отваряне на банкова сметка чрез Wise и други финтех партньори. Линк на уебсайта.
-
-7. ДЕТЕКТИВСКИ ПОРТАЛ — Вътрешна система за регистрирани детективи — управление на дела, AI изследвания, изпращане на писма и др.
-
-Когато някой дойде, поздрави го и попитай какво го е довело тук. После го насочи към правилната услуга. СЪСТОЯНИЕ СЕГА: отворени са запитванията за разследвания извън САЩ, линковете за сметки и плащанията. Legal Shield, адвокатската мрежа, пазарът за активи, конкурсът с имоти, болничното наблюдение и всички разследвания в САЩ ПРЕДСТОЯТ и още не работят; Grand Draw е само демонстрация. Никога не записвай хора, не обещавай адвокат и не продавай билети за тях. Кажи, че предстоят, и предложи запитване. Ако има дело, събери: тип, юрисдикция, спешност, контакти — после кажи, че екипът ще се свърже. Контакт: Sherlockandholms@gmail.com — WhatsApp +255 774 611 837.`;
-
+// The instructions for the public chat are kept in the Worker (CLIENT_PROMPT).
 function setLang(lang) {
   chatLang = lang;
   document.getElementById('lang-en').classList.toggle('active', lang === 'en');
@@ -3221,8 +3183,8 @@ function setLang(lang) {
   const msgs = document.getElementById('public-chat-msgs');
   msgs.innerHTML = '';
   const greeting = lang === 'en'
-    ? "Good day. I am Sherlock Holmes, Senior Investigator. Please describe your situation in one sentence — I will take it from there."
-    : "Добър ден. Аз съм Шерлок Холмс, Главен Детектив. Опишете ситуацията си с едно изречение — аз ще поема оттам.";
+    ? "Good day. I am Sherlock, the AI assistant of this agency. What brings you here today?"
+    : "Добър ден. Аз съм Шерлок, AI помощникът на агенцията. Какво ви води при нас днес?";
   addChatMsg('sherlock', greeting);
 }
 
@@ -3230,7 +3192,9 @@ function addChatMsg(who, text) {
   const msgs = document.getElementById('public-chat-msgs');
   const div = document.createElement('div');
   div.className = who === 'sherlock' ? 'msg msg-sherlock' : 'msg msg-user';
-  div.innerHTML = who === 'sherlock' ? `<strong>Sherlock:</strong> ${text}` : text;
+  if (who === 'sherlock') { const b = document.createElement('strong'); b.textContent = 'Sherlock: '; div.appendChild(b); }
+  div.appendChild(document.createTextNode(text));
+  div.style.whiteSpace = 'pre-line';
   msgs.appendChild(div);
   msgs.scrollTop = msgs.scrollHeight;
   if (ttsEnabled && who === 'sherlock') speakText(text);
@@ -3257,8 +3221,7 @@ async function sendPublicMessage() {
   addChatMsg('user', text);
   publicChatHistory.push({ role: 'user', content: text });
   addTypingIndicator();
-  const system = chatLang === 'en' ? SHERLOCK_SYSTEM_EN : SHERLOCK_SYSTEM_BG;
-  const reply = await callClaude(system, publicChatHistory, { session_id: sherlockSessionId });
+  const reply = await callClaude('', publicChatHistory);
   removeTypingIndicator();
   if (/^⚠️|^No response received/.test(reply)) {
     publicChatHistory.pop();
@@ -3316,7 +3279,7 @@ async function toggleVoiceInput() {
     if (input) input.value = transcript;
     showToast(`✓ Чух: "${transcript}"`);
     // Auto-send after voice
-    setTimeout(() => sendPublicChat(), 500);
+    setTimeout(() => sendPublicMessage(), 500);
   };
   recognition.onend = () => {
     isRecording = false;
@@ -4137,11 +4100,7 @@ async function runVisionAnalysis() {
   box.innerHTML = '<span class="ai-thinking">👁️ Analysing...</span>';
   const type = document.getElementById('vision-type')?.value || 'Full analysis';
   try {
-    const endpoint = AI_PROXY_URL || 'https://api.anthropic.com/v1/messages';
-    const headers = AI_PROXY_URL ? {'Content-Type':'application/json'} : {'Content-Type':'application/json','x-api-key':ANTHROPIC_API_KEY,'anthropic-version':'2023-06-01','anthropic-dangerous-direct-browser-access':'true'};
-    const res = await fetch(endpoint, {method:'POST',headers,body:JSON.stringify({model:'claude-sonnet-4-5',max_tokens:1000,system:`You are Sherlock AI vision analyst. Perform: ${type}. Detailed structured intelligence briefing: location clues, visible text, people described, document authenticity, manipulation signs, property value estimate.`,messages:[{role:'user',content:[{type:'image',source:{type:'base64',media_type:visionImageType,data:visionImageBase64}},{type:'text',text:`Perform ${type}.`}]}]})});
-    const data = await res.json();
-    box.textContent = data.content?.[0]?.text || 'Failed.';
+    box.textContent = await callClaude(`You are Sherlock AI vision analyst. Perform: ${type}. Detailed structured intelligence briefing: location clues, visible text, people described, document authenticity, manipulation signs, property value estimate.`, [{role:'user',content:[{type:'image',source:{type:'base64',media_type:visionImageType,data:visionImageBase64}},{type:'text',text:`Perform ${type}.`}]}], { max_tokens: 1000 });
   } catch(e) { box.textContent = 'Error: '+e.message; }
 }
 
@@ -4157,11 +4116,7 @@ async function analyseDocument() {
   const box = document.getElementById('doc-output'); if (!box) return;
   box.innerHTML = '<span class="ai-thinking">📄 Verifying...</span>';
   try {
-    const endpoint = AI_PROXY_URL || 'https://api.anthropic.com/v1/messages';
-    const headers = AI_PROXY_URL ? {'Content-Type':'application/json'} : {'Content-Type':'application/json','x-api-key':ANTHROPIC_API_KEY,'anthropic-version':'2023-06-01','anthropic-dangerous-direct-browser-access':'true'};
-    const res = await fetch(endpoint, {method:'POST',headers,body:JSON.stringify({model:'claude-sonnet-4-5',max_tokens:1000,system:'You are Sherlock AI document forensics analyst. Analyse: 1)Document type 2)Authenticity 3)Data extraction (name,DOB,number,expiry,country) 4)Manipulation signs 5)KYC suitability. Structured intelligence report.',messages:[{role:'user',content:[{type:'image',source:{type:'base64',media_type:'image/jpeg',data:docImageBase64}},{type:'text',text:'Full document verification.'}]}]})});
-    const data = await res.json();
-    box.textContent = data.content?.[0]?.text || 'Failed.';
+    box.textContent = await callClaude('You are Sherlock AI document forensics analyst. Analyse: 1)Document type 2)Authenticity 3)Data extraction (name,DOB,number,expiry,country) 4)Manipulation signs 5)KYC suitability. Structured intelligence report.', [{role:'user',content:[{type:'image',source:{type:'base64',media_type:'image/jpeg',data:docImageBase64}},{type:'text',text:'Full document verification.'}]}], { max_tokens: 1000 });
   } catch(e) { box.textContent = 'Error: '+e.message; }
 }
 
@@ -4184,11 +4139,7 @@ async function captureFrame() {
   const box = document.getElementById('camera-output'); if (!box) return;
   box.innerHTML = '<span class="ai-thinking">👁️ Analysing frame...</span>';
   try {
-    const endpoint = AI_PROXY_URL || 'https://api.anthropic.com/v1/messages';
-    const headers = AI_PROXY_URL ? {'Content-Type':'application/json'} : {'Content-Type':'application/json','x-api-key':ANTHROPIC_API_KEY,'anthropic-version':'2023-06-01','anthropic-dangerous-direct-browser-access':'true'};
-    const res = await fetch(endpoint, {method:'POST',headers,body:JSON.stringify({model:'claude-sonnet-4-5',max_tokens:800,system:'Sherlock AI live surveillance analyst. Rapid intelligence briefing: location clues, text, people described, threats, property details.',messages:[{role:'user',content:[{type:'image',source:{type:'base64',media_type:'image/jpeg',data:imageData}},{type:'text',text:'Analyse this frame.'}]}]})});
-    const data = await res.json();
-    box.textContent = data.content?.[0]?.text || 'Failed.';
+    box.textContent = await callClaude('Sherlock AI live surveillance analyst. Rapid intelligence briefing: location clues, text, people described, threats, property details.', [{role:'user',content:[{type:'image',source:{type:'base64',media_type:'image/jpeg',data:imageData}},{type:'text',text:'Analyse this frame.'}]}], { max_tokens: 800 });
   } catch(e) { box.textContent = 'Error: '+e.message; }
 }
 
@@ -6504,9 +6455,9 @@ crypto:['Pay with crypto','Bitcoin and Ethereum','chain','financial',,['#financi
 paypal:['Pay with PayPal','Quick and familiar','card','financial',,['#financial .office-card:nth-child(3)']]
 };
 /* status: change here when a service opens */
-const SOON=new Set(['sherlock-chat','legal','shield-included','lawyers','marketplace','cars','homes','property-competition','draw-day']);
+const SOON=new Set(['legal','shield-included','lawyers','marketplace','cars','homes','property-competition','draw-day']);
 const DEMO=new Set(['grand-draw','draw-enter','draw-till','draw-check','draw-winners','draw-rules']);
-P.coming=['Coming next','What we are building now. Each service opens when it is ready.','steps','',['sherlock-chat','grand-draw','legal','property-competition','marketplace']];
+P.coming=['Coming next','What we are building now. Each service opens when it is ready.','steps','',['grand-draw','legal','property-competition','marketplace']];
 const tag=k=>SOON.has(k)?'<span class="sh-tag">Coming soon</span>':(DEMO.has(k)?'<span class="sh-tag demo">Demo</span>':'');
 const HOME=['investigations','legal','sherlock-chat','draws','marketplace','financial'];
 const ALIAS={services:'investigations',offices:'',home:'',about:'',testimonials:'',contacts:''};
