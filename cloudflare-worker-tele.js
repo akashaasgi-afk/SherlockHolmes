@@ -1085,16 +1085,22 @@ async function sendWhatsAppVoice(env, to, text) {
 }
 __name(sendWhatsAppVoice, "sendWhatsAppVoice");
 
+// The AI key lives in Supabase (function sherlock-ai). The caller proves itself with the service key.
+async function claudeFetch(env, payload) {
+  const key = env.SUPABASE_SERVICE_KEY || env.SUPABASE_KEY || "";
+  return fetch(`${cfg(env, "SUPABASE_URL")}/functions/v1/sherlock-ai`, {
+    method: "POST",
+    headers: { "Content-Type": "application/json", "apikey": key.trim() },
+    body: JSON.stringify(payload)
+  });
+}
+__name(claudeFetch, "claudeFetch");
 async function anthropicCEO(env, system, messages, maxTokens = 1200) {
   if (!env.ANTHROPIC_API_KEY) return { ok: false, error: "ANTHROPIC_API_KEY not configured" };
   const call = async (msgs, withSearch) => {
     const payload = { model: "claude-sonnet-4-6", max_tokens: maxTokens, system, messages: msgs };
     if (withSearch) payload.tools = [{ type: "web_search_20250305", name: "web_search", max_uses: 3 }];
-    const res = await fetch("https://api.anthropic.com/v1/messages", {
-      method: "POST",
-      headers: { "Content-Type": "application/json", "x-api-key": env.ANTHROPIC_API_KEY.trim(), "anthropic-version": "2023-06-01" },
-      body: JSON.stringify(payload)
-    });
+    const res = await claudeFetch(env, payload);
     return { res, data: await res.json().catch(() => ({})) };
   };
   try {
@@ -1487,15 +1493,7 @@ __name(handleSupabaseWebhook, "handleSupabaseWebhook");
 async function anthropicCall(env, system, messages, maxTokens = 1e3) {
   if (!env.ANTHROPIC_API_KEY) return { ok: false, error: "ANTHROPIC_API_KEY not configured" };
   try {
-    const res = await fetch("https://api.anthropic.com/v1/messages", {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json",
-        "x-api-key": env.ANTHROPIC_API_KEY.trim(),
-        "anthropic-version": "2023-06-01"
-      },
-      body: JSON.stringify({ model: "claude-sonnet-4-6", max_tokens: maxTokens, system, messages })
-    });
+    const res = await claudeFetch(env, { model: "claude-sonnet-4-6", max_tokens: maxTokens, system, messages });
     const data = await res.json();
     if (!res.ok) return { ok: false, error: `Anthropic ${res.status}: ${data.error?.message}` };
     return { ok: true, text: data.content?.[0]?.text || "" };
