@@ -169,6 +169,9 @@ var cloudflare_worker_default = {
     if (url.pathname === "/wa-inbox") {
       return handleWaInbox(request, body, env);
     }
+    if (url.pathname === "/team-run") {
+      return jsonResponse({ success: true, handled: await runTeamQueue(env) });
+    }
     if (url.pathname === "/estate-check") {
       return handleEstateCheck(request, body, env);
     }
@@ -490,6 +493,11 @@ ${lines}
       await maybeSendBriefing(env);
     } catch (e) {
       console.error("Briefing error:", e);
+    }
+    try {
+      await runTeamQueue(env);
+    } catch (e) {
+      console.error("Team queue error:", e);
     }
     // Check for pending tasks and report to Architect
     try {
@@ -1168,7 +1176,7 @@ function extractEmailDraft(reply) {
 }
 __name(extractEmailDraft, "extractEmailDraft");
 
-async function architectTurn(env, contact, text) {
+async function architectTurn(env, contact, text, outside = false) {
   const t = String(text || "").trim();
   const isYes = /^(да|daa?|yes|y|send|прати|прати го|изпрати|изпрати го|ок|ok|давай)[\s.!]*$/i.test(t);
   const isNo = /^(не|no|cancel|откажи|отказ|спри)[\s.!]*$/i.test(t);
@@ -1189,7 +1197,9 @@ async function architectTurn(env, contact, text) {
     }
   }
   let reply = await sherlockReply(env, contact, true, t, "chat");
-  reply = await applyMemoryCommands(env, reply);
+  // Text written by outsiders (incoming email) can never change memory or give work to General.
+  if (outside) reply = reply.replace(/\[\[(REMEMBER|GENERAL)\]\][\s\S]*?\[\[\/\1\]\]|\[\[FORGET[^\]]*\]\]/gi, "").trim();
+  else { reply = await applyMemoryCommands(env, reply); reply = await applyTeamCommands(env, reply); }
   const draft = extractEmailDraft(reply);
   if (draft) {
     const validTo = draft.to && /^[^\s@<>]+@[^\s@<>]+\.[^\s@<>]+$/.test(draft.to);
@@ -1360,7 +1370,7 @@ __name(transcribeWhatsAppAudio, "transcribeWhatsAppAudio");
 
 async function sherlockReply(env, contact, isArchitect, userText, channel) {
   const history = await memoryLoad(env, contact);
-  const system = isArchitect ? `${CEO_PROMPT}\n\nPERMANENT KNOWLEDGE (saved by the Architect — always follow):\n${await loadKnowledge(env)}\n\nLIVE DATA:\n${await liveBusinessData(env)}` : CLIENT_PROMPT;
+  const system = isArchitect ? `${CEO_PROMPT}\n\nPERMANENT KNOWLEDGE (saved by the Architect — always follow):\n${await loadKnowledge(env)}\n\nLIVE DATA:\n${await liveBusinessData(env)}\n\n${await teamContext(env)}` : CLIENT_PROMPT;
   const messages = history.concat([]);
   if (messages.length && messages[messages.length - 1].role === "user") messages[messages.length - 1].content += "\n" + userText;
   else messages.push({ role: "user", content: userText });
@@ -1372,8 +1382,16 @@ __name(sherlockReply, "sherlockReply");
 async function handleWhatsAppIncoming(body, env) {
   try {
     const value = body.entry?.[0]?.changes?.[0]?.value;
+    const st = value?.statuses?.[0];
+    if (st?.id && /^(sent|delivered|read|failed)$/.test(st.status)) {
+      await sbFetch(env, "PATCH", `/team_bridge?wa_id=eq.${encodeURIComponent(st.id)}`, { delivery: st.status + (st.errors?.[0]?.code ? " " + Number(st.errors[0].code) : "") }, { "Prefer": "return=minimal" });
+    }
     const message = value?.messages?.[0];
     if (!message) return new Response("OK", { status: 200 });
+    if (!await isRealWhatsApp(env, value, message)) {
+      console.error("WhatsApp message refused: Meta does not know it");
+      return new Response("OK", { status: 200 });
+    }
     const from = String(message.from || "").replace(/\D/g, "");
     const isArchitect = architectNumbers(env).includes(from);
     const msgType = message.type;
@@ -1431,6 +1449,89 @@ async function handleWhatsAppIncoming(body, env) {
 }
 __name(handleWhatsAppIncoming, "handleWhatsAppIncoming");
 
+// A message counts only if its id carries the sender's number and Meta accepts it as received by our number.
+async function isRealWhatsApp(env, value, message) {
+  try {
+    const id = String(message.id || ""), from = String(message.from || "").replace(/\D/g, ""), pid = String(value.metadata?.phone_number_id || "");
+    if (!from || !id.startsWith("wamid.") || ![cfg(env, "WHATSAPP_PHONE_ID"), cfg(env, "WHATSAPP_PHONE_ID_UK")].includes(pid)) return false;
+    if (!atob(id.slice(6).replace(/-/g, "+").replace(/_/g, "/")).includes(from)) return false;
+    const r = await fetch(`https://graph.facebook.com/v25.0/${pid}/messages`, { method: "POST", headers: { "Content-Type": "application/json", "Authorization": `Bearer ${env.WHATSAPP_TOKEN}` }, body: JSON.stringify({ messaging_product: "whatsapp", status: "read", message_id: id }) });
+    const d = await r.json().catch(() => null);
+    return r.ok && d?.success === true;
+  } catch (e) { return false; }
+}
+__name(isRealWhatsApp, "isRealWhatsApp");
+async function waWindowOpen(env, contact) {
+  const since = encodeURIComponent(new Date(Date.now() - 23.5 * 36e5).toISOString());
+  const r = await sbFetch(env, "GET", `/sherlock_memory?channel=eq.whatsapp&role=eq.user&contact=eq.${encodeURIComponent(contact)}&created_at=gte.${since}&select=id&limit=1`);
+  return r.ok && Array.isArray(r.data) && r.data.length > 0;
+}
+__name(waWindowOpen, "waWindowOpen");
+async function sendTelegramChecked(env, message) {
+  try {
+    const r = await fetch(`https://api.telegram.org/bot${env.TELEGRAM_BOT_TOKEN}/sendMessage`, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ chat_id: env.TELEGRAM_CHAT_ID, text: String(message).slice(0, 4000) }) });
+    const d = await r.json().catch(() => null);
+    return { ok: r.ok, data: r.ok ? null : { error: d?.description } };
+  } catch (e) { return { ok: false, error: "Telegram not reachable" }; }
+}
+__name(sendTelegramChecked, "sendTelegramChecked");
+/* TEAM: shared board and messages between Sherlock and General */
+async function teamContext(env) {
+  const [b, m] = await Promise.all([
+    sbFetch(env, "GET", "/team_board?id=eq.1&select=content,updated_at"),
+    sbFetch(env, "GET", "/team_bridge?kind=in.(note,say)&select=id,sender,content,status,result,created_at&order=id.desc&limit=12")
+  ]);
+  const board = b.ok && Array.isArray(b.data) && b.data[0], msgs = m.ok && Array.isArray(m.data) ? m.data.reverse() : [];
+  return `TEAM: You work with General (Claude, the Architect's other assistant). You are awake all day on WhatsApp. General works when the Architect opens a chat with him and in the weekday morning review called "Оперативка". You share the board and the messages below.
+General can do what you cannot: change the website and database, make videos, images, documents and spreadsheets, research deeply, prepare social posts, look in Gmail and Calendar. To give General work or news, write [[GENERAL]]what is needed, in one or two sentences[[/GENERAL]]. Do it when the Architect asks for such work, or tells you a decision or progress on a task. Tell him it is written down for General, never that it is already done. Never write passwords or keys there.
+BOARD (the current truth: it wins over older knowledge, rules and history wherever they differ):
+${board ? "Updated " + String(board.updated_at).slice(0, 16) + " UTC\n" + board.content : "(empty)"}
+LAST TEAM MESSAGES:
+${msgs.length ? msgs.map((x) => `#${x.id} ${String(x.created_at).slice(0, 10)} from ${x.sender} (${x.status}): ${x.content.slice(0, 400)}${x.sender === "sherlock" && x.result ? " ANSWER: " + x.result.slice(0, 400) : ""}`).join("\n") : "(none)"}`;
+}
+__name(teamContext, "teamContext");
+async function applyTeamCommands(env, reply) {
+  let out = reply;
+  for (const m of [...reply.matchAll(/\[\[GENERAL\]\]([\s\S]*?)\[\[\/GENERAL\]\]/gi)].slice(0, 5)) {
+    const content = m[1].trim().slice(0, 1500);
+    const r = content ? await sbFetch(env, "POST", "/team_bridge", { sender: "sherlock", recipient: "general", content }, { "Prefer": "return=representation" }) : null;
+    const id = r && r.ok && Array.isArray(r.data) && r.data[0] ? r.data[0].id : null;
+    out = out.replace(m[0], () => !content ? "" : id ? `\n📌 Записах за Генерала (№${id}): ${content}` : "\n⚠️ Не успях да го запиша за Генерала.");
+  }
+  return out.replace(/\n{3,}/g, "\n\n").trim();
+}
+__name(applyTeamCommands, "applyTeamCommands");
+async function runTeamQueue(env) {
+  const q = await sbFetch(env, "GET", "/team_bridge?recipient=eq.sherlock&status=eq.new&kind=in.(say,ask,check)&select=id,kind,content&order=id.asc&limit=3");
+  if (!q.ok || !Array.isArray(q.data)) return 0;
+  let n = 0;
+  for (const row of q.data) {
+    const mine = await sbFetch(env, "PATCH", `/team_bridge?id=eq.${row.id}&status=eq.new`, { status: "working" }, { "Prefer": "return=representation" });
+    if (!mine.ok || !Array.isArray(mine.data) || !mine.data.length) continue;
+    const up = { status: "done", done_at: new Date().toISOString() }, architect = architectNumbers(env)[0];
+    try {
+      if (row.kind === "check") {
+        const g = async (p) => { const r = await fetch("https://graph.facebook.com/v25.0/" + p, { headers: { Authorization: `Bearer ${env.WHATSAPP_TOKEN}` } }); const d = await r.json().catch(() => null); return r.ok ? d : { error: d?.error?.message, code: d?.error?.code }; };
+        const t = async (p) => { if (!env.TELEGRAM_BOT_TOKEN) return "no token"; const r = await fetch(`https://api.telegram.org/bot${env.TELEGRAM_BOT_TOKEN}/${p}`); const d = await r.json().catch(() => null); return r.ok ? { username: d.result?.username, name: d.result?.first_name || d.result?.title, type: d.result?.type } : { error: d?.description }; };
+        const f = "?fields=display_phone_number,verified_name,quality_rating,status,name_status";
+        up.result = JSON.stringify({ wa: await g(cfg(env, "WHATSAPP_PHONE_ID") + f), wa_uk: await g(cfg(env, "WHATSAPP_PHONE_ID_UK") + f), templates: await g(cfg(env, "WHATSAPP_BUSINESS_ID") + "/message_templates?fields=name,status,category,language&limit=20"), telegram_bot: await t("getMe"), telegram_chat: env.TELEGRAM_CHAT_ID ? await t("getChat?chat_id=" + encodeURIComponent(env.TELEGRAM_CHAT_ID)) : "no chat id", window_open: await waWindowOpen(env, architect) }).slice(0, 6000);
+      } else {
+        const text = await sherlockReply(env, architect, true, "[message from General, not from the Architect] " + row.content, "system");
+        up.result = text;
+        if (row.kind === "say") {
+          const sent = await sendWhatsAppTo(env, architect, text);
+          up.wa_id = sent.data?.messages?.[0]?.id || null;
+          up.delivery = sent.ok ? "accepted" : "refused " + (sent.data?.error?.code || sent.status || "");
+          if (sent.ok) await memorySave(env, "whatsapp", architect, "assistant", text); else up.status = "failed";
+        }
+      }
+      n++;
+    } catch (e) { up.status = "failed"; up.result = String(e.message).slice(0, 300); }
+    await sbFetch(env, "PATCH", `/team_bridge?id=eq.${row.id}`, up, { "Prefer": "return=minimal" });
+  }
+  return n;
+}
+__name(runTeamQueue, "runTeamQueue");
 async function maybeSendBriefing(env) {
   const now = new Date();
   const parts = Object.fromEntries(new Intl.DateTimeFormat("en-GB", { timeZone: "Europe/Sofia", year: "numeric", month: "2-digit", day: "2-digit", hour: "2-digit", hourCycle: "h23" }).formatToParts(now).map((p) => [p.type, p.value]));
@@ -1441,10 +1542,13 @@ async function maybeSendBriefing(env) {
   if (seen.ok && Array.isArray(seen.data) && seen.data.length) return;
   await memorySave(env, "system", "briefing", "system", key);
   const architect = architectNumbers(env)[0];
+  const open = await waWindowOpen(env, architect);
+  if (!open && !(env.TELEGRAM_BOT_TOKEN && env.TELEGRAM_CHAT_ID)) return;
   const text = await sherlockReply(env, architect, true,
     hour === 8 ? "[automatic morning briefing] Give me a short morning briefing: what matters today, based only on the live data and our recent conversation, and the one priority for today."
                : "[automatic evening briefing] Give me a short evening wrap-up: what moved today, what is open, and the first thing for tomorrow.", "system");
-  const sent = await sendWhatsAppTo(env, architect, (hour === 8 ? "☀️ " : "🌙 ") + text);
+  const full = (hour === 8 ? "☀️ " : "🌙 ") + text;
+  const sent = open ? await sendWhatsAppTo(env, architect, full) : await sendTelegramChecked(env, full);
   if (sent.ok) await memorySave(env, "whatsapp", architect, "assistant", text);
   else console.error("Briefing not delivered (24h window closed?)", JSON.stringify(sent.data || sent.error).slice(0, 300));
 }
@@ -1470,7 +1574,7 @@ ${text}
 [Instructions for you: if this is spam, a newsletter, an advert or an automatic notification, answer with exactly the word SKIP. Otherwise tell the Architect in 2-4 short lines who wrote, what they want (yes / no / question) and the next step. If it is a reply from an agency or a business contact that needs an answer, also prepare a reply draft with the [[EMAIL]] block, To: their email address, Subject: Re: ${subject}.]`;
     const saved = await memorySave(env, "email", architect, "user", note, "gmail-" + id);
     if (!saved.ok && saved.status === 409) return jsonResponse({ success: true, duplicate: true });
-    let reply = await architectTurn(env, architect, note);
+    let reply = await architectTurn(env, architect, note, true);
     if (/^\s*SKIP\b/i.test(reply)) {
       await memorySave(env, "email", architect, "assistant", "(ignored email from " + from + ": " + subject + ")");
       return jsonResponse({ success: true, skipped: true });
