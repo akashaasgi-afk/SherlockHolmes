@@ -74,5 +74,24 @@
 "meaning": "Little by little fills the measure (a Swahili proverb); slowly, we will arrive",
 "ce": 7.85,
 "made": "2026-12-29"
+},
+{
+"id": "world-tz-ardhi-yetu",
+"ok": false,
+"title": "Ardhi Yetu",
+"bpm": 113.64,
+"beat": 0.032,
+"sec": 165.0,
+"ts": 4,
+"lang": "sw",
+"words": [
+"Jua linachomoza juu ya milima",
+"Ndege wanaimba, siku ni njema",
+"Ardhi yetu inatuamsha",
+"Kwa wimbo wa upendo"
+],
+"meaning": "Our land, our mother, we thank you with the whole heart",
+"ce": 7.64,
+"made": "2026-12-29"
 }
 ]

@@ -1,1 +1,21 @@
-[]
+[
+{
+"id": "breaks-one-sun-one-drum",
+"ok": false,
+"title": "One Sun One Drum",
+"bpm": 134.47,
+"beat": 0.036,
+"sec": 160.0,
+"ts": 4,
+"lang": "en",
+"words": [
+"One sun, one drum, everybody come",
+"Hands in the air for the morning sun",
+"One sun, one drum, everybody come",
+"Hands in the air for the morning sun"
+],
+"meaning": "One sun over all of us, one drum for everybody",
+"ce": 7.31,
+"made": "2026-12-29"
+}
+]

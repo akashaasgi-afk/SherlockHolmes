@@ -1,1 +1,21 @@
-[]
+[
+{
+"id": "acid-turn-with-the-earth",
+"ok": false,
+"title": "Turn with the Earth",
+"bpm": 139.996,
+"beat": 0.172,
+"sec": 160.0,
+"ts": 4,
+"lang": "en",
+"words": [
+"The Earth is turning, turn with me",
+"Every step is a prayer set free",
+"The Earth is turning, turn with me",
+"Every step is a prayer set free"
+],
+"meaning": "Every step of the dance is a prayer",
+"ce": 6.77,
+"made": "2026-12-29"
+}
+]
