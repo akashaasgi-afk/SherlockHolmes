@@ -15,7 +15,7 @@ HERE=os.path.dirname(os.path.abspath(__file__));LIB=os.path.join(HERE,'../../rad
 FILES='''condition_encoder/config.json condition_encoder/diffusion_pytorch_model.safetensors model_index.json scheduler/scheduler_config.json silence_latent.pt text_encoder/config.json text_encoder/model.safetensors tokenizer/chat_template.jinja tokenizer/tokenizer.json tokenizer/tokenizer_config.json transformer/config.json transformer/diffusion_pytorch_model.safetensors vae/config.json vae/diffusion_pytorch_model.safetensors'''.split()
 SPEED=dict(minimal=130,techhouse=128,deep=128,afro=122,techno=136,acid=140,progressive=124,trance=138,dnb=174,breaks=135,electro=130,garage=134)  # from the charts of 2026, see STYLES.md
 def setup():
-    for p,i in(('torch','torch --index-url https://download.pytorch.org/whl/cpu'),('diffusers','diffusers'),('transformers','transformers accelerate'),('soundfile','soundfile numpy'),('audiobox_aesthetics','audiobox_aesthetics'),('faster_whisper','faster-whisper')):
+    for p,i in(('torch','torch torchaudio --index-url https://download.pytorch.org/whl/cpu'),('diffusers','diffusers'),('transformers','transformers accelerate'),('soundfile','soundfile numpy'),('audiobox_aesthetics','audiobox_aesthetics'),('faster_whisper','faster-whisper')):
         if subprocess.run([sys.executable,'-c','import '+p],capture_output=True).returncode:
             r=subprocess.run(f'{sys.executable} -m pip install --break-system-packages -q {i}',shell=True,capture_output=True,text=True)
             if r.returncode and p=='torch':subprocess.run(f'{sys.executable} -m pip install --break-system-packages -q torch',shell=True)
