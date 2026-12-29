@@ -55,5 +55,24 @@
 "meaning": "Dance with the Earth, for life is a celebration",
 "ce": 7.07,
 "made": "2026-12-29"
+},
+{
+"id": "techhouse-raise-the-house",
+"ok": false,
+"title": "Raise This House of Light",
+"bpm": 128.146,
+"beat": 0.028,
+"sec": 150.0,
+"ts": 4,
+"lang": "en",
+"words": [
+"Higher, higher, everybody higher",
+"Raise, raise this house of light",
+"God is dancing here tonight",
+"Bring your brother, bring your sister too"
+],
+"meaning": "Together we raise a house of light and God dances with us",
+"ce": 7.22,
+"made": "2026-12-29"
 }
 ]
