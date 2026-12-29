@@ -55,5 +55,43 @@
 "meaning": "Mother Earth is the drum and we are her dance",
 "ce": 6.96,
 "made": "2026-12-29"
+},
+{
+"id": "techno-ring-the-morning",
+"ok": false,
+"title": "Ring the Morning",
+"bpm": 135.774,
+"beat": 0.248,
+"sec": 150.0,
+"ts": 4,
+"lang": "en",
+"words": [
+"Ring, iron, ring, the morning is here",
+"Awake, awake, the light is calling",
+"Glory to God in the morning light",
+"Awake, awake, the light is calling"
+],
+"meaning": "Bells wake the world and give thanks to God for the light",
+"ce": 7.03,
+"made": "2026-12-29"
+},
+{
+"id": "techno-dawn-machine",
+"ok": false,
+"title": "Dawn Machine",
+"bpm": 135.054,
+"beat": 0.016,
+"sec": 150.0,
+"ts": 4,
+"lang": "en",
+"words": [
+"Something is waking, waking in me",
+"Higher, higher, wake up the sky",
+"I am awake and I am light",
+"Higher, higher, wake up the sky"
+],
+"meaning": "The sunrise outside wakes the sunrise within",
+"ce": 6.52,
+"made": "2026-12-29"
 }
 ]

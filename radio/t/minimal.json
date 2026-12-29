@@ -36,5 +36,24 @@
 "meaning": "Every drop remembers the ocean it belongs to",
 "ce": 7.39,
 "made": "2026-12-29"
+},
+{
+"id": "minimal-the-mountain-does-not-hurry",
+"ok": false,
+"title": "The Mountain Does Not Hurry",
+"bpm": 125.848,
+"beat": 0.308,
+"sec": 150.0,
+"ts": 4,
+"lang": "en",
+"words": [
+"The mountain does not hurry, and still it stands",
+"Small steps, small steps, dance",
+"The wise one takes a small step and smiles",
+"Small steps, small steps, dance"
+],
+"meaning": "Wisdom walks in small, joyful steps",
+"ce": 7.36,
+"made": "2026-12-29"
 }
 ]
