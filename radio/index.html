@@ -33,6 +33,6 @@ let seen='';setInterval(()=>{const w=cur(),d=new Date();$('st').textContent=styl
 setupFeel({love:'What do you love here?',loveHint:'The voice, the drums, the bass, a melody, the words…',bored:'What makes it boring?',boredHint:'Too repetitive, too fast, the voice, a sound that annoys you…',play:'Press Play first, then tell us about the music you hear.',kept:'This moment is saved. Tell us why, if you like.',sending:'Sending…',thanks:'Thank you. Gaia will learn from this.',empty:'Write or say a few words first.',late:'That moment has passed. Tap the button again.',limit:'Thank you, that is enough for today.',fail:'It was not saved. Please try again.',speak:'Speak',stop:'Done',on:'Speak now. Tap Done when you finish.',no:'The microphone is not available here. You can write instead.'});
 setupHear({listen:'Listen for a code',stop:'Stop listening',open:'Open',unknown:'Unknown address, so we do not open it.',heard:'Heard it.',on:'Listening through your microphone. Nothing is recorded or sent.',no:'The microphone is not available here.'});
 $('tx').onclick=()=>sendSound('https://sherlock.gaiaspeakecosystem.com',s=>{$('ts').textContent='Playing for '+s+' seconds'},()=>{$('ts').textContent='Done.'}).catch(()=>{$('ts').textContent='The sound did not start.'});
-const get=()=>loadState().then(c=>{if(c)again()});get();setInterval(get,6e5)}
+const get=()=>loadState().then(c=>{if(c)again()});get();setInterval(get,18e4)}
 </script>
 </body></html>
