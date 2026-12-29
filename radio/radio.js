@@ -63,7 +63,7 @@ class DJ{
     ac.onstatechange=()=>{if(this.on&&ac.state==='interrupted')this.lost=true;if(this.on&&ac.state==='running'&&this.lost){this.lost=false;this.cue(.35)}};
   }
   // everything recorded comes a track ahead of time, only what will be used: messages, instruments, sung choruses
-  static path(i){return i[1]!=='_'?'v/'+i+'.mp3?v=2':i[0]==='g'?'song/'+i.slice(2)+'.mp3?v=1':'s/'+i.slice(2)+'.mp3?v=1'}
+  static path(i){return i[1]!=='_'?'v/'+i+'.mp3?v=3':i[0]==='g'?'song/'+i.slice(2)+'.mp3?v=2':'s/'+i.slice(2)+'.mp3?v=2'}
   async lines(ids){
     const w=this.w,h=this.have;if(!w)return;if(cur().style==='world')ids=[...ids,'world_'+nationAt(Date.now()).n.toLowerCase()];
     await Promise.all(ids.filter(i=>(LINES[i]||/^[sng]_/.test(i))&&!h.has(i)).map(async i=>{h.add(i);try{
@@ -184,9 +184,25 @@ const paint=Scene($('cv'),()=>{const w=cur();return{on:dj.on,n:w.n,bpm:w.p.speed
 // the program as this listener hears it: 24 hours from now, with the world hour at 18:00 local time
 const ahead=i=>{const t=(Math.floor(Date.now()/HOUR)+i)*HOUR,s=styleAt(t,h=>order[h]);return{t,h:new Date(t).getUTCHours(),s,n:styleName(s,t)}};
 // this chapter of the hour
-const mood=w=>w.p.nation?'':FEELS[feelAt(w.key,(w.n*w.st))][0];
+const mood=w=>w.p.nation?danceName(Date.now()):FEELS[feelAt(w.key,(w.n*w.st))][0];
 const words=()=>{const o=dj.on&&dj.words&&dj.words.until>Date.now()?dj.words:null,e=$('say2');if(!e)return;const k=o?o.t+o.m:'';if(e.dataset.k===k)return;e.dataset.k=k;e.replaceChildren();if(o){const a=document.createElement('b');a.textContent=o.t;e.append(a);if(o.m){const i=document.createElement('span');i.textContent=o.m;e.append(i)}}};setInterval(words,200);
 const localHour=u=>String(new Date(Date.UTC(2026,0,1,u)-new Date().getTimezoneOffset()*6e4).getUTCHours()).padStart(2,'0')+':00';
+
+// speaking into the phone: press, speak, press again. The music steps back while you speak.
+const talker=(b,T,done)=>{let mr=null;b.onclick=async()=>{if(mr){mr.stop();return}
+  try{const s=await navigator.mediaDevices.getUserMedia({audio:T.raw?{echoCancellation:false,noiseSuppression:false,autoGainControl:false}:true}),was=dj.on;if(was)dj.vol.gain.value=T.raw?0:.06;const c=[];mr=new MediaRecorder(s);mr.ondataavailable=e=>c.push(e.data);const lim=setTimeout(()=>mr?.stop(),T.max||6e4);
+    mr.onstop=async()=>{clearTimeout(lim);s.getTracks().forEach(t=>t.stop());const type=mr.mimeType;mr=null;if(dj.on)dj.vol.gain.value=1;b.textContent=T.speak;const blob=new Blob(c,{type}),u=new Uint8Array(await blob.arrayBuffer());let x='';for(let i=0;i<u.length;i+=32768)x+=String.fromCharCode(...u.subarray(i,i+32768));done(btoa(x),blob)};
+    mr.start();b.textContent=T.stop;T.say(T.on)}catch{mr=null;T.say(T.no)}}};
+// the exact place in the music, so that it can be played again and repaired
+const moment=()=>{const w=cur(),p=w.p.nation?w.p:colour(w.p,w.style,feelAt(w.key,(w.k*STEP+MIX)*16*w.st)),t=plan(w.key,w.k,p),b=w.bar-w.k*STEP;return{style:w.style,feel:w.p.nation?'':p.feel,country:w.p.nation?.n||'',song:t.song||'',story:t.story?t.story[0].slice(0,-1):'',part:t.drops?String(where(t,b).S):'',hour:w.h,sec:w.n*w.st,bar:b,track:w.k,speed:w.p.speed}};
+// "I love this" and "I am bored", and then why
+const setupFeel=(T,auth,after)=>{let id=null,kind='';const q=$('fw'),st=$('fs'),box=$('feel'),say=t=>{st.textContent=t},post=b=>fetch(API,{method:'POST',headers:{'Content-Type':'application/json',...(auth?.()?{Authorization:'Bearer '+auth()}:{})},body:JSON.stringify(b)}).then(r=>r.json());
+  const tap=k=>async()=>{if(!dj.on){say(T.play);box.hidden=false;$('fy').hidden=true;return}const m=moment();kind=k;id=null;q.value='';$('fq').textContent=T[k];q.placeholder=T[k+'Hint'];$('fy').hidden=false;box.hidden=false;say('');box.scrollIntoView({behavior:'smooth',block:'nearest'});
+    try{const d=await post({op:'react',feeling:k,moment:m});if(!d.success)throw d;id=d.id;box.m=m;say(T.kept)}catch(e){say(e?.error==='limit'?T.limit:T.fail)}};
+  $('fl').onclick=tap('love');$('fb').onclick=tap('bored');$('fx').onclick=()=>{box.hidden=true};
+  const why=async b=>{if(!id){say(T.fail);return}say(T.sending);try{const d=await post({op:'why',id,lang:T.lang,...b});if(!d.success)throw d;id=null;$('fy').hidden=true;say(T.thanks+(b.audio?' „'+d.words+'“':''));after?.(kind,d.words,box.m)}catch(e){say(e?.error==='empty'?T.empty:e?.error==='late'?T.late:T.fail)}};
+  $('fsend').onclick=()=>{const t=q.value.trim();if(t)why({text:t});else say(T.empty)};
+  talker($('fmic'),{speak:T.speak,stop:T.stop,on:T.on,no:T.no,say},a=>why({audio:a}))};
 
 // messages by sound (library: ggwave, MIT licence)
 let gw,gp;const wave=async()=>{if(!gw){gw=await ggwave_factory();gp=gw.getDefaultParameters();gp.sampleRateInp=gp.sampleRateOut=48000}return gw};
