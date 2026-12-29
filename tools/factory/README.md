@@ -1,5 +1,7 @@
 # Gaia's workshop: how to make songs
 
+**On hold since 29 December 2026, 21:05 UTC.** The Architect heard the first songs: the voices and the sound are right, but they do not sound like their styles. Songs wait with `"ok": false` and the radio does not play them. Do not set `"ok": true` yourself and do not take the check out of the player until he has heard the new versions and said yes.
+
 The radio plays finished songs from `radio/t` on two decks and mixes them on the beat. A style with fewer than 3 songs (its own and those of its relatives) is played by the live engine `radio/core.js`; a country needs 3 songs of its own.
 
 1. `python3 tools/factory/make.py setup` (about 5 minutes on a new computer).

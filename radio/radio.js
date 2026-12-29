@@ -169,7 +169,7 @@ const FAMILY=[['deep','afro','progressive','techhouse','minimal'],['garage','bre
 class Station extends DJ{
   constructor(...a){super(...a);this.lib={};this.plans=new Map();this.live=new Map();this.mode='';this.asked=0;this.ready=this.refresh()}
   async refresh(){this.asked=Date.now();const v=Math.floor(Date.now()/6e5),names=[...ORDER];for(const d of[0,18*36e5])names.push('world-'+nationAt(Date.now()+d).n);
-    await Promise.all([...new Set(names)].map(async s=>{try{const r=await fetch(new URL('t/'+s+'.json?d='+v,CORE));if(r.ok){const l=await r.json();if(Array.isArray(l))this.lib[s]=l.filter(x=>/^[\w-]+$/.test(x.id)&&x.sec>40&&x.bpm>40)}}catch{}}))}
+    await Promise.all([...new Set(names)].map(async s=>{try{const r=await fetch(new URL('t/'+s+'.json?d='+v,CORE));if(r.ok){const l=await r.json();if(Array.isArray(l))this.lib[s]=l.filter(x=>x.ok===true&&/^[\w-]+$/.test(x.id)&&x.sec>40&&x.bpm>40)}}catch{}}))}
   // the songs of one hour, in an order that is new every time; when a style has few, its closest relatives lend theirs
   set(ms){const w=super.where(ms),T=w.p.speed,name=w.p.nation?'world-'+w.p.nation.n:w.style,id=w.h+name+T;if(this.plans.has(id))return this.plans.get(id);
     const own=this.lib[name]||[],near=w.p.nation?[]:FAMILY.filter(f=>f.includes(w.style)).flat().filter((s,i,a)=>s!==w.style&&a.indexOf(s)===i).flatMap(s=>this.lib[s]||[]).filter(t=>Math.abs(T/t.bpm-1)<.055);

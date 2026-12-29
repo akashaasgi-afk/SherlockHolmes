@@ -1,1 +1,20 @@
-[]
+[
+{
+"id": "garage-take-me-higher",
+"title": "Take Me Higher",
+"bpm": 133.394,
+"beat": 0.068,
+"sec": 150.0,
+"ts": 4,
+"lang": "en",
+"words": [
+"Take me higher, over the sky",
+"Feel the rhythm, never say goodbye",
+"Every heartbeat calling my name",
+"Nothing in the morning stays the same"
+],
+"meaning": "Rise above fear, we are one",
+"ce": 7.11,
+"made": "2026-12-29"
+}
+]
