@@ -1,1 +1,38 @@
-[]
+[
+{
+"id": "progressive-river-of-light",
+"title": "River of Light",
+"bpm": 124.564,
+"beat": 0.34,
+"sec": 150.0,
+"ts": 4,
+"lang": "en",
+"words": [
+"I followed the water down to the sea",
+"Every stone had a lesson for me",
+"The river is patient, the river is wise",
+"It carries the morning, it mirrors the skies"
+],
+"meaning": "Many small streams become one river of light",
+"ce": 7.45,
+"made": "2026-12-29"
+},
+{
+"id": "progressive-two-wings",
+"title": "Two Wings",
+"bpm": 126.074,
+"beat": 0.268,
+"sec": 150.0,
+"ts": 4,
+"lang": "en",
+"words": [
+"You bring the rhythm, I bring the rhyme",
+"We meet in the middle, right on time",
+"You are the wind and I am the flame",
+"We laugh like the summer, we dance in the rain"
+],
+"meaning": "Two different hearts are two wings of the same bird",
+"ce": 7.7,
+"made": "2026-12-29"
+}
+]

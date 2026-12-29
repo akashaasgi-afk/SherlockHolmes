@@ -1,1 +1,20 @@
-[]
+[
+{
+"id": "trance-choir-of-the-stars",
+"title": "Choir of the Stars",
+"bpm": 138.2,
+"beat": 0.12,
+"sec": 150.0,
+"ts": 4,
+"lang": "en",
+"words": [
+"God of the mountains, God of the sea",
+"You wrote the music inside of me",
+"Every star is a voice in the choir",
+"Every heart is a spark of the fire"
+],
+"meaning": "A thankful choir of people and stars sings to God",
+"ce": 6.77,
+"made": "2026-12-29"
+}
+]
