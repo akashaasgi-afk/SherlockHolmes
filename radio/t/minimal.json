@@ -57,22 +57,22 @@
 "made": "2026-12-29"
 },
 {
-"id": "minimal-tiha-voda",
+"id": "minimal-pey-zemya",
 "ok": false,
-"title": "Тиха вода",
-"bpm": 125.788,
-"beat": 0.468,
+"title": "Пей, Земя",
+"bpm": 130.008,
+"beat": 0.084,
 "sec": 150.0,
 "ts": 4,
 "lang": "bg",
 "words": [
-"Тиха вода носи небе и звезда",
-"Събуди се, светлината е в теб",
-"Майко Земя, пея с теб сега",
-"Събуди се, светлината е в теб"
+"Майко Земя, пея с теб",
+"Събуди се и танцувай",
+"Майко Земя, пея с теб",
+"Събуди се и танцувай"
 ],
-"meaning": "Quiet water carries the sky; the light is in you",
-"ce": 7.28,
+"meaning": "Sing, Mother Earth; wake up and dance with me",
+"ce": 7.11,
 "made": "2026-12-29"
 }
 ]
