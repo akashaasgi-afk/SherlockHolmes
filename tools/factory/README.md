@@ -2,6 +2,12 @@
 
 **On hold since 29 December 2026, 21:05 UTC.** The Architect heard the first songs: the voices and the sound are right, but they do not sound like their styles. Songs wait with `"ok": false` and the radio does not play them. Do not set `"ok": true` yourself and do not take the check out of the player until he has heard the new versions and said yes.
 
+**Who does what (29 December 2026, 23:45 London; the Architect asked the chats to stay in step).** Several Claude chats work on Gaia and none of them sees the others. This file, the git log and the `RADIO` part of `team_board` (Supabase, row 1) are the shared memory.
+- Before any work: `git pull`, `git log -15`, this file, `team_board`. After it: push, and update the state below.
+- Proposed split, until the Architect says otherwise: he talks about Gaia in the chat "Оперативка", which looks after the player, the engine and the pages; the workshop "Гая: люп за подобрения" (every 3 hours, a new chat each time) makes songs.
+- A decision he gives in any chat is written here the same minute, with date and hour.
+- State: every song waits for his yes. For the hour of Tanzania, 30 December 18:00, five songs are ready (`world-Tanzania.json`); he was asked and has not answered yet. New and waiting too: Rivers Remember (dnb), Turn with the Earth (acid), One Sun One Drum (breaks). Next country: India, 31 December.
+
 The radio plays finished songs from `radio/t` on two decks and mixes them on the beat. A style with fewer than 3 songs (its own and those of its relatives) is played by the live engine `radio/core.js`; a country needs 3 songs of its own.
 
 1. `python3 tools/factory/make.py setup` (about 5 minutes on a new computer).
