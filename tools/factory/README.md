@@ -11,9 +11,11 @@ The radio plays finished songs from `radio/t` on two decks and mixes them on the
 5. A rejected song: change the seed or simplify the text once; after that take another idea. Never lower the limits in `make.py` to let a song through.
 
 ## What makes a good recipe
-- Prompt in English, 20 to 35 words: the style, 4 to 6 real instruments, who sings, the mood, "live musicians", "club mix". Different instruments, singers and moods in every song: that is the cure for monotony.
+- **Style first (learned 29 December).** The first songs came out as pop and R&B, because the prompts spoke of "soulful", "warm", "organic" and the texts were long. Now: the prompt starts with the name of the style and its sub-style, then its drums and its bass in the words of producers (skippy shuffled drums, warped organ bassline; 909 kick, rumbling sub bass; chopped amen break, reese bass; layered congas, log drum), then 2 or 3 real instruments that belong to the style, then the voice, then "club mix". Never "pop", "ballad", "soulful duet" in club styles.
+- **Club form, not song form.** 2 to 4 short hook lines in the whole track, the rest is [intro] [instrumental] [build] [drop] [breakdown] [instrumental]. Full verses only in deep, progressive, trance and in the hour of a country.
+- A prompt has 20 to 35 words in English. Different instruments, singers and keys in every track: that is the cure for monotony.
 - Speed: always the speed of the style (SPEED in `make.py`), because the decks mix on the beat. Key: write one, and vary it.
-- Text: 2 verses of 2 to 4 short lines and a chorus of 2 lines, 5 to 9 words a line, tags [intro] [verse] [build] [chorus] [drop] [instrumental ... solo] [outro]. Real words that lift people up: Mother Earth, God, wisdom, awakening, dance. No fear, money, politics, health or healing, never "close your eyes".
+- Text of a full song (where verses belong): 2 verses of 2 to 4 short lines and a chorus of 2 lines, 5 to 9 words a line, tags [intro] [verse] [build] [chorus] [drop] [instrumental ... solo] [outro]. Real words that lift people up: Mother Earth, God, wisdom, awakening, dance. No fear, money, politics, health or healing, never "close your eyes".
 - Languages: mostly English; Bulgarian, Swahili, Irish, Spanish, Portuguese and others where they fit. In the hour of a country always its own language and its own instruments.
 - Everything is written new. No names of artists or songs in the prompt, no borrowed lines.
 - Radio and page say openly that Gaia is an artificial intelligence.
