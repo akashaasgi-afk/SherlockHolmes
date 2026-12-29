@@ -59,7 +59,7 @@ class DJ{
     const src=URL.createObjectURL(new Blob(['importScripts('+JSON.stringify(CORE)+');('+workerMain+')()'],{type:'text/javascript'}));this.w=new Worker(src);URL.revokeObjectURL(src);
     this.w.onmessage=({data:d})=>d.need?this.lines(d.need):d.say?this.heard(d):this.got(d);const vox={};
     await Promise.all(Object.keys(VOICES).map(async v=>{try{const b=await ac.decodeAudioData(Uint8Array.from(atob(VDATA[v]),c=>c.charCodeAt(0)).buffer);vox[v]=b.getChannelData(0).slice()}catch{}}));
-    if(ac.state==='closed')return;this.w.postMessage({vox});this.have=new Set();await Promise.race([this.lines(this.kit(Date.now())),new Promise(r=>setTimeout(r,5000))]);if(ac.state==='closed'||!this.w)return;this.on=true;this.cue(.35);
+    if(ac.state==='closed')return;this.w.postMessage({vox});this.have=new Set();await this.ready;if(!this.onDecks?.())await Promise.race([this.lines(this.kit(Date.now())),new Promise(r=>setTimeout(r,5000))]);if(ac.state==='closed'||!this.w)return;this.on=true;this.cue(.35);
     ac.onstatechange=()=>{if(this.on&&ac.state==='interrupted')this.lost=true;if(this.on&&ac.state==='running'&&this.lost){this.lost=false;this.cue(.35)}};
   }
   // everything recorded comes a track ahead of time, only what will be used: messages, instruments, sung choruses
@@ -162,11 +162,56 @@ else if (typeof define === 'function' && define['amd'])
 else if (typeof exports === 'object')
   exports["ggwave_factory"] = ggwave_factory;
 
-;const $=i=>document.getElementById(i),API='https://sherlockholmes.akashaasgi.workers.dev/gaia';
+;
+// Gaia's two decks: they play the finished songs from radio/t and mix them like a DJ, on the beat, all from one clock,
+// so every listener hears the same moment. A style without enough songs is still played by the live engine (core.js).
+const FAMILY=[['deep','afro','progressive','techhouse','minimal'],['garage','breaks','electro','acid'],['trance','techno','acid'],['dnb']];
+class Station extends DJ{
+  constructor(...a){super(...a);this.lib={};this.plans=new Map();this.live=new Map();this.mode='';this.asked=0;this.ready=this.refresh()}
+  async refresh(){this.asked=Date.now();const v=Math.floor(Date.now()/6e5),names=[...ORDER];for(const d of[0,18*36e5])names.push('world-'+nationAt(Date.now()+d).n);
+    await Promise.all([...new Set(names)].map(async s=>{try{const r=await fetch(new URL('t/'+s+'.json?d='+v,CORE));if(r.ok){const l=await r.json();if(Array.isArray(l))this.lib[s]=l.filter(x=>/^[\w-]+$/.test(x.id)&&x.sec>40&&x.bpm>40)}}catch{}}))}
+  // the songs of one hour, in an order that is new every time; when a style has few, its closest relatives lend theirs
+  set(ms){const w=super.where(ms),T=w.p.speed,name=w.p.nation?'world-'+w.p.nation.n:w.style,id=w.h+name+T;if(this.plans.has(id))return this.plans.get(id);
+    const own=this.lib[name]||[],near=w.p.nation?[]:FAMILY.filter(f=>f.includes(w.style)).flat().filter((s,i,a)=>s!==w.style&&a.indexOf(s)===i).flatMap(s=>this.lib[s]||[]).filter(t=>Math.abs(T/t.bpm-1)<.055);
+    let out=null;if(own.length>=(w.p.nation?3:1)&&own.length+near.length>=3){
+      const r=rng(hash(w.h+name)),mix=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(r()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a},h0=w.h*HOUR,B=60/T;out=[];let beat=0,last=null,bag=[];
+      while(beat*B<3600){if(!bag.length){bag=[...mix(own),...mix(near)];if(bag[0]===last)bag.push(bag.shift())}const t=last=bag.shift(),rate=w.p.nation?1:T/t.bpm,b=60/t.bpm,n=Math.floor((t.sec-t.beat-.5)/b/16)*16,over=w.p.nation?8:32,len=n*b/rate;
+        out.push({t,rate,start:h0+beat*B*1e3,len,over:over*B,i:out.length,key:w.h+name+out.length,cut:h0+HOUR+4e3});beat+=Math.round((len-over*B)/B/4)*4}}
+    if(this.plans.size>6)this.plans.delete(this.plans.keys().next().value);this.plans.set(id,out);return out}
+  onDecks(ms=Date.now()){return!!this.set(ms)}
+  now(ms=Date.now()){return this.mode==='decks'?(this.set(ms)||[]).filter(x=>ms>=x.start&&ms<Math.min(x.start+x.len*1e3,x.cut)).pop():null}
+  cue(lead){this.halt(.3);if(!this.onDecks()){this.mode='live';return super.cue(lead)}
+    this.mode='decks';this.id++;if(this.out){const o=this.out,t=this.ac.currentTime;this.out=null;o.gain.setValueAtTime(1,t);o.gain.linearRampToValueAtTime(0,t+.3);setTimeout(()=>o.disconnect(),600)}
+    const ac=this.ac;this.at={ac:ac.currentTime,ms:Date.now()};this.deck=ac.createGain();this.lo=ac.createBiquadFilter();this.lo.type='lowshelf';this.lo.frequency.value=120;this.hi=ac.createBiquadFilter();this.hi.type='highshelf';this.hi.frequency.value=5000;
+    const p=cur().p,lim=x=>Math.max(-5,Math.min(5,x));this.lo.gain.value=lim((p.bass-65)/7);this.hi.gain.value=lim((35-p.dark)/9);this.deck.connect(this.lo).connect(this.hi).connect(this.bus);this.load()}
+  halt(s){const ac=this.ac;for(const x of this.live.values()){x.dead=true;if(x.g){const t=ac.currentTime;x.g.gain.cancelScheduledValues(t);x.g.gain.setTargetAtTime(0,t,s/4);try{x.src.stop(t+s)}catch{}}}this.live.clear()}
+  // a line of volume or bass over time, also when we come in the middle of it
+  line(P,pts,now){let v=pts[0][1];for(let i=1;i<pts.length;i++)if(now>=pts[i-1][0])v=now>=pts[i][0]?pts[i][1]:pts[i-1][1]+(pts[i][1]-pts[i-1][1])*(now-pts[i-1][0])/Math.max(.001,pts[i][0]-pts[i-1][0]);P.setValueAtTime(v,now);let at=now;for(const[t,x]of pts)if(t>now){if(t>at&&P.last!==undefined)P.setValueAtTime(P.last,t);P.linearRampToValueAtTime(x,t);at=t}}
+  load(){const ms=Date.now(),L=[...(this.set(ms)||[]),...(new Date(ms+6e4).getUTCHours()!==new Date(ms).getUTCHours()?this.set(ms+6e4)||[]:[])];
+    for(const x of L)if(x.start<ms+5e4&&Math.min(x.start+x.len*1e3,x.cut)>ms+1500&&!this.live.has(x.key))this.put(x).catch(()=>{this.live.delete(x.key)})}
+  async put(x){const h={x},ac=this.ac,id=this.id;this.live.set(x.key,h);
+    const b=await ac.decodeAudioData(await(await fetch(new URL('t/'+x.t.id+'.mp3?v='+(x.t.made||1)+x.t.sec,CORE))).arrayBuffer());if(h.dead||id!==this.id||!this.on)return;
+    const T=ms=>this.at.ac+(ms-this.at.ms)/1e3,s=T(x.start),e=Math.min(s+x.len,T(x.cut)),now=ac.currentTime+.06,src=ac.createBufferSource(),bass=ac.createBiquadFilter(),g=ac.createGain(),o=Math.min(x.over,x.len/3);bass.type='lowshelf';bass.frequency.value=180;
+    src.buffer=b;src.playbackRate.value=x.rate;src.connect(bass).connect(g).connect(this.deck);const begin=Math.max(s,now);if(begin>e-.5)return;
+    // the new song comes in without its bass; in the middle of the mix the two basses change places, so they never fight
+    this.line(g.gain,x.i?[[s,0],[s+o*.5,.85],[s+o,1],[e-o,1],[e-o*.5,.85],[e,0]]:[[s,1],[e-o,1],[e-o*.5,.85],[e,0]],begin);
+    this.line(bass.gain,x.i?[[s,-26],[s+o*.5,-22],[s+o*.53,0],[e-o*.5,0],[e-o*.47,-22],[e,-26]]:[[s,0],[e-o*.5,0],[e-o*.47,-22],[e,-26]],begin);
+    src.start(begin,x.t.beat+(begin-s)*x.rate);src.stop(e+.05);src.onended=()=>{g.disconnect();h.src=h.g=null};h.src=src;h.g=g;
+    const show=Math.max(0,(s+o*.5-ac.currentTime)*1e3);setTimeout(()=>{if(id===this.id&&this.on)this.words={t:'♪ '+x.t.title,m:x.t.meaning||'',until:Date.now()+9e3}},show);
+    if(x.i%2===1&&s+o*.3>now)this.speak(CALLS[(hash(x.key)>>3)%CALLS.length],s+o*.3,id).catch(()=>{})}
+  // Gaia speaks over the mix; the music steps back for her
+  async speak(i,at,id){const ac=this.ac,b=await ac.decodeAudioData(await(await fetch(new URL(DJ.path(i),CORE))).arrayBuffer());if(id!==this.id||!this.on||at<ac.currentTime)return;const s=ac.createBufferSource(),g=ac.createGain();g.gain.value=1.1;s.buffer=b;s.connect(g).connect(this.bus);s.start(at);
+    const d=this.deck.gain;d.setValueAtTime(1,at-.15);d.linearRampToValueAtTime(.42,at);d.setValueAtTime(.42,at+b.duration);d.linearRampToValueAtTime(1,at+b.duration+.5);const L=LINES[i];setTimeout(()=>{if(id===this.id&&this.on)this.words={t:L[0],m:L[2]||'',until:Date.now()+L[1]*1e3+2200}},(at-ac.currentTime)*1e3)}
+  more(){if(this.mode==='live')super.more()}
+  watch(){if(!this.on)return;if(Date.now()-this.asked>9e5)this.refresh();if((this.mode==='decks')!==this.onDecks())return this.cue(.35);if(this.mode==='live')return super.watch();if(this.ac.state!=='running')return;
+    if(Math.abs((this.ac.currentTime-this.at.ac)*1e3-(Date.now()-this.at.ms))>1500)return this.cue(.3);this.load()}
+  stop(){this.halt(.05);this.mode='';super.stop()}
+}
+const $=i=>document.getElementById(i),API='https://sherlockholmes.akashaasgi.workers.dev/gaia';
 let saved={},draft={},order=[...ORDER,...ORDER];
 const okOrder=a=>Array.isArray(a)&&a.length===24&&a.every(s=>STYLES[s]);
 const take=d=>{if(d?.taste)saved=d.taste;if(okOrder(d?.order))order=d.order};
-const dj=new DJ(s=>({...saved[s],...draft[s]}),h=>order[(h+24)%24]),cur=()=>dj.where(Date.now());
+const dj=new Station(s=>({...saved[s],...draft[s]}),h=>order[(h+24)%24]),cur=()=>dj.where(Date.now());
 const loadState=()=>fetch(API,{method:'POST',headers:{'Content-Type':'application/json'},body:'{"op":"state"}'}).then(r=>r.json()).then(d=>{const b=JSON.stringify([saved,order]);take(d);return b!==JSON.stringify([saved,order])}).catch(()=>false);
 let tick,tag,busy2=false;const again=()=>{if(dj.on)dj.flush()};
 // ten silent seconds in a loop: only tells the phone that music is on, so the lock screen shows it
@@ -194,7 +239,7 @@ const talker=(b,T,done)=>{let mr=null;b.onclick=async()=>{if(mr){mr.stop();retur
     mr.onstop=async()=>{clearTimeout(lim);s.getTracks().forEach(t=>t.stop());const type=mr.mimeType;mr=null;if(dj.on)dj.vol.gain.value=1;b.textContent=T.speak;const blob=new Blob(c,{type}),u=new Uint8Array(await blob.arrayBuffer());let x='';for(let i=0;i<u.length;i+=32768)x+=String.fromCharCode(...u.subarray(i,i+32768));done(btoa(x),blob)};
     mr.start();b.textContent=T.stop;T.say(T.on)}catch{mr=null;T.say(T.no)}}};
 // the exact place in the music, so that it can be played again and repaired
-const moment=()=>{const w=cur(),p=w.p.nation?w.p:colour(w.p,w.style,feelAt(w.key,(w.k*STEP+MIX)*16*w.st)),t=plan(w.key,w.k,p),b=w.bar-w.k*STEP;return{style:w.style,feel:w.p.nation?'':p.feel,country:w.p.nation?.n||'',song:t.song||'',story:t.story?t.story[0].slice(0,-1):'',part:t.drops?String(where(t,b).S):'',hour:w.h,sec:w.n*w.st,bar:b,track:w.k,speed:w.p.speed}};
+const moment=()=>{const w=cur(),x=dj.now?.();if(x)return{style:w.style,feel:'',country:w.p.nation?.n||'',song:x.t.id.slice(0,40),story:'',part:'deck',hour:w.h,sec:(Date.now()-x.start)/1e3*x.rate+x.t.beat,bar:w.bar,track:x.i,speed:w.p.speed};const p=w.p.nation?w.p:colour(w.p,w.style,feelAt(w.key,(w.k*STEP+MIX)*16*w.st)),t=plan(w.key,w.k,p),b=w.bar-w.k*STEP;return{style:w.style,feel:w.p.nation?'':p.feel,country:w.p.nation?.n||'',song:t.song||'',story:t.story?t.story[0].slice(0,-1):'',part:t.drops?String(where(t,b).S):'',hour:w.h,sec:w.n*w.st,bar:b,track:w.k,speed:w.p.speed}};
 // "I love this" and "I am bored", and then why
 // An open page keeps itself up to date: it looks for a newer version, reloads by itself while nothing plays, and otherwise offers a button so the music never stops on its own
 const setupFresh=(text,quiet)=>{const mine=(document.getElementById('core').getAttribute('src').match(/v=(\w+)/)||[])[1];let bar=null,at=Date.now();
