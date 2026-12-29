@@ -11,6 +11,7 @@ The radio plays finished songs from `radio/t` on two decks and mixes them on the
 5. A rejected song: change the seed or simplify the text once; after that take another idea. Never lower the limits in `make.py` to let a song through.
 
 ## What makes a good recipe
+Read `STYLES.md` first: who leads each style and the exact drums, bass, sounds, voice and form to aim at.
 - **Style first (learned 29 December).** The first songs came out as pop and R&B, because the prompts spoke of "soulful", "warm", "organic" and the texts were long. Now: the prompt starts with the name of the style and its sub-style, then its drums and its bass in the words of producers (skippy shuffled drums, warped organ bassline; 909 kick, rumbling sub bass; chopped amen break, reese bass; layered congas, log drum), then 2 or 3 real instruments that belong to the style, then the voice, then "club mix". Never "pop", "ballad", "soulful duet" in club styles.
 - **Club form, not song form.** 2 to 4 short hook lines in the whole track, the rest is [intro] [instrumental] [build] [drop] [breakdown] [instrumental]. Full verses only in deep, progressive, trance and in the hour of a country.
 - A prompt has 20 to 35 words in English. Different instruments, singers and keys in every track: that is the cure for monotony.

@@ -13,7 +13,7 @@ Every style has its own list, radio/t/<style>.json, so two workers with differen
 import sys,os,json,subprocess,time,re,glob
 HERE=os.path.dirname(os.path.abspath(__file__));LIB=os.path.join(HERE,'../../radio/t');M=os.environ.get('GAIA_MODEL','/tmp/gaia-model');W=os.environ.get('GAIA_WORK','/tmp/gaia-work');REPO='https://huggingface.co/Runware/acestep-v15-turbo-diffusers/resolve/main/'
 FILES='''condition_encoder/config.json condition_encoder/diffusion_pytorch_model.safetensors model_index.json scheduler/scheduler_config.json silence_latent.pt text_encoder/config.json text_encoder/model.safetensors tokenizer/chat_template.jinja tokenizer/tokenizer.json tokenizer/tokenizer_config.json transformer/config.json transformer/diffusion_pytorch_model.safetensors vae/config.json vae/diffusion_pytorch_model.safetensors'''.split()
-SPEED=dict(minimal=126,techhouse=127,deep=122,afro=121,techno=135,acid=131,progressive=125,trance=138,dnb=174,breaks=132,electro=129,garage=133)
+SPEED=dict(minimal=130,techhouse=128,deep=128,afro=122,techno=136,acid=140,progressive=124,trance=138,dnb=174,breaks=135,electro=130,garage=134)  # from the charts of 2026, see STYLES.md
 def setup():
     for p,i in(('torch','torch --index-url https://download.pytorch.org/whl/cpu'),('diffusers','diffusers'),('transformers','transformers accelerate'),('soundfile','soundfile numpy'),('audiobox_aesthetics','audiobox_aesthetics'),('faster_whisper','faster-whisper')):
         if subprocess.run([sys.executable,'-c','import '+p],capture_output=True).returncode:
