@@ -25,7 +25,7 @@ textarea,#msg{width:100%;font:16px/1.4 "Golos Text",system-ui,sans-serif;padding
 <section class="b" id="talk" style="background:var(--hot)"><div><h2>This radio sends sound codes</h2><p>Sometimes a short sound in the music carries a link or a message. Tap "Listen for a code" and keep this page open. When a code plays, your screen shows what it says, and you decide whether to open it.</p>
 <div class="two"><div><div class="bar"><button id="rx">Listen for a code</button></div><p id="rs" role="status"></p><div id="got"></div></div><div><div class="bar"><button id="tx">Play an example</button></div><p id="ts" role="status"></p></div></div></div></section>
 <footer>GaiaSpeak in Sound Waves is run by GaiaSpeak Ecosystem LLC, 30 N Gould St, Sheridan, Wyoming 82801, USA. <a href="mailto:info@gaiaspeakecosystem.com">info@gaiaspeakecosystem.com</a>. Instruments: Versilian Community Sample Library, public domain.</footer>
-<script id="core" src="core.js?v=b7204d23"></script><script src="radio.js?v=b7204d23"></script>
+<script id="core" src="core.js?v=2345f4c9"></script><script src="radio.js?v=2345f4c9"></script>
 <script>{setupPlay('Play','Stop');
 const day=()=>{const u=new Date().getUTCHours();$('day').innerHTML=[...Array(24).keys()].map(ahead).map(x=>`<span${x.h===u?' class="now"':''}><small>${localHour(x.h)}</small>${x.n}</span>`).join('')};
 let seen='';setInterval(()=>{const w=cur(),d=new Date();$('st').textContent=styleName(w.style,Date.now())+', '+w.p.speed+' beats a minute';$('nx').textContent=(mood(w)?'Now: '+mood(w)+'. ':'')+'In '+(60-d.getUTCMinutes())+' min: '+ahead(1).n;const k=d.getUTCHours()+order.join();if(k!==seen){seen=k;day()}},500);
