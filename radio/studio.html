@@ -30,7 +30,7 @@ textarea,#msg{width:100%;font:16px/1.4 "Golos Text",system-ui,sans-serif;padding
 <div><b>Какво чух</b><div id="got">Още нищо</div><div class="bar"><button id="rx">Слушай</button></div><p id="rs" role="status"></p></div></div></div></section>
 </div><script id="core" src="core.js?v=2ca2b883"></script><script src="radio.js?v=2ca2b883"></script>
 <script>{
-const KN=[['speed','Скорост'],['dark','Тъмнина'],['bass','Бас'],['drums','Барабани'],['perc','Перкусии'],['melody','Мелодия'],['vocal','Вокали'],['echo','Екот'],['grit','Мръсотия'],['swing','Люлеене']],VO={all:'всички гласове',whisper:'шепот',talk:'говор',robot:'робот',choir:'пеещ хор',earth:'послания от Майката Земя',divine:'послания от Господ',wisdom:'мъдрости',dance:'танцови призиви'},MO={dark:'мрачно',hypnotic:'хипнотично',warm:'топло',happy:'радостно'};
+const KN=[['speed','Скорост'],['dark','Тъмнина'],['bass','Бас'],['drums','Барабани'],['perc','Перкусии'],['melody','Мелодия'],['vocal','Вокали'],['echo','Екот'],['grit','Мръсотия'],['swing','Люлеене']],VO={all:'всички гласове',whisper:'шепот',talk:'говор',robot:'робот',choir:'пеещ хор'},MO={dark:'мрачно',hypnotic:'хипнотично',warm:'топло',happy:'радостно'};
 let token='',pending=null,rules=[],busy=false;try{token=sessionStorage.gaiaToken||''}catch{}
 const api=async b=>{const r=await fetch(API,{method:'POST',headers:{'Content-Type':'application/json',Authorization:'Bearer '+token},body:JSON.stringify(b)});const d=await r.json();if(r.status===401){token='';try{delete sessionStorage.gaiaToken}catch{}$('login').hidden=false;$('desk').hidden=true;throw new Error('login')}if(!d.success)throw new Error(d.error||'error');return d};
 setupPlay('Пусни','Спри');
