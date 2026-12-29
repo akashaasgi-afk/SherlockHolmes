@@ -1,6 +1,7 @@
 [
 {
 "id": "afro-mama-dunia",
+"ok": false,
 "title": "Mama Dunia",
 "bpm": 122.19,
 "beat": 0.108,
@@ -15,6 +16,25 @@
 ],
 "meaning": "We thank Mother Earth and dance together with her",
 "ce": 7.66,
+"made": "2026-12-29"
+},
+{
+"id": "afro-asante-mungu",
+"ok": false,
+"title": "Asante Mungu",
+"bpm": 121.654,
+"beat": 0.256,
+"sec": 150.0,
+"ts": 4,
+"lang": "sw",
+"words": [
+"Asubuhi njema, nuru imefika",
+"Ndege wanaimba juu ya miti",
+"Mungu wetu yuko nasi",
+"Twende tuimbe kwa furaha"
+],
+"meaning": "Thank you God for life: we sing, we dance, we rejoice",
+"ce": 7.72,
 "made": "2026-12-29"
 }
 ]
