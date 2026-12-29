@@ -1,43 +1,5 @@
 [
 {
-"id": "techno-iron-bells-of-morning",
-"ok": false,
-"title": "Iron Bells of Morning",
-"bpm": 133.954,
-"beat": 0.236,
-"sec": 150.0,
-"ts": 4,
-"lang": "en",
-"words": [
-"Ring, iron, ring",
-"Morning is here",
-"Ring, iron, ring",
-"Sing it out clear"
-],
-"meaning": "Bells wake the world and give thanks to God for the light",
-"ce": 6.58,
-"made": "2026-12-29"
-},
-{
-"id": "techno-strings-of-dawn",
-"ok": false,
-"title": "Strings of Dawn",
-"bpm": 135.23,
-"beat": 0.376,
-"sec": 150.0,
-"ts": 4,
-"lang": "en",
-"words": [
-"Dawn on my shoulder",
-"Gold on the sea",
-"Something is waking",
-"Waking in me"
-],
-"meaning": "The sunrise outside wakes the sunrise within",
-"ce": 7.54,
-"made": "2026-12-29"
-},
-{
 "id": "techno-earth-is-the-drum",
 "ok": false,
 "title": "Earth Is the Drum",
@@ -92,6 +54,25 @@
 ],
 "meaning": "The sunrise outside wakes the sunrise within",
 "ce": 6.52,
+"made": "2026-12-29"
+},
+{
+"id": "techno-this-floor-is-a-cathedral",
+"ok": false,
+"title": "This Floor Is a Cathedral",
+"bpm": 135.062,
+"beat": 0.132,
+"sec": 150.0,
+"ts": 4,
+"lang": "en",
+"words": [
+"This floor is a cathedral, this beat is a prayer",
+"Lift it up, lift it up, dance with the Lord",
+"Love knows your name and joy is the word",
+"Lift it up, lift it up, dance with the Lord"
+],
+"meaning": "The dance floor is a cathedral and joy is the prayer",
+"ce": 6.07,
 "made": "2026-12-29"
 }
 ]

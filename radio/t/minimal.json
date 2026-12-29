@@ -1,24 +1,5 @@
 [
 {
-"id": "minimal-small-steps",
-"ok": false,
-"title": "Small Steps",
-"bpm": 125.532,
-"beat": 0.092,
-"sec": 150.0,
-"ts": 4,
-"lang": "en",
-"words": [
-"The mountain does not hurry",
-"The river does not wait",
-"The wise one takes a small step",
-"And walks right through the gate"
-],
-"meaning": "Wisdom walks in small, joyful steps",
-"ce": 7.17,
-"made": "2026-12-29"
-},
-{
 "id": "minimal-the-water-knows",
 "ok": false,
 "title": "The Water Knows",
@@ -54,6 +35,44 @@
 ],
 "meaning": "Wisdom walks in small, joyful steps",
 "ce": 7.36,
+"made": "2026-12-29"
+},
+{
+"id": "minimal-crece-la-luz",
+"ok": false,
+"title": "Crece la luz",
+"bpm": 126.044,
+"beat": 0.04,
+"sec": 150.0,
+"ts": 4,
+"lang": "es",
+"words": [
+"Madre Tierra, dame tu flor",
+"Crece, crece, crece la luz",
+"Baila la vida, baila sin fin",
+"Crece, crece, crece la luz"
+],
+"meaning": "Mother Earth gives a flower, the light grows, and life dances without end",
+"ce": 7.56,
+"made": "2026-12-29"
+},
+{
+"id": "minimal-tiha-voda",
+"ok": false,
+"title": "Тиха вода",
+"bpm": 125.788,
+"beat": 0.468,
+"sec": 150.0,
+"ts": 4,
+"lang": "bg",
+"words": [
+"Тиха вода носи небе и звезда",
+"Събуди се, светлината е в теб",
+"Майко Земя, пея с теб сега",
+"Събуди се, светлината е в теб"
+],
+"meaning": "Quiet water carries the sky; the light is in you",
+"ce": 7.28,
 "made": "2026-12-29"
 }
 ]
