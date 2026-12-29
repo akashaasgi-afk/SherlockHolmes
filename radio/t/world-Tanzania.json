@@ -36,5 +36,43 @@
 "meaning": "The drum is calling, come, let us dance, joy belongs to all of us",
 "ce": 7.77,
 "made": "2026-12-29"
+},
+{
+"id": "world-tz-asante-kwa-siku-hii",
+"ok": false,
+"title": "Asante kwa Siku Hii",
+"bpm": 104.958,
+"beat": 0.044,
+"sec": 160.0,
+"ts": 4,
+"lang": "sw",
+"words": [
+"Nimeamka, nimeona mwanga",
+"Mungu wangu, uko nami",
+"Umenipa pumzi, umenipa wimbo",
+"Nitaimba kwa furaha"
+],
+"meaning": "Thank you, God, for this day; your light leads me",
+"ce": 6.88,
+"made": "2026-12-29"
+},
+{
+"id": "world-tz-haba-na-haba",
+"ok": false,
+"title": "Haba na Haba",
+"bpm": 107.98,
+"beat": 0.116,
+"sec": 165.0,
+"ts": 4,
+"lang": "sw",
+"words": [
+"Mbegu ndogo huwa mti mkubwa",
+"Tone la maji huwa mto",
+"Hatua moja huanza safari",
+"Neno jema hufungua moyo"
+],
+"meaning": "Little by little fills the measure (a Swahili proverb); slowly, we will arrive",
+"ce": 7.85,
+"made": "2026-12-29"
 }
 ]
