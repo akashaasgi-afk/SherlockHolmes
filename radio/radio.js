@@ -198,7 +198,7 @@ const moment=()=>{const w=cur(),p=w.p.nation?w.p:colour(w.p,w.style,feelAt(w.key
 // "I love this" and "I am bored", and then why
 // An open page keeps itself up to date: it looks for a newer version, reloads by itself while nothing plays, and otherwise offers a button so the music never stops on its own
 const setupFresh=(text,quiet)=>{const mine=(document.getElementById('core').getAttribute('src').match(/v=(\w+)/)||[])[1];let bar=null,at=Date.now();
-  const look=async()=>{at=Date.now();try{const h=await(await fetch(location.pathname+'?t='+at,{cache:'no-store'})).text(),v=(h.match(/core\.js\?v=(\w+)/)||[])[1];if(!v||v===mine)return;if(quiet&&!dj.on&&$('feel').hidden){location.reload();return}
+  const look=async()=>{at=Date.now();try{const h=await(await fetch(location.pathname+'?t='+at,{cache:'no-store'})).text(),v=(h.match(/core\.js\?v=(\w+)/)||[])[1];if(!v||v===mine)return;if(quiet&&!dj.on){location.reload();return}
     if(!bar){bar=document.createElement('button');bar.id='fresh';bar.textContent=text;bar.style.cssText='position:fixed;left:50%;bottom:16px;transform:translateX(-50%);z-index:9;max-width:92vw;padding:14px 20px;border-radius:999px;border:2px solid #1a0423;background:#ffe14d;color:#1a0423;font:700 16px system-ui;cursor:pointer';bar.onclick=()=>location.reload();document.body.append(bar)}}catch{}};
   setInterval(look,3e5);document.addEventListener('visibilitychange',()=>{if(!document.hidden&&Date.now()-at>6e4)look()});return look};
 const setupFeel=(T,auth,after)=>{let id=null,kind='';const q=$('fw'),st=$('fs'),box=$('feel'),say=t=>{st.textContent=t},post=b=>fetch(API,{method:'POST',headers:{'Content-Type':'application/json',...(auth?.()?{Authorization:'Bearer '+auth()}:{})},body:JSON.stringify(b)}).then(r=>r.json());
