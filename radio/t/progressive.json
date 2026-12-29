@@ -52,5 +52,23 @@
 "meaning": "People stand like a forest, rooted in the Earth and reaching for the sky",
 "ce": 7.45,
 "made": "2026-12-29"
+},
+{
+"id": "progressive-nebeto-pee",
+"title": "Небето пее",
+"bpm": 124.75,
+"beat": 0.208,
+"sec": 150.0,
+"ts": 4,
+"lang": "bg",
+"words": [
+"Звездите светят над морето",
+"Чета писмо от небето",
+"Вълните носят тиха песен",
+"И този свят е тъй чудесен"
+],
+"meaning": "By the sea at night, the sky sings to us of love and light",
+"ce": 7.51,
+"made": "2026-12-29"
 }
 ]
