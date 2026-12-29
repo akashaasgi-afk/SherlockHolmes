@@ -135,8 +135,122 @@ world_korea:["Tonight, Gaia travels to Korea.", 2.13],
 world_italy:["Tonight, Gaia travels to Italy.", 2.04],
 world_poland:["Tonight, Gaia travels to Poland.", 2.18],
 world_ukraine:["Tonight, Gaia travels to Ukraine.", 2.2],
-world_portugal:["Tonight, Gaia travels to Portugal.", 2.28]};
-const STORIES={earth:3,divine:3,wisdom:3,dance:4};
+world_portugal:["Tonight, Gaia travels to Portugal.", 2.28],
+earth4a:["Feel my soil. Feel my rain.", 2.37],
+earth4b:["I have danced around the sun four billion times.", 3.1],
+earth4c:["And every time, I was waiting for you.", 2.68],
+earth4d:["Now, turn with me!", 1.36],
+earth5a:["There is an ocean in your blood.", 2.26],
+earth5b:["There is stardust in your bones.", 2.31],
+earth5c:["There is thunder in your step.", 2.07],
+earth5d:["So let the thunder out!", 1.83],
+divine4a:["I knew your name before the stars were lit.", 3.76],
+divine4b:["I was there, in every storm.", 3.17],
+divine4c:["I am in the silence, and in the song.", 3.44],
+divine4d:["So sing!", 1.81],
+divine5a:["Come as you are.", 1.96],
+divine5b:["Nobody here is a stranger.", 2.72],
+divine5c:["Every heart is a temple.", 2.5],
+divine5d:["And this one is on fire!", 2.18],
+wisdom4a:["Who told you that you were small?", 1.88],
+wisdom4b:["The whole sky fits inside your eyes.", 2.53],
+wisdom4c:["You are not behind. You are becoming.", 2.49],
+wisdom4d:["So become!", 1.27],
+wisdom5a:["Yesterday is a story.", 1.72],
+wisdom5b:["The future is a dream.", 1.89],
+wisdom5c:["But this beat,", 1.27],
+wisdom5d:["this beat is real!", 1.46],
+dance5a:["Hey! Are you with me?", 1.12],
+dance5b:["I said, are you with me?", 1.76],
+dance5c:["I can hear you on the other side of the world!", 2.09],
+dance5d:["Make some noise!", 1.23],
+dance6a:["Shake off the week.", 1.47],
+dance6b:["Shake off the doubt.", 1.13],
+dance6c:["Shake the ground!", 1.41],
+dance6d:["Go! Go! Go!", 1.02],
+dance7a:["Wait for it.", 1.22],
+dance7b:["Not yet.", 1.17],
+dance7c:["Almost.", 1.12],
+dance7d:["Now!", 0.63],
+dance8a:["This is not a party.", 1.72],
+dance8b:["This is a ceremony.", 1.61],
+dance8c:["Your body is the prayer.", 1.73],
+dance8d:["And the bass says, amen!", 1.86],
+bg_earth1a:["Аз съм Земята под краката ти.", 2.64, "I am the Earth beneath your feet."],
+bg_earth1b:["Моите реки текат в теб.", 2.21, "My rivers flow in you."],
+bg_earth1c:["Ти никога не си сам.", 1.9, "You are never alone."],
+bg_earth1d:["Стани, дете мое, и сияй!", 2.22, "Rise, my child, and shine!"],
+bg_divine1a:["Не бой се. Аз съм с теб.", 2.26, "Do not be afraid. I am with you."],
+bg_divine1b:["Любовта те създаде.", 2.28, "Love made you."],
+bg_divine1c:["Вдигни глава! Днес е твоят ден.", 2.79, "Lift your head! Today is your day."],
+bg_divine1d:["Бъди светлина!", 1.75, "Be a light!"],
+bg_wisdom1a:["Страхът е само облак.", 2.0, "Fear is only a cloud."],
+bg_wisdom1b:["А ти си небето.", 1.72, "And you are the sky."],
+bg_wisdom1c:["Поеми въздух. Животът е сега.", 2.57, "Take a breath. Life is now."],
+bg_wisdom1d:["Събуди се!", 1.44, "Wake up!"],
+bg_dance1a:["Усещаш ли как идва?", 1.91, "Can you feel it coming?"],
+bg_dance1b:["Тръгва от краката.", 1.65, "It starts in your feet."],
+bg_dance1c:["Вече е в сърцето.", 1.65, "Now it is in the heart."],
+bg_dance1d:["Хайде! Полетяхме!", 1.53, "Come on! We are flying!"],
+bg_dance2a:["Влез в кръга!", 1.15, "Step into the circle!"],
+bg_dance2b:["Без стени. Без имена. Само ритъм.", 2.32, "No walls. No names. Only rhythm."],
+bg_dance2c:["Хвани се на хорото!", 1.68, "Join the ring dance!"],
+bg_dance2d:["Сега скачай!", 1.47, "Now jump!"],
+sw_earth1a:["Mimi ni Dunia, mama yako.", 2.22, "I am the Earth, your mother."],
+sw_earth1b:["Mito yangu inapita ndani yako.", 2.53, "My rivers flow within you."],
+sw_earth1c:["Hauko peke yako.", 1.88, "You are not alone."],
+sw_earth1d:["Inuka, mwanangu, ung'are!", 1.92, "Rise, my child, and shine!"],
+sw_divine1a:["Usiogope. Niko pamoja nawe.", 2.55, "Do not be afraid. I am with you."],
+sw_divine1b:["Upendo ulikuumba.", 2.08, "Love created you."],
+sw_divine1c:["Inua kichwa chako.", 2.12, "Lift your head."],
+sw_divine1d:["Nenda, uwe nuru!", 2.01, "Go, and be a light!"],
+sw_wisdom1a:["Haba na haba hujaza kibaba.", 2.11, "Little by little fills the measure."],
+sw_wisdom1b:["Umoja ni nguvu.", 1.54, "Unity is strength."],
+sw_wisdom1c:["Moyo wako unajua njia.", 1.95, "Your heart knows the way."],
+sw_wisdom1d:["Amka! Uko huru!", 1.49, "Wake up! You are free!"],
+sw_dance1a:["Unasikia ngoma?", 1.43, "Do you hear the drum?"],
+sw_dance1b:["Ngoma inaita jina lako.", 1.96, "The drum is calling your name."],
+sw_dance1c:["Cheza na moyo wako!", 1.64, "Dance with your heart!"],
+sw_dance1d:["Twende! Juu zaidi!", 1.52, "Let's go! Higher!"],
+ga_earth1a:["Is mise an Domhan, do mháthair.", 2.42, "I am the Earth, your mother."],
+ga_earth1b:["Éist le mo chroí.", 1.7, "Listen to my heart."],
+ga_earth1c:["Níl tú i d'aonar.", 2.02, "You are not alone."],
+ga_earth1d:["Éirigh, a stór, agus lonraigh!", 2.3, "Rise, my treasure, and shine!"],
+ga_wisdom1a:["Ní neart go cur le chéile.", 2.62, "There is no strength without unity."],
+ga_wisdom1b:["Tá an solas ionat.", 1.73, "The light is in you."],
+ga_wisdom1c:["Tá do chroí saor.", 1.61, "Your heart is free."],
+ga_wisdom1d:["Dúisigh!", 1.0, "Wake up!"],
+ga_dance1a:["An gcloiseann tú an druma?", 2.29, "Do you hear the drum?"],
+ga_dance1b:["Tá an ceol i do chuid fola.", 2.51, "The music is in your blood."],
+ga_dance1c:["Damhsaigh linn!", 1.27, "Dance with us!"],
+ga_dance1d:["Anois! Suas! Suas!", 1.72, "Now! Up! Up!"],
+sux_earth1a:["An. Ki.", 1.28, "Sky. Earth. (Sumerian)"],
+sux_earth1b:["Zi. Ud.", 1.4, "Breath of life. Daylight. (Sumerian)"],
+sux_earth1c:["Ama-argi.", 1.27, "Freedom: return to the mother. (Sumerian)"],
+sux_earth1d:["Silim-ma hemen!", 1.39, "May you be well! (Sumerian)"],
+sux_divine1a:["Ud. Ud. Ud.", 2.66, "Day. Day. Day. (Sumerian)"],
+sux_divine1b:["Ki. An. Ki. An.", 2.94, "Earth. Sky. Earth. Sky. (Sumerian)"],
+sux_divine1c:["Zi. Zi. Zi.", 2.73, "Breath of life. (Sumerian)"],
+sux_divine1d:["Ama-argi!", 1.86, "Freedom! (Sumerian)"],
+call0:["Here it comes!", 0.93],
+call1:["One more time!", 1.34],
+call2:["Louder!", 0.77],
+call3:["Hands up!", 0.85],
+call4:["Do not stop now!", 1.16],
+call5:["Can you feel it?", 1.35],
+call6:["Rise!", 0.91],
+call7:["This is Gaia!", 1.01],
+call8:["Още веднъж!", 1.29, "One more time!"],
+call9:["По-силно!", 0.99, "Louder!"],
+call10:["Горе ръцете!", 1.45, "Hands up!"],
+call11:["Juu! Juu!", 0.96, "Up! Up!"],
+call12:["Twende!", 0.96, "Let's go!"],
+call13:["Arís!", 1.14, "Again!"],
+call14:["Ar aghaidh!", 0.98, "Onwards!"],
+call15:["Ama-argi!", 1.64, "Freedom! (Sumerian)"]};
+// story: what it is about, language (en, bg, sw Swahili, ga Irish, sux Sumerian)
+const STORIES={"earth1": ["earth", "en"], "earth2": ["earth", "en"], "earth3": ["earth", "en"], "divine1": ["divine", "en"], "divine2": ["divine", "en"], "divine3": ["divine", "en"], "wisdom1": ["wisdom", "en"], "wisdom2": ["wisdom", "en"], "wisdom3": ["wisdom", "en"], "dance1": ["dance", "en"], "dance2": ["dance", "en"], "dance3": ["dance", "en"], "dance4": ["dance", "en"], "earth4": ["earth", "en"], "earth5": ["earth", "en"], "divine4": ["divine", "en"], "divine5": ["divine", "en"], "wisdom4": ["wisdom", "en"], "wisdom5": ["wisdom", "en"], "dance5": ["dance", "en"], "dance6": ["dance", "en"], "dance7": ["dance", "en"], "dance8": ["dance", "en"], "bg_earth1": ["earth", "bg"], "bg_divine1": ["divine", "bg"], "bg_wisdom1": ["wisdom", "bg"], "bg_dance1": ["dance", "bg"], "bg_dance2": ["dance", "bg"], "sw_earth1": ["earth", "sw"], "sw_divine1": ["divine", "sw"], "sw_wisdom1": ["wisdom", "sw"], "sw_dance1": ["dance", "sw"], "ga_earth1": ["earth", "ga"], "ga_wisdom1": ["wisdom", "ga"], "ga_dance1": ["dance", "ga"], "sux_earth1": ["earth", "sux"], "sux_divine1": ["divine", "sux"]};
+const KINDS=['earth','divine','wisdom','dance'],CALLS=["call0", "call1", "call2", "call3", "call4", "call5", "call6", "call7", "call8", "call9", "call10", "call11", "call12", "call13", "call14", "call15"];
 
 // One hour a day, at 18:00 by the listener's own clock: a different country every day.
 // n name, len sixteenths in a bar, speed, sc scale, d drum (D low, T high, t soft), g where the melody leans, i instrument, a second instrument, dr drone
@@ -168,7 +282,15 @@ const styleName=(style,ms)=>style==='world'?'Music of '+nationAt(ms).n:STYLES[st
 // DJ Gaia. Every sound except the voice phrases is calculated here; no recordings of other people.
 // The same hour, style and taste always give the same music, so everyone on air hears the same thing.
 const BARS=96, MIX=16, STEP=BARS-MIX;     // a track is 96 bars; its last 16 are mixed into the next one
-// The story of a track: warm-up, build, peak, short turn, second peak, way out
+// The hour is told in five chapters of 12 minutes. Each one gives the same style another feeling; the last is the peak of the hour.
+const CHAPTER=720,FEELS={roots:['pure',{}],deep:['deep',{dark:18,echo:14,melody:-8,perc:10}],melodic:['melodic',{melody:28,dark:-18,echo:8}],raw:['raw',{grit:16,perc:25,drums:14,bass:10,echo:-10}],peak:['peak',{drums:16,bass:14,melody:18,perc:16,dark:-14}]};
+const OTHER={minimal:['donk','roll'],techhouse:['sub','acid'],deep:['sub','roll'],afro:['donk','roll'],techno:['roll','acid'],acid:['rumble','acid'],progressive:['sub','donk'],trance:['sub','acid'],dnb:['reese','sub'],breaks:['donk','reese'],electro:['sub','acid'],garage:['reese','sub']};
+const feelAt=(key,sec)=>{const r=rng(hash(key+'feel')),m=['deep','melodic','raw'];for(let i=2;i>0;i--){const j=Math.floor(r()*(i+1));[m[i],m[j]]=[m[j],m[i]]}return['roots',...m,'peak'][Math.min(4,Math.max(0,Math.floor(sec/CHAPTER)))]};
+const colour=(p,style,feel)=>{const q={...p,feel,style},[,d]=FEELS[feel];for(const k in d)q[k]=Math.min(100,Math.max(0,p[k]+d[k]));const o=OTHER[style];if(feel==='deep'){q.bt=o[0];q.mood='hypnotic'}if(feel==='melodic'){q.mt=p.mt==='keys'?'arp':'keys';q.mood=p.mood==='happy'?'happy':'warm'}if(feel==='raw'){q.bt=o[1];q.mt='stab';q.mood='dark'}return q};
+// Where the peaks fall inside a track; every track has three or four, never the same way twice in a row
+const FORMS=[[24,48,64],[32,48,72],[24,40,64],[24,40,56,72],[32,56,72],[24,48,68]];
+const where=(t,b)=>{const D=t.drops,i=D.findIndex(d=>d>b),nd=i<0?null:D[i],pd=i<0?D.length-1:i-1,len=i===0?8:4,build=nd!==null&&nd-b<=len&&b<STEP,since=pd<0?-1:b-D[pd];
+  return{S:b>=STEP?5:build?1:pd<0?0:since<16?2:4,up:!build&&pd>=0&&b<STEP,still:build&&nd-b<=(i===0?2:1),nd,len,left:nd===null?99:nd-b,pd,since,kind:pd<0?null:t.dk[pd]}};
 const part=b=>b<32?0:b<40?1:b<64?2:b<68?3:b<STEP?4:5, tight=b=>b===38||b===39||b===66||b===67;
 const rng=s=>()=>{s|=0;s=s+0x6D2B79F5|0;let t=Math.imul(s^s>>>15,1|s);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
 const hash=s=>{let h=2166136261;for(const c of s){h^=c.charCodeAt(0);h=Math.imul(h,16777619)}return h>>>0};
@@ -185,7 +307,7 @@ const STYLES={
   trance:{n:'Trance',speed:138,kick:F4,clap:BK,open:OF,hat:A16,bt:'roll',mt:'arp',swing:0,dark:20,mood:'happy'},
   dnb:{n:'Drum and bass',speed:174,kick:'x.........x.....',clap:BK,open:'..............x.',hat:A8,bt:'reese',mt:'keys',swing:0,dark:50,mood:'dark',snare:1},
   breaks:{n:'Breakbeat',speed:132,kick:'x.x.......xx....',clap:'....x..x.x..x..x',open:'......x.......x.',hat:A8,bt:'acid',mt:'stab',swing:20,dark:35,mood:'dark',snare:1},
-  electro:{n:'Electro',speed:129,kick:'x..x..x...x..x..',clap:BK,open:'..x.......x.....',hat:A16,bt:'donk',mt:'arp',swing:0,dark:40,mood:'dark',snare:1,voice:'robot'},
+  electro:{n:'Electro',speed:129,kick:'x..x..x...x..x..',clap:BK,open:'..x.......x.....',hat:A16,bt:'donk',mt:'arp',swing:0,dark:40,mood:'dark',snare:1},
   garage:{n:'UK garage',speed:132,kick:'x......x..x.....',clap:BK,open:'..x...x...x...x.',hat:'x.xxx.xxx.xxx.xx',bt:'donk',mt:'keys',swing:75,dark:30,mood:'warm',snare:1},
   world:{n:'Music of the world',speed:112,kick:'................',clap:'................',open:'................',hat:'................',bt:'sub',mt:'none',swing:0,dark:30,mood:'warm',world:1}};
 const ORDER=['minimal','techhouse','deep','afro','progressive','breaks','electro','garage','acid','trance','techno','dnb'];
@@ -195,18 +317,22 @@ const isPat=s=>typeof s==='string'&&/^[x.]{16}$/.test(s);
 // Only known fields inside their limits are accepted, wherever the taste comes from
 function taste(style,x={}){const s=STYLES[style],o={...BASE,...s};for(const k of['bass','drums','echo','melody','vocal','grit','perc','swing','dark'])if(Number.isFinite(x[k]))o[k]=Math.min(100,Math.max(0,Math.round(x[k])));
   if(Number.isFinite(x.speed))o.speed=Math.min(s.speed+15,Math.max(s.speed-15,Math.round(x.speed)));for(const k of['kick','clap','open','hat','bassline'])if(isPat(x[k]))o[k]=x[k];
-  if(MOOD[x.mood])o.mood=x.mood;if(['all','whisper','talk','robot','choir',...Object.keys(STORIES)].includes(x.voice))o.voice=x.voice;return o}
+  if(MOOD[x.mood])o.mood=x.mood;if(['all','whisper','talk','robot','choir',...KINDS].includes(x.voice))o.voice=x.voice;return o}
 
 function plan(key,k,p){
   const r=rng(hash(key+'#'+k)),pick=a=>a[Math.floor(r()*a.length)];
   const some=(from,n)=>{const a=[...from],o=[];while(o.length<n&&a.length)o.push(a.splice(Math.floor(r()*a.length),1)[0]);return o.sort((x,y)=>x-y)};
   const bs={sub:()=>some([2,3,5,6,7,10,11,13,14],3+Math.round(p.bass/25)),donk:()=>some([0,3,6,7,10,11,14],4+Math.round(p.bass/50)),rumble:()=>[1,2,3,5,6,7,9,10,11,13,14,15],roll:()=>pick([[2,6,10,14],[2,3,6,7,10,11,14,15]]),acid:()=>some([...Array(16).keys()],10+Math.round(p.bass/25)),reese:()=>pick([[0,6,10],[0,8],[0,3,10]])}[p.bt]();
   const lines=isPat(p.bassline)?[...p.bassline].flatMap((c,i)=>c==='x'?[i]:[]):bs, ch=pick(MOOD[p.mood]);
-  const told=STORIES[p.voice]?[p.voice]:p.voice==='all'?Object.keys(STORIES):[],kd=told.length?told[(hash(key)+k)%told.length]:null,story=kd&&r()*100<p.vocal+35?[...'abcd'].map(c=>kd+(1+(hash(key+kd)+Math.floor(k/told.length))%STORIES[kd])+c):null;
-  const names=Object.keys(VOICES).filter(v=>p.voice==='all'||STORIES[p.voice]||VOICES[v].kind===p.voice);
+  const kinds=KINDS.includes(p.voice)?[p.voice]:p.voice==='all'?KINDS:[],h0=hash(key),kd=kinds.length?kinds[(h0+k)%kinds.length]:null;
+  // languages take turns, and inside an hour no story of one kind comes back before the others have been told
+  const tongue=['en','bg','en','sw','en','ga','en','bg','en','sux','sw','en','ga'][(h0+k*5)%13],all=kd?Object.keys(STORIES).filter(x=>STORIES[x][0]===kd):[],own=all.filter(x=>STORIES[x][1]===tongue),from=own.length?own:all.filter(x=>STORIES[x][1]==='en');
+  const sid=kd&&r()*100<p.vocal+40?from[(hash(key+kd)+Math.floor(k/4)*3+k)%from.length]:null,story=sid?[...'abcd'].map(c=>sid+c):null;
+  const names=Object.keys(VOICES).filter(v=>p.voice==='all'||KINDS.includes(p.voice)||VOICES[v].kind===p.voice);
   if(p.nation)return folkPlan(k,r,p.nation);
-  return{k,root:43.65*2**(Math.floor(r()*8)/12),kick:p.bt==='reese'?52:43+r()*5,kd:p.grit>40?.2:.14+r()*.05,bs:lines.length?lines:[0],bn:[0,0,pick([0,3,-2]),pick([0,7,-5]),0,pick([-2,3,5]),12,0],
-    ps:some([1,3,4,6,7,9,11,14,15],1+Math.round(p.perc/14)),pf:[0,1,2,3].map(()=>(p.perc>65?170:280)+r()*560),fm:1.3+r()*.9,ch,sn:pick([[0,0,-2,3],[0,-4,3,-2],[0,5,-2,0],[0,-2,-4,-2]]),
+  const drops=FORMS[(hash(key+'form')+k*(1+hash(key)%5))%FORMS.length],bag=['slam','double','cut','tribal','half'];
+  return{k,drops,dk:drops.map((_,i)=>i===drops.length-1?'slam':bag[(hash(key+'d')+k*3+i*2)%5]),calls:drops.map((_,i)=>i?CALLS[(hash(key+'c')+k*3+i)%CALLS.length]:null),root:43.65*2**(((hash(key)%12)+7*k)%12/12),kick:p.bt==='reese'?52:43+r()*5,kd:p.grit>40?.2:.14+r()*.05,bs:lines.length?lines:[0],bn:[0,0,pick([0,3,-2]),pick([0,7,-5]),0,pick([-2,3,5]),12,0],
+    ps:some([1,3,4,6,7,9,11,14,15],1+Math.round(p.perc/14)),pf:[0,1,2,3].map(()=>(p.perc>65?170:280)+r()*560),fm:1.3+r()*.9,ch,sn:pick(p.feel==='melodic'||p.feel==='peak'?[[0,-4,3,-2],[0,3,-2,5],[0,-4,-2,3],[0,5,3,-2]]:[[0,0,-2,3],[0,5,-2,0],[0,-2,-4,-2],[0,0,3,-2],[0,-4,3,-2]]),
     ss:p.mt==='arp'?[...Array(16).keys()].filter(()=>r()<.8):p.mt==='keys'?some([0,3,6,8,10,11,14],3):some([1,3,6,9,10,14],2),ar:[...Array(16)].map(()=>Math.floor(r()*ch.length)+(r()<.3?ch.length:0)),story,hook:[pick(names),pick(names)],bs2:some([1,3,5,7,9,11,13,15],2),oct:[...Array(16)].map(()=>r()<.25),ld:[...Array(32)].map((_,i)=>r()<(i%4===0?.75:i%2?.18:.42)?ch[Math.floor(r()*ch.length)]+(r()<.25?12:0):null),lk:pick(['lead','pluck']),seed:Math.floor(r()*1e9)};
 }
 // A tune in the spirit of a country: its scale, its bar and its drum; the tune itself is new each time
@@ -236,35 +362,41 @@ function events(t,b,s,p,first,last){
   const hi=(first||x>=1?1:Math.sin(x*Math.PI/2))*(y>0?Math.cos(y*Math.PI/2):1),low=(first||b>=8)&&b<STEP+8,on=k=>p[k][s]==='x';
   if(last){if(s%2===0)out.push(['snare',.12+.02*s,0]);if(s%4===0)out.push(['kick',.8,0]);return out}      // one bar of build-up before a new style
   if(s===0&&b%16===0&&(first||b>=MIX)&&y<0)out.push(['crash',b?.12:.24,0]);
-  const S=part(b),up=S===2||S===4,still=tight(b),bar=16*15/p.speed;
   if(p.nation)return folkEvents(out,t,b,s,p,r,hi,first,y);
+  const W=where(t,b),{S,up,still}=W,bar=16*15/p.speed,big=p.feel==='peak'?1.15:1,gap=still&&W.left===1&&s>=14&&t.dk[t.drops.indexOf(W.nd)]==='cut';
   // the way into a peak: the kick stops for two bars, noise rises, the snare runs faster
-  if(s===0&&(b===36||b===64))out.push(['riser',.42,0]);
-  if(s===0&&(b===40||b===68)){out.push(['boom',.8,0]);out.push(['crash',.26,0])}
-  if(still){const f=b%2?s%2===0||s>=8:s%4===0;if(f)out.push([p.snare?'snare':'clap',.2+.012*(s+(b%2)*16),0]);if(b%2===0&&s%4===0)out.push(['kick',.6,0]);if(s%4===2)out.push(['bass',.26,0,0,900+(b%2)*500])}
-  if(low&&on('kick')&&!still&&!(b%8===7&&s>=14)&&!(b%16===11&&s>=12))out.push(['kick',.85,0]);
-  if(low&&!still&&(t.bs.includes(s)||(up&&b%8>=4&&t.bs2.includes(s)))){const j=t.bs.indexOf(s),i=j<0?s:j,a=p.bt==='acid'||p.bt==='donk';out.push(['bass',(.2+.3*p.bass/100)*(a&&r()<.3?1.25:1)*(j<0?.8:1),0,t.bn[(i+(b%4===3?3:0))%8]+(up&&t.oct[s]&&p.bt!=='reese'?12:0),500+(100-p.dark)*18*(.5-.5*Math.cos(b*Math.PI/8))+(p.bt==='acid'?500:150)+(up?450:S===1?(b-32)*90:0)])}
-  const d=(.55+.8*p.drums/100)*(up?1.12:S===0&&b<24&&!first?.85:1);
+  if(s===0&&W.left===4&&b<STEP)out.push(['riser',.42*big,0]);
+  if(s===0&&W.since===0){out.push(['boom',.85*big,0]);out.push(['crash',.28,0])}
+  if(gap)return out;                                   // the trick of holding the breath: an eighth of silence before the hit
+  if(still){const q=W.left===1;if(q?s%2===0||s>=8:s%4===0)out.push([p.snare?'snare':'clap',.3+.013*(s+(q?16:0)),0]);if(s%4===0&&(!q||s<8))out.push(['kick',.7,0]);if(s%4===2)out.push(['bass',.36,0,0,900+(q?500:0)])}
+  if(low&&on('kick')&&!still&&!(b%8===7&&s>=14)&&!(b%16===11&&s>=12)&&!(W.kind==='half'&&W.since<4&&s>=8&&s<14))out.push(['kick',.85,0]);
+  if(low&&W.kind==='double'&&W.since>=0&&W.since<8&&!p.snare&&(s===6||s===14||(b%4===3&&s===10)))out.push(['kick',.5,0]);
+  if(W.kind==='tribal'&&W.since>=0&&W.since<8&&!still&&'x..x..x.x..x.xx.'[s]==='x')out.push(['tom'+(s*7+b)%3,.3*hi,s%2?-.4:.4]);
+  if(low&&!still&&(t.bs.includes(s)||(up&&b%8>=4&&t.bs2.includes(s)))){const j=t.bs.indexOf(s),i=j<0?s:j,a=p.bt==='acid'||p.bt==='donk';out.push(['bass',(.2+.3*p.bass/100)*(a&&r()<.3?1.25:1)*(j<0?.8:1),0,t.bn[(i+(b%4===3?3:0))%8]+(up&&t.oct[s]&&p.bt!=='reese'?12:0),500+(100-p.dark)*18*(.5-.5*Math.cos(b*Math.PI/8))+(p.bt==='acid'?500:150)+(up?450:S===1?(W.len-W.left)*180:0)])}
+  const d=(.55+.8*p.drums/100)*(up?1.12:S===0&&b<16&&!first?.85:1)*big;
   if(on('open')&&!still)out.push(['open',.16*d*hi*(up?1.2:1),.15]);
-  if(on('hat'))out.push(['hat',(s%4?.09:.05)*d*hi*(.7+.6*r()),-.25]);
+  if(on('hat'))out.push(['hat',(s%4?.09:.05)*d*hi*(.7+.6*r()),-.25,[s%3]]);
+  if(r()<.16&&go&&!still)out.push([p.snare?'snare':'hat',.05*d*hi,.35,p.snare?undefined:[1]]);   // ghost notes, as a drummer's hand leaves them
   if(up&&s%4===2)out.push(['ride',.07*d*hi,.3]);
   if(on('clap')&&!still)out.push([p.snare?'snare':'clap',(p.snare?.42:.27)*d*hi,0]);
   if(b%8===7&&s>=12&&go&&!still)out.push([p.snare?'snare':'clap',.07*(s-10)*d*hi,.2]);
   if((t.ps.includes(s)||(up&&b%4===3&&s>=10))&&r()<.88){const j=Math.max(0,t.ps.indexOf(s))%4;out.push(['perc'+j,(.07+.14*p.perc/100)*hi*(up?1.2:1),j%2?-.5:.5])}
-  if(p.mt!=='none'&&t.ss.includes(s)&&(p.mt!=='stab'||b%2===0||r()<.5)){const c=700+(100-p.dark)*32+900*(.5-.5*Math.cos(b*Math.PI/16))+(S===1?(b-32)*260:up?900:0),n=t.sn[(b>>1)%4];
+  if(p.mt!=='none'&&t.ss.includes(s)&&(p.mt!=='stab'||b%2===0||r()<.5)){const c=700+(100-p.dark)*32+900*(.5-.5*Math.cos(b*Math.PI/16))+(S===1?(W.len-W.left)*420:up?900:0),n=t.sn[(b>>1)%4];
     out.push(p.mt==='arp'?['pluck',.17*p.melody/100*hi,r()-.5,[n+t.ch[t.ar[s]%t.ch.length]+(t.ar[s]>=t.ch.length?12:0),c]]:['chord',(p.mt==='keys'?.17:.2)*p.melody/100*hi,.1,[n,c]])}
   // a melody of its own that appears only in the peaks, and answers itself the second time
-  if((b>=48&&b<64)||S===4){const q=t.ld[(b%2)*16+s];if(q!==null&&!(b%8>=6&&S===2)&&p.melody>5)out.push([t.lk,(t.lk==='lead'?.15:.13)*(.4+p.melody/80)*hi,s%2?-.35:.35,[q+t.sn[(b>>1)%4]+(S===4&&b%4>=2?12:0),2200+(100-p.dark)*25]])}
-  // the message: three lines on the way up, and the fourth lands exactly on the peak
-  if(t.story){const at=[18*16,25*16,33*16].concat(40*16-Math.ceil(LINES[t.story[3]][1]/(bar/16))),i=at.indexOf(b*16+s);if(i>=0)out.push(['voice',.8,0,[t.story[i],9]])}
+  if(up&&(W.since>=8||W.pd===t.drops.length-1||p.feel==='melodic')){const q=t.ld[(b%2)*16+s];if(q!==null&&!(b%8>=6&&S===2)&&p.melody>5)out.push([t.lk,(t.lk==='lead'?.15:.13)*(.4+p.melody/80)*hi,s%2?-.35:.35,[q+t.sn[(b>>1)%4]+((S===4||W.pd===t.drops.length-1)&&b%4>=2?12:0),2200+(100-p.dark)*25]])}
+  // the message: three lines on the way up, and the fourth lands exactly on the first peak; short calls lead into the others
+  if(t.story){const d0=t.drops[0],at=[(d0-14)*16,(d0-10)*16,(d0-6)*16].concat(d0*16-Math.ceil(LINES[t.story[3]][1]/(bar/16))),i=at.indexOf(b*16+s);if(i>=0)out.push(['voice',.8,0,[t.story[i],9],i===3])}
+  if(W.left<=4&&W.pd>=0&&b<STEP&&hash(t.seed+'q'+W.nd)%100<p.vocal+15){const c=t.calls[W.pd+1];if(b*16+s===W.nd*16-Math.ceil(LINES[c][1]/(bar/16)))out.push(['voice',.8,0,[c,9],true])}
   // a short phrase that keeps coming back, sometimes chopped
-  if(go&&y<0&&t.hook[0]&&(!t.story||b>=42)&&!still&&hash(t.seed+'v'+(b>>1))%100<p.vocal){const h=t.hook[(b>>3)%2];if(b%2===1&&s===0)out.push(['voice',.5,0,[h,3]]);if(b%8===6&&[8,11,14].includes(s))out.push(['voice',.42,s===11?-.4:.4,[h,.17]])}
+  if(go&&y<0&&t.hook[0]&&(!t.story||b>=t.drops[0]+2)&&!still&&(W.kind!=='half'||W.since>4)&&hash(t.seed+'v'+(b>>1))%100<p.vocal){const h=t.hook[(b>>3)%2];if(b%2===1&&s===0)out.push(['voice',.5,0,[h,3]]);if(b%8===6&&[8,11,14].includes(s))out.push(['voice',.42,s===11?-.4:.4,[h,.17]])}
   return out;
 }
 function sounds(R,t,p){
   const r=rng(t.seed),T=2*Math.PI,store={};
   const make=(sec,f)=>{const n=Math.floor(sec*R),d=new Float32Array(n);for(let i=0;i<n;i++)d[i]=f(i/R)*Math.min(1,(n-i)/(.004*R));return d};
   const hiss=(dec,mix)=>{let a=0,c=0;return u=>{const w=r()*2-1;a+=mix*(w-a);const h=w-a;c+=mix*(h-c);return(h-c)*Math.exp(-u/dec)}},saw=v=>2*(v%1)-1;
+  const tom=i=>make(.3,u=>Math.tanh(1.3*Math.sin(T*((78+i*34)*u+2*(1-Math.exp(-u/.04))))*Math.exp(-u/.1)));
   let ph=0,l=0,m=0,q=0;const dr=1.5+p.grit/35;
   const recipe={kick:()=>make(.42,u=>{ph+=(t.kick+150*Math.exp(-u/.018)+35*Math.exp(-u/.07))/R;return Math.tanh(dr*Math.sin(T*ph)*Math.exp(-u/t.kd)+(u<.006?.3*(1-u/.006)*Math.sin(T*2400*u):0))*Math.min(1,(.42-u)/.03)}),
     riser:()=>{const L=64*15/p.speed;let a=0,c=0;return make(L,u=>{const w=r()*2-1,z=u/L,m=.02+.6*z*z;a+=m*(w-a);c+=m*.35*(a-c);return(a-c)*(.15+z*z)*2.2+.12*z*z*Math.sin(T*(200*u+500*u*u/L))})},
@@ -288,7 +420,7 @@ function sounds(R,t,p){
     reed:(n,d)=>{const f=t.root*8*2**(n/12),L=step*d*.98+.03;return make(L,u=>{const v=.02*Math.min(1,u/.2)*Math.sin(T*5.6*u)*f/300;let x=0;for(let h=1;h<9;h++)x+=Math.sin(h*T*f*u+h*v)*[0,.6,.9,.8,.45,.4,.25,.18,.1][h];return x*.45*env(u,L,.015,.03)})},
     bell:(n,d)=>{const f=t.root*8*2**(n/12);return make(1.1,u=>(Math.sin(T*f*u)*Math.exp(-u/.35)+.4*Math.sin(T*f*2.76*u)*Math.exp(-u/.12)+.2*Math.sin(T*f*5.4*u)*Math.exp(-u/.04))*Math.min(1,u/.001))},
     drone:(n,d)=>{const f=t.root*2,L=step*d+.12;return make(L,u=>{let x=0;for(const[m,a]of[[1,1],[1.5,.6],[2,.8]])for(let h=1;h<6;h++)x+=a*Math.sin(h*T*f*m*u+h*m)/h;return x*.5*env(u,L,.12,.12)})}};
-  return(name,x)=>{const id=name+(x??'');if(folk[name])return store[id]??=folk[name](...x);if(name==='lead')return store[id]??=lead(x);return store[id]??=recipe[name]?.()??(name[0]==='p'&&name!=='pluck'?perc(+name[4]):name==='bass'?bass(x):name==='chord'?chord(x):pluck(x))};
+  return(name,x)=>{const id=name+(x??'');if(folk[name])return store[id]??=folk[name](...x);if(name==='lead')return store[id]??=lead(x);if(name.startsWith('tom'))return store[id]??=tom(+name[3]);return store[id]??=recipe[name]?.()??(name[0]==='p'&&name!=='pluck'?perc(+name[4]):name==='bass'?bass(x):name==='chord'?chord(x):pluck(x))};
 }
 // Where we are in the day's program at the time ms
 const whereAt=(ms,get,order,force)=>{const h=Math.floor(ms/HOUR),style=force||styleAt(ms,order),p=taste(style,get(style)),N=style==='world'?nationAt(h*HOUR):null;if(N)Object.assign(p,{speed:N.speed,len:N.len,nation:N,grit:0,swing:0});const len=p.len||16,st=15/p.speed,n=(ms-h*HOUR)/1000/st,bar=Math.floor(n/len),total=Math.floor(3600/st/len);
@@ -298,13 +430,13 @@ const whereAt=(ms,get,order,force)=>{const h=Math.floor(ms/HOUR),style=force||st
 class Mixer{
   constructor(R,vox,from,c){
     Object.assign(this,{R,vox,from,frame:0,live:[],kits:new Map(),next:null,get:s=>c.tastes[s],order:h=>c.order[h],force:c.force});
-    this.dl=new Float32Array(2*R);this.dr=new Float32Array(2*R);this.dp=0;this.dn=Math.round(.3*R);this.bz=[0,0,0,0];this.duck=1;this.dk=1e9;this.mg=.8;this.sg=1;this.says=[];this.vg=1;this.ear=0;this.fix=1;this.tilt=0;
+    this.dl=new Float32Array(2*R);this.dr=new Float32Array(2*R);this.dp=0;this.dn=Math.round(.3*R);this.bz=[0,0,0,0];this.duck=1;this.dk=1e9;this.mg=.8;this.sg=1;this.says=[];this.hz=0;this.cutTo=0;this.lo=[0,0];this.vg=1;this.ear=0;this.fix=1;this.tilt=0;
     const w=2*Math.PI*1000/R,al=Math.sin(w)/.8,a0=1+al;this.bp=[al/a0,-2*Math.cos(w)/a0,(1-al)/a0];
     // the room: the same reverb as before, applied to a whole piece at once
     const n=Math.floor(1.4*R),q=rng(5),L=new Float64Array(n),S=new Float64Array(n);for(const d of[L,S])for(let i=0;i<n;i++)d[i]=(q()*2-1)*Math.exp(-i/R/.3);
     let e=0;for(let i=0;i<n;i++)e+=L[i]*L[i]+S[i]*S[i];this.rn=n;this.rs=.3*.00125/Math.sqrt(e/2/n)*44100/R;this.ir=[L,S];this.H={};this.tail=[new Float32Array(n),new Float32Array(n)];
   }
-  kit(w,k){const id=w.key+k;if(!this.kits.has(id)){if(this.kits.size>3)this.kits.delete(this.kits.keys().next().value);const t=plan(w.key,k,w.p);this.kits.set(id,{t,o:sounds(this.R,t,w.p)})}return this.kits.get(id)}
+  kit(w,k){const id=w.key+k;if(!this.kits.has(id)){if(this.kits.size>4)this.kits.delete(this.kits.keys().next().value);const col=j=>w.p.nation?w.p:colour(w.p,w.style,feelAt(w.key,(j*STEP+MIX)*16*w.st)),p=col(k),t=plan(w.key,k,p);this.kits.set(id,{t,p,o:sounds(this.R,t,p)});this.need?.([...(t.story||[]),...(t.calls||[]),...(plan(w.key,k+1,col(k+1)).story||[])].filter(Boolean))}return this.kits.get(id)}
   // lay out every sound that starts before `until`
   notes(until){
     let ms=this.next??this.from;
@@ -312,14 +444,15 @@ class Mixer{
       if(at>=h0+HOUR-1){this.next=ms=h0+HOUR;continue}
       if(at>=until&&this.next===null){this.next=at;return}
       w.bar=Math.floor(i/w.len);w.k=Math.floor(w.bar/STEP);const f=Math.round((at-this.from)/1000*this.R);
-      this.set.push([f,Math.round(3*w.st*this.R),.76+w.p.grit/600,.12+w.p.echo/55]);
+      {const j=w.k>0&&w.bar-w.k*STEP<MIX?w.k-1:w.k,b=w.bar-j*STEP,t=this.kit(w,j).t,W=t.drops&&where(t,b);this.set.push([f,Math.round(3*w.st*this.R),.76+w.p.grit/600,.12+w.p.echo/55,W&&W.left<=W.len&&b<STEP?(1-(W.left-s/16)/W.len)**2*(W.pd<0?140:95):0])}
       const sw=s%2?w.st*w.p.swing/260:0;
-      for(const j of[w.k-1,w.k]){const b=w.bar-j*STEP;if(j<0||b>=BARS||(w.last&&j<w.k))continue;const k=this.kit(w,j);for(const e of events(k.t,b,s,w.p,j===0,w.last))this.add(k,e,f+Math.round(sw*this.R),w.p)}
+      for(const j of[w.k-1,w.k]){const b=w.bar-j*STEP;if(j<0||b>=BARS||(w.last&&j<w.k))continue;const k=this.kit(w,j);for(const e of events(k.t,b,s,k.p,j===0,w.last)){const loose=e[0]==='hat'||e[0]==='open'||e[0]==='chord'||e[0]==='pluck'||e[0]==='str'||(e[0][0]==='p')?(hash(e[0]+b+','+s+k.t.seed)%1000/1000-.5)*.009:0;this.add(k,e,Math.max(0,f+Math.round((sw+loose)*this.R)),k.p)}}
       this.next=ms=at+w.st*1000}
   }
   add(k,[name,vol,pan,x,cut],f,p){
+    if(name==='voice'&&LINES[x[0]])this.tell?.(x[0],f);
     const v={f,i:0,vol,lp:null,hp:null,rate:1,l:1,r:1,wet:{chord:1,pluck:.8,lead:.7,voice:.45,clap:.3,snare:.12,str:.35,strm:.3,flu:.6,reed:.4,bell:.5,riser:.4}[name]??(name[0]==='p'?.3:0),bus:['kick','bass','snare','voice','boom','dum'].includes(name)?0:1};
-    if(name==='voice'){v.b=this.vox[x[0]];if(!v.b)return;if(LINES[x[0]]){v.rate=24000/this.R;v.wet=/^divine/.test(x[0])?.7:.4;this.says.push([f,f+Math.floor(v.b.length/v.rate)])}const kd=VOICES[x[0]]?.kind;if(kd==='choir'||kd==='robot'){let q=k.t.root*2/130.81;if(q<.75)q*=2;v.rate=q}v.n=Math.min(Math.floor((v.b.length-1)/v.rate),x[1]<1?Math.round(x[1]*this.R/v.rate):1e9);v.cut=x[1]<1}
+    if(name==='voice'){v.b=this.vox[x[0]];if(!v.b)return;if(LINES[x[0]]){v.rate=24000/this.R;v.wet=cut===true?1:/divine/.test(x[0])?.7:.4;this.says.push([f,f+Math.floor(v.b.length/v.rate)])}const kd=VOICES[x[0]]?.kind;if(kd==='choir'||kd==='robot'){let q=k.t.root*2/130.81;if(q<.75)q*=2;v.rate=q}v.n=Math.min(Math.floor((v.b.length-1)/v.rate),x[1]<1?Math.round(x[1]*this.R/v.rate):1e9);v.cut=x[1]<1}
     else if(name==='bass'){v.b=k.o('bass',x);v.lp={q:p.bt==='acid'?9:1.5,a:cut*2.2,z:Math.max(120,cut*.6),s:[0,0,0,0]}}
     else if(name==='chord'||name==='pluck'||name==='lead'){v.b=k.o(name,x[0]);v.lp={q:2,a:x[1],z:x[1],s:[0,0,0,0]};v.hp=[0,0,0,0]}
     else v.b=k.o(name,Array.isArray(x)?x:undefined);
@@ -344,7 +477,7 @@ class Mixer{
     this.live=this.live.filter(v=>v.i<v.n);
     // the echo, left then right
     let si=0,[x1,x2,y1,y2]=this.bz;const[g,a1,a2]=this.bp,Z=this.dl.length,pl=[Math.cos(.05*Math.PI),Math.sin(.05*Math.PI)],mg=new Float32Array(N),st=this.set;
-    for(let j=0;j<N;j++){while(si<st.length&&st[si][0]<=F+j){this.dn=st[si][1];this.mt=st[si][2];this.sg=st[si][3];si++}
+    for(let j=0;j<N;j++){while(si<st.length&&st[si][0]<=F+j){this.dn=st[si][1];this.mt=st[si][2];this.sg=st[si][3];this.cutTo=st[si][4];si++}
       this.mg+=((this.mt??this.mg)-this.mg)*.001;mg[j]=this.mg;const x=E[j]*this.sg;E[j]=x;const y=g*(x-x2)-a1*y1-a2*y2;x2=x1;x1=x;y2=y1;y1=y;
       const r=(this.dp-this.dn+Z)%Z,l=this.dl[r],q=this.dr[r];this.dl[this.dp]=y+q*.5;this.dr[this.dp]=l;this.dp=(this.dp+1)%Z;
       D[0][j]+=l*pl[0]+q*pl[1];D[1][j]+=l*pl[1]+q*pl[0]}
@@ -353,9 +486,11 @@ class Mixer{
     let ki=0;const h=Math.round(.02*R),dec=Math.exp(-1/(.08*R));
     for(let j=0;j<N;j++){if(ki<this.kicks.length&&this.kicks[ki]<=F+j){this.dk=0;ki++}const t=this.dk<h?.42:1-(1-this.duck)*dec;this.duck=this.dk<h?this.duck+(t-this.duck)*.03:t;this.dk++;
       const talk=this.says.some(q=>F+j>=q[0]&&F+j<q[1]);this.vg+=((talk?.5:1)-this.vg)*.0003;for(const c of[0,1])A[c][j]=(A[c][j]+D[c][j]*this.duck*this.vg)*mg[j]}
-    this.says=this.says.filter(q=>q[1]>F);this.listen(A,N);
+    this.says=this.says.filter(q=>q[1]>F);this.sweep(A,N);this.listen(A,N);
     this.frame+=N;return A;
   }
+  // the high-pass sweep over the whole mix, spoken words included only a little
+  sweep(A,N){const R=this.R,st=this.set;let si=0,to=this.hz;for(let j=0;j<N;j++){while(si<st.length&&st[si][0]<=this.frame+j){to=st[si][4];si++}this.hz+=(to-this.hz)*(to<this.hz?.02:.0006);if(this.hz>1){const a=1-Math.exp(-6.2832*this.hz/R);for(const c of[0,1]){this.lo[c]+=a*(A[c][j]-this.lo[c]);A[c][j]-=this.lo[c]}}else for(const c of[0,1])this.lo[c]*=.99}this.hz=this.hz<1&&!to?0:this.hz}
   // Gaia's ear: she measures what is really playing and slowly corrects its loudness, so no style is too weak or too harsh
   listen(A,N){let e=0;for(let j=0;j<N;j+=4)e+=A[0][j]*A[0][j]+A[1][j]*A[1][j];e=e/(N/2);const w=Math.min(1,N/this.R/12);this.ear=this.ear?this.ear+(e-this.ear)*w:e||.08;
     const want=Math.min(1.5,Math.max(.7,Math.sqrt(.1/Math.max(this.ear,.004)))),a=this.fix;this.fix+=(want-a)*Math.min(1,N/this.R/6);
