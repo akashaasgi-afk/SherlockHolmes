@@ -1,6 +1,7 @@
 [
 {
 "id": "progressive-river-of-light",
+"ok": false,
 "title": "River of Light",
 "bpm": 124.564,
 "beat": 0.34,
@@ -19,6 +20,7 @@
 },
 {
 "id": "progressive-two-wings",
+"ok": false,
 "title": "Two Wings",
 "bpm": 126.074,
 "beat": 0.268,
@@ -37,6 +39,7 @@
 },
 {
 "id": "progressive-roots-and-sky",
+"ok": false,
 "title": "Roots and Sky",
 "bpm": 124.574,
 "beat": 0.424,
@@ -55,6 +58,7 @@
 },
 {
 "id": "progressive-nebeto-pee",
+"ok": false,
 "title": "Небето пее",
 "bpm": 124.75,
 "beat": 0.208,

@@ -1,6 +1,7 @@
 [
 {
 "id": "trance-choir-of-the-stars",
+"ok": false,
 "title": "Choir of the Stars",
 "bpm": 138.2,
 "beat": 0.12,
@@ -19,6 +20,7 @@
 },
 {
 "id": "trance-slantse-v-men",
+"ok": false,
 "title": "Слънце в мен",
 "bpm": 139.044,
 "beat": 0.036,
@@ -37,6 +39,7 @@
 },
 {
 "id": "trance-awake",
+"ok": false,
 "title": "Wide Awake",
 "bpm": 139.96,
 "beat": 0.26,
