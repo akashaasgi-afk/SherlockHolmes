@@ -26,3 +26,9 @@ Read `STYLES.md` first: who leads each style and the exact drums, bass, sounds, 
 - Languages: mostly English; Bulgarian, Swahili, Irish, Spanish, Portuguese and others where they fit. In the hour of a country always its own language and its own instruments.
 - Everything is written new. No names of artists or songs in the prompt, no borrowed lines.
 - Radio and page say openly that Gaia is an artificial intelligence.
+
+## The producer step (30 December): club styles get our own drums and bass
+The model sings well but its bass and drums do not carry a club style: the bass of the first tech house test had only a rumble under 60 Hz and no body, so it slapped. For club styles keep only the voice: split the song with demucs and build the record with `produce.py` (own drums on the exact grid, bass with sub, body and dirt, chopped voice, two different peaks, master). Ready: `garage` (rough speed garage and 2-step) and `techhouse`. The Architect judges them first (samples 7 and 8). When he likes one, write the other styles in the same way from `STYLES.md`, one at a time. Songs from it are also `"ok": false` until his yes.
+
+## Work with the other chats
+Before you start, read the last 48 hours of the table `work_log` in Supabase (project fddjxrbatpgydoyifcmo) and add a row with state `working`; at the end add a row with `done` or `waiting`: chat, project, what, touches, next. Take the newest main before every push. The Architect must never have to carry news from one chat to another.
