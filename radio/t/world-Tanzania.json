@@ -1,0 +1,40 @@
+[
+{
+"id": "world-tz-bahari-inaimba",
+"ok": false,
+"title": "Bahari Inaimba",
+"bpm": 94.802,
+"beat": 0.4,
+"sec": 170.0,
+"ts": 4,
+"lang": "sw",
+"words": [
+"Bahari inaimba usiku kucha",
+"Mawimbi yanabeba sala zangu",
+"Nyota zinang'aa juu ya Zanzibar",
+"Moyo wangu umejaa amani"
+],
+"meaning": "The ocean sings all night; love has no end",
+"ce": 7.28,
+"made": "2026-12-29"
+},
+{
+"id": "world-tz-twende-tucheze",
+"ok": false,
+"title": "Twende Tucheze",
+"bpm": 122.172,
+"beat": 0.08,
+"sec": 165.0,
+"ts": 4,
+"lang": "sw",
+"words": [
+"Ngoma inalia, njooni nyote",
+"Miguu haiwezi kukaa kimya",
+"Shika mkono wa jirani yako",
+"Leo tunacheza pamoja"
+],
+"meaning": "The drum is calling, come, let us dance, joy belongs to all of us",
+"ce": 7.77,
+"made": "2026-12-29"
+}
+]
