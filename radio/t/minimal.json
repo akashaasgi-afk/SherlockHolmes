@@ -17,5 +17,24 @@
 "meaning": "Wisdom walks in small, joyful steps",
 "ce": 7.17,
 "made": "2026-12-29"
+},
+{
+"id": "minimal-the-water-knows",
+"ok": false,
+"title": "The Water Knows",
+"bpm": 126.236,
+"beat": 0.152,
+"sec": 150.0,
+"ts": 4,
+"lang": "en",
+"words": [
+"Every drop remembers the ocean",
+"Listen, listen, the water knows",
+"I am the still, I am the motion",
+"Listen, listen, the water knows"
+],
+"meaning": "Every drop remembers the ocean it belongs to",
+"ce": 7.39,
+"made": "2026-12-29"
 }
 ]

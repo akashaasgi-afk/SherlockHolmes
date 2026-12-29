@@ -17,5 +17,43 @@
 "meaning": "Bells wake the world and give thanks to God for the light",
 "ce": 6.58,
 "made": "2026-12-29"
+},
+{
+"id": "techno-strings-of-dawn",
+"ok": false,
+"title": "Strings of Dawn",
+"bpm": 135.23,
+"beat": 0.376,
+"sec": 150.0,
+"ts": 4,
+"lang": "en",
+"words": [
+"Dawn on my shoulder",
+"Gold on the sea",
+"Something is waking",
+"Waking in me"
+],
+"meaning": "The sunrise outside wakes the sunrise within",
+"ce": 7.54,
+"made": "2026-12-29"
+},
+{
+"id": "techno-earth-is-the-drum",
+"ok": false,
+"title": "Earth Is the Drum",
+"bpm": 135.976,
+"beat": 0.364,
+"sec": 150.0,
+"ts": 4,
+"lang": "en",
+"words": [
+"Earth is the drum, we are the dance",
+"Rise with the roots, rise with the thunder",
+"Mother Earth is drumming under our feet",
+"Rise with the roots, rise with the thunder"
+],
+"meaning": "Mother Earth is the drum and we are her dance",
+"ce": 6.96,
+"made": "2026-12-29"
 }
 ]
