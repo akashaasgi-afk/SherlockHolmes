@@ -36,5 +36,24 @@
 "meaning": "Barefoot on the living ground we dance with Mother Earth",
 "ce": 7.4,
 "made": "2026-12-29"
+},
+{
+"id": "techhouse-baila-con-la-tierra",
+"ok": false,
+"title": "Baila con la Tierra",
+"bpm": 127.554,
+"beat": 0.02,
+"sec": 150.0,
+"ts": 4,
+"lang": "es",
+"words": [
+"Siento la tierra bajo mis pies",
+"Suena el tambor y empiezo otra vez",
+"Trae tu risa, trae tu voz",
+"Que esta noche cantamos los dos"
+],
+"meaning": "Dance with the Earth, for life is a celebration",
+"ce": 7.07,
+"made": "2026-12-29"
 }
 ]

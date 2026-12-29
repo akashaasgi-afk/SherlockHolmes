@@ -36,5 +36,24 @@
 "meaning": "Thank you God for life: we sing, we dance, we rejoice",
 "ce": 7.72,
 "made": "2026-12-29"
+},
+{
+"id": "afro-old-tree-wisdom",
+"ok": false,
+"title": "Under the Old Tree",
+"bpm": 122.224,
+"beat": 0.336,
+"sec": 150.0,
+"ts": 4,
+"lang": "en",
+"words": [
+"Under the old tree the elders sing",
+"Every root remembers everything",
+"Sit with me and hear the leaves",
+"Wisdom moves upon the breeze"
+],
+"meaning": "The old tree teaches us to grow deep and high",
+"ce": 7.66,
+"made": "2026-12-29"
 }
 ]
