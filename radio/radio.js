@@ -59,15 +59,22 @@ class DJ{
     const src=URL.createObjectURL(new Blob(['importScripts('+JSON.stringify(CORE)+');('+workerMain+')()'],{type:'text/javascript'}));this.w=new Worker(src);URL.revokeObjectURL(src);
     this.w.onmessage=({data:d})=>d.need?this.lines(d.need):d.say?this.heard(d):this.got(d);const vox={};
     await Promise.all(Object.keys(VOICES).map(async v=>{try{const b=await ac.decodeAudioData(Uint8Array.from(atob(VDATA[v]),c=>c.charCodeAt(0)).buffer);vox[v]=b.getChannelData(0).slice()}catch{}}));
-    if(ac.state==='closed')return;this.w.postMessage({vox});this.on=true;this.have=[];this.cue(.35);
+    if(ac.state==='closed')return;this.w.postMessage({vox});this.have=new Set();await Promise.race([this.lines(this.kit(Date.now())),new Promise(r=>setTimeout(r,5000))]);if(ac.state==='closed'||!this.w)return;this.on=true;this.cue(.35);
     ac.onstatechange=()=>{if(this.on&&ac.state==='interrupted')this.lost=true;if(this.on&&ac.state==='running'&&this.lost){this.lost=false;this.cue(.35)}};
   }
-  // the longer messages come a track ahead of time, only the ones that will be spoken; old ones are let go
+  // everything recorded comes a track ahead of time, only what will be used: messages, instruments, sung choruses
+  static path(i){return i[1]!=='_'?'v/'+i+'.mp3?v=2':i[0]==='g'?'song/'+i.slice(2)+'.mp3?v=1':'s/'+i.slice(2)+'.mp3?v=1'}
   async lines(ids){
-    const w=this.w,h=this.have,oc=new OfflineAudioContext(1,1,24000);if(cur().style==='world')ids=[...ids,'world_'+nationAt(Date.now()).n.toLowerCase()];
-    await Promise.all(ids.filter(i=>LINES[i]&&!h.includes(i)).map(async i=>{h.push(i);try{const b=await oc.decodeAudioData(await(await fetch(new URL('v/'+i+'.mp3?v=2',CORE))).arrayBuffer());if(this.w===w)w.postMessage({vox:{[i]:b.getChannelData(0).slice()}})}catch{const n=h.indexOf(i);if(n>=0)h.splice(n,1)}}));
-    if(h.length>60&&this.w===w)w.postMessage({drop:h.splice(0,h.length-60)});
+    const w=this.w,h=this.have;if(!w)return;if(cur().style==='world')ids=[...ids,'world_'+nationAt(Date.now()).n.toLowerCase()];
+    await Promise.all(ids.filter(i=>(LINES[i]||/^[sng]_/.test(i))&&!h.has(i)).map(async i=>{h.add(i);try{
+      const rate=i[1]==='_'?RATE[i[0]]:24000,oc=new OfflineAudioContext(1,1,rate),b=await oc.decodeAudioData(await(await fetch(new URL(DJ.path(i),CORE))).arrayBuffer());let x=b.getChannelData(0),k=0;
+      // phones add a little silence in front of an MP3; the beat has to start exactly at the hit
+      if(i[1]==='_'){const m=i[0]==='g'?.3:.02;while(k<x.length&&Math.abs(x[k])<m)k++;if(k===x.length)k=0}
+      x=x.slice(k);if(this.w===w)w.postMessage({vox:{[i]:x}},[x.buffer])}catch{h.delete(i)}}));
+    const old=[...h].filter(i=>i[1]!=='_');if(old.length>60&&this.w===w){const d=old.slice(0,old.length-60);d.forEach(i=>h.delete(i));w.postMessage({drop:d})}
   }
+  // the instruments of one style; asked for before the first note and five minutes before the next hour
+  kit(ms){const q=whereAt(ms,this.get,this.order,this.force),p=q.p.nation?q.p:colour(q.p,q.style,feelAt(q.key,q.n*q.st));return needs(plan(q.key,q.k,p))}
   // begin a new stream `lead` seconds from now; the old one keeps playing until the new one is ready
   cue(lead){
     const ac=this.ac,R=ac.sampleRate;this.f0=Math.ceil((ac.currentTime+lead)*R);this.from=Date.now()+(this.f0/R-ac.currentTime)*1000;this.sent=0;this.done=0;this.id++;this.fresh=true;
@@ -76,7 +83,7 @@ class DJ{
   }
   ask(sec){const n=Math.round(sec*this.ac.sampleRate);this.sent+=n;this.w.postMessage({id:this.id,frames:n})}
   // the words on the screen at the moment they are spoken, with their meaning in English
-  heard({id,say,f}){if(id!==this.id||!this.ac)return;const L=LINES[say],at=((this.f0+f)/this.ac.sampleRate-this.ac.currentTime)*1000;if(at<-1000)return;setTimeout(()=>{if(this.on&&id===this.id)this.words={t:L[0],m:L[2]||'',until:Date.now()+L[1]*1000+2200}},Math.max(0,at))}
+  heard({id,say,f}){if(id!==this.id||!this.ac)return;const[sn,sl]=say.split('/'),L=sl===undefined?LINES[say]:['♪ '+SONGS[sn].t[sl],3.4,SONGS[sn].m],at=((this.f0+f)/this.ac.sampleRate-this.ac.currentTime)*1000;if(at<-1000)return;setTimeout(()=>{if(this.on&&id===this.id)this.words={t:L[0],m:L[2]||'',until:Date.now()+L[1]*1000+2200}},Math.max(0,at))}
   got({id,l,r}){
     if(!this.on||id!==this.id)return;const ac=this.ac,R=ac.sampleRate;let at=(this.f0+this.done)/R;
     if(this.fresh){this.fresh=false;const t=Math.max(at,ac.currentTime+.02),o=this.out;this.out=ac.createGain();this.out.connect(this.bus);
@@ -87,7 +94,7 @@ class DJ{
   }
   // keep the stock full; after a long sleep of the phone start again from the right place
   more(){if(!this.on)return;const have=(this.f0+this.sent)/this.ac.sampleRate-this.ac.currentTime;if(this.sent>this.done)return;if(have<-.5)return this.cue(.35);if(have<AHEAD)this.ask(2)}
-  watch(){if(!this.on||this.ac.state!=='running')return;const off=Math.abs((this.ac.currentTime-this.f0/this.ac.sampleRate)*1000-(Date.now()-this.from));if(off>1500)this.cue(.5);else this.more()}
+  watch(){if(this.on&&!this.force&&new Date().getUTCMinutes()>=55)this.lines(this.kit((Math.floor(Date.now()/HOUR)+1)*HOUR+1e3));if(!this.on||this.ac.state!=='running')return;const off=Math.abs((this.ac.currentTime-this.f0/this.ac.sampleRate)*1000-(Date.now()-this.from));if(off>1500)this.cue(.5);else this.more()}
   flush(){this.cue(.45)}
   stop(){this.on=false;this.id++;this.out=null;this.w?.terminate();this.w=null}
   where(ms){return whereAt(ms,this.get,this.order,this.force)}
