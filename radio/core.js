@@ -283,7 +283,7 @@ const styleName=(style,ms)=>style==='world'?'Music of '+nationAt(ms).n:STYLES[st
 // The same hour, style and taste always give the same music, so everyone on air hears the same thing.
 const BARS=96, MIX=16, STEP=BARS-MIX;     // a track is 96 bars; its last 16 are mixed into the next one
 // The hour is told in five chapters of 12 minutes. Each one gives the same style another feeling; the last is the peak of the hour.
-const CHAPTER=720,FEELS={roots:['pure',{}],deep:['deep',{dark:18,echo:14,melody:-8,perc:10}],melodic:['melodic',{melody:28,dark:-18,echo:8}],raw:['raw',{grit:16,perc:25,drums:14,bass:10,echo:-10}],peak:['peak',{drums:16,bass:14,melody:18,perc:16,dark:-14}]};
+const CHAPTER=720,FEELS={roots:['pure',{}],deep:['deep',{dark:18,echo:14,melody:-8,perc:10}],melodic:['melodic',{melody:28,dark:-18,echo:8}],raw:['raw',{perc:25,drums:14,bass:10,echo:-10}],peak:['peak',{drums:16,bass:14,melody:18,perc:16,dark:-14}]};
 const OTHER={minimal:['donk','roll'],techhouse:['sub','acid'],deep:['sub','roll'],afro:['donk','roll'],techno:['roll','acid'],acid:['rumble','acid'],progressive:['sub','donk'],trance:['sub','acid'],dnb:['reese','sub'],breaks:['donk','reese'],electro:['sub','acid'],garage:['reese','sub']};
 const feelAt=(key,sec)=>{const r=rng(hash(key+'feel')),m=['deep','melodic','raw'];for(let i=2;i>0;i--){const j=Math.floor(r()*(i+1));[m[i],m[j]]=[m[j],m[i]]}return['roots',...m,'peak'][Math.min(4,Math.max(0,Math.floor(sec/CHAPTER)))]};
 const colour=(p,style,feel)=>{const q={...p,feel,style},[,d]=FEELS[feel];for(const k in d)q[k]=Math.min(100,Math.max(0,p[k]+d[k]));const o=OTHER[style];if(feel==='deep'){q.bt=o[0];q.mood='hypnotic'}if(feel==='melodic'){q.mt=p.mt==='keys'?'arp':'keys';q.mood=p.mood==='happy'?'happy':'warm'}if(feel==='raw'){q.bt=o[1];q.mt='stab';q.mood='dark'}return q};
@@ -324,7 +324,7 @@ function plan(key,k,p){
   const some=(from,n)=>{const a=[...from],o=[];while(o.length<n&&a.length)o.push(a.splice(Math.floor(r()*a.length),1)[0]);return o.sort((x,y)=>x-y)};
   const bs={sub:()=>some([2,3,5,6,7,10,11,13,14],3+Math.round(p.bass/25)),donk:()=>some([0,3,6,7,10,11,14],4+Math.round(p.bass/50)),rumble:()=>[1,2,3,5,6,7,9,10,11,13,14,15],roll:()=>pick([[2,6,10,14],[2,3,6,7,10,11,14,15]]),acid:()=>some([...Array(16).keys()],10+Math.round(p.bass/25)),reese:()=>pick([[0,6,10],[0,8],[0,3,10]])}[p.bt]();
   const lines=isPat(p.bassline)?[...p.bassline].flatMap((c,i)=>c==='x'?[i]:[]):bs, ch=pick(MOOD[p.mood]);
-  const kinds=KINDS.includes(p.voice)?[p.voice]:p.voice==='all'?KINDS:[],h0=hash(key),kd=kinds.length?kinds[(h0+k)%kinds.length]:null;
+  const kinds=KINDS.includes(p.voice)?[p.voice]:p.vocal>4?KINDS:[],h0=hash(key),kd=kinds.length?kinds[(h0+k)%kinds.length]:null;
   // languages take turns, and inside an hour no story of one kind comes back before the others have been told
   const tongue=['en','bg','en','sw','en','ga','en','bg','en','sux','sw','en','ga'][(h0+k*5)%13],all=kd?Object.keys(STORIES).filter(x=>STORIES[x][0]===kd):[],own=all.filter(x=>STORIES[x][1]===tongue),from=own.length?own:all.filter(x=>STORIES[x][1]==='en');
   const sid=kd&&r()*100<p.vocal+40?from[(hash(key+kd)+Math.floor(k/4)*3+k)%from.length]:null,story=sid?[...'abcd'].map(c=>sid+c):null;
@@ -453,7 +453,10 @@ class Mixer{
     if(name==='voice'&&LINES[x[0]])this.tell?.(x[0],f);
     const v={f,i:0,vol,lp:null,hp:null,rate:1,l:1,r:1,wet:{chord:1,pluck:.8,lead:.7,voice:.45,clap:.3,snare:.12,str:.35,strm:.3,flu:.6,reed:.4,bell:.5,riser:.4}[name]??(name[0]==='p'?.3:0),bus:['kick','bass','snare','voice','boom','dum'].includes(name)?0:1};
     if(name==='voice'){v.b=this.vox[x[0]];if(!v.b)return;if(LINES[x[0]]){v.rate=24000/this.R;v.wet=cut===true?1:/divine/.test(x[0])?.7:.4;this.says.push([f,f+Math.floor(v.b.length/v.rate)])}const kd=VOICES[x[0]]?.kind;if(kd==='choir'||kd==='robot'){let q=k.t.root*2/130.81;if(q<.75)q*=2;v.rate=q}v.n=Math.min(Math.floor((v.b.length-1)/v.rate),x[1]<1?Math.round(x[1]*this.R/v.rate):1e9);v.cut=x[1]<1}
-    else if(name==='bass'){v.b=k.o('bass',x);v.lp={q:p.bt==='acid'?9:1.5,a:cut*2.2,z:Math.max(120,cut*.6),s:[0,0,0,0]}}
+    else if(name==='bass'){
+      // one bass at a time: the old note lets go when the new one comes, otherwise they rattle against each other
+      for(const o of this.live)if(o.bass&&o.f<f&&o.f+o.n>f){o.n=f-o.f+Math.round(.006*this.R);o.cut=true;o.fade=.006}
+      v.bass=true;v.b=k.o('bass',x);v.lp={q:p.bt==='acid'?9:1.5,a:cut*2.2,z:Math.max(120,cut*.6),s:[0,0,0,0]}}
     else if(name==='chord'||name==='pluck'||name==='lead'){v.b=k.o(name,x[0]);v.lp={q:2,a:x[1],z:x[1],s:[0,0,0,0]};v.hp=[0,0,0,0]}
     else v.b=k.o(name,Array.isArray(x)?x:undefined);
     v.n??=v.b.length;if(pan){const a=(pan+1)*Math.PI/4;v.l=Math.cos(a);v.r=Math.sin(a)}
@@ -467,7 +470,7 @@ class Mixer{
     for(const v of this.live){
       const s=Math.max(0,v.f+v.i-F),m=Math.min(N-s,v.n-v.i);if(m<=0)continue;const b=v.b;
       if(v.rate===1)for(let j=0;j<m;j++)tmp[j]=b[v.i+j]*v.vol;else for(let j=0;j<m;j++){const p=(v.i+j)*v.rate,a=p|0;tmp[j]=(b[a]+(b[a+1]-b[a])*(p-a))*v.vol}
-      if(v.cut){const e=.004*R;for(let j=Math.max(0,v.n-v.i-Math.ceil(e));j<m;j++)tmp[j]*=(v.n-v.i-j)/e}
+      if(v.cut){const e=(v.fade||.004)*R;for(let j=Math.max(0,v.n-v.i-Math.ceil(e));j<m;j++)tmp[j]*=(v.n-v.i-j)/e}
       if(v.lp){let[x1,x2,y1,y2]=v.lp.s,c=v.lp.a===v.lp.z?this.filt('lp',v.lp.a,v.lp.q):null;const u=.14*R;
         for(let j=0;j<m;){if(v.lp.a!==v.lp.z)c=this.filt('lp',v.lp.a*(v.lp.z/v.lp.a)**Math.min(1,(v.i+j)/u),v.lp.q);const e=v.lp.a===v.lp.z?m:Math.min(m,j+32-(v.i+j)%32),[b0,b1,b2,a1,a2]=c;
           for(;j<e;j++){const x=tmp[j],y=b0*x+b1*x1+b2*x2-a1*y1-a2*y2;x2=x1;x1=x;y2=y1;y1=y;tmp[j]=y}}v.lp.s=[x1,x2,y1,y2]}
@@ -494,7 +497,11 @@ class Mixer{
   // Gaia's ear: she measures what is really playing and slowly corrects its loudness, so no style is too weak or too harsh
   listen(A,N){let e=0;for(let j=0;j<N;j+=4)e+=A[0][j]*A[0][j]+A[1][j]*A[1][j];e=e/(N/2);const w=Math.min(1,N/this.R/12);this.ear=this.ear?this.ear+(e-this.ear)*w:e||.08;
     const want=Math.min(1.5,Math.max(.7,Math.sqrt(.1/Math.max(this.ear,.004)))),a=this.fix;this.fix+=(want-a)*Math.min(1,N/this.R/6);
-    for(const c of A)for(let j=0;j<N;j++){const x=c[j]*(a+(this.fix-a)*j/N),m=Math.abs(x);c[j]=m>.85?Math.sign(x)*(.85+.13*Math.tanh((m-.85)/.13)):x}}
+    for(const c of A)for(let j=0;j<N;j++)c[j]*=a+(this.fix-a)*j/N;
+    // the limiter looks a few thousandths of a second ahead and turns the level down smoothly instead of cutting the tops off
+    const Z=64,B=Math.ceil(N/Z),g=new Float32Array(B+1);for(let q=0;q<B;q++){let m=0;for(let j=q*Z,z=Math.min(N,j+Z);j<z;j++)m=Math.max(m,Math.abs(A[0][j]),Math.abs(A[1][j]));g[q]=m>.9?.9/m:1}
+    let now=this.lim??1;const back=1-Math.exp(-Z/this.R/.12);for(let q=0;q<B;q++){let want=1;for(let z=q;z<Math.min(B,q+6);z++)want=Math.min(want,g[z]);const old=now;now=want<now?Math.max(want,now-(now-want)*.6):now+(want-now)*back;if(g[q]<now)now=g[q];
+      for(let j=q*Z,z=Math.min(N,j+Z),i=0;j<z;j++,i++){const k=old+(now-old)*(i+1)/Z;for(const c of A){const x=c[j]*k;c[j]=x>.97?.97:x<-.97?-.97:x}}}this.lim=now}
   room(E,D,N){
     let n=1;while(n<N+this.rn)n*=2;const H=this.H[n]??=(()=>{const re=new Float64Array(n),im=new Float64Array(n);re.set(this.ir[0]);im.set(this.ir[1]);fft(re,im);return[re,im]})();
     const re=new Float64Array(n),im=new Float64Array(n);re.set(E);fft(re,im);for(let i=0;i<n;i++){const a=re[i],b=im[i];re[i]=a*H[0][i]-b*H[1][i];im[i]=-(a*H[1][i]+b*H[0][i])}fft(re,im);

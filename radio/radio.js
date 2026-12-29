@@ -54,7 +54,7 @@ class DJ{
   constructor(getTaste,getOrder){this.get=getTaste;this.order=getOrder;this.force=null;this.on=false;this.id=0}
   async start(ac){
     this.ac=ac;const g=v=>{const n=ac.createGain();n.gain.value=v;return n},lim=ac.createDynamicsCompressor(),sh=ac.createWaveShaper(),c=new Float32Array(1025);
-    for(let i=0;i<1025;i++)c[i]=Math.tanh((i/512-1)*1.25)*.9;sh.curve=c;lim.threshold.value=-9;lim.ratio.value=4;lim.attack.value=.004;lim.release.value=.12;
+    for(let i=0;i<1025;i++){const x=i/512-1,m=Math.abs(x);c[i]=m<.8?x*.95:Math.sign(x)*(.76+.19*Math.tanh((m-.8)/.2))}sh.curve=c;lim.threshold.value=-3;lim.ratio.value=2;lim.attack.value=.01;lim.release.value=.3;
     this.bus=g(1);this.vol=g(1);this.bus.connect(lim).connect(sh).connect(this.vol).connect(ac.destination);
     const src=URL.createObjectURL(new Blob(['importScripts('+JSON.stringify(CORE)+');('+workerMain+')()'],{type:'text/javascript'}));this.w=new Worker(src);URL.revokeObjectURL(src);
     this.w.onmessage=({data:d})=>d.need?this.lines(d.need):d.say?this.heard(d):this.got(d);const vox={};
