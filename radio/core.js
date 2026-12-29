@@ -337,8 +337,8 @@ const SHEET={
     b:{p:['8..8..6....8.5..','8.8....7..8..7..','8......88..7....'],n:[[0,0,10,0,-2,3],[0,12,0,7,0,-2]],f:1},h:[['pno',['7..7..7...7.....','..7..7..7..7....'],.38,ALL,0],['pad',['6...............................'],.17,ALL,0]]},
   electro:{pump:.8,k:['9.....9...9.....','9..9......9..9..','9.....9..9......'],kd:.3,ch:0,song:.35,L:[['snare',['....9.......9...'],.4,0,ALL],['clap',['....9.......9...'],.24,.1,'24'],['hat',['7474747477747474','7.747.747.747774'],.13,-.3,ALL],['open',['......8.........','..............8.'],.16,.2,ALL],['s:cow',['..6..6..6...6.6.','6...6..6..6...6.'],.2,.45,'24'],['tom1',['............5.55'],.3,-.4,'04']],
     b:{p:['8.8.8.88.8.8.8.8','8..88.8.8..88.8.'],n:[[0,12,0,12,3,15,0,12],[0,0,12,0,10,0,12,3]]},h:[['pad',['6...............................'],.17,ALL,0]],l:[['blip',.17,'01245',1,.55]]},
-  garage:{pump:.75,k:['9.........9.....','9.....6...9.....','9..6......9.....'],kd:.13,ch:2,song:.6,L:[['s:sn2',['....8.......8...'],.44,0,ALL],['s:clap1',['....8.......8...'],.34,.1,ALL],['s:stick',['.......5..4....5','..4....5.......4'],.4,.35,ALL],['s:hc1|hc2',['..7.4.7...74.7.4','.47..47..47..474'],.36,-.3,ALL],['s:ho',['......6.......6.'],.18,.2,'24'],['s:shd|shu',['4.6.4.6.4.6.4.6.'],.2,.45,'24'],['s:wood2',['...4.....4...4..'],.2,-.5,'04']],
-    b:{p:['8..6......8..6.7','8......6..8.....','8..8...6...8..6.'],n:[[0,0,7,10,0,-2],[0,12,0,7,0,3]],f:1},h:[['org',['...7..6....7....','..7..7...7....7.','...7...7..7..7..'],.24,'01245',0],['vib',['7...............'],.2,'24',1],['pad',['6...............................'],.14,ALL,0]],l:[['vib',.24,'04',1,.3]]}};
+  garage:{pump:.6,k:['9.........8.....','9.....5...8.....','9.........8..5..'],kd:.13,ch:2,song:1,L:[['s:sn2',['....9.......9...'],.5,0,ALL],['s:clap1',['....7.......7...'],.3,.1,ALL],['s:sng',['.......3.2.....3','..2....3.3......','.......4..2...2.'],.42,-.15,ALL],['s:stick',['...5......4..5..','.5.....5.....4..'],.42,.35,'01245'],['s:hc1|hc2',['..8..58...8..5.7','..8.5.8..58...85','.58...8.5.8..58.'],.42,-.25,ALL],['s:ho',['..............7.','......6.......7.'],.2,.2,ALL],['s:shd|shu',['..5...5...5...5.'],.2,.45,'24'],['s:wood2',['.....4.....5....'],.22,-.5,'024']],
+    b:{p:['8..6....8.7..6..','8.....7.8..7....','..8..7..8.....78','8..7..8.....7.6.'],n:[[0,0,7,10,0],[0,12,0,7,10],[0,0,3,0,-2]],f:1},h:[['org',['...8..6.....7...','..8...7..8......','...7..8...7..7..'],.34,ALL,0],['pad',['6...............................'],.1,'0134',0]],l:[['vib',.16,'04',1,.25]]}};
 const TINT={minimal:[1.15,.75],techhouse:[1,1.1],deep:[1.25,.6],afro:[1.1,.8],techno:[1.3,.7],acid:[.85,1.3],progressive:[1,1],trance:[.8,1.6],dnb:[1.25,1.25],breaks:[.85,1.2],electro:[1.2,1.5],garage:[.95,1.35]};
 // chords by their place in the key: [step above the key note, its three or four tones]; every group is four chords, two bars each
 const PROG=[[[[0,[0,3,7,10]],[0,[0,3,7,10]],[5,[0,3,7,10]],[0,[0,3,7,10]]],[[0,[0,3,7,10]],[0,[0,3,7,14]],[-2,[0,4,7]],[0,[0,3,7,10]]],[[0,[0,3,7,14]],[-4,[0,4,7,11]],[0,[0,3,7,10]],[-2,[0,4,7]]]],
@@ -358,12 +358,12 @@ function plan(key,k,p){
   const r=rng(hash(key+'#'+k)),pick=a=>a[Math.floor(r()*a.length)];
   const kinds=KINDS.includes(p.voice)?[p.voice]:p.vocal>4?KINDS:[],h0=hash(key),kd=kinds.length?kinds[(h0+k)%kinds.length]:null;
   // languages take turns, and inside an hour no story of one kind comes back before the others have been told
-  const tongue=['en','bg','en','sw','en','ga','en','bg','en','sux','sw','en','ga'][(h0+k*5)%13],all=kd?Object.keys(STORIES).filter(x=>STORIES[x][0]===kd):[],own=all.filter(x=>STORIES[x][1]===tongue),from=own.length?own:all.filter(x=>STORIES[x][1]==='en');
+  const tongue=p.style==='garage'?'en':['en','bg','en','sw','en','ga','en','bg','en','sux','sw','en','ga'][(h0+k*5)%13],all=kd?Object.keys(STORIES).filter(x=>STORIES[x][0]===kd):[],own=all.filter(x=>STORIES[x][1]===tongue),from=own.length?own:all.filter(x=>STORIES[x][1]==='en');
   const sid=kd&&r()*100<p.vocal+40?from[(hash(key+kd)+Math.floor(k/4)*3+k)%from.length]:null,story=sid?[...'abcd'].map(c=>sid+c):null;
   if(p.nation)return folkPlan(k,r,p.nation);
   const Q=SHEET[p.style],drops=FORMS[(hash(key+'form')+k*(1+hash(key)%5))%FORMS.length],bag=['slam','double','cut','tribal','half'];
   // a chorus: in the melodic styles more often, never the same one twice in a row; the track then moves to the chords the song needs
-  const sl=Object.keys(SONGS),sung=r()<Q.song*(p.vocal>4?.55+p.vocal/110:0)?sl[(hash(key+'s')+k*3)%sl.length]:null;
+  const sl=SONGBOOK[p.style]||['one','higher'],sung=r()<Q.song*(p.vocal>4?.55+p.vocal/110:0)?sl[(hash(key+'s')+k)%sl.length]:null;
   const step=((hash(key)%12)+7*k)%12,key3=[1,5,9].map(x=>[Math.min((step-x+12)%12,(x-step+12)%12),x]).sort((a,b)=>a[0]-b[0])[0][1];
   const prog=sung?SING:pick(PROG[Q.ch]),take=a=>a[Math.floor(r()*a.length)];
   // a melody of two bars that answers itself: same rhythm, other ending
@@ -372,6 +372,8 @@ function plan(key,k,p){
     root:43.65*2**(step/12),shift:((step-key3+18)%12)-6,key3,kick:p.style==='electro'?48:p.style==='dnb'||p.style==='breaks'?56:44+r()*4,kd:Q.kd,song:sung,story,prog,
     kp:take(Q.k),L:Q.L.map(l=>take(l[1])),bp:take(Q.b.p),bn:take(Q.b.n),H:(Q.h||[]).map(h=>take(h[1])),M:(Q.l||[]).map(l=>tune(l[4])),pf:[200,300,400,500],fm:1.5,seed:Math.floor(r()*1e9)};
 }
+// Every style sings its own songs; the folk choruses stay in the hour of their country
+const SONGBOOK={garage:['higher','one','fire'],techhouse:['fire','one'],deep:['mother','one','higher','zemya'],afro:['dunia','upendo','fire','mother'],progressive:['one','higher','zemya','mother'],trance:['higher','one','gore','ceol'],breaks:['fire','gore','one'],electro:['fire','amaargi'],techno:['amaargi','fire'],minimal:['mother','fire'],acid:['fire','amaargi'],dnb:['higher','one','mother','gore']};
 // Every recording a track needs, so that it can be fetched in time
 const needs=t=>{const o=new Set();if(t.N){for(const i of folkKit(t.N))o.add(i);if(t.song)o.add('g_'+t.song+t.key3);return[...o]}for(const l of t.Q.L)if(l[0][1]===':')for(const i of l[0].slice(2).split('|'))o.add('s_'+i);o.add('s_crash');for(const h of[...(t.Q.h||[]),...(t.Q.l||[])])if(PITCHED[h[0]])for(const n of PITCHED[h[0]])o.add('n_'+n[0]);if(t.song)o.add('g_'+t.song+t.key3);return[...o]};
 // A tune in the spirit of a country: its scale, its bar and its drum; the tune itself is new each time
@@ -452,6 +454,9 @@ function events(t,b,s,p,first,last){
     if(l[0]==='lead')out.push(['lead',l[1]*mel,s%2?-.3:.3,[y,2600+(100-p.dark)*25]]);else if(l[0]==='blip')out.push(['pluck',l[1]*mel,s%2?-.5:.5,[y,3200]]);else out.push(['n',l[1]*mel*(.8+.4*r()),i%2?-.35:.3,[l[0],y,m[2]]])});
   // the chorus: it opens the first and the last peak and comes back, softer, in the cruise
   if(t.song){const len=8*half,D=t.drops,f=[D[0],D[D.length-1]].find(q=>b>=q&&b<q+len&&b<STEP)??(S===4&&(b-t.drops[0])%16<len?b-((b-t.drops[0])%16):null);if(f!==null&&f!==undefined&&!still){const pos=((b-f)*16+s)/half,i=SONGS[t.song].u[t.key3].findIndex(u=>u[0]===pos);if(i>=0)out.push(['sing',S===4?1.35:1.75,0,[t.song,t.key3,i,t.shift]])}}
+  // the signature of garage: one sung word cut into short pieces and played like an instrument, a question of two bars and an answer
+  if(t.style==='garage'&&t.song&&!still&&!gap&&y<0&&b>=(first?2:8)&&!(t.story&&up)){const D=t.drops,busy=D.some((q,i)=>(i===0||i===D.length-1)&&b>=q&&b<q+8)||(S===4&&(b-D[0])%16<8);
+    if(!busy&&b%8<6){const cut=[['0..0..2...1.....','..0.0..2....1.1.'],['0.0...1..2......','...0..0.2...1...'],['..0..0....2.1...','0...0.1...2...0.']][(t.seed>>3)%3][b%2],c=cut[s];if(c!=='.'){const u=SONGS[t.song].u[t.key3],a=u.map((x,i)=>i).filter(i=>u[i][0]%16===0||i===0),i=a[((b>>3)+t.k)%a.length];out.push(['sing',1.15*hi,[-.25,.25,0][c],[t.song,t.key3,i,t.shift+[0,-5,7][c],c==='2'?.2:.13,.35]])}}}
   // the message: three lines on the way up, and the fourth lands exactly on the first peak; short calls lead into the others
   if(t.story){const d0=t.drops[0],at=[(d0-14)*16,(d0-10)*16,(d0-6)*16].concat(d0*16-Math.ceil(LINES[t.story[3]][1]/(bar/16))),i=at.indexOf(b*16+s);if(i>=0)out.push(['voice',1.35,0,[t.story[i],9],i===3])}
   if(W.left<=4&&W.pd>=0&&b<STEP&&hash(t.seed+'q'+W.nd)%100<p.vocal+15){const c=t.calls[W.pd+1];if(b*16+s===W.nd*16-Math.ceil(LINES[c][1]/(bar/16)))out.push(['voice',1.3,0,[c,9],true])}
@@ -543,7 +548,7 @@ class Mixer{
     if(name==='s'){b=this.drum(x[0],hash(x[0]+f)%3);rate=1;wet={tup:.3,tup2:.25,tai:.6,conga:.12,quinto:.12,slap:.2,clap1:.35,clap2:.35,anvil:.9,brake:.7,wood:.4,stick:.25,sn1:.16,sn2:.16,agoh:.4,agol:.4,frame:.3,crash:.3}[x[0]]??.08;if(/^(sn|clap|crash|cajon1|tup|tai|frame)/.test(x[0]))bus=0}
     else if(name==='n'){let hz=k.t.root*8*2**(x[1]/12);const N=PITCHED[x[0]],lo=N[0][1]*.75,top=N[N.length-1][1]*1.4;while(hz<lo)hz*=2;while(hz>top)hz/=2;const near=N.reduce((a,c)=>Math.abs(Math.log(c[1]/hz))<Math.abs(Math.log(a[1]/hz))?c:a);b=this.vox['n_'+near[0]];rate=RATE.n/this.R*hz/near[1];
       if(['fmp','pno'].includes(x[0])){n=Math.round(1*this.R);fade=.35}if(x[3])f+=Math.round(x[3]*15/p.speed*this.R);if(['sax','sxl','oca','rec','org','did','gai','zur','fid','acc','tac','pan','shk','cho','obo','tru'].includes(x[0])){n=Math.round((x[2]*15/p.speed+(x[2]<1?.02:.05))*this.R);fade=x[2]<1?.015:.05}wet={sax:.8,sxl:.6,oca:.9,rec:.7,vib:.7,kal:.5,bal:.35,mar:.35,fmp:.45,pno:.4,org:.25,hrp:.6,gai:.35,shk:.8,pan:.7,cho:.9,fid:.55,acc:.4,obo:.7}[x[0]]??.4}
-    else{const[song,key,i,shift,sec]=x,u=SONGS[song].u[key][i];b=this.vox['g_'+song+key];rate=RATE.g/this.R*2**(shift/12);bus=0;wet=sec?1:.38;n=Math.round((sec||u[2])*this.R/2**(shift/12));if(sec)n=Math.round(sec*this.R);fade=.02;
+    else{const[song,key,i,shift,sec,damp]=x,u=SONGS[song].u[key][i];b=this.vox['g_'+song+key];rate=RATE.g/this.R*2**(shift/12);bus=0;wet=damp??(sec?1:.38);n=Math.round((sec||u[2])*this.R/2**(shift/12));if(sec)n=Math.round(sec*this.R);fade=.02;
       if(b){for(const o of this.live)if(o.sing&&o.f<f&&o.f+o.n>f){o.n=Math.min(o.n,f-o.f+Math.round(.03*this.R));o.cut=true;o.fade=.03}if(!sec){this.says.push([f,f+n]);if(i===0||u[0]%32<8&&u[0]%32===SONGS[song].u[key].filter(q=>(q[0]>>5)===(u[0]>>5))[0][0])this.tell?.(song+'/'+(u[0]>>5),f)}}}
     if(!b)return;const from=name==='sing'?Math.round(SONGS[x[0]].u[x[1]][x[2]][1]*RATE.g):0,v={f,i:0,vol,lp:['sax','sxl','oca','rec'].includes(x[0])?{q:.7,a:2600,z:2100,s:[0,0,0,0]}:['gai','zur','fid','acc','tac','tru'].includes(x[0])?{q:.7,a:3600,z:3000,s:[0,0,0,0]}:null,hp:null,rate,from,l:1,r:1,wet,bus,b,cut:true,fade,sing:name==='sing'};
     v.n=Math.min(n,Math.floor((b.length-from-2)/rate));if(v.n<10)return;if(pan){const a=(pan+1)*Math.PI/4;v.l=Math.cos(a)*1.2;v.r=Math.sin(a)*1.2}this.live.push(v);

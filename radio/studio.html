@@ -30,12 +30,12 @@ textarea,#msg{width:100%;font:16px/1.4 "Golos Text",system-ui,sans-serif;padding
 <section class="b" id="snd"><div><h2>Съобщение по звук</h2><p>Едното устройство издава звука, другото го чува и показва какво носи. Отваряш страницата и на двете.</p><div class="two">
 <div><label for="msg"><b>Какво да пратя</b></label><input id="msg" maxlength="120" value="https://gaiaspeakecosystem.com"><div class="bar" style="margin-top:12px"><button id="tx" class="go">Прати със звук</button></div><p id="ts" role="status"></p></div>
 <div><b>Какво чух</b><div id="got">Още нищо</div><div class="bar"><button id="rx">Слушай</button></div><p id="rs" role="status"></p></div></div></div></section>
-</div><script id="core" src="core.js?v=e11bddc4"></script><script src="radio.js?v=e11bddc4"></script>
+</div><script id="core" src="core.js?v=b465c66b"></script><script src="radio.js?v=b465c66b"></script>
 <script>{
 const KN=[['speed','Скорост'],['dark','Тъмнина'],['bass','Бас'],['drums','Барабани'],['perc','Перкусии'],['melody','Мелодия'],['vocal','Вокали'],['echo','Екот'],['grit','Мръсотия'],['swing','Люлеене']],VO={all:'всички гласове',whisper:'шепот',talk:'говор',robot:'робот',choir:'пеещ хор',earth:'послания от Майката Земя',divine:'послания от Господ',wisdom:'мъдрости',dance:'танцови призиви'},MO={dark:'мрачно',hypnotic:'хипнотично',warm:'топло',happy:'радостно'};
 let token='',pending=null,rules=[],busy=false;try{token=sessionStorage.gaiaToken||''}catch{}
 const api=async b=>{const r=await fetch(API,{method:'POST',headers:{'Content-Type':'application/json',Authorization:'Bearer '+token},body:JSON.stringify(b)});const d=await r.json();if(r.status===401){token='';try{delete sessionStorage.gaiaToken}catch{}$('login').hidden=false;$('desk').hidden=true;throw new Error('login')}if(!d.success)throw new Error(d.error||'error');return d};
-setupPlay('Пусни','Спри');
+setupPlay('Пусни','Спри');setupFresh('Има нова версия: натисни за обновяване',false);
 $('lf').onsubmit=async e=>{e.preventDefault();$('le').textContent='Влизам…';try{const r=await fetch(API.replace('/gaia','/auth/login'),{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({username:$('lu').value.trim(),password:$('lp').value})}),d=await r.json();$('lp').value='';if(!d.success||d.role!=='admin')throw 0;token=d.token;try{sessionStorage.gaiaToken=token}catch{}await open()}catch{$('le').textContent='Не стана. Провери името и паролата от портала на Шерлок.'}};
 const open=async()=>{const d=await api({op:'full'});$('login').hidden=true;$('desk').hidden=false;got(d);if(!$('log').children.length){for(const t of d.turns.slice(-8))bubble(t.content,t.role==='user');if(!d.turns.length)bubble('Здравей, аз съм Гая. Първо ще си говорим, а чак после ще правя музика. Кой стил да изградим пръв и какво чуваш, когато си го представиш?')}};
 const got=d=>{take(d);rules=d.rules||[];pending=d.pending;plan();showRules();show()};
