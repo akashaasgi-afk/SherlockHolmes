@@ -1,1 +1,20 @@
-[]
+[
+{
+"id": "afro-mama-dunia",
+"title": "Mama Dunia",
+"bpm": 122.19,
+"beat": 0.108,
+"sec": 150.0,
+"ts": 4,
+"lang": "sw",
+"words": [
+"Mama Dunia, tunakushukuru leo",
+"Mvua yako inaimba nasi",
+"Jua linachomoza juu ya mlima",
+"Moyo wangu unacheza nawe"
+],
+"meaning": "We thank Mother Earth and dance together with her",
+"ce": 7.66,
+"made": "2026-12-29"
+}
+]

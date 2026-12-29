@@ -1,1 +1,20 @@
-[]
+[
+{
+"id": "techhouse-shake-the-morning",
+"title": "Shake the Morning",
+"bpm": 126.03,
+"beat": 0.168,
+"sec": 150.0,
+"ts": 4,
+"lang": "en",
+"words": [
+"I woke up with a drum in my chest",
+"The whole street moving to the sound",
+"Put a little sunshine in your step",
+"And let your feet talk to the ground"
+],
+"meaning": "Dance is how the soul wakes up in the morning",
+"ce": 7.57,
+"made": "2026-12-29"
+}
+]
