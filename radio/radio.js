@@ -49,7 +49,7 @@ whisper_waves:"SUQzBAAAAAAAI1RTU0UAAAAPAAADTGF2ZjYwLjE2LjEwMQAAAAAAAAAAAAAA//OEw
 
 ;// The player: only queues finished pieces one after another. AHEAD seconds are always in stock.
 const AHEAD=24;
-const workerMain=()=>{let vox={},m=null,id=0;onmessage=({data:d})=>{if(d.vox)vox=d.vox;if(d.start){id=d.start.id;m=new Mixer(d.start.R,vox,d.start.from,d.start.c)}if(d.frames&&m&&d.id===id){const[l,r]=m.render(d.frames);postMessage({id,l,r},[l.buffer,r.buffer])}}};
+const workerMain=()=>{let vox={},m=null,id=0;onmessage=({data:d})=>{if(d.vox)Object.assign(vox,d.vox);if(d.start){id=d.start.id;m=new Mixer(d.start.R,vox,d.start.from,d.start.c)}if(d.frames&&m&&d.id===id){const[l,r]=m.render(d.frames);postMessage({id,l,r},[l.buffer,r.buffer])}}};
 class DJ{
   constructor(getTaste,getOrder){this.get=getTaste;this.order=getOrder;this.force=null;this.on=false;this.id=0}
   async start(ac){
@@ -59,8 +59,14 @@ class DJ{
     const src=URL.createObjectURL(new Blob(['importScripts('+JSON.stringify(CORE)+');('+workerMain+')()'],{type:'text/javascript'}));this.w=new Worker(src);URL.revokeObjectURL(src);
     this.w.onmessage=e=>this.got(e.data);const vox={};
     await Promise.all(Object.keys(VOICES).map(async v=>{try{const b=await ac.decodeAudioData(Uint8Array.from(atob(VDATA[v]),c=>c.charCodeAt(0)).buffer);vox[v]=b.getChannelData(0).slice()}catch{}}));
-    if(ac.state==='closed')return;this.w.postMessage({vox});this.on=true;this.cue(.35);
+    if(ac.state==='closed')return;this.w.postMessage({vox});this.on=true;this.cue(.35);this.lines();
     ac.onstatechange=()=>{if(this.on&&ac.state==='interrupted')this.lost=true;if(this.on&&ac.state==='running'&&this.lost){this.lost=false;this.cue(.35)}};
+  }
+  // the longer messages arrive after the music has started, tonight's country first
+  async lines(){
+    const w=this.w,now='world_'+nationAt(Date.now()).n.toLowerCase(),ids=[now,...Object.keys(LINES).filter(i=>!i.startsWith('world_'))],oc=new OfflineAudioContext(1,1,24000);
+    const one=async()=>{while(ids.length&&this.w===w){const i=ids.shift();try{const b=await oc.decodeAudioData(await(await fetch(new URL('v/'+i+'.mp3',CORE))).arrayBuffer());if(this.w===w)w.postMessage({vox:{[i]:b.getChannelData(0).slice()}})}catch{}}};
+    await Promise.all([one(),one(),one()]);
   }
   // begin a new stream `lead` seconds from now; the old one keeps playing until the new one is ready
   cue(lead){
@@ -166,6 +172,8 @@ const setupPlay=(on,off)=>{const stop=async()=>{clearInterval(tick);tag?.pause()
 $('full').onclick=()=>{document.fullscreenElement?document.exitFullscreen():$('stage').requestFullscreen?.().catch(()=>{})};
 const paint=Scene($('cv'),()=>{const w=cur();return{on:dj.on,n:w.n,bpm:w.p.speed}});
 {let last=0;const calm=matchMedia('(prefers-reduced-motion:reduce)').matches,loop=t=>{if(!document.hidden&&dj.on&&t-last>30){last=t;paint()}requestAnimationFrame(loop)};if(!calm)requestAnimationFrame(loop)}
+// the program as this listener hears it: 24 hours from now, with the world hour at 18:00 local time
+const ahead=i=>{const t=(Math.floor(Date.now()/HOUR)+i)*HOUR,s=styleAt(t,h=>order[h]);return{t,h:new Date(t).getUTCHours(),s,n:styleName(s,t)}};
 const localHour=u=>String(new Date(Date.UTC(2026,0,1,u)-new Date().getTimezoneOffset()*6e4).getUTCHours()).padStart(2,'0')+':00';
 
 // messages by sound (library: ggwave, MIT licence)
