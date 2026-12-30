@@ -73,7 +73,7 @@
 },
 {
 "id": "world-jp-umi",
-"ok": true,
+"ok": false,
 "title": "海の歌",
 "bpm": 99.99,
 "beat": 36.176,
@@ -238,5 +238,29 @@
 "made": "2026-12-30",
 "hot": 142.11,
 "hotof": 165.0
+},
+{
+"id": "world-jp-e2-wakamatsu",
+"ok": true,
+"title": "若松",
+"bpm": 87.186,
+"beat": 0.288,
+"beat0": 0.288,
+"place": 1,
+"sec": 150.0,
+"era": 2,
+"ts": 4,
+"lang": "ja",
+"words": [
+"雪の中 若松は",
+"静かに 春を待つ",
+"若松よ 教えてよ",
+"根を張る 美しさ"
+],
+"meaning": "The young pine bears the snow and waits for spring: teach us the beauty of growing roots.",
+"ce": 7.73,
+"made": "2026-12-30",
+"hot": 58.1,
+"hotof": 150.0
 }
 ]
