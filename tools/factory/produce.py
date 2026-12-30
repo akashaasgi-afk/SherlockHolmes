@@ -275,9 +275,9 @@ HOOKS=dict(
  dnb=('af_bella',1,[[(0,'Let the river'),(8,'carry you higher')],[(0,'Every drop'),(8,'remembers the sea')],[(0,'Rise up!'),(8,'Rise up!')],[(0,'Rise up'),(6,'and be free!')]]),
  breaks=('am_michael',2,[[(0,'One sun!'),(6,'One drum!')],[(0,'Everybody'),(6,'come!')],[(0,'Hands in the air!')],[(0,'For the'),(4,'morning sun!')]]),
  techhouse=('am_adam',-1,[[(0,'Move'),(3,'with the Earth')],[(0,'Feel her'),(6,'under your feet')],[(0,'She never'),(6,'stops turning')],[(0,'So why'),(4,'would you?')]]),
- electro=('am_onyx',-5,[[(0,'I am'),(4,'electric')],[(0,'The Earth'),(4,'is alive')],[(0,'One mind,'),(6,'one light')],[(0,'Dance'),(4,'with the machine')]]),
+ electro=('am_onyx',-5,[[(0,'I am'),(4,'electric')],[(0,'The Earth'),(4,'is alive')],[(0,'Many hearts,'),(6,'one light')],[(0,'Dance'),(4,'with the machine')]]),
  acid=('af_sarah',-1,[[(0,'The Earth'),(4,'is turning')],[(0,'Turn'),(4,'with me')],[(0,'Every step'),(6,'is a prayer')],[(0,'Let it'),(4,'set you free')]]),
- afro=('af_nova',0,[[(0,'Mama'),(4,'Dunia')],[(0,'Feel'),(4,'her heartbeat')],[(0,'Dance'),(4,'with the ancestors')],[(0,'We are'),(4,'one tribe')]]),
+ afro=('af_nova',0,[[(0,'Mama'),(4,'Dunia')],[(0,'Feel'),(4,'her heartbeat')],[(0,'Dance'),(4,'with your roots')],[(0,'We are'),(4,'one family')]]),
  garage=('af_heart',3,[[(0,'Take me'),(4,'higher')],[(0,'Over'),(4,'the sky')],[(0,'Feel it'),(4,'in your soul')],[(0,'Never'),(3,'let it go')]]))
 def speak(style,st,voice=None):
     """every line as one piece of sound, its words set on the sixteenths of the bar"""
