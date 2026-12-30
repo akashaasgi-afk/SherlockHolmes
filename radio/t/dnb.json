@@ -41,5 +41,26 @@
 "beat0": 0.116,
 "hot": 136.77,
 "hotof": 165.0
+},
+{
+"id": "dnb-p-hold-on-to-the-light",
+"ok": true,
+"title": "Hold On to the Light",
+"bpm": 173.859,
+"beat": 0.232,
+"beat0": 0.232,
+"place": 3,
+"sec": 163.2,
+"ts": 4,
+"lang": "en",
+"words": [
+"Hold on to the light, it is holding on to you",
+"Every star in heaven is singing you through"
+],
+"meaning": "The light you hold is holding you, and the stars sing with you",
+"ce": 7.35,
+"made": "2026-12-30",
+"hot": 107.91,
+"hotof": 163.2
 }
 ]
