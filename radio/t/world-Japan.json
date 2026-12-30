@@ -1,71 +1,71 @@
 [
-{
-"id": "world-jp-asa-no-hikari",
-"ok": false,
-"title": "朝の光",
-"bpm": 96.15,
-"beat": 15.205,
-"beat0": 0.228,
-"place": 1,
-"sec": 165.0,
-"ts": 4,
-"lang": "ja",
-"words": [
-"朝の光が 山を照らす",
-"鳥が歌い 風が踊る",
-"今日という日に ありがとう",
-"心の花が 開いてゆく"
-],
-"meaning": "The morning light shines on the mountain; thank you, Earth, let us sing together",
-"ce": 7.56,
-"made": "2026-12-30",
-"hot": 127.53,
-"hotof": 165.0
-},
-{
-"id": "world-jp-matsuri",
-"ok": false,
-"title": "祭りの夜",
-"bpm": 118.136,
-"beat": 0.264,
-"beat0": 0.264,
-"place": 1,
-"sec": 165.0,
-"ts": 4,
-"lang": "ja",
-"words": [
-"太鼓が鳴るよ みんなおいで",
-"手をつないで 輪になって",
-"笑顔の花を 咲かせよう",
-"今夜はみんなで 踊ろう"
-],
-"meaning": "The taiko is calling, join hands, dance under the night sky with one heart",
-"ce": 7.44,
-"made": "2026-12-30",
-"hot": 118.09,
-"hotof": 165.0
-},
-{
-"id": "world-jp-ippo",
-"ok": false,
-"title": "一歩から",
-"bpm": 106.02,
-"beat": 2.34,
-"beat0": 0.076,
-"place": 1,
-"sec": 165.0,
-"ts": 4,
-"lang": "ja",
-"words": [
-"千里の道も 一歩から",
-"小さな種も 森になる",
-"急がなくても 大丈夫",
-"川はいつか 海に着く"
-],
-"meaning": "A thousand-mile road begins with one step (a proverb); step by step toward the light",
-"ce": 7.21,
-"made": "2026-12-30",
-"hot": 104.21,
-"hotof": 165.0
-}
+ {
+  "id": "world-jp-asa-no-hikari",
+  "ok": true,
+  "title": "朝の光",
+  "bpm": 96.15,
+  "beat": 15.205,
+  "beat0": 0.228,
+  "place": 1,
+  "sec": 165.0,
+  "ts": 4,
+  "lang": "ja",
+  "words": [
+   "朝の光が 山を照らす",
+   "鳥が歌い 風が踊る",
+   "今日という日に ありがとう",
+   "心の花が 開いてゆく"
+  ],
+  "meaning": "The morning light shines on the mountain; thank you, Earth, let us sing together",
+  "ce": 7.56,
+  "made": "2026-12-30",
+  "hot": 127.53,
+  "hotof": 165.0
+ },
+ {
+  "id": "world-jp-matsuri",
+  "ok": true,
+  "title": "祭りの夜",
+  "bpm": 118.136,
+  "beat": 0.264,
+  "beat0": 0.264,
+  "place": 1,
+  "sec": 165.0,
+  "ts": 4,
+  "lang": "ja",
+  "words": [
+   "太鼓が鳴るよ みんなおいで",
+   "手をつないで 輪になって",
+   "笑顔の花を 咲かせよう",
+   "今夜はみんなで 踊ろう"
+  ],
+  "meaning": "The taiko is calling, join hands, dance under the night sky with one heart",
+  "ce": 7.44,
+  "made": "2026-12-30",
+  "hot": 118.09,
+  "hotof": 165.0
+ },
+ {
+  "id": "world-jp-ippo",
+  "ok": true,
+  "title": "一歩から",
+  "bpm": 106.02,
+  "beat": 2.34,
+  "beat0": 0.076,
+  "place": 1,
+  "sec": 165.0,
+  "ts": 4,
+  "lang": "ja",
+  "words": [
+   "千里の道も 一歩から",
+   "小さな種も 森になる",
+   "急がなくても 大丈夫",
+   "川はいつか 海に着く"
+  ],
+  "meaning": "A thousand-mile road begins with one step (a proverb); step by step toward the light",
+  "ce": 7.21,
+  "made": "2026-12-30",
+  "hot": 104.21,
+  "hotof": 165.0
+ }
 ]
