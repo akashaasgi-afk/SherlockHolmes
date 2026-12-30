@@ -1577,10 +1577,10 @@ __name(radioReact, "radioReact");
 // Public chat on the website: fixed instructions, no stored history is read, daily limits.
 async function handleGaia(request, body, env) {
   const op = String(body.op || "");
+  if (op === "react" || op === "why") return radioReact(request, body, env, op);
   if (op === "state") { const g = await gaiaLoad(env); return jsonResponse({ success: true, taste: g.taste, order: g.order }); }
   const session = await readSession(env, request);
   if (!session || session.r !== "admin") return jsonResponse({ success: false, error: "login" }, 401);
-  if (op === "react" || op === "why") return radioReact(request, body, env, op);
   if (op === "full") return jsonResponse({ success: true, ...await gaiaLoad(env) });
   if (op === "hear") {
     const audio = String(body.audio || "");
