@@ -6,5 +6,5 @@ All free, on the processor (8 GB of memory: one heavy thing at a time).
 3. prep.py (clips) and pose_prep.py (poses): colour, cut-out (MODNet), sharper face (GFPGAN 1.4), one still room. recut.py for fast turns and raised arms, where the cut-out loses hair or hands; look at the result every time.
 4. bake2.py (clips) and bake3.py (poses that move on the beat): 8 beats, 15 frames a beat, 30 fps, every extreme on a beat, first pose = last pose.
    dance 0,16,2,17,1,14,3,16,0 | wave 0,12,9.5,16,10,16.5,10.5,14,0 | spin2 0,9,18,28,32,26,16,7,0 | groove2 0,12,21,15.5,23,16,22,11,0
-   bake3 heart: "heart:0>10,@heart x7,heart:0>10" .5,.52,1.4,6 | kiss: "kiss:0,kiss:14,kiss:17,@blow x5,kiss:0>9" .53,.42,3,7,1
+   bake3 heart: "heart:0>10,@heart x7,heart:0>10" .5,.52,1.4,6 | peace: "wave:0>11,@peace x7,wave:0>11" | kiss: "kiss:0,kiss:14,kiss:17,@blow x5,kiss:0>9" .53,.42,3,7,1
 5. radio/dj.js: eight beats of a sign, eight beats of dance. A new sign = a file dj-NAME.mp4 and its name in SIGNS.

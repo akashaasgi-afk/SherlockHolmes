@@ -15,7 +15,7 @@ def frame(tok):
     if tok not in poses:poses[tok]=np.load('p_%s.npy'%tok[1:])
     return poses[tok]
   n,k=tok.split(':');use(n);return at(float(k))
-hand={'heart':(.5,.585,.17),'blow':(.56,.455,.2),'peace':(.3,.35,.16)}
+hand={'heart':(.5,.585,.17),'blow':(.56,.455,.2),'peace':(.31,.33,.16)}
 def alive(q,tok,b):  # sway from the mixer up, a nod of the head, hands that pulse on the beat
   t=b%1;hit=np.exp(-t*4.5);s=np.sin(np.pi*b/2);u=np.clip((Y0-Y)/Y0,0,1)
   dx=16*s*u**1.2;dy=np.zeros_like(X)
