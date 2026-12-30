@@ -86,6 +86,8 @@ Japan has now one new song for each era 1 to 6 (country ear 1 to 2 before the la
 ## The country ear: `soul.py` (30 December, 10:45)
 `python3 tools/factory/soul.py [Country]` asks the two listening models whether a song sounds like its country (place 1 is best of 16). First measurement: India by its study places 1, 1, 2, 2, 3, 5; India without a study 1, 2, 3, 5, 5; Tanzania without a study 5, 14, 14, 15, 15 (heard as Japan, China, Ireland). It is a weak judge, but such a gap is a reason to remake. The player now plays the hour of a country from `era` 1 to 6 and round again; a song without `era` counts as today.
 
+Tanzania by its study, six new songs: places 4, 15, 9, 14, 12, 4 (average 10, before 13). Better but not solved; the judge may also know Tanzania poorly, so ask a listener from there. **Before a song goes on air: `clean.py`.** "Ngoma ya bibi" was heard as a very rude Swahili word; the line was rewritten to "Mdundo wa bibi" and sung again.
+
 ## The style ear and what it taught us (30 December, 01:00)
 `ear.py` asks two open listening models how much a song sounds like its style (place 1 is best of 14; a ballad and a pop song are among the 14). `make.py` now rejects a club song below place 3 or with a groove later than bar 16. It is an opinion of models, tuned on only 29 songs; his ear stands above it.
 - Songs with verses were heard as ballad or pop; Rivers Remember, Turn with the Earth and One Sun One Drum (one hook, long groove) got place 1.
