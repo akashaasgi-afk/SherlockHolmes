@@ -166,5 +166,29 @@
 "made": "2026-12-30",
 "hot": 105.89,
 "hotof": 165.0
+},
+{
+"id": "world-jp-e1-hatsuhi",
+"ok": true,
+"title": "初日の光",
+"bpm": 60.03,
+"beat": 8.452,
+"beat0": 0.456,
+"place": 1,
+"sec": 140.0,
+"era": 1,
+"ts": 4,
+"lang": "ja",
+"words": [
+"初日の光 さしそめて",
+"山の端しろく 明けわたる",
+"あめつちともに ありがたく",
+"みなのしあわせ いのるなり"
+],
+"meaning": "The first light of the year touches the mountains; thank you, heaven and earth, may all be happy.",
+"ce": 7.01,
+"made": "2026-12-30",
+"hot": 84.41,
+"hotof": 140.0
 }
 ]

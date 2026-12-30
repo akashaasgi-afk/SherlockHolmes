@@ -70,5 +70,53 @@
 "hot": 79.3,
 "hotof": 165.0,
 "era": 5
+},
+{
+"id": "world-eg-e2-nuba",
+"ok": true,
+"title": "غني يا نوبة",
+"bpm": 112.01,
+"beat": 45.356,
+"beat0": 0.36,
+"place": 1,
+"sec": 165.0,
+"era": 2,
+"ts": 6,
+"lang": "ar",
+"words": [
+"النيل بيدي وما بيسألش",
+"والخير لما يجري ما بيخلصش",
+"غني يا نوبة غني يا نيل",
+"ده الحب كتير والفرح جميل"
+],
+"meaning": "The Nile gives and never asks: sing, Nubia, there is much love and joy is beautiful.",
+"ce": 7.31,
+"made": "2026-12-30",
+"hot": 103.21,
+"hotof": 165.0
+},
+{
+"id": "world-eg-e1-ard",
+"ok": true,
+"title": "الأرض فاكرة",
+"bpm": 105.036,
+"beat": 48.532,
+"beat0": 0.548,
+"place": 1,
+"sec": 165.0,
+"era": 1,
+"ts": 4,
+"lang": "ar",
+"words": [
+"يا أرض يا أم يا صاحبة الخير",
+"ترابك دهب والقلب كبير",
+"اللي يزرع حبة بإيده",
+"ربنا يباركله ويزيده"
+],
+"meaning": "The Earth remembers every grateful hand; the tall palm taught me that generosity is a gift.",
+"ce": 7.25,
+"made": "2026-12-30",
+"hot": 103.37,
+"hotof": 165.0
 }
 ]
