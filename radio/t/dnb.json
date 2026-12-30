@@ -62,5 +62,26 @@
 "made": "2026-12-30",
 "hot": 107.91,
 "hotof": 163.2
+},
+{
+"id": "dnb-p-run-like-the-rain",
+"ok": true,
+"title": "Run Like the Rain",
+"bpm": 172.136,
+"beat": 0.05,
+"beat0": 0.05,
+"place": 2,
+"sec": 143.5,
+"ts": 4,
+"lang": "en",
+"words": [
+"Rise like the morning, run like the rain",
+"Mother Earth is calling your name"
+],
+"meaning": "Mother Earth is calling your name",
+"ce": 6.87,
+"made": "2026-12-30",
+"hot": 60.0,
+"hotof": 143.5
 }
 ]

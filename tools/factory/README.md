@@ -67,6 +67,10 @@ The model sings well but its bass and drums do not carry a club style: the bass 
 - 30 December, about 03:00, the Architect decided: sound codes play inside the music at random moments, all the time, without an announcement; only a small word Code appears. `CODES` in `radio/radio.js` holds them (S01 to S08, all open Sherlock Holmes for now; later single sections). A code lasts 1.3 seconds, the music falls to 0.36 under it. Measured: 24 of 24 read with a simulated room echo; the faster kinds of the library failed, do not use them.
 - Next: trance, deep, minimal, progressive, then longer versions of the first five, then mixed styles.
 
+## New drums under a finished song: `redrum.py` (30 December, 08:50)
+A drum and bass song that sings well is no longer thrown away because `make.py` says "style". Split it with demucs (a rejected song waits in `$GAIA_WORK`), then `redrum.py dnb STEMS out.wav 174 [seed]`, then `check.py`. The singer, the instruments and the bass line stay whole, the drums become ours. No spoken line, so speech never lies on singing. Measured: Hold On to the Light place 6 became 3, enjoyment 7.69 became 7.35 (Let the River, built by `produce.py`, has 6.53); Run Like the Rain place 2, 6.87. If the bass of the song comes in late, cut the file 4 bars before it. It did not save One Small Seed: its own bass comes only in bar 32.
+Next: the same for deep (Deeper into the Love failed twice, place 5 and 6, enjoyment 7.86) and electro. Never run demucs, `redrum.py` or `check.py` while `make.py` sings: the memory is not enough and the song is lost.
+
 ## The style ear and what it taught us (30 December, 01:00)
 `ear.py` asks two open listening models how much a song sounds like its style (place 1 is best of 14; a ballad and a pop song are among the 14). `make.py` now rejects a club song below place 3 or with a groove later than bar 16. It is an opinion of models, tuned on only 29 songs; his ear stands above it.
 - Songs with verses were heard as ballad or pop; Rivers Remember, Turn with the Earth and One Sun One Drum (one hook, long groove) got place 1.

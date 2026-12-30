@@ -28,8 +28,8 @@ def dnb(d,bpm,seed=1):
     P.rng=np.random.default_rng(seed);S=stems(d);t,a0=grid(S,bpm);n=S['vocals'].shape[1];st=15*R/t;s=P.Song(t,int((n-a0)/(16*st)));s.st=st;s.n=n;at=lambda b,k:int(a0+(b*16+k)*st);N=s.bars
     lv=lambda x:np.array([np.sqrt((x[:,max(0,at(b,0)):at(b+1,0)]**2).mean()) for b in range(N)]);D=lv(S['drums'])+lv(S['bass']);on=D>.45*np.percentile(D,75)
     # the form in blocks of 8 bars: a block plays when the song plays; at least one real rest in the middle, a quiet end
-    B=[on[i:i+8].mean()>.5 for i in range(0,N,8)];B[0]=True
-    if all(B[1:-1]):m=len(B)//2;q=min(range(max(2,m-2),min(len(B)-1,m+3)),key=lambda i:D[i*8:i*8+8].mean());B[q]=False
+    B=[on[i:i+8].mean()>.5 for i in range(0,N,8)];B[0]=B[1]=True;third=range(len(B)//3,len(B)-3)
+    if all(B[i] for i in third):m=len(B)//2;q=min(range(max(2,m-2),min(len(B)-1,m+3)),key=lambda i:D[i*8:i*8+8].mean());B[q]=False
     play=lambda b:0<=b<N and B[b//8];print('blocks of 8 bars','' .join('#' if x else '.' for x in B))
     K=P.kick(54,.085,260,.9,3.);SN=P.snare(205,.14);H=P.hat(.02);keys=[];F=P.DRUM;ph=[P.phrase(F['funk'][i]) for i in(0,2,8)]+[P.phrase(F['soul'][0])];fl=[P.phrase(x) for x in F['fill']]
     for b in range(N):
@@ -69,9 +69,9 @@ def dnb(d,bpm,seed=1):
     M=sum(P.f(s.b[k],'high',60,2) for k in('vox','keys','bass'));pk=np.percentile([np.sqrt((M[:,max(0,at(b,0)):at(b+1,0)]**2).mean()) for b in range(N) if play(b)],50);up=np.ones(n)
     for b in range(N):
         if not play(b):
-            z=slice(max(0,at(b,0)),at(b+1,0));up[z]=np.clip(pk/(np.sqrt((M[:,z]**2).mean())+1e-6),1,2.6)
+            z=slice(max(0,at(b,0)),at(b+1,0));up[z]=np.clip(.8*pk/(np.sqrt((M[:,z]**2).mean())+1e-6),.4,2.6)
     up=P.lfilter([1/24000],[1,-(1-1/24000)],up-1)+1
     for k in('vox','keys'):s.b[k]=s.b[k]*up
-    x=P.master(s,dict(kick=1.,snare=.72,hat=.26,**{'break':.36},sub=.8,bass=.5,keys=.5,vox=.6,air=.5),dict(sub=.85,bass=.45,keys=.25,air=.3,hat=.1),keys,-11.);return x
+    x=P.master(s,dict(kick=1.,snare=.72,hat=.26,**{'break':.36},sub=.8,bass=.58,keys=.5,vox=.6,air=.5),dict(sub=.85,bass=.45,keys=.25,air=.3,hat=.1),keys,-11.);return x
 if __name__=='__main__':
     x=dict(dnb=dnb)[sys.argv[1]](sys.argv[2],float(sys.argv[4]),int(sys.argv[5]) if len(sys.argv)>5 else 1);sf.write(sys.argv[3],x,R);print(sys.argv[3],round(len(x)/R,1),'s')
