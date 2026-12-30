@@ -1,0 +1,38 @@
+"""Vertical promo clip (1080x1920) of DJ Gaia, cut on the beat of her own song. All free.
+python3 make.py SPEC.json OUT.mp4   spec: song, bpm, at (first beat, sec), url, scenes [[clip, small, BIG]], end [clips], cta, sub, address"""
+import json,subprocess,sys,tempfile,pathlib,html
+import segno
+R=pathlib.Path(__file__).resolve().parents[2]/'radio'
+S=json.load(open(sys.argv[1]));out=sys.argv[2];d=pathlib.Path(tempfile.mkdtemp())
+beat=60/S['bpm'];seg=8*beat
+segno.make(S['url'],error='m').save(str(d/'qr.png'),scale=14,border=3)
+css='''<style>*{box-sizing:border-box;margin:0}body{width:1080px;height:1920px;font-family:Montserrat;color:#fff;position:relative;text-align:center;background:transparent}
+.t{position:absolute;left:70px;right:70px;top:150px}.s{font-size:44px;font-weight:600;letter-spacing:.02em;color:#ffd9a0}.b{font-size:92px;font-weight:900;line-height:1.04;margin-top:14px;text-shadow:0 6px 30px #12062b}
+.n{position:absolute;left:0;right:0;top:78px;font-size:30px;font-weight:700;letter-spacing:.14em}
+.e{position:absolute;left:0;right:0;top:985px;height:935px;background:linear-gradient(transparent,#12062b 18%)}.e img{width:430px;border-radius:28px;margin-top:135px}.c{font-size:62px;font-weight:900;margin-top:20px}.u{font-size:35px;font-weight:700;color:#ffd9a0;margin-top:8px}.a{position:absolute;left:0;right:0;top:1660px;font-size:26px;font-weight:600;opacity:.85}</style>'''
+N='<div class="n">GAIASPEAK IN SOUND WAVES</div>';A='<div class="a">DJ, voice and music made with AI</div>'
+E=html.escape
+pages=[css+N+f'<div class="t"><div class="s">{E(a)}</div><div class="b">{E(b)}</div></div>'+A for _,a,b in S['scenes']]
+pages.append(css+N+f'<div class="t"><div class="b" style="font-size:80px">{E(S["cta"])}</div></div><div class="e"><img src="qr.png"><div class="c">{E(S["sub"])}</div><div class="u">{E(S["address"])}</div></div>')
+from playwright.sync_api import sync_playwright
+with sync_playwright() as p:
+    b=p.chromium.launch();g=b.new_page(viewport={'width':1080,'height':1920})
+    for i,h in enumerate(pages):
+        (d/f'{i}.html').write_text('<!DOCTYPE html><meta charset=utf-8>'+h);g.goto(f'file://{d}/{i}.html');g.wait_for_timeout(300);g.screenshot(path=str(d/f'{i}.png'),omit_background=True)
+    b.close()
+clips=[s[0] for s in S['scenes']]+S['end'];n=len(clips);tot=n*seg
+cmd=['ffmpeg','-v','error','-y'];f=[]
+for i,c in enumerate(clips):
+    cmd+=['-i',str(R/f'dj-{c}.mp4')]
+    # the clip is 8 beats in 4 s; stretched to 8 beats of the song. Soft copy behind, sharp picture in front with melted edges
+    f.append(f"[{i}:v]setpts=PTS*{seg/4:.6f},fps=30,trim=duration={seg:.5f},setpts=PTS-STARTPTS,split[x{i}][y{i}];[x{i}]scale=270:480:force_original_aspect_ratio=increase,crop=270:480,boxblur=14:2,scale=1080:1920,eq=brightness=-0.16[z{i}];[y{i}]scale=1180:-2:flags=lanczos,crop=1080:1500,format=yuva420p,geq=lum='lum(X,Y)':cb='cb(X,Y)':cr='cr(X,Y)':a='255*min(1,min(Y/150,(1500-Y)/190))'[w{i}];[z{i}][w{i}]overlay=0:330,format=yuv420p[v{i}]")
+f.append(''.join(f'[v{i}]' for i in range(n))+f'concat=n={n}:v=1:a=0[c0]')
+k=len(S['scenes'])
+for i in range(k+1):
+    cmd+=['-loop','1','-framerate','30','-t',f'{tot:.4f}','-i',str(d/f'{i}.png')]
+    a=i*seg;z=tot if i==k else (i+1)*seg
+    f.append(f"[{n+i}:v]format=rgba,fade=in:st={a:.4f}:d=0.2:alpha=1[o{i}];[c{i}][o{i}]overlay=0:0:enable='between(t,{a:.4f},{z-.001:.4f})'[c{i+1}]")
+cmd+=['-ss',f"{S['at']:.4f}",'-t',f'{tot:.4f}','-i',str(R/'t'/(S['song']+'.mp3'))]
+f.append(f'[{n+k+1}:a]loudnorm=I=-14:TP=-1.2,afade=in:d=0.05,afade=out:st={tot-1.2:.3f}:d=1.2[a]')
+cmd+=['-filter_complex',';'.join(f),'-map',f'[c{k+1}]','-map','[a]','-t',f'{tot:.4f}','-c:v','libx264','-crf','19','-preset','medium','-pix_fmt','yuv420p','-c:a','aac','-b:a','192k','-ar','48000','-movflags','+faststart',out]
+subprocess.run(cmd,check=True);print(out,round(tot,2),'s')

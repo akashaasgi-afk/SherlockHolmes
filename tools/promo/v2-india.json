@@ -1,0 +1,35 @@
+{
+ "song": "world-in-dhol-2",
+ "bpm": 144.03,
+ "at": 90.16125390543637,
+ "url": "https://sherlock.gaiaspeakecosystem.com/radio/?s=v2",
+ "scenes": [
+  [
+   "dance",
+   "31 December, 18:00",
+   "India"
+  ],
+  [
+   "heart",
+   "One hour of",
+   "Indian drums"
+  ],
+  [
+   "groove",
+   "Every day at 18:00",
+   "a new country"
+  ],
+  [
+   "wave",
+   "Your own local time",
+   "Join us"
+  ]
+ ],
+ "end": [
+  "kiss",
+  "peace"
+ ],
+ "cta": "Dance with India",
+ "sub": "Scan and listen free",
+ "address": "sherlock.gaiaspeakecosystem.com/radio"
+}

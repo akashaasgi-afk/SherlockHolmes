@@ -1,0 +1,35 @@
+{
+ "song": "techhouse-barefoot-live",
+ "bpm": 127.586,
+ "at": 94.31820657438904,
+ "url": "https://sherlock.gaiaspeakecosystem.com/radio/?s=v1",
+ "scenes": [
+  [
+   "wave",
+   "Meet the DJ",
+   "who never sleeps"
+  ],
+  [
+   "dance",
+   "DJ Gaia is on air",
+   "24 hours a day"
+  ],
+  [
+   "groove",
+   "House, techno, trance",
+   "12 styles"
+  ],
+  [
+   "heart",
+   "Every day at 18:00",
+   "a new country"
+  ]
+ ],
+ "end": [
+  "kiss",
+  "peace"
+ ],
+ "cta": "Come and dance",
+ "sub": "Scan and listen free",
+ "address": "sherlock.gaiaspeakecosystem.com/radio"
+}
