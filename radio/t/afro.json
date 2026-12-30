@@ -1,5 +1,24 @@
 [
 {
+"id": "afro-p-one-tribe",
+"ok": false,
+"title": "One Tribe",
+"bpm": 122,
+"beat": 0.0,
+"sec": 173.21,
+"ts": 4,
+"lang": "en",
+"words": [
+"Mama Dunia",
+"Feel her heartbeat",
+"Dance with the ancestors",
+"We are one tribe"
+],
+"meaning": "Mother Earth, feel her heartbeat: we are one tribe",
+"ce": 7.48,
+"made": "2026-12-30"
+},
+{
 "id": "afro-mama-dunia",
 "ok": true,
 "title": "Mama Dunia",

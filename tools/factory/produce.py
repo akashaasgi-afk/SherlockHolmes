@@ -3,7 +3,7 @@
 own drums, own bass, own arrangement, own master, exactly on the grid and in the character of the style (STYLES.md).
   python3 -m demucs -n htdemucs -d cpu -o STEMS song.wav        splits the song (demucs, MIT licence)
   python3 tools/factory/produce.py garage STEMS/htdemucs/song out.wav [seed]
-Styles so far: garage, techhouse, dnb, techno, breaks. Everything is calculated here or comes from radio/s (sources in the page footer)."""
+Styles so far: garage, techhouse, dnb, techno, breaks, electro, acid, afro. Everything is calculated here or comes from radio/s (sources in the page footer)."""
 import sys,os,subprocess,numpy as np,soundfile as sf
 from scipy.signal import butter,sosfilt,sosfiltfilt,resample_poly,lfilter
 R=48000;HERE=os.path.dirname(os.path.abspath(__file__));SM=os.path.join(HERE,'../../radio/s/')
@@ -275,13 +275,16 @@ HOOKS=dict(
  dnb=('af_bella',1,[[(0,'Let the river'),(8,'carry you higher')],[(0,'Every drop'),(8,'remembers the sea')],[(0,'Rise up!'),(8,'Rise up!')],[(0,'Rise up'),(6,'and be free!')]]),
  breaks=('am_michael',2,[[(0,'One sun!'),(6,'One drum!')],[(0,'Everybody'),(6,'come!')],[(0,'Hands in the air!')],[(0,'For the'),(4,'morning sun!')]]),
  techhouse=('am_adam',-1,[[(0,'Move'),(3,'with the Earth')],[(0,'Feel her'),(6,'under your feet')],[(0,'She never'),(6,'stops turning')],[(0,'So why'),(4,'would you?')]]),
+ electro=('am_onyx',-5,[[(0,'I am'),(4,'electric')],[(0,'The Earth'),(4,'is alive')],[(0,'One mind,'),(6,'one light')],[(0,'Dance'),(4,'with the machine')]]),
+ acid=('af_sarah',-1,[[(0,'The Earth'),(4,'is turning')],[(0,'Turn'),(4,'with me')],[(0,'Every step'),(6,'is a prayer')],[(0,'Let it'),(4,'set you free')]]),
+ afro=('af_nova',0,[[(0,'Mama'),(4,'Dunia')],[(0,'Feel'),(4,'her heartbeat')],[(0,'Dance'),(4,'with the ancestors')],[(0,'We are'),(4,'one tribe')]]),
  garage=('af_heart',3,[[(0,'Take me'),(4,'higher')],[(0,'Over'),(4,'the sky')],[(0,'Feel it'),(4,'in your soul')],[(0,'Never'),(3,'let it go')]]))
-def speak(style,st):
+def speak(style,st,voice=None):
     """every line as one piece of sound, its words set on the sixteenths of the bar"""
     global _k
     from kokoro_onnx import Kokoro
     if _k is None:_k=Kokoro(KOKORO+'/kokoro-v1.0.onnx',KOKORO+'/voices-v1.0.bin')
-    who,semi,lines=HOOKS[style];out=[]
+    who,semi,lines=HOOKS[style];who,semi=voice or (who,semi);out=[]
     for l in lines:
         parts=[]
         for j,(k,t) in enumerate(l):
@@ -465,5 +468,173 @@ def breaks(st,seed=1):
     fx(s,[drop,drop2],[drop,brk,drop2,out]);x=s.bus('vox');s.b['break']=s.b['break']*.5+.9*crush(s.b['break'],5.,120,8500);s.put('air',echo(x,4*s.st,.38)*.4+room(x,.8)*.2+room(s.b['break'],.4)*.12+room(s.b['brass'],.9)*.25+echo(s.b['gtr'],3*s.st,.3)*.2,0)
     return master(s,dict(kick=.95,snare=.5,roll=.45,perc=.34,**{'break':.55},sub=.7,bass=.6,slap=.4,brass=.42,gtr=.34,org=.35,vox=.55,air=.45,fx=.45),dict(sub=.8,bass=.45,slap=.3,brass=.25,gtr=.2,org=.5,air=.4,fx=.3,**{'break':.1}),keys,-9.8)
 A_=lambda b,a,z,c,d:a<=b<z or c<=b<d
+# ---- nature, the old trumpet, the wordless voice, the masked voice
+def wild(s,i,bar,g=.5,step=0,pan=0.,far=.35,low=180,sec=None,rate=1.):
+    """a recording of nature (tools/factory/nature, public domain) in the background; far = how deep in the room it stands"""
+    k=('w',i,rate)
+    if k not in _c:
+        x=np.frombuffer(subprocess.run(['ffmpeg','-v','error','-i',os.path.join(HERE,'nature',i+'.mp3'),'-ac','2','-ar',str(int(R/rate)),'-f','f32le','-'],capture_output=True).stdout,np.float32).reshape(-1,2).T.astype(float);_c[k]=x/abs(x).max()
+    x=_c[k];x=x[:,:int(sec*R)].copy() if sec else x.copy();x=f(x,'high',low,2);n=x.shape[1];q=min(n//4,int(.6*R));x[:,:q//6]*=np.linspace(0,1,q//6);x[:,-q:]*=np.linspace(1,0,q);y=x*(1-far)+room(x,2.2,200,6000,11)*far*1.6;s.put('wild',y,s.at(bar,step),g,pan)
+def pharaoh(m=46,sec=3.2,seed=1):
+    """the long metal trumpet that greeted kings: rebuilt from what is known of such instruments, no valves, so only the natural tones, a rough lip, a hard thin bell and a stone hall"""
+    r=np.random.default_rng(seed);n=int(sec*R);t=np.arange(n)/R;o=np.zeros(n)
+    for a,z,h in((0,.42,1.),(.44,.62,1.),(.64,sec,1.5)):          # a call: low, low, and the fifth held
+        i,e=int(a*R),int(z*R);k=np.arange(e-i)/R;fr=hz(m)*h*(1-.06*np.exp(-k/.035))*(1+.006*np.sin(2*np.pi*4.6*k)*np.minimum(1,k/.6)+.002*np.cumsum(r.standard_normal(e-i))/np.sqrt(R));ph=2*np.pi*np.cumsum(fr)/R;br=np.minimum(1,k/.05)*(.75+.25*np.minimum(1,k/.8))
+        w=sum(np.sin(ph*q+.3*q)*np.exp(-q/(2.+7.*br))/1. for q in range(1,19));w+=.06*r.standard_normal(e-i)*br;o[i:e]+=w*np.minimum(1,k/.02)*np.minimum(1,(k[-1]-k)/.09)
+    o=o/abs(o).max();o=drive(o+.6*f(o,'band',(900,1900),2)+.35*f(o,'band',(2600,3800),2),2.6);x=np.stack([o,o])*.5;p=np.concatenate([x,np.zeros((2,int(3.2*R)))],1);return p+room(p,3.4,150,5200,21)*1.5
+def angel(notes,st,seed=3):
+    """a voice without words: open vowels that slide from note to note, doubled wide, in a cathedral. notes: (length in sixteenths, midi)"""
+    n=int(sum(l for l,_ in notes)*st);m=np.zeros(n);a=0
+    for l,q in notes:
+        e=a+int(l*st);m[a:e]=q;a=e
+    m[a:]=notes[-1][1];w=int(.09*R);m=np.convolve(np.pad(m,w,mode='edge'),np.ones(2*w+1)/(2*w+1),'valid')[:n];r=np.random.default_rng(seed);t=np.arange(n)/R;out=[]
+    for d in(-.06,0,.07):
+        vib=.16*np.sin(2*np.pi*(5.1+d*3)*t+r.random()*6)*np.minimum(1,(t%(4*st*4/R))/.5);ph=np.cumsum(hz(m+vib+d))/R;src=(saw(ph)+.35*np.convolve(r.standard_normal(n),np.ones(6)/6,'same')*.5)
+        v=sum(g*f(src,'band',(c-b,c+b),2) for c,b,g in((640,90,1.),(1100,110,.55),(2650,190,.22),(3300,200,.12)));out.append(v)
+    x=np.stack([out[0]+out[1]*.7,out[2]+out[1]*.7]);sw=np.minimum(1,np.minimum(t,t[-1]-t)/.35);x*=sw;x=np.concatenate([x,np.zeros((2,int(3*R)))],1);x/=abs(x).max();return x*.5+room(x,3.6,250,7000,31)*1.3
+def vocode(v,ms,st):
+    """a robot of our own: the spoken line shapes a chord of saws in eighteen bands"""
+    n=v.shape[1];t=np.arange(n)/R;c=sum(saw(hz(m)*t+i*.21)+.6*saw(hz(m)*1.004*t) for i,m in enumerate(ms))+.25*np.random.default_rng(1).standard_normal(n);E=np.geomspace(140,9000,19);o=np.zeros(n);x=v.mean(0)
+    for a,b in zip(E,E[1:]):
+        e=np.sqrt(lfilter([1/700],[1,-(1-1/700)],f(x,'band',(a,min(b,R/2-1)),2)**2)+1e-12);y=f(c,'band',(a,b),2);o+=y/(y.std()+1e-9)*e
+    return np.stack([o,o])/abs(o).max()
+def dark(v):
+    """a deep voice behind a mask: an octave-down shadow, breath of metal, a small hard chamber. Invented here, no actor is imitated"""
+    x=v.mean(0);n=len(x);t=np.arange(n)/R;k=int(.045*R);sh=np.zeros(n);w=np.hanning(2*k)
+    for a in range(0,n-2*k,k):
+        g=x[a:a+2*k];sh[a:a+2*k]+=np.interp(np.arange(2*k)*.62,np.arange(2*k),g)*w
+    y=.55*x+.9*sh;y=drive(y/abs(y).max(),2.8);y=y+.5*f(y,'band',(380,900),2)+.3*f(y,'band',(2100,3000),2);y=f(y,'low',5200,2);y=np.stack([y,np.r_[np.zeros(260),y[:-260]]]);return (y+room(y,.35,250,3500,8)*.5)/abs(y).max()
+def electro(st,seed=1):
+    global rng;rng=np.random.default_rng(seed);s=Song(130,96);root=5;base=29;H=speak('electro',s.st);print('key',root)
+    K=kick(49,.3,150,.7,2.,.62);SN=snare(182,.1,.9,6);C=clap(.12);HH=hat(.014,8800);HO=hat(.12,7600);CB=one('cow');keys=[];drop,brk,b2,drop2,brk2,drop3,out=16,36,44,48,68,72,92;A=lambda b:drop<=b<brk or drop2<=b<brk2 or drop3<=b<out
+    H2=speak('electro',s.st,('am_michael',-1));RB=[]
+    for h in H2:y=vocode(h,[root+36,root+48,root+55,root+60],s.st);cl=f(h,'high',1800,2);RB.append(.75*y+.42*h/abs(h).max()+.5*cl/abs(cl).max());DK=[dark(h) for h in H]
+    for b in range(96):
+        quiet=brk<=b<b2 or brk2<=b<drop3-1;last=b in(drop-1,drop2-1,drop3-1)
+        if quiet or last:pass
+        else:
+            for k in((0,7,10) if b%2==0 else (0,7,10,14) if b%4==1 else (0,3,7,10,13)):i=s.at(b,k);s.put('kick',K,i);keys.append(i)
+            for k in(4,12):s.put('snare',SN,s.at(b,k),1.);s.put('snare',C,s.at(b,k),.5)
+            if b>=4:
+                for k in range(16):
+                    if not(b%8==7 and k>12):s.put('hat',HH,s.at(b,k),(.62 if k%4==2 else .3 if k%2==0 else .16)*(.85+.3*rng.random()),-.15)
+                for k in((6,) if b%2 else (14,)):s.put('hat',HO,s.at(b,k),.5,.2)
+            if A(b):
+                for k in(7,14):s.put('snare',C,s.at(b,k),.2,.25)
+                for k in((3,6,11) if b%2 else (2,6,8,11,14)):s.put('perc',CB,s.at(b,k),.3,-.45)
+            if b%8==7:[s.put('perc',one(q),s.at(b,k),.8,p) for q,k,p in(('tmh',10,.3),('tmh',11,.3),('tmm',12,0),('tmm',13,0),('tml',14,-.3),('tml',15,-.3))]
+        for d in(drop,drop2,drop3):rise(s,d,b,SN,.4)
+    seqs=[[(0,0),(3,0),(6,12),(8,0),(11,3),(12,0),(14,10)],[(0,0),(3,12),(6,0),(8,-2),(10,-2),(12,3),(14,5)],[(0,0),(2,0),(3,12),(6,0),(8,0),(9,12),(12,7),(14,3)],[(0,-4),(3,-4),(6,8),(8,-2),(11,-2),(12,10),(14,-2)]];N=[]
+    for b in range(8,96):
+        if not(A(b) or 8<=b<drop-2):continue
+        for a,m in seqs[(b%4) if b<drop2 else (b*3+b//4)%4]:N.append((s.at(b,a),int(1.35*s.st),base+m,None if (a+b)%5 else base+m-12,.55+.45*((a+b)%3==0)))
+    sub,mid=bassline(s,N,'roll');s.put('sub',sub,0);s.put('bass',mid,0);m2=[(a,l,m+12,g,c) for a,l,m,g,c in N if a>=s.at(drop3,0)];_,hi=bassline(s,m2,'warp') if m2 else (0,np.zeros(s.n));s.put('bass',hi,0,.45,.15)
+    ch=[(0,3,7,10),(0,3,7,10),(-4,0,3,7),(-2,2,5,9)]
+    for b in range(4,96):
+        if b in(drop-1,drop2-1,drop3-1):continue
+        c=ch[(b//2)%4]
+        if A(b) or b>=8:                                               # plucks climb in sixteenths and open
+            o=min(1,(b%16)/16+.15)
+            for k in range(16):
+                if (k*7+b)%5<3:
+                    n=int(.16*R);t=np.arange(n)/R;q=c[(k*3+b)%4]+(12 if k%5==0 else 0);w=np.sign(np.sin(2*np.pi*hz(root+60+q)*t))*.5+saw(hz(root+60+q)*1.004*t);x=svf(w,500+5200*o*np.exp(-t/.05),2.)[0]*np.exp(-t/.07);s.put('arp',x*np.minimum(1,(n-np.arange(n))/300),s.at(b,k),.35,(-.5,.5)[k%2])
+        if A(b) and b%2==0:
+            for k in(0,3,11):s.put('stab',sup([root+48+q for q in c],.2,cut=(3000,500),seed=b),s.at(b,k),.6)
+        if (brk<=b<drop2-1 or brk2<=b<drop3-1) and b%2==0:s.put('pad',sup([root+48+q for q in c],2*16*s.st/R,cut=(400,2600),seed=b,rel=.2),s.at(b,0),.7)
+    for j,b in enumerate((5,9,12)):s.put('vox',RB[j],s.at(b,0),.95)
+    for j,b in enumerate(range(brk,drop2-2,2)):s.put('vox',(DK[j%4] if j%2==0 else RB[j%4]),s.at(b,0),1.1)
+    for j,b in enumerate(range(brk2,drop3-1)):s.put('vox',RB[j%4],s.at(b,0),1.)
+    for b in range(drop,out,4):
+        if A(b):s.put('vox',RB[(b//4)%4],s.at(b+2,0),1.);s.put('vox',RB[(b//4)%4][:,:int(2*s.st)],s.at(b+3,8),.6,-.3);s.put('vox',RB[(b//4)%4][:,:int(2*s.st)],s.at(b+3,11),.6,.3)
+    wild(s,'whale',brk,.5,far=.6,low=220);wild(s,'storm',drop2-4,.5,far=.3,low=60,sec=8);wild(s,'dolphins',brk2,.4,far=.5,low=900,sec=8);wild(s,'crickets',0,.22,far=.2,low=1500)
+    fx(s,[drop,drop2,drop3],[drop,brk,drop2,drop3,out]);x=s.bus('vox');s.put('air',echo(x,3*s.st,.35)*.28+room(x,.7)*.12+echo(s.b['arp'],3*s.st,.45)*.5+room(s.b['stab'],1.)*.2+room(s.b['pad'],1.5)*.25+room(s.b['snare'],.3)*.12,0)
+    s.falls=s.falls+[(s.at(brk2,0),s.at(drop3-1,0),.45)];return master(s,dict(kick=1.,snare=.62,roll=.4,hat=.3,perc=.34,sub=.65,bass=.62,arp=.36,stab=.36,pad=.3,vox=.72,air=.4,fx=.5,wild=.42),dict(sub=.8,bass=.45,stab=.4,arp=.2,pad=.5,air=.4,fx=.35,wild=.3),keys,-9.8)
+def acid(st,seed=1):
+    global rng;rng=np.random.default_rng(seed);s=Song(140,104,.52);v=Voice(st,s,'acid');root=v.key;base=24+root;base+=12 if hz(base)<42 else 0;print('key',root)
+    K=kick(max(48,hz(base) if hz(base)<60 else 50),.15,230,1.,3.4);C=clap(.1);HH=hat(.015,8600);HO=hat(.09,7200);RM=one('stick');keys=[];drop,brk,b2,drop2,brk2,drop3,out=16,40,48,52,72,76,100;A=lambda b:drop<=b<brk or drop2<=b<brk2 or drop3<=b<out
+    for b in range(104):
+        quiet=brk<=b<b2 or brk2<=b<drop3-1;last=b in(drop-1,drop2-1,drop3-1);two=b in(drop2-2,)
+        if not quiet and not last and not two:
+            for k in(0,4,8,12):
+                if b%8==7 and k==12:continue
+                i=s.at(b,k);s.put('kick',K,i);keys.append(i)
+            if b>=4:
+                for k in(2,6,10,14):s.put('hat',HO,s.at(b,k),.6,.1)
+            if b>=8:
+                for k in(4,12):s.put('snare',C,s.at(b,k),.85)
+                for k in range(16):s.put('hat',HH,s.at(b,k),(.2,.34)[k%2]*(.8+.4*rng.random()),-.2)
+        if A(b):
+            for k in((3,6,11,14) if b%2 else (3,8,11)):s.put('perc',RM,s.at(b,k),.5,.35)
+            if b>=drop2:[s.put('perc',one('tamb'),s.at(b,k),.35,-.35) for k in(2,6,10,14)]
+            if b%8==7:[s.put('snare',C,s.at(b,k),.3+.1*j) for j,k in enumerate((10,12,13,14,15))]
+        for d in(drop,drop2,drop3):rise(s,d,b,C,.45)
+    # two silver boxes: the first one leads, the second answers an octave higher from the second peak on
+    pats=[[0,0,12,0,0,3,0,12,0,-2,0,10,0,0,12,3],[0,12,0,0,7,0,3,0,0,12,0,-2,0,3,5,12],[0,0,0,15,0,12,0,3,0,0,10,0,12,0,-2,0]];rest=[(1,4,9,13),(2,7,10),(1,6,11,14)];sl=[(3,8,15),(5,9,14),(4,12)];ac=[(2,7,14),(1,4,8,13),(3,6,12)]
+    def box(a,z,oct,pt,curve,seedp):
+        n=s.at(z,0)-s.at(a,0)+10;fr=np.zeros(n);gt=np.zeros(n);acc=np.zeros(n);ag=np.zeros(n)
+        for b in range(a,z):
+            q=pt(b);P=pats[q]
+            for k in range(16):
+                if k in rest[q] and not(b%8==7 and k>8):continue
+                i=s.at(b,k)-s.at(a,0);e=min(n,i+int(s.st));kk=np.arange(e-i)/R;m=base+oct+P[(k+(b%8==7)*3)%16];p=np.full(e-i,float(m));pr=base+oct+P[(k-1)%16]
+                if k in sl[q]:p+=(pr-m)*np.exp(-kk/.022)
+                fr[i:e]=hz(p);ag[i:e]=kk;acc[i:e]=k in ac[q];gt[i:e]=1 if k+1 in sl[q] else np.minimum(1,np.arange(e-i)[::-1]/500)*(kk<.075+.03*(k in ac[q]))
+        gt=np.convolve(gt,np.ones(90)/90,'same');fr[fr==0]=90;t=np.arange(n)/n;o=curve(t);w=saw(np.cumsum(fr)/R);lo,ba=svf(w,170+500*o+(260+3600*o)*(.55+.9*acc)*np.exp(-ag/(.05+.07*acc*o)),7.+6.*o.mean());x=(lo+.3*ba)*gt*(.75+.6*acc);x=drive(x/(np.percentile(abs(x),99.5)+1e-9),2.2+2.6*float(o.mean()));return x
+    s.put('acid',box(6,drop-1,12,lambda b:0,lambda t:.05+.55*t**1.5,1),s.at(6,0),.8);s.put('acid',box(drop,brk,12,lambda b:(b//8)%3,lambda t:.35+.5*np.sin(np.pi*t*1.5)**2,2),s.at(drop,0));s.put('acid',box(brk+2,drop2-1,12,lambda b:1,lambda t:.1+.85*t**2,3),s.at(brk+2,0),.8)
+    s.put('acid',box(drop2,brk2,12,lambda b:(b//4)%3,lambda t:.5+.45*np.sin(np.pi*t*2)**2,4),s.at(drop2,0));s.put('acid2',box(drop2+4,brk2,24,lambda b:2,lambda t:.3+.5*t,5),s.at(drop2+4,0),.7,.4);s.put('acid',box(drop3,out,12,lambda b:(b//2)%3,lambda t:.6+.4*np.sin(np.pi*t*3)**2,6),s.at(drop3,0));s.put('acid2',box(drop3,out,24,lambda b:(b+1)%3,lambda t:.5+.45*t,7),s.at(drop3,0),.75,-.4)
+    N=[(s.at(b,k),int(.85*s.st),base+(0 if (k+b)%7 else -2),None,.35) for b in range(8,104) if A(b) or b<drop-2 for k in(2,3,6,7,10,11,14,15)];sub,mid=bassline(s,N,'roll');s.put('sub',sub,0);s.put('bass',f(mid,'low',600,2),0)
+    for b in list(range(brk,drop2-1,2))+list(range(brk2,drop3-1,2)):s.put('pad',sup([root+48+q for q in((0,7,10,15) if (b//2)%2==0 else (-2,5,10,14))],2*16*s.st/R,cut=(300,3200),seed=b,rel=.2),s.at(b,0),.7)
+    v.say(0,4,0,.8);v.say(1,5,0,.8);v.say(0,12);v.say(1,13)
+    for j,b in enumerate(range(brk,drop2-2)):v.say(j,b,0,1.)
+    for j,b in enumerate(range(brk2,drop3-1)):v.say(j+2,b,0,1.)
+    v.sing(1,brk,8,.4,2);v.sing(0,brk+4,0,.4,2)
+    for j,b in enumerate([b for b in range(drop,out,4) if A(b)]):v.say(j,b+3,0,.9);[v.cut(j,b+1,k,1.5,0,.55,p) for k,p in((6,-.4),(9,.4),(14,0))]
+    s.put('air',pharaoh(root+41 if root<5 else root+29),s.at(drop2-4,0),.5);wild(s,'stream',0,.35,far=.2,low=500);wild(s,'birds',brk,.35,far=.3,low=1200);wild(s,'thunder',drop2-2,.6,far=.3,low=50,sec=6);wild(s,'wolf',brk2,.4,far=.6,low=250,sec=7)
+    fx(s,[drop,drop2,drop3],[drop,brk,drop2,drop3,out]);x=s.bus('vox');s.put('air',echo(x,3*s.st,.42)*.35+room(x,1.2)*.16+echo(s.b['acid'],3*s.st,.4)*.32+echo(s.b['acid2'],5*s.st,.4)*.4+room(s.b['pad'],1.5)*.25+room(s.b['snare'],.4)*.12+room(s.b['perc'],.8)*.2,0)
+    s.falls=s.falls+[(s.at(brk2,0),s.at(drop3-1,0),.5)];return master(s,dict(kick=1.1,snare=.4,roll=.4,hat=.26,perc=.28,sub=.62,bass=.4,acid=.46,acid2=.26,pad=.28,vox=.66,air=.45,fx=.45,wild=.45),dict(sub=1.,bass=.7,acid=.3,acid2=.3,pad=.5,air=.4,fx=.35,hat=.1,wild=.3),keys,-9.8)
+def afro(st,seed=1):
+    global rng;rng=np.random.default_rng(seed);s=Song(122,88,.53);v=Voice(st,s,'afro');root=v.key;base=24+root;base+=12 if hz(base)<42 else 0;print('key',root)
+    K=kick(max(48,hz(base) if hz(base)<60 else 50),.19,130,.35,1.8,.5);C=clap(.14);keys=[];drop,brk,b2,drop2,brk2,drop3,out=16,36,44,48,64,68,84;A=lambda b:drop<=b<brk or drop2<=b<brk2 or drop3<=b<out
+    # four hands: a busy player, a slow one, high fingers and a deep drum; every hit has its own force and is a little early or late
+    G=dict(busy=('conga','quinto','..6.65..6.6.65.6','.6.6..65.6.6..65',-.4,.62),slow=('tumba','tumba','8......6..8.6...','8..6......8..6..',.15,.8),high=('bongoh','bongoh2','.45..4.5..45.4..','4.5.4..54.5..4.5',.5,.5),slap=('slap','slap','......7.......7.','....7......7....',-.15,.55),djem=('dar1','dar2','8..5..7.5..7..5.','8..5..7...7.5.75',.3,.55),bell=('agoh','agol','7..6..7...6.7...','7..6..7...6.7.6.',.62,.2),cl=('clave','clave','7..7...7..7.7...','7..7...7..7.7...',-.6,.22))
+    def play(b,names,g=1.):
+        for n in names:
+            a,c,p,q,pan,vol=G[n];P=p if (b//2)%2==0 else q
+            for k,z in enumerate(P):
+                if z!='.' and rng.random()<.96:s.put('perc',one((a,c)[(k+b)%2],(1.,.985,1.015)[int(rng.integers(3))]),s.at(b,k)+int(rng.normal(0,.0035)*R),vol*g*(.35+.65*int(z)/9)*(.85+.3*rng.random()),pan)
+    for b in range(88):
+        quiet=brk<=b<b2 or brk2<=b<drop3-1;last=b in(drop-1,drop2-1,drop3-1)
+        if not quiet and not last:
+            for k in(0,4,8,12):i=s.at(b,k);s.put('kick',K,i,.85 if b<8 else 1.);keys.append(i)
+        N=['busy'] if b<4 else ['busy','slow'] if b<8 else ['busy','slow','high','slap'] if b<drop else ['djem','slow'] if quiet else list(G)[:5]+(['bell'] if b%16>=8 else [])+(['cl'] if b>=drop2 else [])
+        if not last:play(b,N,.8 if quiet else 1.)
+        for k in range(16):s.put('hat',one(('shd','shu')[k%2]),s.at(b,k),(.5 if k%4==2 else .3)*(.8+.4*rng.random())*(.7 if b<drop else 1),-.1)
+        if A(b):
+            for k in(4,12):s.put('snare',C,s.at(b,k),.5)
+            for k in(2,6,10,14):s.put('hat',one('ho'),s.at(b,k),.32,.25)
+        if b%8==7 and not last:[s.put('perc',one(q),s.at(b,k),.9*(.6+.08*j),p) for j,(q,k,p) in enumerate((('quinto',8,.3),('quinto',9,.3),('conga',10,-.3),('conga',11,-.3),('tumba',12,0),('tumba',13,.1),('tup',14,0),('tup',15,0)))]
+        for d in(drop,drop2,drop3):
+            if 0<d-b<=2:[s.put('roll',one('tup' if k%2==0 else 'tup2'),s.at(b,k),.25+.6*(1-(d-b-k/16)/2)) for k in range(0,16 if d-b==2 else 12,2 if d-b==2 else 1)]
+    L=[[(0,3,0,None,.5),(3,2,0,None,.4),(6,2,7,None,.6),(10,2,0,None,.5),(12,1,3,None,.6),(14,2,-2,None,.6)],[(0,3,0,None,.5),(3,2,7,None,.6),(6,3,0,7,.5),(11,2,-2,None,.6),(14,2,3,-2,.7)]]
+    nt=[(s.at(b,a),int(l*s.st*.92),base+m,None if g is None else base+g,c*.55) for b in range(8,88) if A(b) or b<drop-2 for a,l,m,g,c in L[(b%4==3)]];sub,mid=bassline(s,nt,'roll');s.put('sub',sub,0);s.put('bass',f(mid,'low',700,2),0);[s.put('slap',inst('ebf',m+(12 if m<28 else 0),min(.5,l/R)),a,.6) for a,l,m,g,c in nt]
+    mel=[[(0,0),(3,7),(6,10),(8,7),(11,3),(14,5)],[(1,12),(3,10),(6,7),(9,3),(11,5),(14,0)],[(0,7),(2,10),(5,12),(8,15),(11,12),(13,10)],[(0,3),(3,5),(6,7),(10,3),(12,0)]]
+    for b in range(4,88):
+        if b in(drop-1,drop2-1,drop3-1):continue
+        for k,m in mel[(b+b//8)%4]:
+            if b>=8 or k<8:s.put('kal',inst('kal',root+60+m,1.2),s.at(b,k),.55,(-.3,.3)[k%2])
+            if b>=drop2 and A(b):s.put('kal',inst('bal',root+60+m-(0 if k%3 else 12),.8),s.at(b,k)+int(s.st*.02),.6,.35)
+        if A(b) and b%4>=2:[s.put('gtr',inst('gmu',root+60+q,.16),s.at(b,k),.5,-.35) for k,q in((2,7),(3,10),(6,12),(9,10),(10,7),(14,3))]
+        if b%4==0 and b>=8:s.put('pad',sup([root+48+q for q in((0,7,10,14) if (b//4)%2==0 else (-4,3,7,10))],4*16*s.st/R*.98,cut=(300,1100 if A(b) else 1700),seed=b,rel=.5),s.at(b,0),.5)
+        if drop3<=b<out and b%2==0:[s.put('brass',inst('brs',root+48+q,.3),s.at(b,k),.5,p) for k in(6,9,14) for q,p in((0,-.3),(3,0),(7,.2),(10,.35))]
+    an=[(8,root+72),(8,root+75),(12,root+79),(4,root+77),(16,root+75),(8,root+70),(24,root+72)]
+    s.put('angel',angel([(l,m-(12 if root>6 else 0)) for l,m in an],s.st),s.at(brk,0),1.);s.put('angel',angel([(l,m-(12 if root>6 else 0)) for l,m in an],s.st,9),s.at(drop3,0),.45);s.put('air',pharaoh(root+41 if root<5 else root+29,3.4,2),s.at(drop2-3,0),.6)
+    v.say(0,4);v.say(0,8);v.say(1,12)
+    for j,b in enumerate(range(brk,drop2-3,2)):v.sing(j,b,0,.75,1.9)
+    for j,b in enumerate(range(brk+1,drop2-3,2)):v.say(j,b,8,.9)
+    for j,b in enumerate(range(brk2,drop3-1)):v.say(j,b)
+    for j,b in enumerate([b for b in range(drop,out,4) if A(b)]):v.sing(j,b+1,0,.7,1.8);v.say(j,b+3,0,.95)
+    wild(s,'birds',0,.45,far=.3,low=900);wild(s,'crickets',0,.25,far=.2,low=1800);wild(s,'frogs',4,.16,far=.3,low=600);wild(s,'elephant',drop-1,.9,far=.4,low=150);wild(s,'waves',brk,.4,far=.2,low=150);wild(s,'whale',brk+2,.45,far=.6,low=200);wild(s,'lion',drop2-2,1.,far=.35,low=60,sec=4);wild(s,'stream',brk2,.35,far=.2,low=400);wild(s,'elephant',drop3-1,.8,far=.5,low=150,pan=.3)
+    fx(s,[drop,drop2,drop3],[drop,brk,drop2,drop3,out]);x=s.bus('vox');s.put('air',echo(x,3*s.st,.38)*.3+room(x,1.5)*.2+room(s.b['perc'],.7)*.16+echo(s.b['kal'],3*s.st,.45)*.4+room(s.b['kal'],1.6)*.25+room(s.b['snare'],.8)*.25+room(s.b['pad'],1.6)*.2,0)
+    s.falls=s.falls+[(s.at(brk2,0),s.at(drop3-1,0),.5)];return master(s,dict(kick=.85,snare=.3,roll=.6,hat=.4,perc=1.05,sub=.6,bass=.3,slap=.42,kal=.3,gtr=.2,pad=.12,brass=.24,angel=.4,vox=.62,air=.4,fx=.35,wild=.55),dict(sub=.8,bass=.5,slap=.4,kal=.15,pad=.5,brass=.3,angel=.35,air=.35,fx=.35,wild=.25),keys,-10.2)
 if __name__=='__main__':
-    x=dict(garage=garage,techhouse=techhouse,dnb=dnb,techno=techno,breaks=breaks)[sys.argv[1]](sys.argv[2],int(sys.argv[4]) if len(sys.argv)>4 else 1);sf.write(sys.argv[3],x,R);print(sys.argv[3],round(len(x)/R,1),'s peak',round(float(abs(x).max()),2))
+    x=dict(garage=garage,techhouse=techhouse,dnb=dnb,techno=techno,breaks=breaks,electro=electro,acid=acid,afro=afro)[sys.argv[1]](sys.argv[2],int(sys.argv[4]) if len(sys.argv)>4 else 1);sf.write(sys.argv[3],x,R);print(sys.argv[3],round(len(x)/R,1),'s peak',round(float(abs(x).max()),2))

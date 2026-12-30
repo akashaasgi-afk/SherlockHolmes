@@ -1,1 +1,21 @@
-[]
+[
+{
+"id": "electro-p-i-am-electric",
+"ok": false,
+"title": "I Am Electric",
+"bpm": 130,
+"beat": 0.0,
+"sec": 177.33,
+"ts": 4,
+"lang": "en",
+"words": [
+"I am electric",
+"The Earth is alive",
+"One mind, one light",
+"Dance with the machine"
+],
+"meaning": "The Earth is alive, and we dance with her light",
+"ce": 6.34,
+"made": "2026-12-30"
+}
+]
