@@ -113,5 +113,101 @@
 "made": "2026-12-30",
 "hot": 85.0,
 "hotof": 165.0
+},
+{
+"id": "world-ie-e1-failte",
+"ok": true,
+"title": "Céad Míle Fáilte",
+"bpm": 70.44,
+"beat": 0.7,
+"beat0": 0.7,
+"place": 1,
+"sec": 165.0,
+"era": 1,
+"ts": 3,
+"lang": "ga",
+"words": [
+"Tá an doras ar oscailt",
+"Tá an tine ar lasadh",
+"Suigh síos linn, a chara",
+"Tá fáilte romhat anseo"
+],
+"meaning": "The door is open and the fire is lit: a hundred thousand welcomes",
+"ce": 7.09,
+"made": "2026-12-30",
+"hot": 79.92,
+"hotof": 165.0
+},
+{
+"id": "world-ie-e2-eist",
+"ok": true,
+"title": "Éist leis an bhFarraige",
+"bpm": 59.98,
+"beat": 0.036,
+"beat0": 0.036,
+"place": 1,
+"sec": 165.0,
+"era": 2,
+"ts": 4,
+"lang": "ga",
+"words": [
+"Éist leis an bhfarraige",
+"Éist léi go ciúin",
+"Tá sí ag canadh",
+"Ó thús an tsaoil"
+],
+"meaning": "Listen to the sea: she has sung since the world began; a quiet mouth, a wise head, a big heart",
+"ce": 7.21,
+"made": "2026-12-30",
+"hot": 68.06,
+"hotof": 165.0
+},
+{
+"id": "world-ie-e6-can",
+"ok": false,
+"title": "Can Os Ard",
+"bpm": 124.74,
+"beat": 13.604,
+"beat0": 0.136,
+"place": 1,
+"sec": 165.0,
+"era": 6,
+"ts": 4,
+"lang": "ga",
+"words": [
+"Can amach é, can os ard",
+"Rinc linn go maidin bhán",
+"Tá an ghrian ag éirí arís",
+"Tá an talamh beo faoinár gcosa"
+],
+"meaning": "Sing it out loud and dance till the bright morning: the voice of the old in the mouth of the young",
+"ce": 7.21,
+"made": "2026-12-30",
+"hot": 127.12,
+"hotof": 165.0
+},
+{
+"id": "world-ie-e3-maidin",
+"ok": true,
+"title": "An Mhaidin Gheal",
+"bpm": 84.124,
+"beat": 0.524,
+"beat0": 0.524,
+"place": 1,
+"sec": 165.0,
+"era": 3,
+"ts": 6,
+"lang": "ga",
+"words": [
+"Chonaic mé an Mhaidin ag teacht",
+"Le solas an lae ina gruaig",
+"Drúcht ar a bróga",
+"Gáire ina súil"
+],
+"meaning": "I saw the Morning come with daylight in her hair: wake, my heart, the whole world is smiling",
+"ce": 7.25,
+"made": "2026-12-30",
+"hot": 56.16,
+"hotof": 165.0
 }
 ]

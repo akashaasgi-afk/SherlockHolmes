@@ -1,7 +1,7 @@
 [
 {
 "id": "world-tz-bahari-inaimba",
-"ok": true,
+"ok": false,
 "title": "Bahari Inaimba",
 "bpm": 94.802,
 "beat": 18.121,
@@ -19,7 +19,8 @@
 "made": "2026-12-29",
 "beat0": 0.4,
 "hot": 25.72,
-"hotof": 170.0
+"hotof": 170.0,
+"era": 6
 },
 {
 "id": "world-tz-twende-tucheze",
@@ -41,11 +42,12 @@
 "made": "2026-12-29",
 "beat0": 0.08,
 "hot": 96.34,
-"hotof": 165.0
+"hotof": 165.0,
+"era": 4
 },
 {
 "id": "world-tz-asante-kwa-siku-hii",
-"ok": true,
+"ok": false,
 "title": "Asante kwa Siku Hii",
 "bpm": 104.958,
 "beat": 4.617,
@@ -63,11 +65,12 @@
 "made": "2026-12-29",
 "beat0": 0.044,
 "hot": 59.5,
-"hotof": 160.0
+"hotof": 160.0,
+"era": 6
 },
 {
 "id": "world-tz-haba-na-haba",
-"ok": true,
+"ok": false,
 "title": "Haba na Haba",
 "bpm": 107.98,
 "beat": 35.678,
@@ -85,11 +88,12 @@
 "made": "2026-12-29",
 "beat0": 0.116,
 "hot": 120.14,
-"hotof": 165.0
+"hotof": 165.0,
+"era": 6
 },
 {
 "id": "world-tz-ardhi-yetu",
-"ok": true,
+"ok": false,
 "title": "Ardhi Yetu",
 "bpm": 113.64,
 "beat": 8.48,
@@ -107,6 +111,151 @@
 "made": "2026-12-29",
 "beat0": 0.032,
 "hot": 107.74,
+"hotof": 165.0,
+"era": 6
+},
+{
+"id": "world-tz-ngoma-ya-ardhi",
+"ok": true,
+"title": "Ngoma ya Ardhi",
+"bpm": 112.77,
+"beat": 0.04,
+"beat0": 0.04,
+"place": 1,
+"sec": 165.0,
+"era": 1,
+"ts": 6,
+"lang": "sw",
+"words": [
+"Ee mama ardhi, asante",
+"Umetupatia mbegu, asante",
+"Piga ngoma, cheza, ee",
+"Ardhi inaitikia, ee"
+],
+"meaning": "The oldest layer, village drums: thank you, Mother Earth; beat the drum and the earth answers",
+"ce": 7.02,
+"made": "2026-12-30",
+"hot": 102.19,
+"hotof": 165.0
+},
+{
+"id": "world-tz-subira",
+"ok": true,
+"title": "Subira",
+"bpm": 84.638,
+"beat": 43.054,
+"beat0": 0.52,
+"place": 1,
+"sec": 165.0,
+"era": 3,
+"ts": 4,
+"lang": "sw",
+"words": [
+"Jahazi langu majini, linangojea upepo",
+"Nyota yaonyesha njia, na mapambazuko yapo",
+"Subira ni ua zuri, huchanua taratibu",
+"Upepo mwema ujao, pwani yetu i karibu"
+],
+"meaning": "Zanzibar taarab: patience is a beautiful flower that opens slowly; our shore is near",
+"ce": 7.72,
+"made": "2026-12-30",
+"hot": 116.78,
+"hotof": 165.0
+},
+{
+"id": "world-tz-mtaa-mmoja",
+"ok": true,
+"title": "Mtaa Mmoja",
+"bpm": 118.018,
+"beat": 12.666,
+"beat0": 0.464,
+"place": 1,
+"sec": 165.0,
+"era": 4,
+"ts": 4,
+"lang": "sw",
+"words": [
+"Jioni imefika, taa zinawaka",
+"Magitaa yanaimba, miguu yataka",
+"Mtaa mmoja, familia moja",
+"Imba nami, ndugu, cheza pamoja"
+],
+"meaning": "City dance bands of the seventies: one street, one family, sing with me",
+"ce": 7.97,
+"made": "2026-12-30",
+"hot": 132.65,
+"hotof": 165.0
+},
+{
+"id": "world-tz-nuru-yako",
+"ok": true,
+"title": "Nuru Yako",
+"bpm": 103.994,
+"beat": 0.544,
+"beat0": 0.544,
+"place": 1,
+"sec": 165.0,
+"era": 5,
+"ts": 4,
+"lang": "sw",
+"words": [
+"Muumba wa mbingu, asante kwa asubuhi",
+"Jua limeamka, nasi twaimba",
+"Asante, asante, kwa nuru yako",
+"Dunia yote ni wimbo wako"
+],
+"meaning": "A great choir: Creator, thank you for the morning; the whole world is your song",
+"ce": 7.64,
+"made": "2026-12-30",
+"hot": 69.78,
+"hotof": 165.0
+},
+{
+"id": "world-tz-mdundo-wa-bibi",
+"ok": true,
+"title": "Mdundo wa Bibi",
+"bpm": 200.654,
+"beat": 8.489,
+"beat0": 0.116,
+"place": 1,
+"sec": 165.0,
+"era": 6,
+"ts": 4,
+"lang": "sw",
+"words": [
+"Mdundo wa bibi, sasa uko mtaani",
+"Ulianza kijijini, leo uko hewani",
+"Cheza, cheza, usisimame",
+"Mdundo wa bibi, twende tena"
+],
+"meaning": "Singeli, the fast sound of today: grandmother's beat is in the street now",
+"ce": 7.63,
+"made": "2026-12-30",
+"hot": 132.88,
+"hotof": 165.0
+},
+{
+"id": "world-tz-mbuyu",
+"ok": true,
+"title": "Mbuyu",
+"bpm": 99.552,
+"beat": 40.326,
+"beat0": 0.548,
+"place": 1,
+"sec": 165.0,
+"era": 2,
+"ts": 6,
+"lang": "sw",
+"words": [
+"Mvua imekuja, mbuyu umecheka",
+"Wazee wasema, sikiliza upepo",
+"Njoo mvua, njoo",
+"Kaa nasi chini ya mbuyu"
+],
+"meaning": "In the way of the Gogo people: sit with us under the baobab and listen to the wind",
+"ce": 7.25,
+"made": "2026-12-30",
+"hot": 116.27,
 "hotof": 165.0
 }
 ]
