@@ -233,7 +233,7 @@ const setupPlay=(on,off)=>{const stop=async()=>{clearInterval(tick);tag?.pause()
   try{await ac.resume();await dj.start(ac);tick=setInterval(()=>dj.watch(),2000)}catch{await stop()}busy2=false;
   try{navigator.mediaSession.metadata=new MediaMetadata({title:'DJ Gaia',artist:'GaiaSpeak in Sound Waves',artwork:[{src:'logo.png',sizes:'1200x1200',type:'image/png'}]});navigator.mediaSession.setActionHandler('pause',()=>{if(dj.on)stop()});navigator.mediaSession.setActionHandler('play',()=>{if(!dj.on)$('play').click()})}catch{}}};
 $('full').onclick=()=>{document.fullscreenElement?document.exitFullscreen():$('stage').requestFullscreen?.().catch(()=>{})};
-const paint=Scene($('cv'),()=>{const w=cur();return{on:dj.on,n:w.n,bpm:w.p.speed}});
+const paint=(window.Club||Scene)($('cv'),()=>{const w=cur();return{on:dj.on,n:w.n,bpm:w.p.speed}});
 {let last=0;const calm=matchMedia('(prefers-reduced-motion:reduce)').matches,loop=t=>{if(!document.hidden&&dj.on&&t-last>30){last=t;paint()}requestAnimationFrame(loop)};if(!calm)requestAnimationFrame(loop)}
 // the program as this listener hears it: 24 hours from now, with the world hour at 18:00 local time
 const ahead=i=>{const t=(Math.floor(Date.now()/HOUR)+i)*HOUR,s=styleAt(t,h=>order[h]);return{t,h:new Date(t).getUTCHours(),s,n:styleName(s,t)}};
