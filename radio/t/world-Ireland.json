@@ -1,0 +1,94 @@
+[
+{
+"id": "world-ie-eirigh",
+"ok": true,
+"title": "Éirigh agus Damhsa",
+"bpm": 118.07,
+"beat": 45.776,
+"beat0": 0.04,
+"place": 1,
+"sec": 165.0,
+"ts": 6,
+"lang": "ga",
+"words": [
+"Éirigh, éirigh, tá an lá ag teacht",
+"Tá an ghrian ag damhsa ar an bhfarraige",
+"Bí ag damhsa, bí ag canadh liom",
+"Bí ag damhsa, a chroí"
+],
+"meaning": "Rise, the day is coming, the sun dances on the sea: dance and sing with me.",
+"ce": 7.7,
+"made": "2026-12-30",
+"hot": 103.71,
+"hotof": 165.0
+},
+{
+"id": "world-ie-a-mhathair",
+"ok": true,
+"title": "Go Raibh Maith Agat",
+"bpm": 95.2,
+"beat": 5.254,
+"beat0": 0.212,
+"place": 1,
+"sec": 165.0,
+"ts": 4,
+"lang": "ga",
+"words": [
+"Tá na cnoic ag caint sa cheo",
+"Tá an abhainn ag canadh ceoil",
+"Go raibh maith agat, a mháthair",
+"Go raibh maith agat as an lá"
+],
+"meaning": "The hills speak in the mist, the river sings: thank you, Mother Earth, for this day.",
+"ce": 7.72,
+"made": "2026-12-30",
+"hot": 118.7,
+"hotof": 165.0
+},
+{
+"id": "world-ie-le-cheile",
+"ok": true,
+"title": "Le Chéile",
+"bpm": 113.024,
+"beat": 38.578,
+"beat0": 0.356,
+"place": 1,
+"sec": 165.0,
+"ts": 4,
+"lang": "ga",
+"words": [
+"Tá an doras ar oscailt, tar isteach",
+"Tá an tine ag lasadh, tá ceol sa teach",
+"Ar scáth a chéile a mhaireann na daoine",
+"Ní neart go cur le chéile"
+],
+"meaning": "Two old Irish proverbs: people live in each other's shelter, and there is no strength without unity.",
+"ce": 7.68,
+"made": "2026-12-30",
+"hot": 100.16,
+"hotof": 165.0
+},
+{
+"id": "world-ie-solas-de",
+"ok": true,
+"title": "Solas Dé",
+"bpm": 104.072,
+"beat": 32.333,
+"beat0": 0.048,
+"place": 1,
+"sec": 165.0,
+"ts": 4,
+"lang": "ga",
+"words": [
+"Las solas beag i mo chroí",
+"Thar na sléibhte, thar na tonnta",
+"Solas Dé romham, solas Dé liom",
+"Solas Dé i ngach uile ní"
+],
+"meaning": "The light of God before me, the light of God with me, in every single thing.",
+"ce": 7.59,
+"made": "2026-12-30",
+"hot": 131.5,
+"hotof": 165.0
+}
+]
