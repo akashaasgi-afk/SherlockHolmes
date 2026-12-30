@@ -118,5 +118,53 @@
 "made": "2026-12-30",
 "hot": 103.37,
 "hotof": 165.0
+},
+{
+"id": "world-eg-e3-ward",
+"ok": true,
+"title": "ألوان الورد",
+"bpm": 104.176,
+"beat": 0.28,
+"beat0": 0.28,
+"place": 1,
+"sec": 150.0,
+"era": 3,
+"ts": 4,
+"lang": "ar",
+"words": [
+"يا خالق الورد بألوانه",
+"يا مزين السما بالنجوم",
+"الطير بيشكر بألحانه",
+"وأنا بشكرك كل يوم"
+],
+"meaning": "You who coloured the rose and dressed the sky in stars: the bird thanks You with its tune, and I thank You every day.",
+"ce": 7.5,
+"made": "2026-12-30",
+"hot": 71.7,
+"hotof": 150.0
+},
+{
+"id": "world-eg-e4-sabah",
+"ok": true,
+"title": "صباح الخير يا جيران",
+"bpm": 115.632,
+"beat": 4.191,
+"beat0": 0.04,
+"place": 1,
+"sec": 150.0,
+"era": 4,
+"ts": 4,
+"lang": "ar",
+"words": [
+"صباح الخير يا جيران",
+"الشمس طلت ع البيبان",
+"إيد على إيد تكتر البركة",
+"ونغني سوا للإنسان"
+],
+"meaning": "Good morning, neighbours: hand upon hand the blessing grows, and warm bread is for sharing.",
+"ce": 7.69,
+"made": "2026-12-30",
+"hot": 43.63,
+"hotof": 150.0
 }
 ]
