@@ -4,7 +4,7 @@
 "ok": true,
 "title": "Éirigh agus Damhsa",
 "bpm": 118.07,
-"beat": 45.776,
+"beat": 0.04,
 "beat0": 0.04,
 "place": 1,
 "sec": 165.0,
@@ -20,11 +20,12 @@
 "ce": 7.7,
 "made": "2026-12-30",
 "hot": 103.71,
-"hotof": 165.0
+"hotof": 165.0,
+"era": 4
 },
 {
 "id": "world-ie-a-mhathair",
-"ok": true,
+"ok": false,
 "title": "Go Raibh Maith Agat",
 "bpm": 95.2,
 "beat": 5.254,
@@ -50,7 +51,7 @@
 "ok": true,
 "title": "Le Chéile",
 "bpm": 113.024,
-"beat": 38.578,
+"beat": 0.356,
 "beat0": 0.356,
 "place": 1,
 "sec": 165.0,
@@ -66,11 +67,12 @@
 "ce": 7.68,
 "made": "2026-12-30",
 "hot": 100.16,
-"hotof": 165.0
+"hotof": 165.0,
+"era": 5
 },
 {
 "id": "world-ie-solas-de",
-"ok": true,
+"ok": false,
 "title": "Solas Dé",
 "bpm": 104.072,
 "beat": 32.333,
@@ -96,7 +98,7 @@
 "ok": true,
 "title": "An Crann",
 "bpm": 110.25,
-"beat": 74.114,
+"beat": 0.1,
 "beat0": 0.1,
 "place": 1,
 "sec": 165.0,
@@ -112,7 +114,8 @@
 "ce": 7.62,
 "made": "2026-12-30",
 "hot": 85.0,
-"hotof": 165.0
+"hotof": 165.0,
+"era": 5
 },
 {
 "id": "world-ie-e1-failte",
@@ -163,30 +166,6 @@
 "hotof": 165.0
 },
 {
-"id": "world-ie-e6-can",
-"ok": false,
-"title": "Can Os Ard",
-"bpm": 124.74,
-"beat": 13.604,
-"beat0": 0.136,
-"place": 1,
-"sec": 165.0,
-"era": 6,
-"ts": 4,
-"lang": "ga",
-"words": [
-"Can amach é, can os ard",
-"Rinc linn go maidin bhán",
-"Tá an ghrian ag éirí arís",
-"Tá an talamh beo faoinár gcosa"
-],
-"meaning": "Sing it out loud and dance till the bright morning: the voice of the old in the mouth of the young",
-"ce": 7.21,
-"made": "2026-12-30",
-"hot": 127.12,
-"hotof": 165.0
-},
-{
 "id": "world-ie-e3-maidin",
 "ok": true,
 "title": "An Mhaidin Gheal",
@@ -208,6 +187,30 @@
 "ce": 7.25,
 "made": "2026-12-30",
 "hot": 56.16,
+"hotof": 165.0
+},
+{
+"id": "world-ie-e6-can2",
+"ok": true,
+"title": "Can Os Ard",
+"bpm": 119.992,
+"beat": 22.089,
+"beat0": 0.088,
+"place": 1,
+"sec": 165.0,
+"era": 6,
+"ts": 4,
+"lang": "ga",
+"words": [
+"Can amach é, can os ard",
+"Rinc linn go maidin bhán",
+"Tá an ghrian ag éirí arís",
+"Tá an talamh beo faoinár gcosa"
+],
+"meaning": "Sing it out loud and dance till the bright morning: the voice of the old in the mouth of the young",
+"ce": 7.63,
+"made": "2026-12-30",
+"hot": 126.1,
 "hotof": 165.0
 }
 ]

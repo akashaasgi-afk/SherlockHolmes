@@ -165,7 +165,8 @@ else if (typeof exports === 'object')
 ;
 // Gaia's two decks: they play the finished songs from radio/t and mix them like a DJ, on the beat, all from one clock,
 // so every listener hears the same moment. A style without enough songs is still played by the live engine (core.js).
-const FAMILY=[['deep','afro','progressive','techhouse','minimal'],['garage','breaks','electro','acid'],['trance','techno','acid'],['dnb']];
+// Minimal borrows only from tech house and techno: the soft songs of deep and progressive made its hour smooth (the Architect, 30 December: chill is forbidden there)
+const FAMILY=[['deep','afro','progressive','techhouse'],['minimal','techhouse','techno'],['garage','breaks','electro','acid'],['trance','techno','acid'],['dnb']];
 class Station extends DJ{
   constructor(...a){super(...a);this.lib={};this.plans=new Map();this.live=new Map();this.mode='';this.asked=0;this.ready=this.refresh()}
   async refresh(){this.asked=Date.now();const v=Math.floor(Date.now()/6e5),names=[...ORDER];for(const d of[0,18*36e5])names.push('world-'+nationAt(Date.now()+d).n);
