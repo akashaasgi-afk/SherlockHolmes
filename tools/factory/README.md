@@ -49,7 +49,7 @@ Read `STYLES.md` first: who leads each style and the exact drums, bass, sounds, 
 - Speed: always the speed of the style (SPEED in `make.py`), because the decks mix on the beat. Key: write one, and vary it.
 - Text of a full song (where verses belong): 2 verses of 2 to 4 short lines and a chorus of 2 lines, 5 to 9 words a line, tags [intro] [verse] [build] [chorus] [drop] [instrumental ... solo] [outro]. Real words that lift people up: Mother Earth, God, wisdom, awakening, dance. No fear, money, politics, health or healing, never "close your eyes".
 - Languages: mostly English; Bulgarian, Swahili, Irish, Spanish, Portuguese and others where they fit. In the hour of a country always its own language and its own instruments.
-- Irish is not known to whisper, so `make.py` says words None: check with `irish.py`. Deep, 30 December: two songs with verses had high enjoyment (7.7, 7.8) but were heard as minimal (style place 4) and were rejected.
+- Irish is not known to whisper, so `make.py` says words None: check with `irish.py`. Deep, 30 December: two songs were heard as minimal (style place 4). With "classic deep house, lush warm minor ninth chords on Rhodes and soft analog pads" at the front of the prompt one of them came to place 3 and passed; Every Seed (organ, saxophone, male voice) failed twice and was dropped.
 - Everything is written new. No names of artists or songs in the prompt, no borrowed lines.
 - Radio and page say openly that Gaia is an artificial intelligence.
 
