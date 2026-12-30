@@ -1,12 +1,20 @@
 # Gaia's workshop: how to make songs
 
+## Decisions of the Architect, newest first
+- 30 December, about 00:00: heard producer samples 7 (tech house) and 8 (rough garage). Big progress, about 60% is to his taste. Go on in the same way with the other styles. Real, measured results only; never claim what was not checked.
+- 30 December, about 00:00: Gaia is discussed only in the chat "Оперативка".
+- 30 December, about 00:00 (workshop chat): the songs made so far go on air as a base, but it has to become ten times better; nothing may start like a ballad.
+- 29 December, 23:35: no paid models, only free ones, improved by us. The bass must not slap, garage must be rough and serious, every style must amaze a producer of that style, styles may be mixed. All chats stay in step.
+- 29 December, 21:45: the number 1 artists of every style are the target (STYLES.md).
+- 29 December, 20:20: feedback buttons only in his studio; he advertises the public page.
+
 **On air as a base since 30 December 2026, 00:15 London.** The Architect said: play them, take them as a base, but it has to become ten times better; everything starts like a ballad and has nothing to do with the styles. The songs made up to that hour have `"ok": true`. New songs still arrive with `"ok": false`; the rule for them is his to give.
 
 **The start of a song (measured on 34 songs, 30 December).** Without `[verse]` first the model still makes a slow intro: drums and bass came in after 15 to 90 seconds. So `beat` in a list now points to about 4 bars before the groove (2 bars in the hour of a country); `beat0` keeps the first beat of the file. Do the same for every new song, and never begin the text with `[intro]` and `[verse]` in club styles.
 
 **Who does what (29 December 2026, 23:45 London; the Architect asked the chats to stay in step).** Several Claude chats work on Gaia and none of them sees the others. This file, the git log and the `RADIO` part of `team_board` (Supabase, row 1) are the shared memory.
 - Before any work: `git pull`, `git log -15`, this file, `team_board`. After it: push, and update the state below.
-- Proposed split, until the Architect says otherwise: he talks about Gaia in the chat "Оперативка", which looks after the player, the engine and the pages; the workshop "Гая: люп за подобрения" (every 3 hours, a new chat each time) makes songs.
+- **Decided by the Architect, 30 December 2026, about 00:00 London:** he talks about Gaia only in the chat "Оперативка", which looks after the player, the engine, the pages and `produce.py`; the workshop "Гая: люп за подобрения" (every 3 hours, a new chat each time) makes songs. Every decision he gives is written here.
 - A decision he gives in any chat is written here the same minute, with date and hour.
 - State, 30 December 00:15: songs play in every hour except dnb and electro (too few songs, live engine). Tanzania, 30 December 18:00, has five. Breaks and garage share only three songs, so they repeat: make those first. Next country: India, 31 December.
 
@@ -30,7 +38,7 @@ Read `STYLES.md` first: who leads each style and the exact drums, bass, sounds, 
 - Radio and page say openly that Gaia is an artificial intelligence.
 
 ## The producer step (30 December): club styles get our own drums and bass
-The model sings well but its bass and drums do not carry a club style: the bass of the first tech house test had only a rumble under 60 Hz and no body, so it slapped. For club styles keep only the voice: split the song with demucs and build the record with `produce.py` (own drums on the exact grid, bass with sub, body and dirt, chopped voice, two different peaks, master). Ready: `garage` (rough speed garage and 2-step) and `techhouse`. The Architect judges them first (samples 7 and 8). When he likes one, write the other styles in the same way from `STYLES.md`, one at a time. Songs from it are also `"ok": false` until his yes.
+The model sings well but its bass and drums do not carry a club style: the bass of the first tech house test had only a rumble under 60 Hz and no body, so it slapped. For club styles keep only the voice: split the song with demucs and build the record with `produce.py` (own drums on the exact grid, bass with sub, body and dirt, chopped voice, two different peaks, master). Ready: `garage` (rough speed garage and 2-step) and `techhouse`. He judged them on 30 December: about 60% good, go on. Write the other styles in the same way from `STYLES.md`, one at a time. Songs from it are also `"ok": false` until his yes.
 
 ## Work with the other chats
 Before you start, read the last 48 hours of the table `work_log` in Supabase (project fddjxrbatpgydoyifcmo) and add a row with state `working`; at the end add a row with `done` or `waiting`: chat, project, what, touches, next. Take the newest main before every push. The Architect must never have to carry news from one chat to another.
