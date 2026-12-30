@@ -19,5 +19,49 @@
 "made": "2026-12-30",
 "hot": 131.08,
 "hotof": 177.33
+},
+{
+"id": "electro-p-signal",
+"ok": true,
+"title": "Signal from the Stars",
+"bpm": 130,
+"beat": 0.0,
+"sec": 177.23,
+"ts": 4,
+"lang": "en",
+"words": [
+"I hear the signal",
+"It comes from the stars",
+"Every cell is a light",
+"Switch on your soul"
+],
+"meaning": "A signal comes from the stars: every cell is a light, switch on your soul",
+"ce": 6.5,
+"place": 3,
+"made": "2026-12-30",
+"hot": 72.0,
+"hotof": 177.23
+},
+{
+"id": "electro-p-eight-billion-hearts",
+"ok": true,
+"title": "Eight Billion Hearts",
+"bpm": 130,
+"beat": 0.0,
+"sec": 177.23,
+"ts": 4,
+"lang": "en",
+"words": [
+"Press play, planet",
+"Eight billion hearts",
+"One rhythm",
+"Move as one Earth"
+],
+"meaning": "Eight billion hearts in one rhythm, moving as one Earth",
+"ce": 6.56,
+"place": 3,
+"made": "2026-12-30",
+"hot": 72.0,
+"hotof": 177.23
 }
 ]

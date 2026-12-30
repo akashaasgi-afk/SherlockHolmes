@@ -3,7 +3,7 @@
 own drums, own bass, own arrangement, own master, exactly on the grid and in the character of the style (STYLES.md).
   python3 -m demucs -n htdemucs -d cpu -o STEMS song.wav        splits the song (demucs, MIT licence)
   python3 tools/factory/produce.py garage STEMS/htdemucs/song out.wav [seed]
-Styles so far: garage, techhouse, dnb, techno, breaks, electro, acid, afro, deep, trance, progressive, minimal, hypno (produce.py hypno awake|under|rain|atom|older out.wav: tense minimal of our own, needs no stems). Everything is calculated here or comes from radio/s (sources in the page footer)."""
+Styles so far: garage, techhouse, dnb, techno, breaks, electro, acid, afro, deep, trance, progressive, minimal, hypno (produce.py hypno awake|under|rain|atom|older out.wav: tense minimal of our own, needs no stems), machine (produce.py machine signal|billion out.wav: electro with a melody, needs no stems). Everything is calculated here or comes from radio/s (sources in the page footer)."""
 import sys,os,subprocess,numpy as np,soundfile as sf
 from scipy.signal import butter,sosfilt,sosfiltfilt,resample_poly,lfilter
 R=48000;HERE=os.path.dirname(os.path.abspath(__file__));SM=os.path.join(HERE,'../../radio/s/')
@@ -285,6 +285,8 @@ HOOKS=dict(
  rain=('af_bella',0,[[(0,'Rain'),(4,'on the root')],[(0,'Breath'),(4,'on the drum')],[(0,"Don't"),(4,'stop now')],[(0,'You are'),(4,'in it')]]),
  atom=('am_michael',-2,[[(0,'Every atom'),(6,'is dancing')],[(0,'Look up,'),(4,'the sky is moving')],[(0,'Nobody'),(4,'is standing still')],[(0,'Come closer,'),(6,'closer')]]),
  older=('af_nova',-1,[[(0,'Older'),(4,'than the mountains')],[(0,'Younger'),(4,'than the rain')],[(0,'This is'),(4,'your drum')],[(0,'Play it,'),(4,'play it')]]),
+ signal=('am_onyx',-2,[[(0,'I hear'),(4,'the signal')],[(0,'It comes'),(4,'from the stars')],[(0,'Every cell'),(6,'is a light')],[(0,'Switch on'),(4,'your soul')]]),
+ billion=('af_heart',1,[[(0,'Press play,'),(6,'planet!')],[(0,'Eight billion'),(6,'hearts')],[(0,'One'),(3,'rhythm')],[(0,'Move as'),(4,'one Earth')]]),
  garage=('af_heart',3,[[(0,'Take me'),(4,'higher')],[(0,'Over'),(4,'the sky')],[(0,'Feel it'),(4,'in your soul')],[(0,'Never'),(3,'let it go')]]))
 def speak(style,st,voice=None):
     """every line as one piece of sound, its words set on the sixteenths of the bar"""
@@ -965,6 +967,91 @@ def hypno(name,seed=1):
         for k in('perc','hat','bub','stab','press'):y=s.b[k][:,a:e];s.b[k][:,a:e]=y-f(y,'low',420,2)*r
     s.want=[-5.2,-4.,-9,-12.5,-13.5,-15,-16.5,-17.5,-20.5];s.falls=[(s.at(brk,0),s.at(drop2-1,0),.24),(s.at(brk2,0),s.at(drop3-1,0),.3),(0,s.at(4,0),.7),(s.at(20,0),s.at(24,0),.8),(s.at(44,0),s.at(48,0),.75),(s.at(74,0),s.at(78,0),.85)]
     return master(s,dict(kick=1.12,snare=.46,roll=.5,hat=.4,perc=.95,sub=.72,bass=.62,bub=.4,press=.22,stab=.3,vox=.68,air=.34,fx=.4,wild=.34),dict(sub=.95,bass=.5,bub=.12,air=.45,fx=.4,wild=.3,stab=.3,press=.4,perc=.1),keys,-9.8)
+# ---- electro with a melody (30 December, evening): one table row is one record. The broken 808 drums stay, everything that makes a record itself is in the row.
+MACHINE=dict(
+ signal=dict(base=31,kicks=((0,7,10),(0,3,7,10),(0,7,10),(0,7,10,13)),bell='cow',bells=((3,6,11),(2,6,8,11,14)),
+  bass=[[(0,2,0),(3,1,12),(4,1,0),(6,1,0),(8,2,0),(11,1,12),(14,2,10)],[(0,2,0),(3,1,12),(6,2,3),(9,1,3),(10,1,15),(12,1,5),(14,1,7)],[(0,2,-4),(3,1,8),(4,1,-4),(6,1,-4),(8,2,-4),(11,1,8),(14,2,3)],[(0,2,-2),(3,1,10),(6,2,-2),(9,1,-2),(10,1,10),(12,2,2),(14,2,5)]],
+  ch=((0,3,7,10),(0,3,7,14),(-4,0,3,7),(-2,2,5,9)),lead=[(0,3,12),(3,3,15),(6,4,19),(12,2,17),(14,2,15),(16,6,14),(24,2,10),(26,2,12),(28,4,14),(32,3,15),(35,3,12),(38,6,8),(46,2,10),(48,3,14),(51,3,17),(54,8,14)],keys='vib',robot=(36,43,48,51),angel=((32,67),(32,70),(32,63),(32,65)),wild=('storm','whale'),human=0),
+ billion=dict(base=33,kicks=((0,7,10),(0,6,10,14),(0,3,7,10),(0,5,7,10,13)),bell='agoh',bells=((0,3,6,10,12),(2,4,7,10,13)),
+  bass=[[(0,1,0),(2,1,0),(3,2,12),(6,1,0),(7,1,0),(10,2,7),(13,1,10),(14,2,12)],[(0,1,0),(2,1,0),(3,2,12),(6,1,0),(7,1,0),(10,2,3),(13,1,5),(14,2,7)],[(0,1,5),(2,1,5),(3,2,17),(6,1,5),(7,1,5),(10,2,0),(13,1,3),(14,2,5)],[(0,1,-2),(2,1,-2),(3,2,10),(6,1,-2),(7,1,-2),(10,2,5),(13,1,2),(14,2,-1)]],
+  ch=((0,3,7,10),(0,3,7,10),(0,5,8,12),(-2,2,5,10)),lead=[(0,2,24),(2,2,22),(4,2,19),(7,3,22),(12,4,19),(18,2,15),(20,2,17),(23,5,19),(32,2,20),(34,2,19),(36,2,17),(39,3,20),(44,4,17),(50,2,14),(52,2,17),(55,6,19)],keys='fmp',robot=(33,45,52,57),angel=((32,69),(32,72),(32,65),(32,67)),wild=('waves','dolphins'),human=1))
+def lead(s,notes,cut=900,open_=3400):
+    """one bright voice of two saws and a square with small slides and a late vibrato: the tune one remembers"""
+    n=s.n;fr=np.zeros(n);gate=np.zeros(n);age=np.zeros(n);last=None
+    for a,l,m in notes:
+        e=min(n,a+l);k=np.arange(e-a)/R;p=np.full(e-a,float(m))
+        if last is not None:p+=(last-m)*np.exp(-k/.018)
+        fr[a:e]=hz(p+.13*np.sin(2*np.pi*5.3*k)*np.clip((k-.18)/.2,0,1));gate[a:e]=np.minimum(1,k/.004)*np.minimum(1,(k[-1]-k)/.03);age[a:e]=k;last=m
+    fr[fr==0]=220;ph=np.cumsum(fr)/R;c=cut+open_*np.exp(-age/.16);o=[]
+    for d in(.9965,1.0035):o.append(svf(.6*saw(ph*d)+.45*np.sign(np.sin(2*np.pi*ph))+.35*saw(ph*d*.5),c,1.3)[0]*gate)
+    return np.stack(o)/2
+def machine(name,seed=1):
+    global rng;rng=np.random.default_rng(seed);q=MACHINE[name];s=Song(130,96,.52);base=q['base'];root=base%12;H=speak(name,s.st);top=60 if root<8 else 48
+    drop,brk,drop2,brk2,drop3,out=8,32,40,64,72,92;tops=(drop,drop2,drop3);A=lambda b:drop<=b<brk or drop2<=b<brk2 or drop3<=b<out;quiet=lambda b:brk<=b<drop2 or brk2<=b<drop3
+    K=kick(max(48,hz(base)),.32,170,.75,2.2,.62);SN=snare(188,.11,.95,6);C=clap(.13);HH=hat(.013,8800);HO=hat(.11,7400);BL=one(q['bell']);keys=[]
+    RB=[]
+    for h in H:y=vocode(h,q['robot'],s.st);c=f(h,'high',1700,2);RB.append(.75*y+.45*h/abs(h).max()+.5*c/abs(c).max())
+    LD=[h+room(h,.4)*.15 for h in H] if q['human'] else RB
+    for b in range(96):
+        gone=quiet(b) or last_(b,tops)
+        if not quiet(b):
+            for k in q['kicks'][b%4]:
+                if last_(b,tops) and k>=8:continue
+                i=s.at(b,k);s.put('kick',K,i);keys.append(i)
+            for k in(4,12):
+                if not(last_(b,tops) and k==12):s.put('snare',SN,s.at(b,k),1.);s.put('snare',C,s.at(b,k),.55)
+            if A(b):s.put('snare',SN,s.at(b,15 if b%2 else 7),.2,.2)
+        if not gone:
+            for k in range(16):
+                if not(b%8==7 and k>12):s.put('hat',HH,s.at(b,k),(.34,.17,.6,.2)[k%4]*(.82+.36*rng.random()),-.18)
+            for k in((6,) if b%2 else (10,14)):s.put('hat',HO,s.at(b,k),.45,.22)
+            for k in range(16):s.put('hat',one('shk1'),s.at(b,k),(.05,.09,.16,.09)[k%4]*(b>=4),.45)
+            if b>=4:
+                for k in q['bells'][b%2]:s.put('perc',BL,s.at(b,k),.3*(.75+.4*rng.random()),-.45)
+            if A(b) and (b//8)%2:
+                for k,g in((2,.35),(5,.5),(9,.3),(11,.5),(14,.4)):s.put('perc',one('conga' if k%2 else 'tumba'),s.at(b,k),g*(.8+.3*rng.random()),.4)
+            if b%8==7:[s.put('perc',one(z),s.at(b,k),.8,p) for z,k,p in(('tmh',10,.35),('tmh',11,.35),('tmm',12,0),('tmm',13,0),('tml',14,-.35),('tml',15,-.35))]
+        for d in tops:rise(s,d,b,SN,.42)
+    # the bass is the leader: it moves with the kick, jumps octaves, slides into every fourth bar
+    N=[]
+    for b in range(96):
+        if quiet(b) or last_(b,tops):continue
+        for a,l,m in q['bass'][b%4]:
+            if b>=drop3 and b%8>=4 and a in(3,6):m+=12
+            N.append((s.at(b,a),int(l*s.st*.88),base+m,None if a%7 else base+m-(5 if b%4==3 else 0) if b%4==3 else None,.55+.45*((a+b)%3==0)))
+    sub,mid=bassline(s,N,'roll');s.put('sub',sub,0);s.put('bass',mid,0);W=[(a,l,m+12,g,c) for a,l,m,g,c in N if a>=s.at(drop2,0)];s.put('bass',bassline(s,W,'warp')[1],0,.4,.12)
+    r0=root+top
+    for b in range(2,96):
+        if last_(b,tops):continue
+        c=q['ch'][b%4];o=min(1,(b%16)/16+.15)
+        for k in range(16):
+            if (k*7+b)%5<3 and (b>=4 or k%2==0):
+                t=np.arange(int(.17*R))/R;m=r0+c[(k*3+b)%4]+(12 if k%5==0 else 0);x=svf(np.sign(np.sin(2*np.pi*hz(m)*t))*.5+saw(hz(m)*1.004*t),450+4600*o*np.exp(-t/.05),1.8)[0]*np.exp(-t/.07);s.put('arp',x*np.minimum(1,(t[-1]-t)/.01),s.at(b,k),.32,(-.55,.55)[k%2])
+        if A(b):
+            for k in((0,3,11) if b%2==0 else (6,14)):s.put('stab',sup([r0-12+z for z in c],.2,cut=(3000,500),seed=b),s.at(b,k),.5)
+        if A(b) or quiet(b):                                             # a real electric piano or vibraphone, played late and soft, so that a hand is heard in the machine
+            for j,z in enumerate(c):s.put('keys',inst(q['keys'],r0+z,1.5,.2),s.at(b,2)+int((.012*j+.01*rng.random())*R),.5*(.8+.3*rng.random()),-.4+.27*j)
+            if b%2:[s.put('keys',inst(q['keys'],r0+z+12,.6,.1),s.at(b,k)+int(.008*rng.random()*R),.35,p) for z,k,p in((c[2],9,.3),(c[1],11,-.3))]
+        if quiet(b):s.put('pad',sup([r0-12+z for z in c],16*s.st/R,cut=(400,1200+350*(b%8)),seed=b,rel=.08),s.at(b,0),.5)
+    M=[]
+    for b0 in[b for b in range(16,out,4) if (24<=b<brk or b>=drop2+8 and b<brk2 or drop3<=b<out)]+[brk+4]:
+        for a,l,m in q['lead']:
+            if not last_(b0+a//16,tops):M.append((s.at(b0+a//16,a%16),int(l*s.st*.93),base%12+top-12+m))
+    M.sort();s.put('lead',lead(s,M),0)
+    x=angel(list(q['angel']),s.st);w=int(16*8*s.st);x=x[:,:w];x[:,-4800:]*=np.linspace(1,0,4800);[s.put('angel',x,s.at(b,0),.8) for b in(brk2,)]
+    for j,b in enumerate((2,4,6)):s.put('vox',RB[j],s.at(b,0),1.)
+    for j,b in enumerate((brk,brk+1,brk+2,brk+3)):s.put('vox',LD[j],s.at(b,0),1.1)
+    for j,b in enumerate((brk2+1,brk2+3,brk2+5,brk2+6)):s.put('vox',(LD,RB)[j%2][j],s.at(b,0),1.1)
+    for j,b in enumerate(b for b in range(drop+2,out,4) if A(b)):
+        s.put('vox',(RB,LD)[j%2 if q['human'] else 0][j%4],s.at(b,0),1.)
+        for k,p in((8,-.4),(11,.4),(14,-.2)):
+            if j%2:x=RB[j%4][:,:int(1.9*s.st)].copy();x[:,-300:]*=np.linspace(1,0,300);s.put('vox',x,s.at(b+1,k),.55,p)
+    wild(s,q['wild'][0],brk,.45,far=.3,low=120,sec=14);wild(s,q['wild'][1],brk2,.4,far=.5,low=300,sec=12)
+    fx(s,list(tops),[drop,brk,drop2,brk2,drop3,out]);x=s.bus('vox');s.put('air',echo(x,3*s.st,.35)*.28+room(x,.7)*.12+echo(s.b['arp'],3*s.st,.45)*.45+echo(s.b['lead'],3*s.st,.42)*.5+room(s.b['lead'],1.2)*.2+room(s.b['stab'],1.)*.2+room(s.b['keys'],1.2)*.25+room(s.b['snare'],.3)*.12,0)
+    a,e=s.at(20,0),s.at(24,0)                                            # a room with only drums, bell and bass: the machine breathes
+    for k in('arp','stab','keys','air'):s.b[k][:,a:e]*=.08
+    s.want=[-5.4,-3.8,-8.2,-11.8,-13.2,-15,-16.6,-18,-21];s.falls=[(s.at(brk,0),s.at(drop2-1,0),.36),(s.at(brk2,0),s.at(drop3-1,0),.33),(0,s.at(4,0),.8)]
+    return master(s,dict(kick=1.02,snare=.6,roll=.42,hat=.3,perc=.36,sub=.68,bass=.6,arp=.3,stab=.3,keys=.4,pad=.26,lead=.56,angel=.4,vox=.72,air=.38,fx=.42,wild=.36),dict(sub=.8,bass=.45,stab=.4,arp=.2,keys=.25,pad=.5,lead=.12,air=.4,fx=.35,wild=.3),keys,-10.8)
 last_=lambda b,d:any(b==q-1 for q in d)
 if __name__=='__main__':
-    x=dict(garage=garage,techhouse=techhouse,dnb=dnb,techno=techno,breaks=breaks,electro=electro,acid=acid,afro=afro,deep=deep,trance=trance,progressive=progressive,minimal=minimal,hypno=hypno)[sys.argv[1]](sys.argv[2],int(sys.argv[4]) if len(sys.argv)>4 else 1);sf.write(sys.argv[3],x,R);print(sys.argv[3],round(len(x)/R,1),'s peak',round(float(abs(x).max()),2))
+    x=dict(garage=garage,techhouse=techhouse,dnb=dnb,techno=techno,breaks=breaks,electro=electro,acid=acid,afro=afro,deep=deep,trance=trance,progressive=progressive,minimal=minimal,hypno=hypno,machine=machine)[sys.argv[1]](sys.argv[2],int(sys.argv[4]) if len(sys.argv)>4 else 1);sf.write(sys.argv[3],x,R);print(sys.argv[3],round(len(x)/R,1),'s peak',round(float(abs(x).max()),2))
