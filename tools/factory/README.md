@@ -2,6 +2,7 @@
 
 ## Decisions of the Architect, newest first
 - 30 December, about 00:45 (workshop chat): sample B of From the Ground (our drums and bass) is better than A (the model alone). B still needs much more bass, more surprises, builds and drops; it has no life and no tension. One does one thing, another does another, one checks everything. He does not carry messages: he writes in whichever chat he likes and the chats pass it on. (This replaces "Gaia is discussed only in Оперативка".)
+- 30 December, 00:30: samples 7b, 8b, 9 (techno), 10 (drum and bass), 11 (breakbeat) sent to him; waiting for his word.
 - 30 December, about 00:00: heard producer samples 7 (tech house) and 8 (rough garage). Big progress, about 60% is to his taste. Go on in the same way with the other styles. Real, measured results only; never claim what was not checked.
 - 30 December, about 00:00 (workshop chat): the songs made so far go on air as a base, but it has to become ten times better; nothing may start like a ballad.
 - 29 December, 23:35: no paid models, only free ones, improved by us. The bass must not slap, garage must be rough and serious, every style must amaze a producer of that style, styles may be mixed. All chats stay in step.
@@ -48,7 +49,11 @@ Read `STYLES.md` first: who leads each style and the exact drums, bass, sounds, 
 - Radio and page say openly that Gaia is an artificial intelligence.
 
 ## The producer step (30 December): club styles get our own drums and bass
-The model sings well but its bass and drums do not carry a club style: the bass of the first tech house test had only a rumble under 60 Hz and no body, so it slapped. For club styles keep only the voice: split the song with demucs and build the record with `produce.py` (own drums on the exact grid, bass with sub, body and dirt, chopped voice, two different peaks, master). Ready: `garage` (rough speed garage and 2-step) and `techhouse`. He judged them on 30 December: about 60% good, go on. Write the other styles in the same way from `STYLES.md`, one at a time. Songs from it are also `"ok": false` until his yes.
+The model sings well but its bass and drums do not carry a club style: the bass of the first tech house test had only a rumble under 60 Hz and no body, so it slapped. For club styles keep only the voice: split the song with demucs and build the record with `produce.py` (own drums on the exact grid, bass with sub, body and dirt, chopped voice, two different peaks, master). Ready: `garage`, `techhouse`, `techno`, `dnb`, `breaks`. He judged the first two on 30 December: about 60% good, go on. Songs from it are also `"ok": false` until his yes.
+- Order of work: `make.py` song (or one from radio/t), `demucs`, `produce.py STYLE STEMS out.wav`. Needs `scipy numba demucs kokoro-onnx phonemizer`, and the two Kokoro files in /tmp/gaia-kokoro.
+- The words: the voice inside a finished song is blurred; even the split voice is hard to understand. So the leading line is spoken by Kokoro (`HOOKS`), each part on its sixteenth, and the sung voice lies under it only as colour. Asking the model for a voice without music did not work: it adds music anyway.
+- Always check with numbers and say them as they are. 30 December, first place of the independent style judge (CLAP; weak judge, so only a hint): techno = techno, dnb = drum and bass, breaks = breakbeat; tech house and garage still land next to their neighbours. Words understood by the speech check: dnb, garage, tech house and breaks almost all, techno only in the quiet part. Enjoyment (CE) 6.0 to 6.5, lower than the model's own songs (7 and more): the next thing to raise.
+- Next: acid, trance, electro, afro, deep, minimal, progressive. Then mixed styles.
 
 ## The style ear and what it taught us (30 December, 01:00)
 `ear.py` asks two open listening models how much a song sounds like its style (place 1 is best of 14; a ballad and a pop song are among the 14). `make.py` now rejects a club song below place 3 or with a groove later than bar 16. It is an opinion of models, tuned on only 29 songs; his ear stands above it.

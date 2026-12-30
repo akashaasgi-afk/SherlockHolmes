@@ -78,5 +78,24 @@
 "ce": 6.07,
 "made": "2026-12-29",
 "beat0": 0.132
+},
+{
+"id": "techno-p-earth-is-the-drum-steel",
+"ok": false,
+"title": "Earth Is the Drum (Steel)",
+"bpm": 136,
+"beat": 0.0,
+"sec": 134.22,
+"ts": 4,
+"lang": "en",
+"words": [
+"Earth is the drum",
+"We are the dance",
+"Rise with the roots",
+"Rise with the thunder"
+],
+"meaning": "Mother Earth is the drum and we are her dance",
+"ce": 6.22,
+"made": "2026-12-30"
 }
 ]

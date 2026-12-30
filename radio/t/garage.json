@@ -18,5 +18,24 @@
 "made": "2026-12-29",
 "beat0": 0.068,
 "ok": true
+},
+{
+"id": "garage-p-take-me-higher-rough",
+"ok": false,
+"title": "Take Me Higher (Rough)",
+"bpm": 135,
+"beat": 0.0,
+"sec": 106.77,
+"ts": 4,
+"lang": "en",
+"words": [
+"Take me higher",
+"Over the sky",
+"Feel it in your soul",
+"Never let it go"
+],
+"meaning": "Rise above, feel it in your soul",
+"ce": 6.46,
+"made": "2026-12-30"
 }
 ]
