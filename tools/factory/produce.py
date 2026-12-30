@@ -3,7 +3,7 @@
 own drums, own bass, own arrangement, own master, exactly on the grid and in the character of the style (STYLES.md).
   python3 -m demucs -n htdemucs -d cpu -o STEMS song.wav        splits the song (demucs, MIT licence)
   python3 tools/factory/produce.py garage STEMS/htdemucs/song out.wav [seed]
-Styles so far: garage, techhouse, dnb, techno, breaks, electro, acid, afro. Everything is calculated here or comes from radio/s (sources in the page footer)."""
+Styles so far: garage, techhouse, dnb, techno, breaks, electro, acid, afro, deep, trance, progressive, minimal. Everything is calculated here or comes from radio/s (sources in the page footer)."""
 import sys,os,subprocess,numpy as np,soundfile as sf
 from scipy.signal import butter,sosfilt,sosfiltfilt,resample_poly,lfilter
 R=48000;HERE=os.path.dirname(os.path.abspath(__file__));SM=os.path.join(HERE,'../../radio/s/')
@@ -27,7 +27,7 @@ def hat(dec,hz=7500):
 class Song:
     def __init__(s,bpm,bars,swing=.5):s.st=15*R/bpm;s.n=int(bars*16*s.st+R*2);s.bars=bars;s.sw=(swing-.5)*2;s.b={}
     def at(s,bar,step,sw=1.):return int((bar*16+step+(s.sw*sw if int(step)%2 and step==int(step) else 0))*s.st)
-    def bus(s,k):return s.b.setdefault(k,np.zeros((2,s.n)))
+    def bus(s,k):return s.b.setdefault(k,np.zeros((2,s.n),np.float32))
     def put(s,k,x,i,g=1.,pan=0.):
         if i<0 or i>=s.n:return
         x=np.atleast_2d(x);x=np.repeat(x,2,0) if len(x)==1 else x;m=min(x.shape[1],s.n-i);b=s.bus(k);b[0,i:i+m]+=x[0,:m]*g*min(1,1-pan);b[1,i:i+m]+=x[1,:m]*g*min(1,1+pan)
@@ -97,6 +97,7 @@ def master(s,bus,ducks,keys,loud=-10.5):
         if i<n:m=min(L,n-i);d[i:i+m]=np.minimum(d[i:i+m],sh[:m])
     d=np.convolve(d,np.ones(96)/96,'same');mix=np.zeros((2,n));gain=np.ones(n)
     for a,z,g in getattr(s,'falls',[]):gain[a:z]=np.minimum(gain[a:z],g)
+    for a,z,g in getattr(s,'lifts',[]):gain[a:z]*=g
     gain=np.convolve(np.pad(gain,2400,mode='edge'),np.ones(4801)/4801,'valid')[:n]
     # the message is always heard: while the voice sounds, everything that lives in its range steps back
     u=np.abs(s.b['vox']).max(0);u=np.convolve(u,np.ones(4800)/4800,'same');u=np.clip(u/(np.percentile(u[u>1e-4],70)+1e-9),0,1) if (u>1e-4).any() else u
@@ -106,7 +107,7 @@ def master(s,bus,ducks,keys,loud=-10.5):
             z=f(y,'band',(350,5000),2);y=y-z*u*.6
         mix+=y*(1.55*(.35+.65*gain) if k=='vox' else gain)
     for _ in range(3):
-        q=mix[:,int(n*.3):int(n*.5)].mean(0);F=np.abs(np.fft.rfft(q))**2;fr=np.fft.rfftfreq(len(q),1/R);E=np.array([20,60,120,250,500,1000,2000,4000,8000,16000]);have=np.array([F[(fr>=a)&(fr<b)].sum() for a,b in zip(E,E[1:])]);have=10*np.log10(have/have.sum()+1e-9);want=np.array([-5.,-3.6,-8,-12,-14,-16.5,-18,-19.5,-22.5]);g=np.clip(want-have,-8,9)
+        q=mix[:,int(n*.3):int(n*.5)].mean(0);F=np.abs(np.fft.rfft(q))**2;fr=np.fft.rfftfreq(len(q),1/R);E=np.array([20,60,120,250,500,1000,2000,4000,8000,16000]);have=np.array([F[(fr>=a)&(fr<b)].sum() for a,b in zip(E,E[1:])]);have=10*np.log10(have/have.sum()+1e-9);want=np.array(getattr(s,'want',[-5.,-3.6,-8,-12,-14,-16.5,-18,-19.5,-22.5]));g=np.clip(want-have,-8,9)
         c=np.sqrt(E[1:]*E[:-1]);fq=np.fft.rfftfreq(n,1/R);G=10**(np.interp(np.log(np.maximum(fq,1)),np.log(c),g)/20);mix=np.fft.irfft(np.fft.rfft(mix,axis=1)*G,n,axis=1)
     print('last tone correction',np.round(g,1))
     lo=f(mix,'low',120,2);mix=mix-lo+lo.mean(0);mix=f(mix,'high',28,2)
@@ -278,6 +279,7 @@ HOOKS=dict(
  electro=('am_onyx',-5,[[(0,'I am'),(4,'electric')],[(0,'The Earth'),(4,'is alive')],[(0,'Many hearts,'),(6,'one light')],[(0,'Dance'),(4,'with the machine')]]),
  acid=('af_sarah',-1,[[(0,'The Earth'),(4,'is turning')],[(0,'Turn'),(4,'with me')],[(0,'Every step'),(6,'is a prayer')],[(0,'Let it'),(4,'set you free')]]),
  afro=('af_nova',0,[[(0,'Mama'),(4,'Dunia')],[(0,'Feel'),(4,'her heartbeat')],[(0,'Dance'),(4,'with your roots')],[(0,'We are'),(4,'one family')]]),
+ minimal=('af_nicole',-2,[[(0,'Listen,'),(6,'listen')],[(0,'The water'),(6,'knows')],[(0,'Every drop'),(6,'remembers')],[(0,'I am'),(4,'the motion')]]),
  garage=('af_heart',3,[[(0,'Take me'),(4,'higher')],[(0,'Over'),(4,'the sky')],[(0,'Feel it'),(4,'in your soul')],[(0,'Never'),(3,'let it go')]]))
 def speak(style,st,voice=None):
     """every line as one piece of sound, its words set on the sixteenths of the bar"""
@@ -636,5 +638,201 @@ def afro(st,seed=1):
     wild(s,'birds',0,.45,far=.3,low=900);wild(s,'crickets',0,.25,far=.2,low=1800);wild(s,'frogs',4,.16,far=.3,low=600);wild(s,'elephant',drop-1,.9,far=.4,low=150);wild(s,'waves',brk,.4,far=.2,low=150);wild(s,'whale',brk+2,.45,far=.6,low=200);wild(s,'lion',drop2-2,1.,far=.35,low=60,sec=4);wild(s,'stream',brk2,.35,far=.2,low=400);wild(s,'elephant',drop3-1,.8,far=.5,low=150,pan=.3)
     fx(s,[drop,drop2,drop3],[drop,brk,drop2,drop3,out]);x=s.bus('vox');s.put('air',echo(x,3*s.st,.38)*.3+room(x,1.5)*.2+room(s.b['perc'],.7)*.16+echo(s.b['kal'],3*s.st,.45)*.4+room(s.b['kal'],1.6)*.25+room(s.b['snare'],.8)*.25+room(s.b['pad'],1.6)*.2,0)
     s.falls=s.falls+[(s.at(brk2,0),s.at(drop3-1,0),.5)];return master(s,dict(kick=.85,snare=.3,roll=.6,hat=.4,perc=1.05,sub=.6,bass=.3,slap=.42,kal=.3,gtr=.2,pad=.12,brass=.24,angel=.4,vox=.62,air=.4,fx=.35,wild=.55),dict(sub=.8,bass=.5,slap=.4,kal=.15,pad=.5,brass=.3,angel=.35,air=.35,fx=.35,wild=.25),keys,-10.2)
+# ---- 30 December: the four styles with chords. Where someone sings, nobody talks.
+def chord(root,ms):
+    """a chord near the middle of the keyboard, whatever the key"""
+    return [root+m+(48 if root+m>7 else 60) for m in ms]
+def deep(st,seed=1):
+    global rng;rng=np.random.default_rng(seed);s=Song(124,96,.53);v=Voice(st,s,'deep');root=v.key;base=24+root;base+=12 if hz(base)<42 else 0;print('key',root,'phrases',len(v.P))
+    K=kick(max(48,hz(base) if hz(base)<60 else 50),.17,150,.45,1.9,.46);C=clap(.12);RM=one('stick');HH=hat(.02,8200);HO=hat(.1,7000);keys=[];drop,brk,b2,drop2,brk2,drop3,out=16,40,48,52,72,76,92;A=lambda b:drop<=b<brk or drop2<=b<brk2 or drop3<=b<out
+    for b in range(96):
+        quiet=brk<=b<b2+2 or brk2<=b<drop3-1;last=b in(drop-1,drop2-1,drop3-1)
+        if not quiet and not last:
+            for k in(0,4,8,12):
+                if b%16==15 and k==12:continue
+                i=s.at(b,k);s.put('kick',K,i);keys.append(i)
+            for k in(2,6,10,14):s.put('hat',HO,s.at(b,k),.5 if b>=4 else .28,.12)
+            for k in(4,12):s.put('snare',C,s.at(b,k),.7 if b>=8 else .35)
+            for k in((7,) if b%2 else (3,10)):s.put('snare',RM,s.at(b,k),.4,.3)
+        if not last:
+            for k in range(16):s.put('hat',one(('shd','shu')[k%2]),s.at(b,k),(.42 if k%4==2 else .22)*(.8+.4*rng.random())*(.6 if quiet else 1),-.3)
+            for k in range(16):
+                if A(b) and k%4!=2 and rng.random()<.7:s.put('hat',HH,s.at(b,k),.17+.1*rng.random(),.3)
+        if A(b) and b%16>=8:[s.put('perc',one(q),s.at(b,k),g*(.8+.4*rng.random()),p) for q,k,g,p in(('conga',3,.4,-.4),('conga',6,.3,-.4),('quinto',11,.4,.4),('quinto',14,.35,.4))]
+        if b%8==7 and not quiet and not last:[s.put('perc',one(q),s.at(b,k),.55,p) for q,k,p in(('tmh',11,.3),('tmm',13,0),('tml',14,-.3))]
+        for d in(drop,drop2,drop3):
+            if 0<d-b<=2:[s.put('roll',C,s.at(b,k),.12+.3*(1-(d-b-k/16)/2)) for k in range(0,16 if d-b==2 else 10,2)]
+    # four warm chords, two bars each: minor ninth, the sixth step, the fourth, the seventh
+    prog=[(0,(0,3,7,10,14)),(-4,(0,4,7,11,14)),(5,(0,3,7,10,14)),(-2,(0,4,7,9,14))];rh=[((0,.9,3.5),(6,.6,1.2),(11,.75,2.5)),((3,.8,2.),(8,.5,1.),(14,.7,2.))]
+    for b in range(96):
+        if b in(drop-1,drop2-1,drop3-1):continue
+        r,q=prog[(b//2)%4];ch=chord(root,[r+m for m in q]);full=b>=8 or b%2==0
+        for k,g,l in rh[b%2]:
+            if full:[s.put('keys',inst('fmp',m,l*2*s.st/R+.25,.12),s.at(b,k)+int(j*.004*R),.5*g*(.85+.3*rng.random()),(-.35,-.15,0,.2,.38)[j]) for j,m in enumerate(ch)]
+        if b%2==0:s.put('pad',sup([m-12 for m in ch[:4]],2*16*s.st/R*.99,cut=(260,700 if A(b) else 1500),seed=b,rel=.3),s.at(b,0),.6)
+        # vibraphone: a few drops of light
+        if A(b) or quiet_(b,brk,drop2-1):
+            for k,j,o in(((2,3,12),(5,4,0),(9,2,12)) if b%4==1 else ((6,4,0),(10,3,0),(13,1,12)) if b%4==3 else ()):s.put('vib',inst('vib',ch[j]+o,1.6,.3),s.at(b,k),.5,(-.4,.4)[k%2])
+    # saxophone: calls in the break and between the lines of the singer
+    lick=[[(0,7,3),(3,10,2),(5,12,5),(11,10,2),(13,7,3)],[(2,3,2),(4,5,2),(6,7,6),(13,5,3)],[(0,12,4),(5,10,2),(7,7,2),(9,5,2),(11,3,5)],[(1,0,2),(3,3,2),(5,5,2),(7,7,8)]]
+    for b in [brk,brk+1,brk+4,brk+5,drop2+7,drop2+15,drop3+3,drop3+7,drop3+11,brk2+1]+[8,9]:
+        for k,m,l in lick[(b*3+b//4)%4]:s.put('sax',inst('sax',root+m+(60 if root<6 else 48),l*s.st/R*1.15,.06),s.at(b,k)+int(rng.normal(.004,.004)*R),.62,-.1)
+    L=[[(0,3,0,None,.5),(3,2,0,None,.35),(6,3,7,None,.5),(10,2,12,None,.55),(13,2,10,12,.5)],[(0,4,0,None,.5),(6,2,0,None,.4),(8,2,7,0,.5),(11,3,5,None,.45),(14,2,3,None,.5)]]
+    nt=[(s.at(b,a),int(l*s.st*.93),base+prog[(b//2)%4][0]+m-(12 if base+prog[(b//2)%4][0]+m>50 else 0),None if g is None else base+prog[(b//2)%4][0]+g-(12 if base+prog[(b//2)%4][0]+m>50 else 0),c) for b in range(4,96) if A(b) or b<drop-1 for a,l,m,g,c in L[b%2]];sub,mid=bassline(s,nt,'roll');s.put('sub',sub,0);s.put('bass',f(mid,'low',620,2),0);[s.put('slap',inst('ebf',m if m>=28 else m+12,min(.6,l/R)),a,.6) for a,l,m,g,c in nt]
+    v.sing(0,10,0,.7,2);v.sing(1,12,0,.8,2)
+    for j,b in enumerate(range(brk+2,drop2-2,2)):v.sing(j,b,0,1.05,1.9)
+    for j,b in enumerate(range(brk2,drop3-1,2)):v.sing(j+2,b,0,1.,1.8)
+    for j,b in enumerate([b for b in range(drop+2,out-2,4) if A(b) and A(b+1)]):v.sing(j,b,0,.95,1.9)
+    wild(s,'rain',0,.4,far=.2,low=500);wild(s,'waves',brk,.4,far=.25,low=150);wild(s,'birds',brk2,.3,far=.4,low=1200)
+    fx(s,[drop,drop2,drop3],[drop,brk,drop2,drop3,out]);s.b['fx']*=.6;x=s.bus('vox');s.put('air',echo(x,3*s.st,.36)*.3+room(x,1.6)*.2+echo(s.b['keys'],3*s.st,.35)*.25+room(s.b['keys'],1.2)*.18+room(s.b['sax'],1.8)*.4+echo(s.b['sax'],4*s.st,.3)*.25+room(s.b['vib'],2.)*.4+room(s.b['snare'],.7)*.22+room(s.bus('perc'),.6)*.2,0)
+    s.want=[-6.5,-4.2,-6.3,-9.,-11.5,-15.5,-19.5,-23,-27];s.falls=[(s.at(brk,0),s.at(brk+4,0),.42),(s.at(brk,0),s.at(drop2-1,0),.6),(s.at(brk2,0),s.at(drop3-1,0),.5)];return master(s,dict(kick=.95,snare=.28,roll=.3,hat=.24,perc=.4,sub=.6,bass=.3,slap=.5,keys=.68,pad=.42,vib=.3,sax=.34,vox=.5,air=.46,fx=.3,wild=.42),dict(sub=.85,bass=.5,slap=.4,keys=.38,pad=.6,vib=.2,sax=.15,air=.35,fx=.35,wild=.3),keys,-10.2)
+def trance(st,seed=1):
+    global rng;rng=np.random.default_rng(seed);s=Song(138,112);v=Voice(st,s,'trance');root=v.key;base=24+root;base+=12 if hz(base)<42 else 0;print('key',root,'phrases',len(v.P))
+    K=kick(max(50,hz(base) if hz(base)<60 else 51),.12,240,.8,2.9);C=clap(.13);HH=hat(.016,8800);HO=hat(.085,7400);RD=one('ride');keys=[];drop,brk,b2,drop2,brk2,drop3,out=16,36,56,60,80,88,108;A=lambda b:drop<=b<brk or drop2<=b<brk2 or drop3<=b<out
+    for b in range(112):
+        quiet=brk<=b<drop2-4 or brk2<=b<drop3-2;last=b in(drop-1,drop2-1,drop3-1);build=0<drop2-b<=4 or 0<drop3-b<=2
+        if not quiet and not last and not build:
+            for k in(0,4,8,12):
+                if b%8==7 and k==12 and b>4:continue
+                i=s.at(b,k);s.put('kick',K,i);keys.append(i)
+            for k in(2,6,10,14):s.put('hat',HO,s.at(b,k),.62 if b>=4 else .4,.1)
+            if b>=4:
+                for k in(4,12):s.put('snare',C,s.at(b,k),.75)
+                for k in range(16):s.put('hat',HH,s.at(b,k),(.18,.3)[k%2]*(.8+.4*rng.random()),-.2)
+            if A(b) and b>=drop2:[s.put('hat',RD,s.at(b,k),.42,.3) for k in(0,2,4,6,8,10,12,14)]
+            if b%8==7:[s.put('snare',C,s.at(b,k),.35+.1*j) for j,k in enumerate((10,12,13,14,15))]
+        for d in(drop,drop2,drop3):rise(s,d,b,C,.5)
+    prog=[(0,(0,3,7,12)),(-4,(0,4,7,12)),(3,(0,4,7,12)),(-2,(0,4,7,12))];P=lambda b:prog[(b//2)%4]
+    # the bass rolls in the three sixteenths between the kicks, tight and plucked
+    nt=[(s.at(b,k),int(.82*s.st),base+P(b)[0]+(12 if k%4==3 and b%2 else 0),None,.75 if k%4==2 else .5) for b in range(4,112) if A(b) or b<drop-1 or b>=out for k in range(16) if k%4];sub,mid=bassline(s,nt,'roll');s.put('sub',sub,0);s.put('bass',f(mid,'low',1400,2),0)
+    # the melody that the whole record waits for: first as small bells, then as a wall of saws
+    M=[(0,3,12),(3,3,15),(6,4,19),(10,3,17),(13,3,15),(16,3,14),(19,3,12),(22,6,10),(28,4,12)],[(0,3,15),(3,3,14),(6,4,12),(10,3,10),(13,3,7),(16,3,10),(19,3,14),(22,6,17),(28,4,14)]
+    up=60 if root<4 else 48
+    def lead(b0,bus,g,wall,o=1.):
+        for j in range(4):
+            r=P(b0+2*j)[0]
+            for k,l,m in M[j%2]:
+                q=min((m+e for e in(-1,0,1,-2,2)),key=lambda z:(0 if (z)%12 in(0,2,3,5,7,8,10) else 9)+abs(z-m))
+                i=s.at(b0+2*j,k,0)
+                if wall:s.put(bus,sup([root+up+q,root+up+q-12],l*s.st/R*.98,.014,7,(2500+3500*o,2200+5200*o),.8,b0+k,.03),i,g)
+                else:s.put(bus,inst('kal',root+up+q,.9),i,g,(-.35,.35)[k%2])
+    lead(8,'bell',.5,0);lead(brk+4,'bell',.55,0);lead(b2-8,'lead',.42,1,.15);lead(brk2,'lead',.45,1,.2)
+    lead(drop+4,'lead',.6,1,.45);lead(drop+12,'lead',.65,1,.55)
+    for b in range(drop2,brk2-4,8):lead(b,'lead',.8,1,.75)
+    for b in range(drop3,out-4,8):lead(b,'lead',.85,1,1.)
+    # chords cut by a gate in sixteenths, opening and closing over eight bars
+    gate=[1,0,1,1,0,1,1,0,1,0,1,1,0,1,1,1];env16=np.repeat(gate,int(s.st)+1).astype(float);env16=np.convolve(env16,np.ones(260)/260,'same')
+    for b in range(0,112):
+        if b in(drop-1,drop2-1,drop3-1):continue
+        r,q=P(b);ch=chord(root,[r+m for m in q]);n=int(16*s.st)
+        if (A(b) or 8<=b<drop) :o=.25+.6*(b%16)/16;x=sup(ch,n/R,.012,5,(500+2500*o,700+3000*o),1.,b,.01);e=env16[:n] if len(env16)>=n else np.pad(env16,(0,n-len(env16)));s.put('gate',x*e,s.at(b,0),.6)
+        if (brk<=b<drop2-1 or brk2<=b<drop3-1 or b<4) and b%2==0:s.put('pad',sup([m-12 for m in ch]+ch[1:3],2*n/R*.99,.012,7,(350,900+2600*max(0,(b-brk)/(drop2-brk) if b<drop2 else .8)),.8,b,.3),s.at(b,0),.8)
+        if A(b) or b>=drop2-8 and b<drop2-1:
+            for k in range(16):
+                if (k*5+b)%4!=1:m=ch[(k*3+b)%4]+(12 if k%4==2 else 0);t=np.arange(int(.12*R))/R;w=saw(hz(m)*t)+.6*saw(hz(m)*1.006*t);s.put('arp',svf(w,900+3800*np.exp(-t/.04),1.6)[0]*np.exp(-t/.05)*np.minimum(1,(t[-1]-t)/.01),s.at(b,k),.3,(-.5,.5)[k%2])
+    # the singer has the break for herself, her best lines come back over the peaks
+    v.sing(0,12,0,.75,2);b=brk;i=0
+    while b<drop2-5:b+=int(np.ceil(v.sing(i,b,0,1.1,3)+.35));i+=1
+    b=brk2
+    while b<drop3-3:b+=int(np.ceil(v.sing(i,b,0,1.05,2)+.3));i+=1
+    for j,b in enumerate([b for b in range(drop,out-2,4) if A(b) and A(b+2)]):v.sing(j,b+(0 if b<brk else 2),0,.9,1.9)
+    an=[(16,12),(16,15),(16,14),(16,10),(16,12),(16,19),(32,17)];s.put('angel',angel([(l,m+root+up) for l,m in an],s.st),s.at(brk+8,0),.8);s.put('angel',angel([(l,m+root+up) for l,m in an],s.st,9),s.at(drop3+4,0),.4)
+    wild(s,'waves',brk,.4,far=.25,low=150);wild(s,'birds',0,.3,far=.3,low=1200);wild(s,'thunder',drop2-2,.6,far=.3,low=50,sec=6);wild(s,'whale',brk2,.4,far=.6,low=200)
+    fx(s,[drop,drop2,drop3],[drop,brk,drop2,drop3,out]);x=s.bus('vox');s.put('air',echo(x,3*s.st,.42)*.4+room(x,2.2)*.3+echo(s.bus('lead'),3*s.st,.42)*.45+room(s.b['lead'],1.8)*.25+echo(s.bus('bell'),3*s.st,.5)*.6+room(s.b['bell'],2.2)*.4+echo(s.b['arp'],3*s.st,.45)*.4+room(s.b['pad'],1.8)*.25+room(s.b['snare'],.6)*.15,0)
+    s.falls=[];s.lifts=[(s.at(brk,0),s.at(drop2-4,0),2.),(s.at(brk2,0),s.at(drop3-2,0),2.)];s.want=[-7.5,-5.,-8.,-9.5,-10.5,-12.5,-14.5,-17,-21];return master(s,dict(kick=.98,snare=.36,roll=.4,hat=.28,sub=.56,bass=.36,lead=.72,gate=.42,pad=.5,arp=.36,bell=.5,angel=.42,vox=.66,air=.6,fx=.45,wild=.4),dict(sub=.95,bass=.7,lead=.45,gate=.6,pad=.4,arp=.3,bell=.2,angel=.4,air=.5,fx=.4,hat=.12,wild=.3),keys,-9.8)
+def progressive(st,seed=1):
+    global rng;rng=np.random.default_rng(seed);s=Song(124,104,.52);v=Voice(st,s,'progressive');root=v.key;base=24+root;base+=12 if hz(base)<42 else 0;print('key',root,'phrases',len(v.P))
+    K=kick(max(48,hz(base) if hz(base)<60 else 50),.16,180,.5,2.3);C=clap(.1);HH=hat(.018,8400);HO=hat(.08,7400);RM=one('stick');keys=[];drop,brk,b2,drop2,brk2,drop3,out=20,44,56,60,80,84,100;A=lambda b:drop<=b<brk or drop2<=b<brk2 or drop3<=b<out
+    for b in range(104):
+        quiet=brk<=b<b2 or brk2<=b<drop3-1;last=b in(drop-1,drop2-1,drop3-1)
+        if not quiet and not last:
+            for k in(0,4,8,12):
+                if b%16==15 and k>=8 or b in(b2+2,) and k>4:continue
+                i=s.at(b,k);s.put('kick',K,i);keys.append(i)
+            for k in(2,6,10,14):s.put('hat',HO,s.at(b,k),min(.5,.25+b*.03),.15)
+            if b>=8:[s.put('snare',C,s.at(b,k),.5) for k in(4,12)]
+        if not last:
+            for k in range(16):s.put('hat',one(('shd','shu')[k%2]),s.at(b,k),(.34 if k%4==2 else .2)*(.8+.4*rng.random())*(.5 if quiet else 1),-.35)
+        if b>=8 and not last:                                          # light hands in loops of three and five, so the pattern breathes for a long time
+            for k in range(16):
+                z=b*16+k
+                if z%6==3:s.put('perc',one('bongoh'),s.at(b,k),.3*(.7+.5*rng.random())*(.5 if quiet else 1),.45)
+                if z%10==7:s.put('perc',one('dar2'),s.at(b,k),.35*(.7+.5*rng.random())*(.5 if quiet else 1),-.45)
+                if A(b) and z%14==11:s.put('perc',RM,s.at(b,k),.35,.2)
+        for d in(drop,drop2,drop3):rise(s,d,b,C,.3)
+    prog=[(0,(0,3,7,14)),(0,(0,3,7,10)),(-4,(0,4,7,14)),(-2,(0,4,7,14))];P=lambda b:prog[(b//4)%4]
+    L=[(2,1.6,0,.6),(3,.9,0,.4),(6,1.6,0,.6),(7,.9,12,.6),(10,1.6,0,.6),(11,.9,0,.4),(14,1.6,-2,.6),(15,.9,0,.5)]
+    nt=[(s.at(b,a),int(l*s.st*.9),base+P(b)[0]+m,None,c) for b in range(8,104) if A(b) or b<drop-1 or b>=out for a,l,m,c in L];sub,mid=bassline(s,nt,'roll');s.put('sub',sub,0);s.put('bass',f(mid,'low',900,2),0)
+    # one arp for the whole journey; its mouth opens over sixty-four bars and closes again
+    pat=[0,2,1,3,2,0,3,1,0,3,2,1,3,0,2,3];n=s.n;w=np.zeros(n);cut=np.zeros(n)+300;ag=np.zeros(n)
+    def op(b):return (.05+.5*b/drop) if b<drop else .5+.35*(b-drop)/(brk-drop) if b<brk else .12+.8*((b-brk)/(drop2-brk))**1.5 if b<drop2 else .7+.3*np.sin((b-drop2)/20*np.pi) if b<brk2 else .3+.6*(b-brk2)/4 if b<drop3 else 1.-.5*(b-drop3)/20
+    for b in range(0,104):
+        if b in(drop-1,drop2-1,drop3-1):continue
+        ch=chord(root,[P(b)[0]+m for m in P(b)[1]])
+        for k in range(16):
+            if (k*3+b//8)%8==5:continue
+            i=s.at(b,k);e=min(n,i+int(s.st*.95));t=np.arange(e-i)/R;m=ch[pat[(k+b//4)%16]]+(12 if k in(3,10) else 0);x=saw(hz(m)*t)+.8*saw(hz(m)*1.007*t+.3)+.5*np.sign(np.sin(2*np.pi*hz(m-12)*t));w[i:e]+=x*np.minimum(1,np.minimum(t/.002,(t[-1]-t)/.008));o=op(b+k/16);cut[i:e]=220+(400+6200*max(0,o)**1.6)*np.exp(-t/(.05+.14*o))+900*o
+    lo,ba=svf(w/3,cut,2.2);s.put('arp',drive(lo+.25*ba,1.6),0,1)
+    for b in range(0,104,2):
+        if b in(drop-2,):continue
+        ch=chord(root,[P(b)[0]+m for m in P(b)[1]]);o=op(b);s.put('pad',sup([m-12 for m in ch]+[ch[2]],2*16*s.st/R*.99,.011,7,(260+500*o,320+(1100 if A(b) else 2600)*o),.8,b,.4),s.at(b,0),.8)
+        if (brk<=b<drop2-1 or drop3<=b<out) :[s.put('str',inst('ens',m,2*16*s.st/R*.97,.4),s.at(b,0),.4,p) for m,p in zip(ch,(-.4,-.1,.2,.4))]
+        if A(b) or b>=brk:
+            for k,j in((4,3),(11,1),(20,2),(27,3)):s.put('plk',inst('pno',ch[j]+12,.5,.1),s.at(b,k),.42,(-.45,.45)[k%2])
+    v.sing(0,8,0,.55,2);v.sing(1,14,0,.6,2);b=brk;i=0
+    while b<drop2-3:b+=int(np.ceil(v.sing(i,b,0,1.05,3)+.4));i+=1
+    for j,b in enumerate(range(brk2,drop3-1,2)):v.sing(j+i,b,0,1.,1.8)
+    for j,b in enumerate([b for b in range(drop+4,out-3,8) if A(b) and A(b+2)]):v.sing(j,b,0,.85,2.4)
+    s.put('angel',angel([(16,root+(60 if root<6 else 48)+m) for m in(12,14,15,10,12,7)],s.st),s.at(brk+4,0),.5)
+    wild(s,'stream',0,.38,far=.2,low=450);wild(s,'waves',brk,.42,far=.25,low=150);wild(s,'birds',brk+4,.28,far=.4,low=1200);wild(s,'whale',drop2-4,.4,far=.6,low=200);wild(s,'crickets',brk2,.25,far=.2,low=1500)
+    fx(s,[drop,drop2,drop3],[drop,brk,drop2,drop3,out]);s.b['fx']*=.7;x=s.bus('vox');s.put('air',echo(x,3*s.st,.48,8)*.45+room(x,2.4)*.3+echo(s.b['arp'],3*s.st,.42)*.35+room(s.b['arp'],1.4)*.12+echo(s.b['plk'],3*s.st,.55,8)*.7+room(s.b['plk'],2.)*.3+room(s.b['pad'],1.6)*.2+room(s.b['snare'],.8)*.2+room(s.b['perc'],1.)*.3,0)
+    s.falls=[(s.at(brk,0),s.at(brk+6,0),.32),(s.at(brk,0),s.at(drop2-1,0),.5),(s.at(brk2,0),s.at(drop3-1,0),.42)];return master(s,dict(kick=1.02,snare=.32,roll=.3,hat=.3,perc=.5,sub=.66,bass=.44,arp=.36,pad=.26,plk=.26,angel=.3,vox=.56,air=.48,fx=.4,wild=.42,**{'str':.28}),dict(sub=.95,bass=.6,arp=.35,pad=.6,plk=.2,air=.45,fx=.35,wild=.3,angel=.35,**{'str':.4}),keys,-10.)
+def drop_(hi=1500,lo=520,sec=.11):
+    """one drop of water, calculated"""
+    n=int(sec*R);t=np.arange(n)/R;fr=lo+(hi-lo)*(t/sec)**2.2;return np.sin(2*np.pi*np.cumsum(fr)/R)*np.exp(-t/.035)*np.minimum(1,t/.002)
+def minimal(st,seed=1):
+    global rng;rng=np.random.default_rng(seed);s=Song(130,96,.58);v=Voice(st,s,'minimal');root=v.key;base=24+root;base+=12 if hz(base)<42 else 0;print('key',root)
+    K=kick(max(49,hz(base) if hz(base)<60 else 51),.09,200,.6,2.6,.3);C=clap(.06);RM=one('stick');HH=hat(.012,9000);HO=hat(.05,7800);keys=[];drop,brk,b2,drop2,brk2,drop3,out=16,40,44,48,68,72,92;A=lambda b:drop<=b<brk or drop2<=b<brk2 or drop3<=b<out;D=[drop_(1500*q,520*q) for q in(.8,1.,1.25,1.6)]
+    for b in range(96):
+        quiet=brk<=b<b2 or brk2<=b<drop3-1;last=b in(drop-1,drop2-1,drop3-1)
+        if not quiet and not last:
+            for k in(0,4,8,12):
+                if b%8==7 and k==12:continue
+                i=s.at(b,k);s.put('kick',K,i);keys.append(i)
+            for k in(4,12):s.put('snare',C if b>=8 else RM,s.at(b,k)+int(.012*R),.6);s.put('snare',RM,s.at(b,k)+int(.012*R),.4,.15)
+        if not last:
+            for k in range(16):
+                z=b*16+k;ph=b//8                                      # every eight bars one small thing changes
+                if b>=2 and k%4==2 and not quiet:s.put('hat',HO,s.at(b,k),.5,.1)
+                if b>=4 and (z+ph)%3!=0:s.put('hat',HH,s.at(b,k),.26*(.7+.6*rng.random()),-.25)
+                if z%5==(2+ph)%5:s.put('perc',one('clave' if ph%2 else 'bongoh2'),s.at(b,k),.32*(.7+.5*rng.random()),.5)
+                if z%7==(3+ph)%7 and b>=8:s.put('perc',one('conga'),s.at(b,k),.34*(.7+.5*rng.random()),-.5)
+                if z%11==6:s.put('water',D[(z//11)%4],s.at(b,k),.5,(-.6,.6)[(z//11)%2])
+                if A(b) and z%9==5 and ph%2:s.put('perc',one('guiro'),s.at(b,k),.25,.3)
+        for d in(drop,drop2,drop3):
+            if d-b==1:[s.put('roll',D[k%4],s.at(b,k),.3+.05*k,(-.5,.5)[k%2]) for k in range(0,12)]
+    # rubber: two or three notes between the kicks, one of them slides
+    L=[[(2,1,0,None,.7),(3,2,0,None,.9),(7,1,12,None,.8),(10,2,3,0,.9),(14,1,0,None,.6)],[(2,1,0,None,.7),(3,2,0,None,.9),(6,1,0,None,.5),(9,2,-2,None,.8),(11,1,0,-2,.9),(14,2,12,0,.9)],[(3,2,0,None,.9),(7,1,0,None,.6),(10,1,12,None,.9),(11,2,10,12,.8)]]
+    nt=[(s.at(b,a),int(l*s.st*.8),base+m,None if g is None else base+g,c) for b in range(4,96) if A(b) or b<drop-1 or b>=out for a,l,m,g,c in L[(b//8+(b%4==3))%3]];sub,mid=bassline(s,nt,'roll');s.put('sub',sub,0);s.put('bass',f(mid,'low',620,2),0)
+    # bubbles: a small round pluck that jumps from side to side
+    for b in range(6,96):
+        if last_(b,(drop,drop2,drop3)):continue
+        o=.3+.7*((b%24)/24)
+        for k in range(16):
+            z=b*16+k
+            if z%6==1 or z%16==(7 if b//8%2 else 12):
+                t=np.arange(int(.13*R))/R;m=root+(60 if root<6 else 48)+(0,3,7,10,12)[(z//3+b//8)%5];x=np.sin(2*np.pi*hz(m)*t+2.4*o*np.sin(2*np.pi*hz(m)*2*t)*np.exp(-t/.03))*np.exp(-t/.045);s.put('bub',x*np.minimum(1,(t[-1]-t)/.01),s.at(b,k),.6,(-.5,.5)[(z//6)%2])
+        if b>=drop2 and A(b) and b%4==2:[s.put('stab',inst('fmp',m,.25,.05),s.at(b,k),.4,p) for k in(6,9) for m,p in zip(chord(root,(0,3,7,10)),(-.3,-.1,.1,.3))]
+    # one tiny line, spoken; no singing in this record
+    v.say(0,8,0,.7);v.say(1,12,0,.8)
+    for j,b in enumerate(range(brk,drop2-1)):v.say(j,b,0,1.)
+    for j,b in enumerate(range(brk2,drop3-1)):v.say(j+1,b,0,1.)
+    for j,b in enumerate([b for b in range(drop+3,out,4) if A(b)]):
+        v.say(j,b,0,.9)
+        if j%2:[v.cut(1,b-2,k,1.3,q,.5,p) for k,q,p in((6,0,-.5),(9,0,.5),(14,-5,0))]
+    wild(s,'stream',0,.4,far=.15,low=600);wild(s,'frogs',drop,.2,far=.3,low=600);wild(s,'rain',brk,.45,far=.2,low=400);wild(s,'frogs',brk2,.4,far=.3,low=500);wild(s,'crickets',drop3,.2,far=.2,low=1800)
+    fx(s,[drop,drop2,drop3],[drop,brk,drop2,drop3,out]);s.b['fx']*=.45;x=s.bus('vox');s.put('air',echo(x,3*s.st,.4)*.35+room(x,.5)*.1+echo(s.b['bub'],3*s.st,.5,8)*.6+echo(s.b['water'],5*s.st,.45,6)*.5+room(s.b['perc'],.35)*.15+room(s.b['snare'],.25)*.12+echo(s.bus('stab'),3*s.st,.4)*.4,0)
+    s.want=[-5.5,-4.4,-9.5,-13,-14,-15,-16.5,-17,-20];s.falls=[(s.at(brk,0),s.at(drop2-1,0),.42),(s.at(brk2,0),s.at(drop3-1,0),.42)];return master(s,dict(kick=1.08,snare=.36,roll=.4,hat=.34,perc=.8,water=.36,sub=.62,bass=.44,bub=.42,stab=.26,vox=.66,air=.42,fx=.35,wild=.36),dict(sub=.95,bass=.5,bub=.15,air=.4,fx=.4,wild=.3,stab=.3),keys,-10.)
+last_=lambda b,d:any(b==q-1 for q in d)
 if __name__=='__main__':
-    x=dict(garage=garage,techhouse=techhouse,dnb=dnb,techno=techno,breaks=breaks,electro=electro,acid=acid,afro=afro)[sys.argv[1]](sys.argv[2],int(sys.argv[4]) if len(sys.argv)>4 else 1);sf.write(sys.argv[3],x,R);print(sys.argv[3],round(len(x)/R,1),'s peak',round(float(abs(x).max()),2))
+    x=dict(garage=garage,techhouse=techhouse,dnb=dnb,techno=techno,breaks=breaks,electro=electro,acid=acid,afro=afro,deep=deep,trance=trance,progressive=progressive,minimal=minimal)[sys.argv[1]](sys.argv[2],int(sys.argv[4]) if len(sys.argv)>4 else 1);sf.write(sys.argv[3],x,R);print(sys.argv[3],round(len(x)/R,1),'s peak',round(float(abs(x).max()),2))
