@@ -25,3 +25,12 @@ window.Club=(cv,beat)=>{
     for(let i=0;i<26;i++){const a=i*2.4+q*.12,d=(i%7+1)*W*.09;c.globalAlpha=i%4===Math.floor(q)%4?.5*hit:.08;c.fillStyle=[HOT,SKY,SUN][i%3];c.beginPath();c.ellipse(W*.86+Math.cos(a)*d*1.5,H*.08+Math.abs(Math.sin(a*1.3))*d*1.2,W*.014,W*.01,0,0,7);c.fill()}
     c.globalAlpha=1;c.globalCompositeOperation='source-over'};
   load(SIGNS[0]);new ResizeObserver(size).observe(cv);size();setInterval(()=>{if(run&&!beat().on)stop()},400);return draw};
+// pictures that dance with the music: they load only while the radio plays, change on the beat, and rest when the phone is too slow
+window.setupLights=()=>{const calm=matchMedia('(prefers-reduced-motion:reduce)').matches,st=$('stage'),mx=$('mx');let want=!calm,v=null,src=null,i=-1,next=0,slow=0,last=0,n=0,t0=0,load=null;
+const lib=()=>load||=new Promise((y,x)=>{const s=document.createElement('script');s.src='visual.js?v=1';s.onload=y;s.onerror=x;document.head.append(s)}),size=()=>{const w=mx.clientWidth,h=mx.clientHeight,q=Math.min(1,480/Math.max(w,h,1));mx.width=Math.round(w*q);mx.height=Math.round(h*q);v?.setRendererSize(mx.width,mx.height)};
+const off=()=>{st.classList.remove('mx')};
+const start=async()=>{try{await lib();if(!dj.on||!want)return;if(!v||src!==dj.vol){size();const B=butterchurn.default||butterchurn;v=B.createVisualizer(dj.ac,mx,{width:mx.width,height:mx.height,pixelRatio:1});v.connectAudio(dj.vol);src=dj.vol;i=Math.floor(Math.random()*GaiaPictures.length);v.loadPreset(GaiaPictures[i].p,0)}next=performance.now()+4e4;n=0;t0=performance.now();st.classList.add('mx')}catch{want=false;off()}};
+const frame=t=>{requestAnimationFrame(frame);if(!dj.on||!want){if(st.classList.contains('mx'))off();return}if(!v||src!==dj.vol){if(!load||src!==dj.vol){src=dj.vol;v=null;start()}return}if(document.hidden||t-last<30||scrollY>st.offsetHeight)return;last=t;v.render();n++;
+  if(t-t0>6e3){const f=n/(t-t0)*1e3;n=0;t0=t;if(f<14){if(++slow>1){want=false;off()}}else slow=0}
+  if(t>next){next=t+4e4;i=(i+1+Math.floor(Math.random()*(GaiaPictures.length-1)))%GaiaPictures.length;v.loadPreset(GaiaPictures[i].p,5)}};
+addEventListener('resize',()=>v&&size());document.addEventListener('fullscreenchange',()=>setTimeout(()=>v&&size(),300));requestAnimationFrame(frame)};

@@ -202,12 +202,11 @@ class Station extends DJ{
     const show=Math.max(0,(s+o*.5-ac.currentTime)*1e3);setTimeout(()=>{if(id===this.id&&this.on)this.words={t:'♪ '+x.t.title,m:x.t.meaning||'',until:Date.now()+9e3}},show);
     this.codes(x,s+o+6,e-o-6,id);
     if(x.i%2===1&&s+o*.3>now)this.speak(CALLS[(hash(x.key)>>3)%CALLS.length],s+o*.3,id).catch(()=>{})}
-  // sound codes at moments nobody can guess, but the same for every listener; the music steps back for a second so that a phone can hear them
+  // sound codes at moments nobody can guess, but the same for every listener; 30 December: they are so high (15 to 19.5 kHz) that most grown-ups do not hear them, a phone does, and the music never steps back
   async codes(x,from,to,id){const r=rng(hash('code'+x.key)),L=[];let t=from+r()*25;while(t<to-2){L.push([t,CODES[Math.floor(r()*CODES.length)]]);t+=35+r()*45}
     for(const[at,c]of L){if(at<this.ac.currentTime+.5)continue;const w=await codeWave(c.id);if(id!==this.id||!this.on)return;if(at<this.ac.currentTime+.3)continue;
-      const ac=this.ac,b=ac.createBuffer(1,w.length,48000),n=ac.createBufferSource(),g=ac.createGain(),d=this.deck.gain,len=w.length/48000;b.copyToChannel(w,0);g.gain.value=.34;n.buffer=b;n.connect(g).connect(this.bus);n.start(at);n.onended=()=>g.disconnect();
+      const ac=this.ac,b=ac.createBuffer(1,w.length,48000),n=ac.createBufferSource(),g=ac.createGain();b.copyToChannel(w,0);g.gain.value=.12;n.buffer=b;n.connect(g).connect(this.vol);n.start(at);n.onended=()=>g.disconnect();
       const h=this.live.get(x.key);if(h)(h.extra=h.extra||[]).push(n);
-      d.setValueAtTime(1,at-.25);d.linearRampToValueAtTime(.36,at-.02);d.setValueAtTime(.36,at+len);d.linearRampToValueAtTime(1,at+len+.35);
       setTimeout(()=>{if(id===this.id&&this.on)badge(c)},(at-ac.currentTime)*1e3)}}
   // Gaia speaks over the mix; the music steps back for her
   async speak(i,at,id){const ac=this.ac,b=await ac.decodeAudioData(await(await fetch(new URL(DJ.path(i),CORE))).arrayBuffer());if(id!==this.id||!this.on||at<ac.currentTime)return;const s=ac.createBufferSource(),g=ac.createGain();g.gain.value=1.1;s.buffer=b;s.connect(g).connect(this.bus);s.start(at);
@@ -234,7 +233,9 @@ const setupPlay=(on,off)=>{const stop=async()=>{clearInterval(tick);tag?.pause()
   try{await ac.resume();await dj.start(ac);tick=setInterval(()=>dj.watch(),2000)}catch{await stop()}busy2=false;
   try{navigator.mediaSession.metadata=new MediaMetadata({title:'DJ Gaia',artist:'GaiaSpeak in Sound Waves',artwork:[{src:'logo.png',sizes:'1200x1200',type:'image/png'}]});navigator.mediaSession.setActionHandler('pause',()=>{if(dj.on)stop()});navigator.mediaSession.setActionHandler('play',()=>{if(!dj.on)$('play').click()})}catch{}}};
 $('full').onclick=()=>{document.fullscreenElement?document.exitFullscreen():$('stage').requestFullscreen?.().catch(()=>{})};
-const paint=(window.Club||Scene)($('cv'),()=>{const w=cur();return{on:dj.on,n:w.n,bpm:w.p.speed}});
+const paint=(window.Club&&$('dv')?Club:Scene)($('cv'),()=>{const w=cur(),x=dj.on&&dj.now?.();if(!x)return{on:dj.on,n:w.n,bpm:w.p.speed};const s=(Date.now()-x.start)/1e3*x.rate+x.t.beat-(x.t.beat0??x.t.beat);return{on:true,n:s*x.t.bpm/60*4,bpm:x.t.bpm*x.rate}});
+// the speed that is really heard: a country hour plays every song at its own speed
+const bpmNow=()=>{const n=Date.now(),x=(dj.set(n)||[]).filter(y=>n>=y.start).pop();return Math.round(x?x.t.bpm*x.rate:cur().p.speed)};
 {let last=0;const calm=matchMedia('(prefers-reduced-motion:reduce)').matches,loop=t=>{if(!document.hidden&&dj.on&&t-last>30){last=t;paint()}requestAnimationFrame(loop)};if(!calm)requestAnimationFrame(loop)}
 // the program as this listener hears it: 24 hours from now, with the world hour at 18:00 local time
 const ahead=i=>{const t=(Math.floor(Date.now()/HOUR)+i)*HOUR,s=styleAt(t,h=>order[h]);return{t,h:new Date(t).getUTCHours(),s,n:styleName(s,t)}};
@@ -267,20 +268,23 @@ const setupFeel=(T,auth,after)=>{let id=null,kind='';const q=$('fw'),st=$('fs'),
 // messages by sound (library: ggwave, MIT licence)
 let gw,gp;const wave=async()=>{if(!gw){gw=await ggwave_factory();gp=gw.getDefaultParameters();gp.sampleRateInp=gp.sampleRateOut=48000}return gw};
 const audio48=()=>new(window.AudioContext||webkitAudioContext)({sampleRate:48000});
-const sendSound=async(t,say,done)=>{const ac=audio48();await ac.resume();const g=await wave(),i=g.init(gp),b=g.encode(i,t,g.ProtocolId.GGWAVE_PROTOCOL_AUDIBLE_NORMAL,25),x=new Float32Array(new Uint8Array(b).buffer);g.free(i);let pk=0;for(const v of x)pk=Math.max(pk,Math.abs(v));
+const sendSound=async(t,say,done)=>{const ac=audio48();await ac.resume();const g=await wave(),i=g.init(gp),b=g.encode(i,t,g.ProtocolId.GGWAVE_PROTOCOL_ULTRASOUND_NORMAL,25),x=new Float32Array(new Uint8Array(b).buffer);g.free(i);let pk=0;for(const v of x)pk=Math.max(pk,Math.abs(v));
   const a=ac.createBuffer(1,x.length,48000),d=a.getChannelData(0);for(let k=0;k<x.length;k++)d[k]=x[k]/pk*.5;const n=ac.createBufferSource();n.buffer=a;n.connect(ac.destination);n.onended=()=>{ac.close();done()};n.start();say((x.length/48000).toFixed(1))};
 // anyone can play a sound, so only our own addresses become a link
 const ours=t=>{try{const u=new URL(t),h=u.hostname;return u.protocol==='https:'&&(h==='gaiaspeakecosystem.com'||h.endsWith('.gaiaspeakecosystem.com'))?u:null}catch{return null}};
 // the codes of the radio: the sound carries only a short number, the page knows what it means. All of them open Sherlock Holmes for now
 const SH='https://sherlock.gaiaspeakecosystem.com/',CODES=['Ask your question','Every mystery has an answer','Look a little closer','The case is open','Look where nobody looks','The truth likes company','Follow the clue','You found the detective'].map((m,i)=>({id:'S0'+(i+1),t:'Sherlock Holmes',m,u:SH}));
-const waves={},codeWave=async id=>{if(!waves[id]){const g=await wave(),i=g.init(gp),x=new Float32Array(new Uint8Array(g.encode(i,id,g.ProtocolId.GGWAVE_PROTOCOL_AUDIBLE_NORMAL,25)).buffer);g.free(i);let pk=0;for(const v of x)pk=Math.max(pk,Math.abs(v));waves[id]=x.map(v=>v/pk)}return waves[id]};
+const waves={},codeWave=async id=>{if(!waves[id]){const g=await wave(),i=g.init(gp),x=new Float32Array(new Uint8Array(g.encode(i,id,g.ProtocolId.GGWAVE_PROTOCOL_ULTRASOUND_NORMAL,25)).buffer);g.free(i);let pk=0;for(const v of x)pk=Math.max(pk,Math.abs(v));waves[id]=x.map(v=>v/pk)}return waves[id]};
 const showCode=(c,open='Open')=>{const o=$('got');if(!o)return;o.replaceChildren();const a=document.createElement('a');a.href=c.u;a.target='_blank';a.rel='noopener';a.textContent=open+' '+c.t;const p=document.createElement('div');p.textContent=c.m;o.append(p,a)};
+// the phone has heard a code: one big card over the page, one tap opens it (a page may not open another by itself)
+const popCode=(c,T)=>{$('pop')?.remove();const d=document.createElement('div');d.id='pop';d.setAttribute('role','dialog');d.style.cssText='position:fixed;inset:0;z-index:50;display:grid;place-items:center;padding:20px;background:#1a0423e6';const b=document.createElement('div');b.style.cssText='max-width:420px;width:100%;background:#ffe14a;color:#1a0423;border-radius:28px;padding:28px;text-align:center';
+  const h=document.createElement('h2');h.textContent=c.m;const a=document.createElement('a');a.href=c.u;a.target='_blank';a.rel='noopener';a.textContent=(T.open||'Open')+' '+c.t;a.style.cssText='display:block;margin:20px 0 12px;padding:18px;border-radius:99px;background:#1a0423;color:#fff4fb;font:800 19px Unbounded,sans-serif;text-decoration:none';const x=document.createElement('button');x.textContent=T.close||'Close';x.onclick=()=>d.remove();b.append(h,a,x);d.append(b);document.body.append(d);a.focus();try{navigator.vibrate?.(120)}catch{}};
 // a small word on the screen while a code sounds; a tap shows what it says, for those with one phone
 let bt=0;const badge=c=>{let b=$('cd');if(!b){b=document.createElement('button');b.id='cd';b.style.cssText='position:absolute;right:16px;top:16px;z-index:3;min-height:44px;padding:6px 16px;font-size:15px';$('stage').append(b)}b.textContent=document.documentElement.lang==='bg'?'Код':'Code';b.hidden=false;b.onclick=()=>{b.hidden=true;showCode(c,document.documentElement.lang==='bg'?'Отвори':'Open');$('got').scrollIntoView({behavior:'smooth',block:'center'})};clearTimeout(bt);bt=setTimeout(()=>{b.hidden=true},12e3)};
 const setupHear=T=>{let rec=null;const stop=()=>{rec?.s.getTracks().forEach(t=>t.stop());rec?.ac.close();if(rec)gw.free(rec.i);rec=null;$('rx').textContent=T.listen};
   $('rx').onclick=async()=>{if(rec){stop();$('rs').textContent='';return}
     try{const s=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:false,noiseSuppression:false,autoGainControl:false}}),ac=audio48();await ac.resume();const g=await wave(),i=g.init(gp),src=ac.createMediaStreamSource(s),p=ac.createScriptProcessor(1024,1,1);rec={s,ac,i};
-      p.onaudioprocess=e=>{if(!rec)return;const r=g.decode(i,new Int8Array(new Float32Array(e.inputBuffer.getChannelData(0)).buffer));if(!r?.length)return;const t=new TextDecoder().decode(r),k=CODES.find(c=>c.id===t);if(k){showCode(k,T.open);$('rs').textContent=T.heard;return}const u=ours(t),o=$('got');o.replaceChildren();
+      p.onaudioprocess=e=>{if(!rec)return;const r=g.decode(i,new Int8Array(new Float32Array(e.inputBuffer.getChannelData(0)).buffer));if(!r?.length)return;const t=new TextDecoder().decode(r),k=CODES.find(c=>c.id===t);if(k){showCode(k,T.open);popCode(k,T);$('rs').textContent=T.heard;return}const u=ours(t),o=$('got');o.replaceChildren();
         if(u){const a=document.createElement('a');a.href=u.href;a.target='_blank';a.rel='noopener';a.textContent=T.open+' '+u.hostname;o.append(a)}else o.textContent=t;$('rs').textContent=!u&&/^\w+:\/\//.test(t)?T.unknown:T.heard};
       src.connect(p);p.connect(ac.destination);$('rx').textContent=T.stop;$('rs').textContent=T.on}
     catch{$('rs').textContent=T.no}}};
