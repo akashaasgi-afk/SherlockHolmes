@@ -184,7 +184,7 @@ class Station extends DJ{
     this.mode='decks';this.id++;if(this.out){const o=this.out,t=this.ac.currentTime;this.out=null;o.gain.setValueAtTime(1,t);o.gain.linearRampToValueAtTime(0,t+.3);setTimeout(()=>o.disconnect(),600)}
     const ac=this.ac;this.at={ac:ac.currentTime,ms:Date.now()};this.deck=ac.createGain();this.lo=ac.createBiquadFilter();this.lo.type='lowshelf';this.lo.frequency.value=120;this.hi=ac.createBiquadFilter();this.hi.type='highshelf';this.hi.frequency.value=5000;
     const p=cur().p,lim=x=>Math.max(-5,Math.min(5,x));this.lo.gain.value=lim((p.bass-65)/7);this.hi.gain.value=lim((35-p.dark)/9);this.deck.connect(this.lo).connect(this.hi).connect(this.bus);this.load()}
-  halt(s){const ac=this.ac;for(const x of this.live.values()){x.dead=true;if(x.g){const t=ac.currentTime;x.g.gain.cancelScheduledValues(t);x.g.gain.setTargetAtTime(0,t,s/4);try{x.src.stop(t+s)}catch{}}}this.live.clear()}
+  halt(s){const ac=this.ac;for(const x of this.live.values()){x.dead=true;for(const n of x.extra||[])try{n.stop()}catch{}if(x.g){const t=ac.currentTime;x.g.gain.cancelScheduledValues(t);x.g.gain.setTargetAtTime(0,t,s/4);try{x.src.stop(t+s)}catch{}}}this.live.clear()}
   // a line of volume or bass over time, also when we come in the middle of it
   line(P,pts,now){let v=pts[0][1];for(let i=1;i<pts.length;i++)if(now>=pts[i-1][0])v=now>=pts[i][0]?pts[i][1]:pts[i-1][1]+(pts[i][1]-pts[i-1][1])*(now-pts[i-1][0])/Math.max(.001,pts[i][0]-pts[i-1][0]);P.setValueAtTime(v,now);let at=now;for(const[t,x]of pts)if(t>now){if(t>at&&P.last!==undefined)P.setValueAtTime(P.last,t);P.linearRampToValueAtTime(x,t);at=t}}
   load(){const ms=Date.now(),L=[...(this.set(ms)||[]),...(new Date(ms+6e4).getUTCHours()!==new Date(ms).getUTCHours()?this.set(ms+6e4)||[]:[])];
@@ -198,7 +198,15 @@ class Station extends DJ{
     this.line(bass.gain,x.i?[[s,-26],[s+o*.5,-22],[s+o*.53,0],[e-o*.5,0],[e-o*.47,-22],[e,-26]]:[[s,0],[e-o*.5,0],[e-o*.47,-22],[e,-26]],begin);
     src.start(begin,x.t.beat+(begin-s)*x.rate);src.stop(e+.05);src.onended=()=>{g.disconnect();h.src=h.g=null};h.src=src;h.g=g;
     const show=Math.max(0,(s+o*.5-ac.currentTime)*1e3);setTimeout(()=>{if(id===this.id&&this.on)this.words={t:'♪ '+x.t.title,m:x.t.meaning||'',until:Date.now()+9e3}},show);
+    this.codes(x,s+o+6,e-o-6,id);
     if(x.i%2===1&&s+o*.3>now)this.speak(CALLS[(hash(x.key)>>3)%CALLS.length],s+o*.3,id).catch(()=>{})}
+  // sound codes at moments nobody can guess, but the same for every listener; the music steps back for a second so that a phone can hear them
+  async codes(x,from,to,id){const r=rng(hash('code'+x.key)),L=[];let t=from+r()*25;while(t<to-2){L.push([t,CODES[Math.floor(r()*CODES.length)]]);t+=35+r()*45}
+    for(const[at,c]of L){if(at<this.ac.currentTime+.5)continue;const w=await codeWave(c.id);if(id!==this.id||!this.on)return;if(at<this.ac.currentTime+.3)continue;
+      const ac=this.ac,b=ac.createBuffer(1,w.length,48000),n=ac.createBufferSource(),g=ac.createGain(),d=this.deck.gain,len=w.length/48000;b.copyToChannel(w,0);g.gain.value=.34;n.buffer=b;n.connect(g).connect(this.bus);n.start(at);n.onended=()=>g.disconnect();
+      const h=this.live.get(x.key);if(h)(h.extra=h.extra||[]).push(n);
+      d.setValueAtTime(1,at-.25);d.linearRampToValueAtTime(.36,at-.02);d.setValueAtTime(.36,at+len);d.linearRampToValueAtTime(1,at+len+.35);
+      setTimeout(()=>{if(id===this.id&&this.on)badge(c)},(at-ac.currentTime)*1e3)}}
   // Gaia speaks over the mix; the music steps back for her
   async speak(i,at,id){const ac=this.ac,b=await ac.decodeAudioData(await(await fetch(new URL(DJ.path(i),CORE))).arrayBuffer());if(id!==this.id||!this.on||at<ac.currentTime)return;const s=ac.createBufferSource(),g=ac.createGain();g.gain.value=1.1;s.buffer=b;s.connect(g).connect(this.bus);s.start(at);
     const d=this.deck.gain;d.setValueAtTime(1,at-.15);d.linearRampToValueAtTime(.42,at);d.setValueAtTime(.42,at+b.duration);d.linearRampToValueAtTime(1,at+b.duration+.5);const L=LINES[i];setTimeout(()=>{if(id===this.id&&this.on)this.words={t:L[0],m:L[2]||'',until:Date.now()+L[1]*1e3+2200}},(at-ac.currentTime)*1e3)}
@@ -261,10 +269,16 @@ const sendSound=async(t,say,done)=>{const ac=audio48();await ac.resume();const g
   const a=ac.createBuffer(1,x.length,48000),d=a.getChannelData(0);for(let k=0;k<x.length;k++)d[k]=x[k]/pk*.5;const n=ac.createBufferSource();n.buffer=a;n.connect(ac.destination);n.onended=()=>{ac.close();done()};n.start();say((x.length/48000).toFixed(1))};
 // anyone can play a sound, so only our own addresses become a link
 const ours=t=>{try{const u=new URL(t),h=u.hostname;return u.protocol==='https:'&&(h==='gaiaspeakecosystem.com'||h.endsWith('.gaiaspeakecosystem.com'))?u:null}catch{return null}};
+// the codes of the radio: the sound carries only a short number, the page knows what it means. All of them open Sherlock Holmes for now
+const SH='https://sherlock.gaiaspeakecosystem.com/',CODES=['Ask your question','Every mystery has an answer','Look a little closer','The case is open','Look where nobody looks','The truth likes company','Follow the clue','You found the detective'].map((m,i)=>({id:'S0'+(i+1),t:'Sherlock Holmes',m,u:SH}));
+const waves={},codeWave=async id=>{if(!waves[id]){const g=await wave(),i=g.init(gp),x=new Float32Array(new Uint8Array(g.encode(i,id,g.ProtocolId.GGWAVE_PROTOCOL_AUDIBLE_NORMAL,25)).buffer);g.free(i);let pk=0;for(const v of x)pk=Math.max(pk,Math.abs(v));waves[id]=x.map(v=>v/pk)}return waves[id]};
+const showCode=(c,open='Open')=>{const o=$('got');if(!o)return;o.replaceChildren();const a=document.createElement('a');a.href=c.u;a.target='_blank';a.rel='noopener';a.textContent=open+' '+c.t;const p=document.createElement('div');p.textContent=c.m;o.append(p,a)};
+// a small word on the screen while a code sounds; a tap shows what it says, for those with one phone
+let bt=0;const badge=c=>{let b=$('cd');if(!b){b=document.createElement('button');b.id='cd';b.style.cssText='position:absolute;right:16px;top:16px;z-index:3;min-height:44px;padding:6px 16px;font-size:15px';$('stage').append(b)}b.textContent=document.documentElement.lang==='bg'?'Код':'Code';b.hidden=false;b.onclick=()=>{b.hidden=true;showCode(c,document.documentElement.lang==='bg'?'Отвори':'Open');$('got').scrollIntoView({behavior:'smooth',block:'center'})};clearTimeout(bt);bt=setTimeout(()=>{b.hidden=true},12e3)};
 const setupHear=T=>{let rec=null;const stop=()=>{rec?.s.getTracks().forEach(t=>t.stop());rec?.ac.close();if(rec)gw.free(rec.i);rec=null;$('rx').textContent=T.listen};
   $('rx').onclick=async()=>{if(rec){stop();$('rs').textContent='';return}
     try{const s=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:false,noiseSuppression:false,autoGainControl:false}}),ac=audio48();await ac.resume();const g=await wave(),i=g.init(gp),src=ac.createMediaStreamSource(s),p=ac.createScriptProcessor(1024,1,1);rec={s,ac,i};
-      p.onaudioprocess=e=>{if(!rec)return;const r=g.decode(i,new Int8Array(new Float32Array(e.inputBuffer.getChannelData(0)).buffer));if(!r?.length)return;const t=new TextDecoder().decode(r),u=ours(t),o=$('got');o.replaceChildren();
+      p.onaudioprocess=e=>{if(!rec)return;const r=g.decode(i,new Int8Array(new Float32Array(e.inputBuffer.getChannelData(0)).buffer));if(!r?.length)return;const t=new TextDecoder().decode(r),k=CODES.find(c=>c.id===t);if(k){showCode(k,T.open);$('rs').textContent=T.heard;return}const u=ours(t),o=$('got');o.replaceChildren();
         if(u){const a=document.createElement('a');a.href=u.href;a.target='_blank';a.rel='noopener';a.textContent=T.open+' '+u.hostname;o.append(a)}else o.textContent=t;$('rs').textContent=!u&&/^\w+:\/\//.test(t)?T.unknown:T.heard};
       src.connect(p);p.connect(ac.destination);$('rx').textContent=T.stop;$('rs').textContent=T.on}
     catch{$('rs').textContent=T.no}}};

@@ -60,6 +60,7 @@ The model sings well but its bass and drums do not carry a club style: the bass 
 - 30 December, about 02:15, the Architect decided: electro (I Am Electric) and acid (Every Step Is a Prayer) approved and on air. Afro (One Family) approved with one condition, done: **speech never lies on singing**. Where someone sings, nobody talks. This holds for every new song.
 - Every song has `hot`: the second where its peak opens. Run `python3 tools/factory/hot.py` after adding songs; the page plays 16 seconds of it when a visitor taps an hour.
 - New sounds in `nature/`: engines, shots, explosion, collapse, a soft sigh and a breath (all CC0), and `robot` and `limiter`, made by us with `ownsounds.py`. No moaning or sexual sounds: the radio is open to children. No sound of a known film robot: it belongs to its owner. Shots only as a short drum hit, never under a peaceful message.
+- 30 December, about 03:00, the Architect decided: sound codes play inside the music at random moments, all the time, without an announcement; only a small word Code appears. `CODES` in `radio/radio.js` holds them (S01 to S08, all open Sherlock Holmes for now; later single sections). A code lasts 1.3 seconds, the music falls to 0.36 under it. Measured: 24 of 24 read with a simulated room echo; the faster kinds of the library failed, do not use them.
 - Next: trance, deep, minimal, progressive, then longer versions of the first five, then mixed styles.
 
 ## The style ear and what it taught us (30 December, 01:00)
