@@ -2,7 +2,7 @@
 
 ## Decisions of the Architect, newest first
 - 30 December, about 00:45 (workshop chat): sample B of From the Ground (our drums and bass) is better than A (the model alone). B still needs much more bass, more surprises, builds and drops; it has no life and no tension. One does one thing, another does another, one checks everything. He does not carry messages: he writes in whichever chat he likes and the chats pass it on. (This replaces "Gaia is discussed only in Оперативка".)
-- 30 December, 00:30: samples 7b, 8b, 9 (techno), 10 (drum and bass), 11 (breakbeat) sent to him; waiting for his word.
+- 30 December, about 01:15: samples 12 tech house, 13 garage, 14 techno, 15 drum and bass, 16 breakbeat sent to him (they replace 7b to 11); waiting for his word.
 - 30 December, about 00:00: heard producer samples 7 (tech house) and 8 (rough garage). Big progress, about 60% is to his taste. Go on in the same way with the other styles. Real, measured results only; never claim what was not checked.
 - 30 December, about 00:00 (workshop chat): the songs made so far go on air as a base, but it has to become ten times better; nothing may start like a ballad.
 - 29 December, 23:35: no paid models, only free ones, improved by us. The bass must not slap, garage must be rough and serious, every style must amaze a producer of that style, styles may be mixed. All chats stay in step.
@@ -53,6 +53,7 @@ The model sings well but its bass and drums do not carry a club style: the bass 
 - Order of work: `make.py` song (or one from radio/t), `demucs`, `produce.py STYLE STEMS out.wav`. Needs `scipy numba demucs kokoro-onnx phonemizer`, and the two Kokoro files in /tmp/gaia-kokoro.
 - The words: the voice inside a finished song is blurred; even the split voice is hard to understand. So the leading line is spoken by Kokoro (`HOOKS`), each part on its sixteenth, and the sung voice lies under it only as colour. Asking the model for a voice without music did not work: it adds music anyway.
 - Always check with numbers and say them as they are. 30 December, first place of the independent style judge (CLAP; weak judge, so only a hint): techno = techno, dnb = drum and bass, breaks = breakbeat; tech house and garage still land next to their neighbours. Words understood by the speech check: dnb, garage, tech house and breaks almost all, techno only in the quiet part. Enjoyment (CE) 6.0 to 6.5, lower than the model's own songs (7 and more): the next thing to raise.
+- 30 December, 01:10: a filter in the master cancelled the bass around 120 Hz and the loudness step flattened the breaks. Both repaired. In the peaks 60 to 120 Hz now carries 34 to 43% of the energy (before 14 to 25%), and the breaks fall 8 to 15 dB (before 4 to 8).
 - Next: acid, trance, electro, afro, deep, minimal, progressive. Then mixed styles.
 
 ## The style ear and what it taught us (30 December, 01:00)

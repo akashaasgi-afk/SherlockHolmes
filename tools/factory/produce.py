@@ -95,21 +95,27 @@ def master(s,bus,ducks,keys,loud=-10.5):
     n=s.n;d=np.ones(n);L=int(.17*R);sh=1-np.exp(-np.arange(L)/R/.055)
     for i in keys:
         if i<n:m=min(L,n-i);d[i:i+m]=np.minimum(d[i:i+m],sh[:m])
-    d=np.convolve(d,np.ones(96)/96,'same');mix=np.zeros((2,n))
+    d=np.convolve(d,np.ones(96)/96,'same');mix=np.zeros((2,n));gain=np.ones(n)
+    for a,z,g in getattr(s,'falls',[]):gain[a:z]=np.minimum(gain[a:z],g)
+    gain=np.convolve(np.pad(gain,2400,mode='edge'),np.ones(4801)/4801,'valid')[:n]
     # the message is always heard: while the voice sounds, everything that lives in its range steps back
     u=np.abs(s.b['vox']).max(0);u=np.convolve(u,np.ones(4800)/4800,'same');u=np.clip(u/(np.percentile(u[u>1e-4],70)+1e-9),0,1) if (u>1e-4).any() else u
     for k,x in s.b.items():
         a=ducks.get(k,0);y=x*bus.get(k,1)*(1-a+a*d)
         if k not in('vox','kick','sub','snare','fx','rum','roll'):
             z=f(y,'band',(350,5000),2);y=y-z*u*.6
-        mix+=y*(1.55 if k=='vox' else 1)
-    q=mix[:,int(n*.3):int(n*.5)].mean(0);F=np.abs(np.fft.rfft(q))**2;fr=np.fft.rfftfreq(len(q),1/R);E=np.array([20,60,120,250,500,1000,2000,4000,8000,16000]);have=np.array([F[(fr>=a)&(fr<b)].sum() for a,b in zip(E,E[1:])]);have=10*np.log10(have/have.sum()+1e-9);want=np.array([-5,-4.5,-8,-11.5,-13,-15.5,-17,-18.5,-22.]);g=np.clip(want-have,-7,6);print('tone correction',np.round(g,1))
-    c=np.sqrt(E[1:]*E[:-1]);fq=np.fft.rfftfreq(n,1/R);G=10**(np.interp(np.log(np.maximum(fq,1)),np.log(c),g)/20);mix=np.fft.irfft(np.fft.rfft(mix,axis=1)*G,n,axis=1)
-    lo=f(mix,'low',120,2).mean(0);mix=f(mix,'high',120,2)+lo;mix=f(mix,'high',28,2)
+        mix+=y*(1.55*(.35+.65*gain) if k=='vox' else gain)
+    for _ in range(3):
+        q=mix[:,int(n*.3):int(n*.5)].mean(0);F=np.abs(np.fft.rfft(q))**2;fr=np.fft.rfftfreq(len(q),1/R);E=np.array([20,60,120,250,500,1000,2000,4000,8000,16000]);have=np.array([F[(fr>=a)&(fr<b)].sum() for a,b in zip(E,E[1:])]);have=10*np.log10(have/have.sum()+1e-9);want=np.array([-5.,-3.6,-8,-12,-14,-16.5,-18,-19.5,-22.5]);g=np.clip(want-have,-8,9)
+        c=np.sqrt(E[1:]*E[:-1]);fq=np.fft.rfftfreq(n,1/R);G=10**(np.interp(np.log(np.maximum(fq,1)),np.log(c),g)/20);mix=np.fft.irfft(np.fft.rfft(mix,axis=1)*G,n,axis=1)
+    print('last tone correction',np.round(g,1))
+    lo=f(mix,'low',120,2);mix=mix-lo+lo.mean(0);mix=f(mix,'high',28,2)
     # glue: slow compression, then tape-like saturation, then a limiter that looks ahead
-    e=np.sqrt(lfilter([1/4800],[1,-(1-1/4800)],(mix**2).mean(0))+1e-9);t=np.percentile(e,70)*.8;mix*=np.where(e>t,(e/t)**-.35,1);mix/=np.percentile(abs(mix),99.7);mix=np.stack([drive(c*.75,1.25) for c in mix])
+    e=np.sqrt(lfilter([1/4800],[1,-(1-1/4800)],(mix**2).mean(0))+1e-9);t=np.percentile(e,70)*.8;mix*=np.where(e>t,(e/t)**-.25,1);mix/=np.percentile(abs(mix),99.7);mix=np.stack([drive(c*.75,1.25) for c in mix])
+    # loudness by one fixed gain: the quiet parts stay quiet, so the peaks hit
     import tempfile
-    a=tempfile.mktemp('.wav');sf.write(a,mix.T*.5,R,subtype='FLOAT');b=tempfile.mktemp('.wav');subprocess.run(['ffmpeg','-y','-v','error','-i',a,'-af',f'loudnorm=I={loud}:TP=-1:LRA=7:linear=false,alimiter=limit=0.93:level=false','-ar',str(R),b],check=True);x,_=sf.read(b);os.remove(a);os.remove(b);return x
+    w=int(3*R);lv=np.array([(mix[:,i:i+w]**2).mean() for i in range(0,n-w,w)]);mix*=10**((loud-.5-10*np.log10(np.percentile(lv,80)))/20)
+    a=tempfile.mktemp('.wav');sf.write(a,mix.T,R,subtype='FLOAT');b=tempfile.mktemp('.wav');subprocess.run(['ffmpeg','-y','-v','error','-i',a,'-af','aresample=192000,alimiter=limit=0.89:attack=4:release=60:level=false,aresample=48000','-ar',str(R),b],check=True);x,_=sf.read(b);os.remove(a);os.remove(b);return x
 def load(st):
     o={}
     for p in('vocals','other'):
@@ -177,6 +183,7 @@ def garage(st,seed=1):
     return master(s,dict(kick=1.05,snare=.62,hat=.36,sub=.85,bass=.8,stab=.34,vox=.5,air=.5,fx=.5),dict(sub=.95,bass=.6,stab=.5,air=.55,fx=.4,hat=.12,vox=.12),keys)
 quiet_=lambda b,a,c:a<=b<c
 def fx(s,drops,hits):
+    if len(hits)>2:s.falls=[(s.at(hits[1],0),s.at(hits[1]+max(2,(hits[2]-hits[1])//2),0),.38),(s.at(hits[1],0),s.at(hits[2]-2,0),.52),(0,s.at(4,0),.75)]
     for d in drops:
         n=int(4*16*s.st);w=rng.standard_normal((2,n));t=np.arange(n)/n;y=np.stack([svf(c,300+9000*t**2,1.6)[1] for c in w])*t**2*.5;e=int(s.st*2);y[:,-e:]*=np.linspace(1,0,e);s.put('fx',y,s.at(d,0)-n,1)
     n=int(2.4*R);t=np.arange(n)/R
