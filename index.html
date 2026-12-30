@@ -812,60 +812,13 @@ footer p{color:#a99f86;font-size:1rem;line-height:1.5;}
     <div style="text-align:center;margin-bottom:4rem;" class="fade-in">
       <div id="sos-status-ring" style="display:inline-block;position:relative;margin-bottom:2rem;">
         <button id="sos-main-btn" onclick="triggerSOS()" style="width:180px;height:180px;border-radius:50%;background:radial-gradient(circle,#ff2222,#8b0000);border:4px solid rgba(255,50,50,.5);color:white;font-family:'Playfair Display',serif;font-size:1.4rem;font-weight:900;letter-spacing:.1em;cursor:pointer;box-shadow:0 0 40px rgba(255,0,0,.4),0 0 80px rgba(255,0,0,.2);transition:.3s;position:relative;z-index:2;">
-          🚨<br>SOS<br><span style="font-size:.7rem;font-weight:400;letter-spacing:.05em;">LEGAL HELP</span>
+          🚨<br>SOS<br><span style="font-size:.9rem;font-weight:700;letter-spacing:.05em;">TEST</span>
         </button>
         <div id="sos-pulse-ring" style="position:absolute;inset:-10px;border-radius:50%;border:2px solid rgba(255,50,50,.4);animation:sos-pulse 2s infinite;pointer-events:none;"></div>
         <div id="sos-pulse-ring2" style="position:absolute;inset:-25px;border-radius:50%;border:1px solid rgba(255,50,50,.2);animation:sos-pulse 2s infinite .5s;pointer-events:none;"></div>
       </div>
-      <div id="sos-status-text" style="font-family:'Playfair Display',serif;font-size:1.1rem;color:rgba(245,240,232,.6);margin-bottom:1rem;">Not open yet</div>
+      <div id="sos-status-text" style="font-family:'Playfair Display',serif;font-size:1.1rem;color:rgba(245,240,232,.6);margin-bottom:1rem;">This is a test. No real lawyer answers yet. In danger call 112.</div>
       <div id="sos-queue-info" style="font-size:.85rem;color:rgba(245,240,232,.35);display:none;"></div>
-    </div>
-
-    <!-- SOS MODAL -->
-    <div id="sos-modal" style="display:none;position:fixed;inset:0;z-index:99998;background:rgba(0,0,0,.95);display:none;align-items:center;justify-content:center;flex-direction:column;padding:2rem;">
-      <div style="background:#0a0005;border:2px solid rgba(255,50,50,.4);max-width:500px;width:100%;padding:2rem;position:relative;">
-        <div style="text-align:center;margin-bottom:1.5rem;">
-          <div style="font-size:3rem;animation:sos-pulse 1s infinite;">🚨</div>
-          <h3 style="font-family:'Playfair Display',serif;color:#ff4444;font-size:1.5rem;">SOS LAWYER</h3>
-          <div id="sos-modal-status" style="font-size:.88rem;color:rgba(245,240,232,.6);margin-top:.5rem;">Connecting to nearest available attorney...</div>
-        </div>
-
-        <!-- SHERLOCK AI PRE-SCREEN -->
-        <div id="sos-ai-screen" style="margin-bottom:1.5rem;">
-          <div style="font-size:.78rem;letter-spacing:.1em;text-transform:uppercase;color:#ff4444;margin-bottom:.8rem;">⚡ Sherlock AI — Rapid Case Classification</div>
-          <div id="sos-ai-questions" style="background:rgba(255,50,50,.05);border:1px solid rgba(255,50,50,.15);padding:1rem;margin-bottom:.8rem;font-size:.9rem;color:rgba(245,240,232,.8);min-height:60px;font-family:'EB Garamond',serif;line-height:1.7;">Initialising emergency protocol...</div>
-          <div style="display:flex;gap:.5rem;">
-            <input id="sos-ai-input" type="text" placeholder="Your answer..." style="flex:1;background:#0d0007;border:1px solid rgba(255,50,50,.25);color:var(--parchment);padding:.6rem 1rem;font-family:'Crimson Pro',serif;font-size:.9rem;outline:none;" onkeydown="if(event.key==='Enter')sendSOSAIResponse()">
-            <button onclick="sendSOSAIResponse()" style="background:rgba(255,50,50,.2);border:1px solid rgba(255,50,50,.4);color:#ff6b6b;padding:.6rem 1rem;cursor:pointer;font-family:'Crimson Pro',serif;">→</button>
-          </div>
-        </div>
-
-        <!-- EVIDENCE CAPTURE -->
-        <div id="sos-evidence-bar" style="background:rgba(255,50,50,.05);border:1px solid rgba(255,50,50,.12);padding:.8rem 1rem;margin-bottom:1rem;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:.5rem;">
-          <span style="font-size:.75rem;color:rgba(255,100,100,.7);">🔴 Evidence Capture</span>
-          <div style="display:flex;gap:.5rem;">
-            <button id="capture-photo-btn" onclick="captureEvidencePhoto()" style="background:rgba(255,50,50,.15);border:1px solid rgba(255,50,50,.3);color:#ff6b6b;padding:.3rem .7rem;font-size:.72rem;cursor:pointer;font-family:'Crimson Pro',serif;">📸 Photo</button>
-            <button id="capture-video-btn" onclick="toggleEvidenceVideo()" style="background:rgba(255,50,50,.15);border:1px solid rgba(255,50,50,.3);color:#ff6b6b;padding:.3rem .7rem;font-size:.72rem;cursor:pointer;font-family:'Crimson Pro',serif;">🎥 Record</button>
-            <button onclick="toggleAnonymousMode()" id="anon-btn" style="background:rgba(100,100,255,.1);border:1px solid rgba(100,100,255,.25);color:#9090ff;padding:.3rem .7rem;font-size:.72rem;cursor:pointer;font-family:'Crimson Pro',serif;">👤 Anonymous: OFF</button>
-          </div>
-        </div>
-
-        <!-- ATTORNEY CONNECTION STATUS -->
-        <div id="sos-attorney-box" style="display:none;background:rgba(0,255,100,.04);border:1px solid rgba(0,255,100,.15);padding:1rem;margin-bottom:1rem;">
-          <div style="font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;color:#4caf50;margin-bottom:.5rem;">Lawyer notified</div>
-          <div id="sos-attorney-info" style="font-size:.9rem;color:rgba(245,240,232,.8);font-family:'EB Garamond',serif;"></div>
-          <div id="sos-timer" style="font-family:'Playfair Display',serif;font-size:1.5rem;color:#4caf50;text-align:center;margin-top:.8rem;">00:00</div>
-          <div style="font-size:.72rem;color:rgba(100,200,100,.5);text-align:center;">Free consultation timer</div>
-        </div>
-
-        <div style="border:1px solid rgba(255,50,50,.2);padding:1rem;margin-bottom:1rem;font-size:.95rem;line-height:1.6;color:rgba(245,240,232,.85);">
-          The first call is free for you and for the lawyer. You need a free registration first.
-        </div>
-        <div style="display:flex;gap:.8rem;">
-          <a href="#shield-join" onclick="closeSOSModal()" style="flex:1;background:linear-gradient(135deg,#8b0000,#ff2222);color:white;padding:.9rem;text-align:center;text-decoration:none;font-weight:700;">Register free</a>
-          <button onclick="closeSOSModal()" style="background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.15);color:rgba(245,240,232,.5);padding:.9rem 1.2rem;cursor:pointer;font-family:'Crimson Pro',serif;">Close</button>
-        </div>
-      </div>
     </div>
 
     <!-- FEATURES GRID -->
@@ -874,7 +827,7 @@ footer p{color:#a99f86;font-size:1rem;line-height:1.5;}
         <div class="office-flag">⚡</div>
         <div class="office-name">Instant Connection</div>
         <div class="office-division">One button to reach a lawyer</div>
-        <div class="office-detail">Geo-location routing connects you to the nearest available attorney. Regional queue system — first available takes your case. If no attorney in your area, cascades to national pool automatically.</div>
+        <div class="office-detail">Your phone opens a live video call. It rings first for lawyers who are online, then for your city, then for the whole country. The first to answer takes the case.</div>
         <div class="office-status" style="color:#ff6b6b;"><div class="office-status-dot" style="background:#ff4444;"></div>Planned</div>
       </div>
       <div class="office-card" style="border-color:rgba(255,50,50,.2);">
@@ -888,7 +841,7 @@ footer p{color:#a99f86;font-size:1rem;line-height:1.5;}
         <div class="office-flag">🎥</div>
         <div class="office-name">Evidence Vault</div>
         <div class="office-division">Photos and video for your lawyer</div>
-        <div class="office-detail">You will be able to take photos and video with the time on them during a call and keep them for your lawyer. A court decides what it accepts as evidence.</div>
+        <div class="office-detail">Your camera films forward and the recording stays only in your phone. Your talk with the lawyer is never recorded, because the law forbids it. A court decides what it accepts as evidence.</div>
         <div class="office-status" style="color:#ff6b6b;"><div class="office-status-dot" style="background:#ff4444;"></div>Planned</div>
       </div>
       <div class="office-card" style="border-color:rgba(255,50,50,.2);">
@@ -4481,176 +4434,7 @@ function removeTSRoom(num) {
 }
 
 // ═══ LEGAL SHIELD JS ═══
-let sosAIHistory = [];
-let sosAnonymousMode = false;
-let sosEvidenceRecorder = null;
-let sosEvidencePhotos = [];
-
-async function triggerSOS() {
-  const modal = document.getElementById('sos-modal');
-  if (!modal) return;
-  modal.style.display = 'flex';
-  sosAIHistory = [];
-  sosEvidencePhotos = [];
-  document.getElementById('sos-status-text').textContent = '🔴 SOS ACTIVE';
-  document.getElementById('sos-status-text').style.color = '#ff4444';
-  initSOSAI();
-}
-
-async function initSOSAI() {
-  const box = document.getElementById('sos-ai-questions');
-  if (!box) return;
-  box.textContent = 'Initialising emergency protocol...';
-  const greeting = await callClaude(
-    `You are Sherlock AI Emergency Legal Assistant. Ask ONE rapid question to classify this legal emergency. Be brief and direct. Start with: "Emergency detected. ${sosAnonymousMode ? '[ANONYMOUS MODE] ' : ''}Question 1 of 3:" then ask what type of legal emergency they face (arrest, accident, contract dispute, police questioning, custody issue, other). Keep under 30 words.`,
-    'Emergency SOS triggered. Begin intake.'
-  );
-  box.textContent = greeting;
-  sosAIHistory.push({ role: 'assistant', content: greeting });
-}
-
-async function sendSOSAIResponse() {
-  const input = document.getElementById('sos-ai-input');
-  const box = document.getElementById('sos-ai-questions');
-  const text = input.value.trim();
-  if (!text || !box) return;
-  input.value = '';
-  sosAIHistory.push({ role: 'user', content: text });
-  box.innerHTML = '<span style="color:rgba(255,100,100,.5);font-style:italic;">Processing...</span>';
-  if (sosAIHistory.filter(m => m.role === 'user').length >= 3) {
-    const summary = await callClaude(
-      `You are Sherlock AI. Generate a 3-line case brief for the attorney based on this conversation. Format: CASE TYPE: | URGENCY: (High/Medium/Low) | KEY FACTS: | RECOMMENDED ACTION:`,
-      sosAIHistory
-    );
-    box.textContent = 'Summary ready. Looking for a lawyer...\n\n' + summary;
-    connectToAttorney(summary);
-    return;
-  }
-  const reply = await callClaude(
-    `You are Sherlock AI Emergency Legal Assistant. Continue the intake interview. Ask question ${sosAIHistory.filter(m=>m.role==='user').length + 1} of 3. Be very brief. Ask about: location/jurisdiction, then urgency/timeline. Under 25 words each.`,
-    sosAIHistory
-  );
-  box.textContent = reply;
-  sosAIHistory.push({ role: 'assistant', content: reply });
-}
-
-async function connectToAttorney(caseBrief) {
-  const attyBox = document.getElementById('sos-attorney-box');
-  const attyInfo = document.getElementById('sos-attorney-info');
-  const modalStatus = document.getElementById('sos-modal-status');
-  if (modalStatus) modalStatus.textContent = '⏳ Searching for available attorney in your region...';
-  // Вземи региона от браузъра ако е позволено
-  let region = 'global';
-  try {
-    const tz = Intl.DateTimeFormat().resolvedOptions().timeZone || '';
-    if (tz.includes('Europe')) region = 'Europe';
-    else if (tz.includes('America')) region = 'America';
-    else if (tz.includes('Africa')) region = 'Africa';
-    else if (tz.includes('Asia')) region = 'Asia';
-  } catch(e) {}
-  try {
-    const res = await fetch(WORKER_URL + '/legal-shield-sos', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({
-        region,
-        ai_summary: caseBrief,
-        client_id: localStorage.getItem('ls_client_id') || null
-      })
-    });
-    const data = await res.json();
-    if (data.success) {
-      if (attyBox) attyBox.style.display = 'block';
-      if (modalStatus) modalStatus.textContent = '✅ Attorney notified via Emergency Shield Network';
-      if (attyInfo) {
-        attyInfo.innerHTML = `<strong>${data.attorney_name || 'Emergency Shield Attorney'}</strong><br>
-          <span style="font-size:.78rem;color:rgba(245,240,232,.5);">Case Brief sent · Notified via WhatsApp · Free consultation started</span>`;
-      }
-      startSOSTimer();
-    } else {
-      if (data.first_call_used || /register first/i.test(data.error || '')) { if (modalStatus) modalStatus.textContent = data.error; return; }
-      // Fallback — директен WhatsApp
-      if (modalStatus) modalStatus.textContent = 'No lawyer is available right now. Your WhatsApp message to our team is opening. If you are in danger, call 999, 112 or 911.';
-      const waMsg = encodeURIComponent(`🚨 SOS LAWYER\nCase: ${caseBrief.slice(0,200)}\nClient: ${sosAnonymousMode ? 'ANONYMOUS' : 'Emergency Shield subscriber'}\nTime: ${new Date().toLocaleString()}`);
-      window.open(`https://wa.me/255774611837?text=${waMsg}`, '_blank');
-    }
-  } catch(e) {
-    // Fallback при грешка
-    if (modalStatus) modalStatus.textContent = 'No lawyer could be reached. Your WhatsApp message to our team is opening. If you are in danger, call 999, 112 or 911.';
-    const waMsg = encodeURIComponent(`🚨 SOS LEGAL\n${caseBrief.slice(0,200)}`);
-    window.open(`https://wa.me/255774611837?text=${waMsg}`, '_blank');
-  }
-}
-
-let sosTimerInterval = null;
-let sosSeconds = 0;
-function startSOSTimer() {
-  sosSeconds = 0;
-  sosTimerInterval = setInterval(() => {
-    sosSeconds++;
-    const m = String(Math.floor(sosSeconds/60)).padStart(2,'0');
-    const s = String(sosSeconds%60).padStart(2,'0');
-    const el = document.getElementById('sos-timer');
-    if (el) el.textContent = `${m}:${s}`;
-  }, 1000);
-}
-
-function closeSOSModal() {
-  const modal = document.getElementById('sos-modal');
-  if (modal) modal.style.display = 'none';
-  if (sosTimerInterval) { clearInterval(sosTimerInterval); sosTimerInterval = null; }
-  document.getElementById('sos-status-text').textContent = 'Press for immediate legal assistance';
-  document.getElementById('sos-status-text').style.color = '';
-  if (sosEvidenceRecorder && sosEvidenceRecorder.state !== 'inactive') sosEvidenceRecorder.stop();
-}
-
-function captureEvidencePhoto() {
-  if (navigator.mediaDevices) {
-    navigator.mediaDevices.getUserMedia({ video: true }).then(stream => {
-      const video = document.createElement('video');
-      video.srcObject = stream; video.play();
-      setTimeout(() => {
-        const canvas = document.createElement('canvas');
-        canvas.width = 640; canvas.height = 480;
-        canvas.getContext('2d').drawImage(video, 0, 0);
-        sosEvidencePhotos.push({ data: canvas.toDataURL(), time: new Date().toISOString() });
-        stream.getTracks().forEach(t => t.stop());
-        showToast(`📸 Evidence photo ${sosEvidencePhotos.length} captured & timestamped`);
-      }, 500);
-    }).catch(() => showToast('Camera access needed for evidence capture.'));
-  }
-}
-
-function toggleEvidenceVideo() {
-  const btn = document.getElementById('capture-video-btn');
-  if (!sosEvidenceRecorder || sosEvidenceRecorder.state === 'inactive') {
-    navigator.mediaDevices.getUserMedia({ video: true, audio: true }).then(stream => {
-      sosEvidenceRecorder = new MediaRecorder(stream);
-      const chunks = [];
-      sosEvidenceRecorder.ondataavailable = e => chunks.push(e.data);
-      sosEvidenceRecorder.onstop = () => {
-        stream.getTracks().forEach(t => t.stop());
-        showToast('🎥 Evidence video saved to vault', 4000);
-      };
-      sosEvidenceRecorder.start();
-      if (btn) { btn.textContent = '⏹ Stop Recording'; btn.style.background = 'rgba(255,50,50,.25)'; }
-      showToast('🔴 Recording started — evidence being captured');
-    }).catch(() => showToast('Camera/microphone access needed.'));
-  } else {
-    sosEvidenceRecorder.stop();
-    if (btn) { btn.textContent = '🎥 Record'; btn.style.background = ''; }
-  }
-}
-
-function toggleAnonymousMode() {
-  sosAnonymousMode = !sosAnonymousMode;
-  const btn = document.getElementById('anon-btn');
-  if (btn) {
-    btn.textContent = `👤 Anonymous: ${sosAnonymousMode ? 'ON' : 'OFF'}`;
-    btn.style.background = sosAnonymousMode ? 'rgba(100,100,255,.25)' : 'rgba(100,100,255,.1)';
-  }
-  showToast(`Anonymous mode ${sosAnonymousMode ? 'ENABLED' : 'disabled'}`);
-}
+function triggerSOS() { location.href = WORKER_URL + '/sos/test'; }
 
 async function shieldRegister(type, ids, statusId, done) {
   const v = id => (document.getElementById(id)?.value || '').trim(), st = document.getElementById(statusId);

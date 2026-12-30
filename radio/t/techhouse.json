@@ -1,5 +1,24 @@
 [
 {
+"id": "techhouse-p-move-with-the-earth",
+"ok": true,
+"title": "Move with the Earth",
+"bpm": 128,
+"beat": 0.0,
+"sec": 112.6,
+"ts": 4,
+"lang": "en",
+"words": [
+"Move with the Earth",
+"Feel her under your feet",
+"She never stops turning",
+"So why would you?"
+],
+"meaning": "The Earth never stops dancing, so move with her",
+"ce": 6.51,
+"made": "2026-12-30"
+},
+{
 "id": "techhouse-shake-the-morning",
 "ok": true,
 "title": "Shake the Morning",
@@ -78,24 +97,5 @@
 "ce": 7.22,
 "made": "2026-12-29",
 "beat0": 0.028
-},
-{
-"id": "techhouse-p-move-with-the-earth",
-"ok": false,
-"title": "Move with the Earth",
-"bpm": 128,
-"beat": 0.0,
-"sec": 112.6,
-"ts": 4,
-"lang": "en",
-"words": [
-"Move with the Earth",
-"Feel her under your feet",
-"She never stops turning",
-"So why would you?"
-],
-"meaning": "The Earth never stops dancing, so move with her",
-"ce": 6.51,
-"made": "2026-12-30"
 }
 ]

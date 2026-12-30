@@ -1,5 +1,24 @@
 [
 {
+"id": "dnb-p-let-the-river-carry-you",
+"ok": true,
+"title": "Let the River Carry You",
+"bpm": 174,
+"beat": 0.0,
+"sec": 121.48,
+"ts": 4,
+"lang": "en",
+"words": [
+"Let the river carry you higher",
+"Every drop remembers the sea",
+"Rise up, rise up",
+"Rise up and be free"
+],
+"meaning": "Every drop of water remembers the sea it came from",
+"ce": 6.53,
+"made": "2026-12-30"
+},
+{
 "id": "dnb-rivers-remember",
 "ok": true,
 "title": "Rivers Remember",
@@ -18,24 +37,5 @@
 "ce": 7.14,
 "made": "2026-12-29",
 "beat0": 0.116
-},
-{
-"id": "dnb-p-let-the-river-carry-you",
-"ok": false,
-"title": "Let the River Carry You",
-"bpm": 174,
-"beat": 0.0,
-"sec": 121.48,
-"ts": 4,
-"lang": "en",
-"words": [
-"Let the river carry you higher",
-"Every drop remembers the sea",
-"Rise up, rise up",
-"Rise up and be free"
-],
-"meaning": "Every drop of water remembers the sea it came from",
-"ce": 6.53,
-"made": "2026-12-30"
 }
 ]

@@ -173,9 +173,9 @@ class Station extends DJ{
   // the songs of one hour, in an order that is new every time; when a style has few, its closest relatives lend theirs
   set(ms){const w=super.where(ms),T=w.p.speed,name=w.p.nation?'world-'+w.p.nation.n:w.style,id=w.h+name+T;if(this.plans.has(id))return this.plans.get(id);
     const own=this.lib[name]||[],near=w.p.nation?[]:FAMILY.filter(f=>f.includes(w.style)).flat().filter((s,i,a)=>s!==w.style&&a.indexOf(s)===i).flatMap(s=>this.lib[s]||[]).filter(t=>Math.abs(T/t.bpm-1)<.055);
-    let out=null;if(own.length>=(w.p.nation?3:1)&&own.length+near.length>=3){
+    let out=null;if(own.length>=(w.p.nation?3:1)&&own.length+near.length>=2){
       const r=rng(hash(w.h+name)),mix=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(r()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a},h0=w.h*HOUR,B=60/T;out=[];let beat=0,last=null,bag=[];
-      while(beat*B<3600){if(!bag.length){bag=[...mix(own),...mix(near)];if(bag[0]===last)bag.push(bag.shift())}const t=last=bag.shift(),rate=w.p.nation?1:T/t.bpm,b=60/t.bpm,n=Math.floor((t.sec-t.beat-.5)/b/16)*16,over=w.p.nation?8:32,len=n*b/rate;
+      while(beat*B<3600){if(!bag.length){const top=own.filter(t=>t.id.includes('-p-'));bag=[...mix(top),...mix(own.filter(t=>!top.includes(t))),...mix(near),...(near.length+own.length-top.length>2?mix(top):[])];if(bag[0]===last)bag.push(bag.shift())}const t=last=bag.shift(),rate=w.p.nation?1:T/t.bpm,b=60/t.bpm,n=Math.floor((t.sec-t.beat-.5)/b/16)*16,over=w.p.nation?8:32,len=n*b/rate;
         out.push({t,rate,start:h0+beat*B*1e3,len,over:over*B,i:out.length,key:w.h+name+out.length,cut:h0+HOUR+4e3});beat+=Math.round((len-over*B)/B/4)*4}}
     if(this.plans.size>6)this.plans.delete(this.plans.keys().next().value);this.plans.set(id,out);return out}
   onDecks(ms=Date.now()){return!!this.set(ms)}
