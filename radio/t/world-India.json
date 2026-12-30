@@ -1,0 +1,44 @@
+[
+{
+"id": "world-in-nayi-subah",
+"ok": false,
+"title": "Nayi Subah",
+"bpm": 96.1,
+"beat": 72.649,
+"beat0": 0.224,
+"place": 1,
+"sec": 165.0,
+"ts": 4,
+"lang": "hi",
+"words": [
+"सूरज की किरणें जागी हैं",
+"नदियाँ गीत सुनाती हैं",
+"फूलों की खुशबू हवा में है",
+"धरती हमें बुलाती है"
+],
+"meaning": "Wake up, a new morning has come, light fills the heart",
+"ce": 7.46,
+"made": "2026-12-30"
+},
+{
+"id": "world-in-nacho-re",
+"ok": false,
+"title": "Nacho Re",
+"bpm": 113.084,
+"beat": 55.348,
+"beat0": 0.168,
+"place": 1,
+"sec": 165.0,
+"ts": 4,
+"lang": "hi",
+"words": [
+"ढोल बजा है, आओ सब",
+"हाथ उठाओ, गाओ सब",
+"पैरों में है ताल नई",
+"दिल से दिल मिलाओ अब"
+],
+"meaning": "The drum is playing, come everyone, dance, joy belongs to all",
+"ce": 7.42,
+"made": "2026-12-30"
+}
+]
