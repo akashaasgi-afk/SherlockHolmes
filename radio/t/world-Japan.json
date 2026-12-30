@@ -20,7 +20,8 @@
 "ce": 7.56,
 "made": "2026-12-30",
 "hot": 127.53,
-"hotof": 165.0
+"hotof": 165.0,
+"era": 4
 },
 {
 "id": "world-jp-matsuri",
@@ -43,7 +44,8 @@
 "ce": 7.44,
 "made": "2026-12-30",
 "hot": 118.09,
-"hotof": 165.0
+"hotof": 165.0,
+"era": 5
 },
 {
 "id": "world-jp-ippo",
@@ -66,7 +68,8 @@
 "ce": 7.21,
 "made": "2026-12-30",
 "hot": 104.21,
-"hotof": 165.0
+"hotof": 165.0,
+"era": 6
 },
 {
 "id": "world-jp-umi",
@@ -89,7 +92,8 @@
 "ce": 7.54,
 "made": "2026-12-30",
 "hot": 110.58,
-"hotof": 165.0
+"hotof": 165.0,
+"era": 3
 },
 {
 "id": "world-jp-odorou",
@@ -112,6 +116,55 @@
 "ce": 7.43,
 "made": "2026-12-30",
 "hot": 121.81,
-"hotof": 160.0
+"hotof": 160.0,
+"era": 6
+},
+{
+"id": "world-jp-e6-nanakorobi",
+"ok": true,
+"title": "七転び八起き",
+"bpm": 131.73,
+"beat": 3.976,
+"beat0": 0.332,
+"place": 1,
+"sec": 165.0,
+"era": 6,
+"ts": 4,
+"lang": "ja",
+"words": [
+"転んだ数だけ 空は広い",
+"昨日の涙が 川になって",
+"海へとつづく 道になる",
+"七つ転んで 八つで起きる"
+],
+"meaning": "Fall seven times, rise eight (a proverb): step into the light and sing the heartbeat of the Earth.",
+"ce": 7.11,
+"made": "2026-12-30",
+"hot": 133.33,
+"hotof": 165.0
+},
+{
+"id": "world-jp-e5-fuku-odori",
+"ok": true,
+"title": "福おどり",
+"bpm": 118.054,
+"beat": 0.172,
+"beat0": 0.172,
+"place": 1,
+"sec": 165.0,
+"era": 5,
+"ts": 4,
+"lang": "ja",
+"words": [
+"さあさ寄ってけ 輪になって",
+"となりの人と 手をたたこ",
+"笑う門には 福が来る",
+"年のはじめの 福おどり"
+],
+"meaning": "Joy comes to the house that laughs (a proverb): the first dance of the year, in one circle.",
+"ce": 7.41,
+"made": "2026-12-30",
+"hot": 105.89,
+"hotof": 165.0
 }
 ]
