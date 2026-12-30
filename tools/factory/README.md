@@ -24,7 +24,7 @@ Work is divided by STEP, never by style. Nobody does the step of another.
 **The queue** is the table `work_log`: a task is a row with state `waiting` whose `what` starts with TASK and the step (TASK PRODUCER, TASK VOICE, TASK CHECK). Whoever starts it adds a row `working` with the number of the task, and at the end `done`. A `working` row older than 3 hours without a push is free: then the workshop may take the producer step too, after writing its own `working` row, so that nothing waits for a sleeping chat.
 **A decision he gives in any chat** is written at the top of this file and in `work_log` the same minute.
 
-**The check, all must be true for a club song:** style place 1 to 3 (`ear.py`); kick and bass within the first 4 bars; enjoyment 6.6 (dnb, techno, acid, minimal 5.8) and quality 7.2; words heard; in the peaks 60 to 120 Hz carries at least 25% of the energy; the quietest 4 bars between two peaks are at least 9 dB below the peak; no 8 bars in a row the same. New songs get `"ok": false` until his yes.
+**The check** (`python3 tools/factory/check.py song.mp3 style bpm "line one|line two"`; the producer may run it too before handing over), **all must be true for a club song:** style place 1 to 3 (`ear.py`); kick and bass within the first 4 bars; enjoyment 6.6 (dnb, techno, acid, minimal 5.8) and quality 7.2; words heard; in the peaks 60 to 120 Hz carries at least 25% of the energy; the quietest 4 bars between two peaks are at least 9 dB below the peak; no 8 bars in a row the same. New songs get `"ok": false` until his yes.
 
 State, 30 December 00:55: songs play in every hour except dnb and electro (too few songs, live engine). Tanzania, 30 December 18:00, has five. Next country: India, 31 December.
 
