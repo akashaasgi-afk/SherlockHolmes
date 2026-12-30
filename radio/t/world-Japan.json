@@ -214,5 +214,29 @@
 "made": "2026-12-30",
 "hot": 15.47,
 "hotof": 165.0
+},
+{
+"id": "world-jp-e3-umi-no-megumi",
+"ok": true,
+"title": "海の恵み",
+"bpm": 99.984,
+"beat": 0.484,
+"beat0": 0.484,
+"place": 1,
+"sec": 165.0,
+"era": 3,
+"ts": 4,
+"lang": "ja",
+"words": [
+"北の海から 朝日がのぼる",
+"みんなの腕が 波を呼ぶ",
+"ハイハイ よいしょ",
+"網を引く手に 力をあわせ"
+],
+"meaning": "Many hands pull one net; thank you, sea, and the soil hears the songs of our mothers.",
+"ce": 7.48,
+"made": "2026-12-30",
+"hot": 142.11,
+"hotof": 165.0
 }
 ]
