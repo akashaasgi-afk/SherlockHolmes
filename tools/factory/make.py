@@ -79,10 +79,14 @@ def make(path):
         # the ear decides: weak sound, an unsteady beat or unclear words do not go on air
         need=5.8 if j['style'].startswith('world') or j['style'] in('dnb','techno','acid','minimal') else 6.6
         bad=[k for k,b in(('enjoyment',q['CE']<need),('quality',q['PQ']<7.2),('words',q['words'] is not None and j.get('lyrics') and q['words']<.25)) if b]
+        club=j['style'] in SPEED;import ear;k=ear.groove(w,q['beat'],q['bpm'],j.get('ts',4));e=ear.style(w,j['style']) if club else {'place':1,'like':[]}
+        if e['place']>3:bad.append('style')          # it sounds like something else, most often a ballad
+        if club and k>16:bad.append('slow start')
+        print(j['id'],'style place',e['place'],'sounds like',e['like'],'groove from bar',k,flush=True)
         print(('REJECTED '+','.join(bad)) if bad else 'GOOD',j['id'],{k:q[k] for k in('CE','PQ','words','bpm','steady')},'heard:',q['heard'][:120],round(time.time()-t),'s',flush=True)
         if bad:continue
         subprocess.run(['ffmpeg','-y','-v','error','-i',w,'-af','loudnorm=I=-11:TP=-1.2:LRA=9','-ar','44100','-b:a','128k',os.path.join(LIB,j['id']+'.mp3')],check=True)
-        L.append({'id':j['id'],'ok':False,'title':j.get('title',j['id']),'bpm':round(q['bpm'],3),'beat':round(q['beat'],3),'sec':round(q['sec'],2),'ts':j.get('ts',4),'lang':j.get('lang','en'),'words':[l for l in j.get('lyrics','').split('\n') if l.strip() and l[0]!='['][:4],'meaning':j.get('meaning',''),'ce':q['CE'],'made':time.strftime('%Y-%m-%d')});json.dump(L,open(lst,'w'),ensure_ascii=False,indent=0);os.remove(w)
+        L.append({'id':j['id'],'ok':False,'title':j.get('title',j['id']),'bpm':round(q['bpm'],3),'beat':round(q['beat']+max(0,k-(4 if club else 2))*60*j.get('ts',4)/q['bpm'],3),'beat0':round(q['beat'],3),'place':e['place'],'sec':round(q['sec'],2),'ts':j.get('ts',4),'lang':j.get('lang','en'),'words':[l for l in j.get('lyrics','').split('\n') if l.strip() and l[0]!='['][:4],'meaning':j.get('meaning',''),'ce':q['CE'],'made':time.strftime('%Y-%m-%d')});json.dump(L,open(lst,'w'),ensure_ascii=False,indent=0);os.remove(w)
 if __name__=='__main__':
     a=sys.argv[1] if len(sys.argv)>1 else ''
     if a=='setup':setup()

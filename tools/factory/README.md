@@ -40,5 +40,12 @@ Read `STYLES.md` first: who leads each style and the exact drums, bass, sounds, 
 ## The producer step (30 December): club styles get our own drums and bass
 The model sings well but its bass and drums do not carry a club style: the bass of the first tech house test had only a rumble under 60 Hz and no body, so it slapped. For club styles keep only the voice: split the song with demucs and build the record with `produce.py` (own drums on the exact grid, bass with sub, body and dirt, chopped voice, two different peaks, master). Ready: `garage` (rough speed garage and 2-step) and `techhouse`. He judged them on 30 December: about 60% good, go on. Write the other styles in the same way from `STYLES.md`, one at a time. Songs from it are also `"ok": false` until his yes.
 
+## The style ear and what it taught us (30 December, 01:00)
+`ear.py` asks two open listening models how much a song sounds like its style (place 1 is best of 14; a ballad and a pop song are among the 14). `make.py` now rejects a club song below place 3 or with a groove later than bar 16. It is an opinion of models, tuned on only 29 songs; his ear stands above it.
+- Songs with verses were heard as ballad or pop; Rivers Remember, Turn with the Earth and One Sun One Drum (one hook, long groove) got place 1.
+- That is not enough: three more songs with one hook, no `[intro]` and "full beat from the first second" in the prompt still started their groove in bars 16 to 18, all three rejected. The model does not obey about the start. Do not spend more hours on prompts for that.
+- The same voice (From the Ground, garage) through `produce.py`: place 5 became 1, groove from bar 0 instead of 16. But the enjoyment score fell from 7.18 to 6.39 (limit 6.6) and sound quality from 8.13 to 7.38. Shake the Morning through `techhouse`: place 11 became 5.
+- So: the model sings, `produce.py` plays. Next to fix in the producer: raise enjoyment without losing the style (more real instruments from the song, softer top, more change between the peaks).
+
 ## Work with the other chats
 Before you start, read the last 48 hours of the table `work_log` in Supabase (project fddjxrbatpgydoyifcmo) and add a row with state `working`; at the end add a row with `done` or `waiting`: chat, project, what, touches, next. Take the newest main before every push. The Architect must never have to carry news from one chat to another.
