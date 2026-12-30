@@ -190,5 +190,29 @@
 "made": "2026-12-30",
 "hot": 84.41,
 "hotof": 140.0
+},
+{
+"id": "world-jp-e4-ano-oka",
+"ok": true,
+"title": "あの丘へ",
+"bpm": 84.498,
+"beat": 0.56,
+"beat0": 0.56,
+"place": 1,
+"sec": 165.0,
+"era": 4,
+"ts": 3,
+"lang": "ja",
+"words": [
+"丘の向こうに 家がある",
+"祖父の手のひら あたたかい",
+"祖母が教えた わらべ歌",
+"いまもこころの あかりです"
+],
+"meaning": "Home behind the hill: the hands and songs of our grandparents still light the heart.",
+"ce": 7.5,
+"made": "2026-12-30",
+"hot": 15.47,
+"hotof": 165.0
 }
 ]
