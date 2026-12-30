@@ -17,7 +17,9 @@
 "meaning": "Every drop remembers the ocean it belongs to",
 "ce": 7.39,
 "made": "2026-12-29",
-"beat0": 0.152
+"beat0": 0.152,
+"hot": 93.31,
+"hotof": 150.0
 },
 {
 "id": "minimal-the-mountain-does-not-hurry",
@@ -37,7 +39,9 @@
 "meaning": "Wisdom walks in small, joyful steps",
 "ce": 7.36,
 "made": "2026-12-29",
-"beat0": 0.308
+"beat0": 0.308,
+"hot": 59.43,
+"hotof": 150.0
 },
 {
 "id": "minimal-crece-la-luz",
@@ -57,7 +61,9 @@
 "meaning": "Mother Earth gives a flower, the light grows, and life dances without end",
 "ce": 7.56,
 "made": "2026-12-29",
-"beat0": 0.04
+"beat0": 0.04,
+"hot": 89.53,
+"hotof": 150.0
 },
 {
 "id": "minimal-pey-zemya",
@@ -77,6 +83,8 @@
 "meaning": "Sing, Mother Earth; wake up and dance with me",
 "ce": 7.11,
 "made": "2026-12-29",
-"beat0": 0.084
+"beat0": 0.084,
+"hot": 64.7,
+"hotof": 150.0
 }
 ]

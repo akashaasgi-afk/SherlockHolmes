@@ -16,7 +16,9 @@
 ],
 "meaning": "The Earth never stops dancing, so move with her",
 "ce": 6.51,
-"made": "2026-12-30"
+"made": "2026-12-30",
+"hot": 73.12,
+"hotof": 112.6
 },
 {
 "id": "techhouse-shake-the-morning",
@@ -36,7 +38,9 @@
 "meaning": "Dance is how the soul wakes up in the morning",
 "ce": 7.57,
 "made": "2026-12-29",
-"beat0": 0.168
+"beat0": 0.168,
+"hot": 24.92,
+"hotof": 150.0
 },
 {
 "id": "techhouse-barefoot",
@@ -56,7 +60,9 @@
 "meaning": "Barefoot on the living ground we dance with Mother Earth",
 "ce": 7.4,
 "made": "2026-12-29",
-"beat0": 0.264
+"beat0": 0.264,
+"hot": 98.08,
+"hotof": 150.0
 },
 {
 "id": "techhouse-baila-con-la-tierra",
@@ -76,7 +82,9 @@
 "meaning": "Dance with the Earth, for life is a celebration",
 "ce": 7.07,
 "made": "2026-12-29",
-"beat0": 0.02
+"beat0": 0.02,
+"hot": 105.39,
+"hotof": 150.0
 },
 {
 "id": "techhouse-raise-the-house",
@@ -96,6 +104,8 @@
 "meaning": "Together we raise a house of light and God dances with us",
 "ce": 7.22,
 "made": "2026-12-29",
-"beat0": 0.028
+"beat0": 0.028,
+"hot": 58.09,
+"hotof": 150.0
 }
 ]

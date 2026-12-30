@@ -16,7 +16,9 @@
 ],
 "meaning": "Rise above, feel it in your soul",
 "ce": 6.46,
-"made": "2026-12-30"
+"made": "2026-12-30",
+"hot": 69.33,
+"hotof": 106.77
 },
 {
 "id": "garage-take-me-higher",
@@ -36,6 +38,8 @@
 "ce": 7.11,
 "made": "2026-12-29",
 "beat0": 0.068,
-"ok": true
+"ok": true,
+"hot": 97.22,
+"hotof": 150.0
 }
 ]

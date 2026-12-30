@@ -57,6 +57,9 @@ The model sings well but its bass and drums do not carry a club style: the bass 
 - 30 December, 01:10: a filter in the master cancelled the bass around 120 Hz and the loudness step flattened the breaks. Both repaired. In the peaks 60 to 120 Hz now carries 34 to 43% of the energy (before 14 to 25%), and the breaks fall 8 to 15 dB (before 4 to 8).
 - 30 December, 02:30: electro, acid and afro, about 3 minutes each. `check.py`: acid passes everything (style place 1). Electro: style place 3, enjoyment 6.34 (limit 6.6). Afro: enjoyment 7.48, the best so far, style place 5. Words heard 1.0 in all three.
 - New tools in `produce.py`: `wild` (nature, `tools/factory/nature`, public domain, credits.json), `pharaoh` (the long trumpet of Egypt, rebuilt from its description), `angel` (a voice without words), `vocode` (robot), `dark` (a masked deep voice of our own; no actor's voice is ever copied).
+- 30 December, about 02:15, the Architect decided: electro (I Am Electric) and acid (Every Step Is a Prayer) approved and on air. Afro (One Family) approved with one condition, done: **speech never lies on singing**. Where someone sings, nobody talks. This holds for every new song.
+- Every song has `hot`: the second where its peak opens. Run `python3 tools/factory/hot.py` after adding songs; the page plays 16 seconds of it when a visitor taps an hour.
+- New sounds in `nature/`: engines, shots, explosion, collapse, a soft sigh and a breath (all CC0), and `robot` and `limiter`, made by us with `ownsounds.py`. No moaning or sexual sounds: the radio is open to children. No sound of a known film robot: it belongs to its owner. Shots only as a short drum hit, never under a peaceful message.
 - Next: trance, deep, minimal, progressive, then longer versions of the first five, then mixed styles.
 
 ## The style ear and what it taught us (30 December, 01:00)

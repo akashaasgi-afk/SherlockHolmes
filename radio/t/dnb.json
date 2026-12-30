@@ -16,7 +16,9 @@
 ],
 "meaning": "Every drop of water remembers the sea it came from",
 "ce": 6.53,
-"made": "2026-12-30"
+"made": "2026-12-30",
+"hot": 75.86,
+"hotof": 121.48
 },
 {
 "id": "dnb-rivers-remember",
@@ -36,6 +38,8 @@
 "meaning": "Every drop of water remembers the sea it came from",
 "ce": 7.14,
 "made": "2026-12-29",
-"beat0": 0.116
+"beat0": 0.116,
+"hot": 136.77,
+"hotof": 165.0
 }
 ]

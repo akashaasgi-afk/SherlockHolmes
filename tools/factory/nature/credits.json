@@ -94,5 +94,107 @@
   "author": "NOAA Pacific Marine Environmental Laboratory (US government, public domain)",
   "page": "https://www.pmel.noaa.gov/acoustics/sounds_whales.html",
   "licence": "CC0 / public domain"
+ },
+ "ferrari": {
+  "title": "Ferarri 360 Exhaust.aif",
+  "author": "victormalloy",
+  "page": "https://freesound.org/s/113188/",
+  "licence": "CC0 / public domain"
+ },
+ "ferrari2": {
+  "title": "Ferarri growl off.aif",
+  "author": "victormalloy",
+  "page": "https://freesound.org/s/113190/",
+  "licence": "CC0 / public domain"
+ },
+ "aston": {
+  "title": "Aston Exhaust 2.aif",
+  "author": "victormalloy",
+  "page": "https://freesound.org/s/113180/",
+  "licence": "CC0 / public domain"
+ },
+ "maserati": {
+  "title": "Maserati short.aif",
+  "author": "victormalloy",
+  "page": "https://freesound.org/s/113212/",
+  "licence": "CC0 / public domain"
+ },
+ "porsche": {
+  "title": "Porsche off growl.aif",
+  "author": "victormalloy",
+  "page": "https://freesound.org/s/113217/",
+  "licence": "CC0 / public domain"
+ },
+ "f1": {
+  "title": "F-1raceCar-IdleAndRaceStartDemo.wav",
+  "author": "Ears68",
+  "page": "https://freesound.org/s/181187/",
+  "licence": "CC0 / public domain"
+ },
+ "moto": {
+  "title": "aprilia.wav",
+  "author": "monotraum",
+  "page": "https://freesound.org/s/388080/",
+  "licence": "CC0 / public domain"
+ },
+ "ak": {
+  "title": "AK47 SFX.mp3",
+  "author": "kennysvoice",
+  "page": "https://freesound.org/s/351778/",
+  "licence": "CC0 / public domain"
+ },
+ "pistol": {
+  "title": "gunshooting.wav",
+  "author": "aerror",
+  "page": "https://freesound.org/s/350745/",
+  "licence": "CC0 / public domain"
+ },
+ "magnum": {
+  "title": "357 Magnum with 9mm mix EXT.wav",
+  "author": "klangfabrik",
+  "page": "https://freesound.org/s/232868/",
+  "licence": "CC0 / public domain"
+ },
+ "rifle": {
+  "title": "22 multiple shots",
+  "author": "Tito Lahaye",
+  "page": "https://freesound.org/s/200460/",
+  "licence": "CC0 / public domain"
+ },
+ "blast": {
+  "title": "massive explosion",
+  "author": "Hugofski",
+  "page": "https://freesound.org/s/177556/",
+  "licence": "CC0 / public domain"
+ },
+ "crash": {
+  "title": "Huge Explosion Part 3 - Long Crash",
+  "author": "benjaminharveydesign",
+  "page": "https://freesound.org/s/366086/",
+  "licence": "CC0 / public domain"
+ },
+ "sigh": {
+  "title": "female sigh- medium distance",
+  "author": "morganveilleux",
+  "page": "https://freesound.org/s/389992/",
+  "licence": "CC0 / public domain"
+ },
+ "breath": {
+  "title": "Aspiration - female voice.mp3",
+  "author": "Mynk-01",
+  "page": "https://freesound.org/s/418396/",
+  "licence": "CC0 / public domain"
+ },
+ "robot": {
+  "title": "Our own robot",
+  "author": "Gaia factory (ownsounds.py)",
+  "page": "",
+  "licence": "ours"
+ },
+ "limiter": {
+  "title": "Our own limiter",
+  "author": "Gaia factory (ownsounds.py)",
+  "page": "",
+  "licence": "ours"
  }
 }

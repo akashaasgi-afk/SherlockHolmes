@@ -17,7 +17,9 @@
 "meaning": "A thankful choir of people and stars sings to God",
 "ce": 6.77,
 "made": "2026-12-29",
-"beat0": 0.12
+"beat0": 0.12,
+"hot": 121.68,
+"hotof": 150.0
 },
 {
 "id": "trance-slantse-v-men",
@@ -37,7 +39,9 @@
 "meaning": "The sun rises over the mountain, in me and in you, and we join the dance",
 "ce": 6.84,
 "made": "2026-12-29",
-"beat0": 0.036
+"beat0": 0.036,
+"hot": 91.52,
+"hotof": 150.0
 },
 {
 "id": "trance-awake",
@@ -57,7 +61,9 @@
 "meaning": "Awakening with eyes wide open: the light was in the heart all along",
 "ce": 6.9,
 "made": "2026-12-29",
-"beat0": 0.26
+"beat0": 0.26,
+"hot": 61.99,
+"hotof": 150.0
 },
 {
 "id": "trance-sunrise-in-my-hands",
@@ -77,6 +83,8 @@
 "meaning": "A new morning, held in both hands and shared in dance",
 "ce": 7.32,
 "made": "2026-12-29",
-"beat0": 0.364
+"beat0": 0.364,
+"hot": 78.65,
+"hotof": 150.0
 }
 ]

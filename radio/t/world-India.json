@@ -18,7 +18,9 @@
 ],
 "meaning": "Wake up, a new morning has come, light fills the heart",
 "ce": 7.46,
-"made": "2026-12-30"
+"made": "2026-12-30",
+"hot": 80.14,
+"hotof": 165.0
 },
 {
 "id": "world-in-nacho-re",
@@ -39,6 +41,8 @@
 ],
 "meaning": "The drum is playing, come everyone, dance, joy belongs to all",
 "ce": 7.42,
-"made": "2026-12-30"
+"made": "2026-12-30",
+"hot": 127.51,
+"hotof": 165.0
 }
 ]

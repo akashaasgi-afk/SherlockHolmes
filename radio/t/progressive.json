@@ -17,7 +17,9 @@
 "meaning": "Many small streams become one river of light",
 "ce": 7.45,
 "made": "2026-12-29",
-"beat0": 0.34
+"beat0": 0.34,
+"hot": 96.68,
+"hotof": 150.0
 },
 {
 "id": "progressive-two-wings",
@@ -37,7 +39,9 @@
 "meaning": "Two different hearts are two wings of the same bird",
 "ce": 7.7,
 "made": "2026-12-29",
-"beat0": 0.268
+"beat0": 0.268,
+"hot": 44.05,
+"hotof": 150.0
 },
 {
 "id": "progressive-roots-and-sky",
@@ -57,7 +61,9 @@
 "meaning": "People stand like a forest, rooted in the Earth and reaching for the sky",
 "ce": 7.45,
 "made": "2026-12-29",
-"beat0": 0.424
+"beat0": 0.424,
+"hot": 108.31,
+"hotof": 150.0
 },
 {
 "id": "progressive-nebeto-pee",
@@ -77,6 +83,8 @@
 "meaning": "By the sea at night, the sky sings to us of love and light",
 "ce": 7.51,
 "made": "2026-12-29",
-"beat0": 0.208
+"beat0": 0.208,
+"hot": 100.25,
+"hotof": 150.0
 }
 ]

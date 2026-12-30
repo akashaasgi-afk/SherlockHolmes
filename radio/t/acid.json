@@ -1,7 +1,7 @@
 [
 {
 "id": "acid-p-every-step-is-a-prayer",
-"ok": false,
+"ok": true,
 "title": "Every Step Is a Prayer",
 "bpm": 140,
 "beat": 0.0,
@@ -16,7 +16,9 @@
 ],
 "meaning": "Every step of the dance is a prayer",
 "ce": 6.05,
-"made": "2026-12-30"
+"made": "2026-12-30",
+"hot": 128.57,
+"hotof": 178.39
 },
 {
 "id": "acid-turn-with-the-earth",
@@ -36,6 +38,8 @@
 "meaning": "Every step of the dance is a prayer",
 "ce": 6.77,
 "made": "2026-12-29",
-"beat0": 0.172
+"beat0": 0.172,
+"hot": 97.89,
+"hotof": 160.0
 }
 ]

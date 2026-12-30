@@ -16,7 +16,9 @@
 ],
 "meaning": "Mother Earth is the drum and we are her dance",
 "ce": 6.22,
-"made": "2026-12-30"
+"made": "2026-12-30",
+"hot": 82.94,
+"hotof": 134.22
 },
 {
 "id": "techno-earth-is-the-drum",
@@ -36,7 +38,9 @@
 "meaning": "Mother Earth is the drum and we are her dance",
 "ce": 6.96,
 "made": "2026-12-29",
-"beat0": 0.364
+"beat0": 0.364,
+"hot": 102.73,
+"hotof": 150.0
 },
 {
 "id": "techno-ring-the-morning",
@@ -56,7 +60,9 @@
 "meaning": "Bells wake the world and give thanks to God for the light",
 "ce": 7.03,
 "made": "2026-12-29",
-"beat0": 0.248
+"beat0": 0.248,
+"hot": 109.84,
+"hotof": 150.0
 },
 {
 "id": "techno-dawn-machine",
@@ -76,7 +82,9 @@
 "meaning": "The sunrise outside wakes the sunrise within",
 "ce": 6.52,
 "made": "2026-12-29",
-"beat0": 0.016
+"beat0": 0.016,
+"hot": 88.87,
+"hotof": 150.0
 },
 {
 "id": "techno-this-floor-is-a-cathedral",
@@ -96,6 +104,8 @@
 "meaning": "The dance floor is a cathedral and joy is the prayer",
 "ce": 6.07,
 "made": "2026-12-29",
-"beat0": 0.132
+"beat0": 0.132,
+"hot": 69.43,
+"hotof": 150.0
 }
 ]

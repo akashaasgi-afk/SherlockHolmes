@@ -16,7 +16,9 @@
 ],
 "meaning": "One sun over all of us, one drum for everybody",
 "ce": 5.96,
-"made": "2026-12-30"
+"made": "2026-12-30",
+"hot": 56.89,
+"hotof": 106.77
 },
 {
 "id": "breaks-one-sun-one-drum",
@@ -36,6 +38,8 @@
 "meaning": "One sun over all of us, one drum for everybody",
 "ce": 7.31,
 "made": "2026-12-29",
-"beat0": 0.036
+"beat0": 0.036,
+"hot": 108.91,
+"hotof": 160.0
 }
 ]

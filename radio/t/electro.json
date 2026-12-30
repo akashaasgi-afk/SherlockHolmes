@@ -1,7 +1,7 @@
 [
 {
 "id": "electro-p-i-am-electric",
-"ok": false,
+"ok": true,
 "title": "I Am Electric",
 "bpm": 130,
 "beat": 0.0,
@@ -16,6 +16,8 @@
 ],
 "meaning": "The Earth is alive, and we dance with her light",
 "ce": 6.34,
-"made": "2026-12-30"
+"made": "2026-12-30",
+"hot": 131.08,
+"hotof": 177.33
 }
 ]

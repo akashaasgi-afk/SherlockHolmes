@@ -1,22 +1,24 @@
 [
 {
 "id": "afro-p-one-family",
-"ok": false,
+"ok": true,
 "title": "One Family",
 "bpm": 122,
 "beat": 0.0,
 "sec": 173.21,
 "ts": 4,
-"lang": "en",
+"lang": "sw",
 "words": [
-"Mama Dunia",
-"Feel her heartbeat",
-"Dance with your roots",
-"We are one family"
+"Mama Dunia, tunakushukuru leo",
+"Mvua yako inaimba nasi",
+"Jua linachomoza juu ya mlima",
+"Moyo wangu unacheza nawe"
 ],
-"meaning": "Mother Earth, feel her heartbeat: we are one family",
-"ce": 7.48,
-"made": "2026-12-30"
+"meaning": "We thank Mother Earth and dance together with her",
+"ce": 7.6,
+"made": "2026-12-30",
+"hot": 131.8,
+"hotof": 173.21
 },
 {
 "id": "afro-mama-dunia",
@@ -36,7 +38,9 @@
 "meaning": "We thank Mother Earth and dance together with her",
 "ce": 7.66,
 "made": "2026-12-29",
-"beat0": 0.108
+"beat0": 0.108,
+"hot": 110.1,
+"hotof": 150.0
 },
 {
 "id": "afro-asante-mungu",
@@ -56,7 +60,9 @@
 "meaning": "Thank you God for life: we sing, we dance, we rejoice",
 "ce": 7.72,
 "made": "2026-12-29",
-"beat0": 0.256
+"beat0": 0.256,
+"hot": 120.6,
+"hotof": 150.0
 },
 {
 "id": "afro-old-tree-wisdom",
@@ -76,7 +82,9 @@
 "meaning": "The old tree teaches us to grow deep and high",
 "ce": 7.66,
 "made": "2026-12-29",
-"beat0": 0.336
+"beat0": 0.336,
+"hot": 63.17,
+"hotof": 150.0
 },
 {
 "id": "afro-two-rivers",
@@ -96,6 +104,8 @@
 "meaning": "Two rivers meet in one sea, and God is the water in both",
 "ce": 7.88,
 "made": "2026-12-29",
-"beat0": 0.056
+"beat0": 0.056,
+"hot": 81.37,
+"hotof": 150.0
 }
 ]

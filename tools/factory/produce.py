@@ -628,11 +628,11 @@ def afro(st,seed=1):
         if drop3<=b<out and b%2==0:[s.put('brass',inst('brs',root+48+q,.3),s.at(b,k),.5,p) for k in(6,9,14) for q,p in((0,-.3),(3,0),(7,.2),(10,.35))]
     an=[(8,root+72),(8,root+75),(12,root+79),(4,root+77),(16,root+75),(8,root+70),(24,root+72)]
     s.put('angel',angel([(l,m-(12 if root>6 else 0)) for l,m in an],s.st),s.at(brk,0),1.);s.put('angel',angel([(l,m-(12 if root>6 else 0)) for l,m in an],s.st,9),s.at(drop3,0),.45);s.put('air',pharaoh(root+41 if root<5 else root+29,3.4,2),s.at(drop2-3,0),.6)
-    v.say(0,4);v.say(0,8);v.say(1,12)
-    for j,b in enumerate(range(brk,drop2-3,2)):v.sing(j,b,0,.75,1.9)
-    for j,b in enumerate(range(brk+1,drop2-3,2)):v.say(j,b,8,.9)
-    for j,b in enumerate(range(brk2,drop3-1)):v.say(j,b)
-    for j,b in enumerate([b for b in range(drop,out,4) if A(b)]):v.sing(j,b+1,0,.7,1.8);v.say(j,b+3,0,.95)
+    # only the singer: the Architect heard speech lying on the song and it did not belong there (30 December)
+    v.sing(0,4,0,.7,2);v.sing(1,10,0,.8,2)
+    for j,b in enumerate(range(brk,drop2-3,2)):v.sing(j,b,0,1.05,1.9)
+    for j,b in enumerate(range(brk2,drop3-1,2)):v.sing(j+2,b,0,1.,1.8)
+    for j,b in enumerate([b for b in range(drop,out,4) if A(b)]):v.sing(j,b+1,0,1.,1.9)
     wild(s,'birds',0,.45,far=.3,low=900);wild(s,'crickets',0,.25,far=.2,low=1800);wild(s,'frogs',4,.16,far=.3,low=600);wild(s,'elephant',drop-1,.9,far=.4,low=150);wild(s,'waves',brk,.4,far=.2,low=150);wild(s,'whale',brk+2,.45,far=.6,low=200);wild(s,'lion',drop2-2,1.,far=.35,low=60,sec=4);wild(s,'stream',brk2,.35,far=.2,low=400);wild(s,'elephant',drop3-1,.8,far=.5,low=150,pan=.3)
     fx(s,[drop,drop2,drop3],[drop,brk,drop2,drop3,out]);x=s.bus('vox');s.put('air',echo(x,3*s.st,.38)*.3+room(x,1.5)*.2+room(s.b['perc'],.7)*.16+echo(s.b['kal'],3*s.st,.45)*.4+room(s.b['kal'],1.6)*.25+room(s.b['snare'],.8)*.25+room(s.b['pad'],1.6)*.2,0)
     s.falls=s.falls+[(s.at(brk2,0),s.at(drop3-1,0),.5)];return master(s,dict(kick=.85,snare=.3,roll=.6,hat=.4,perc=1.05,sub=.6,bass=.3,slap=.42,kal=.3,gtr=.2,pad=.12,brass=.24,angel=.4,vox=.62,air=.4,fx=.35,wild=.55),dict(sub=.8,bass=.5,slap=.4,kal=.15,pad=.5,brass=.3,angel=.35,air=.35,fx=.35,wild=.25),keys,-10.2)
