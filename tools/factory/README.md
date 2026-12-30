@@ -1,8 +1,8 @@
 # Gaia's workshop: how to make songs
 
 ## Decisions of the Architect, newest first
+- 30 December, about 00:45 (workshop chat): sample B of From the Ground (our drums and bass) is better than A (the model alone). B still needs much more bass, more surprises, builds and drops; it has no life and no tension. One does one thing, another does another, one checks everything. He does not carry messages: he writes in whichever chat he likes and the chats pass it on. (This replaces "Gaia is discussed only in Оперативка".)
 - 30 December, about 00:00: heard producer samples 7 (tech house) and 8 (rough garage). Big progress, about 60% is to his taste. Go on in the same way with the other styles. Real, measured results only; never claim what was not checked.
-- 30 December, about 00:00: Gaia is discussed only in the chat "Оперативка".
 - 30 December, about 00:00 (workshop chat): the songs made so far go on air as a base, but it has to become ten times better; nothing may start like a ballad.
 - 29 December, 23:35: no paid models, only free ones, improved by us. The bass must not slap, garage must be rough and serious, every style must amaze a producer of that style, styles may be mixed. All chats stay in step.
 - 29 December, 21:45: the number 1 artists of every style are the target (STYLES.md).
@@ -12,11 +12,21 @@
 
 **The start of a song (measured on 34 songs, 30 December).** Without `[verse]` first the model still makes a slow intro: drums and bass came in after 15 to 90 seconds. So `beat` in a list now points to about 4 bars before the groove (2 bars in the hour of a country); `beat0` keeps the first beat of the file. Do the same for every new song, and never begin the text with `[intro]` and `[verse]` in club styles.
 
-**Who does what (29 December 2026, 23:45 London; the Architect asked the chats to stay in step).** Several Claude chats work on Gaia and none of them sees the others. This file, the git log and the `RADIO` part of `team_board` (Supabase, row 1) are the shared memory.
-- Before any work: `git pull`, `git log -15`, this file, `team_board`. After it: push, and update the state below.
-- **Decided by the Architect, 30 December 2026, about 00:00 London:** he talks about Gaia only in the chat "Оперативка", which looks after the player, the engine, the pages and `produce.py`; the workshop "Гая: люп за подобрения" (every 3 hours, a new chat each time) makes songs. Every decision he gives is written here.
-- A decision he gives in any chat is written here the same minute, with date and hour.
-- State, 30 December 00:15: songs play in every hour except dnb and electro (too few songs, live engine). Tanzania, 30 December 18:00, has five. Breaks and garage share only three songs, so they repeat: make those first. Next country: India, 31 December.
+## The line: one song, four steps, one owner for each step
+Work is divided by STEP, never by style. Nobody does the step of another.
+| Step | Owner | Does | Hands over |
+|---|---|---|---|
+| 1. Words | the workshop "Гая: люп за подобрения" writes, Lilith reads | texts, first for the next countries, then for styles with the fewest songs | recipe |
+| 2. Voice | the workshop | sings with `make.py`; the hour of a country is finished here | club songs: mp3 + json in `tools/factory/voices/` |
+| 3. Producer | the radio chat "Оперативка / Радио (Генерал)", the only one who edits `produce.py`, and also the player and pages | drums, bass, tension, master for ALL club styles | finished mp3, a row in `work_log` |
+| 4. Check | the workshop, which did not make the production | the list below, then puts the song in `radio/t` or sends it back with numbers | one short report to the Architect |
+
+**The queue** is the table `work_log`: a task is a row with state `todo`, `what` starts with the step in capitals (PRODUCER:, VOICE:, CHECK:). Whoever starts it adds a row `working` with the number of the task, and at the end `done`. A `working` row older than 3 hours without a push is free: then the workshop may take the producer step too, after writing its own `working` row, so that nothing waits for a sleeping chat.
+**A decision he gives in any chat** is written at the top of this file and in `work_log` the same minute.
+
+**The check, all must be true for a club song:** style place 1 to 3 (`ear.py`); kick and bass within the first 4 bars; enjoyment 6.6 (dnb, techno, acid, minimal 5.8) and quality 7.2; words heard; in the peaks 60 to 120 Hz carries at least 25% of the energy; the quietest 4 bars between two peaks are at least 9 dB below the peak; no 8 bars in a row the same. New songs get `"ok": false` until his yes.
+
+State, 30 December 00:55: songs play in every hour except dnb and electro (too few songs, live engine). Tanzania, 30 December 18:00, has five. Next country: India, 31 December.
 
 The radio plays finished songs from `radio/t` on two decks and mixes them on the beat. A style with fewer than 3 songs (its own and those of its relatives) is played by the live engine `radio/core.js`; a country needs 3 songs of its own.
 
