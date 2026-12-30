@@ -1,7 +1,7 @@
 [
 {
 "id": "world-in-nayi-subah",
-"ok": false,
+"ok": true,
 "title": "Nayi Subah",
 "bpm": 96.1,
 "beat": 10.214,
@@ -21,8 +21,7 @@
 "made": "2026-12-30",
 "hot": 80.14,
 "hotof": 165.0,
-"era": 6,
-"why": "slow; the hour got two faster songs on 30 December"
+"era": 6
 },
 {
 "id": "world-in-nacho-re",
@@ -291,7 +290,7 @@
 },
 {
 "id": "world-in-dhol-baje",
-"ok": true,
+"ok": false,
 "title": "Dhol Baje",
 "bpm": 141.198,
 "beat": 39.498,
@@ -311,6 +310,31 @@
 "ce": 7.12,
 "made": "2026-12-30",
 "hot": 92.19,
+"hotof": 150.0,
+"why": "replaced by its second version: enjoyment 7.12 to 7.43, country ear 7 to 3"
+},
+{
+"id": "world-in-dhol-2",
+"ok": true,
+"title": "Dhol Baje",
+"bpm": 144.03,
+"beat": 16.843,
+"beat0": 0.18,
+"place": 1,
+"sec": 150.0,
+"era": 6,
+"ts": 4,
+"lang": "hi",
+"words": [
+"ढोल बजे तो धरती नाचे",
+"पाँव के नीचे बिजली जागे",
+"चल साथी चल, साथ में झूम",
+"आसमान तक गूँजे धूम"
+],
+"meaning": "When the dhol plays the Earth dances, and lightning wakes under our feet",
+"ce": 7.43,
+"made": "2026-12-30",
+"hot": 93.49,
 "hotof": 150.0
 }
 ]
