@@ -41,5 +41,51 @@
 "beat0": 0.036,
 "hot": 108.91,
 "hotof": 160.0
+},
+{
+"id": "breaks-roots-like-lightning",
+"ok": true,
+"title": "Roots Like Lightning",
+"bpm": 135.954,
+"beat": 19.762,
+"beat0": 0.344,
+"place": 3,
+"sec": 150.0,
+"ts": 4,
+"lang": "en",
+"words": [
+"Roots like lightning, hearts like drums",
+"Open the street, the morning comes",
+"Brother, sister, shake the ground",
+"The whole wide Earth is turning round"
+],
+"meaning": "Our roots are lightning and our hearts are drums; the morning is coming",
+"ce": 7.27,
+"made": "2026-12-30",
+"hot": 78.02,
+"hotof": 150.0
+},
+{
+"id": "breaks-same-bassline",
+"ok": true,
+"title": "Same Bassline",
+"bpm": 133.558,
+"beat": 3.822,
+"beat0": 0.228,
+"place": 2,
+"sec": 150.0,
+"ts": 4,
+"lang": "en",
+"words": [
+"Your feet, my feet, same bassline",
+"Brush off the dust and let it shine",
+"Your feet, my feet, same bassline",
+"Brush off the dust and let it shine"
+],
+"meaning": "We all walk on the same bassline, under one sky; brush off the dust and shine",
+"ce": 7.7,
+"made": "2026-12-30",
+"hot": 39.76,
+"hotof": 150.0
 }
 ]

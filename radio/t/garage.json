@@ -41,5 +41,51 @@
 "ok": true,
 "hot": 97.22,
 "hotof": 150.0
+},
+{
+"id": "garage-sun-in-your-chest",
+"ok": true,
+"title": "Sun in Your Chest",
+"bpm": 133.928,
+"beat": 8.964,
+"beat0": 0.004,
+"place": 3,
+"sec": 150.0,
+"ts": 4,
+"lang": "en",
+"words": [
+"You were born with the sun in your chest",
+"Let it out, let it out, let it out",
+"You were born with the sun in your chest",
+"Let it out, let it out, let it out"
+],
+"meaning": "You were born with the sun in your chest; let it out",
+"ce": 7.51,
+"made": "2026-12-30",
+"hot": 86.02,
+"hotof": 150.0
+},
+{
+"id": "garage-midnight-river",
+"ok": true,
+"title": "Midnight River",
+"bpm": 136.006,
+"beat": 19.791,
+"beat0": 0.38,
+"place": 3,
+"sec": 150.0,
+"ts": 4,
+"lang": "en",
+"words": [
+"River at midnight is calling my name",
+"I follow the water and I am not the same",
+"River at midnight is calling my name",
+"I follow the water and I am not the same"
+],
+"meaning": "The midnight river calls my name; I follow the water and I am new",
+"ce": 7.16,
+"made": "2026-12-30",
+"hot": 25.08,
+"hotof": 150.0
 }
 ]

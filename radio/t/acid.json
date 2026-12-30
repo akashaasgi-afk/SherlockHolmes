@@ -1,45 +1,91 @@
 [
- {
-  "id": "acid-p-every-step-is-a-prayer",
-  "ok": true,
-  "title": "Every Step Is a Prayer",
-  "bpm": 140,
-  "beat": 0.0,
-  "sec": 178.39,
-  "ts": 4,
-  "lang": "en",
-  "words": [
-   "The Earth is turning",
-   "Turn with me",
-   "Every step is a prayer",
-   "Let it set you free"
-  ],
-  "meaning": "Every step of the dance is a prayer",
-  "ce": 6.05,
-  "made": "2026-12-30",
-  "hot": 128.57,
-  "hotof": 178.39
- },
- {
-  "id": "acid-turn-with-the-earth",
-  "ok": true,
-  "title": "Turn with the Earth",
-  "bpm": 139.996,
-  "beat": 87.603,
-  "sec": 160.0,
-  "ts": 4,
-  "lang": "en",
-  "words": [
-   "The Earth is turning, turn with me",
-   "Every step is a prayer set free",
-   "The Earth is turning, turn with me",
-   "Every step is a prayer set free"
-  ],
-  "meaning": "Every step of the dance is a prayer",
-  "ce": 6.77,
-  "made": "2026-12-29",
-  "beat0": 0.172,
-  "hot": 97.89,
-  "hotof": 160.0
- }
+{
+"id": "acid-p-every-step-is-a-prayer",
+"ok": true,
+"title": "Every Step Is a Prayer",
+"bpm": 140,
+"beat": 0.0,
+"sec": 178.39,
+"ts": 4,
+"lang": "en",
+"words": [
+"The Earth is turning",
+"Turn with me",
+"Every step is a prayer",
+"Let it set you free"
+],
+"meaning": "Every step of the dance is a prayer",
+"ce": 6.05,
+"made": "2026-12-30",
+"hot": 128.57,
+"hotof": 178.39
+},
+{
+"id": "acid-turn-with-the-earth",
+"ok": true,
+"title": "Turn with the Earth",
+"bpm": 139.996,
+"beat": 87.603,
+"sec": 160.0,
+"ts": 4,
+"lang": "en",
+"words": [
+"The Earth is turning, turn with me",
+"Every step is a prayer set free",
+"The Earth is turning, turn with me",
+"Every step is a prayer set free"
+],
+"meaning": "Every step of the dance is a prayer",
+"ce": 6.77,
+"made": "2026-12-29",
+"beat0": 0.172,
+"hot": 97.89,
+"hotof": 160.0
+},
+{
+"id": "acid-spiral-up",
+"ok": true,
+"title": "Spiral Up",
+"bpm": 140.016,
+"beat": 17.173,
+"beat0": 0.032,
+"place": 1,
+"sec": 150.0,
+"ts": 4,
+"lang": "en",
+"words": [
+"Round and round and up we go",
+"Every seed already knows",
+"Round and round and up we go",
+"Every seed already knows"
+],
+"meaning": "Life moves in a spiral, up; every seed already knows the way",
+"ce": 6.7,
+"made": "2026-12-30",
+"hot": 51.45,
+"hotof": 150.0
+},
+{
+"id": "acid-let-the-ground-speak",
+"ok": true,
+"title": "Let the Ground Speak",
+"bpm": 139.988,
+"beat": 0.05,
+"beat0": 0.05,
+"place": 1,
+"sec": 107.02,
+"ts": 4,
+"lang": "en",
+"words": [
+"Let the ground speak",
+"Let the sky answer",
+"Let the ground speak",
+"Let the sky answer"
+],
+"meaning": "Let the ground speak and the sky answer; we are the dancers in between",
+"ce": 7.06,
+"made": "2026-12-30",
+"hot": 6.91,
+"hotof": 107.02
+}
 ]

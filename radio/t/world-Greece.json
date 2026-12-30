@@ -1,0 +1,74 @@
+[
+{
+"id": "world-gr-e2-spire",
+"ok": true,
+"title": "Σπείρε μια λέξη",
+"bpm": 129.094,
+"beat": 15.272,
+"beat0": 0.4,
+"place": 1,
+"sec": 150.0,
+"era": 2,
+"ts": 4,
+"lang": "el",
+"words": [
+"Σπείρε μια λέξη της καρδιάς, κι άσ' τη να μεγαλώσει",
+"και το χωριό σου τη χαρά διπλή θ' ανταποδώσει",
+"Χόρεψε, γη μου, χόρεψε, κι εγώ κρατώ το χέρι",
+"ό,τι μοιράζεται η ψυχή ο άνεμος θα φέρει"
+],
+"meaning": "Sow one word of the heart and let it grow: your village will give the joy back twice.",
+"ce": 7.41,
+"made": "2026-12-30",
+"hot": 108.23,
+"hotof": 150.0
+},
+{
+"id": "world-gr-e3-fota",
+"ok": true,
+"title": "Ανοίξτε πόρτες, γειτονιά",
+"bpm": 124.166,
+"beat": 0.324,
+"beat0": 0.324,
+"place": 1,
+"sec": 150.0,
+"era": 3,
+"ts": 4,
+"lang": "el",
+"words": [
+"Ανοίξτε πόρτες, γειτονιά, τα Φώτα ξημερώνουν",
+"φέρνουμε ήλιο και χαρά, τα σπίτια καμαρώνουν",
+"Μια καλημέρα στη γιαγιά κι ένα φιλί στο κύμα",
+"όπου περνά το γέλιο μας ανθίζει κάθε βήμα"
+],
+"meaning": "Open your doors, neighbours, the Lights are dawning: we bring sun and joy from house to house.",
+"ce": 7.56,
+"made": "2026-12-30",
+"hot": 81.51,
+"hotof": 150.0
+},
+{
+"id": "world-gr-e6-omo",
+"ok": true,
+"title": "Ώμο με ώμο",
+"bpm": 128.128,
+"beat": 18.755,
+"beat0": 0.024,
+"place": 1,
+"sec": 150.0,
+"era": 6,
+"ts": 4,
+"lang": "el",
+"words": [
+"Ώμο με ώμο, έλα στον κύκλο",
+"όλοι χορεύουμε μαζί",
+"Ώμο με ώμο, έλα στον κύκλο",
+"μια καρδιά και μια ζωή"
+],
+"meaning": "Shoulder to shoulder, come into the circle: we all dance together, one heart and one life.",
+"ce": 7.39,
+"made": "2026-12-30",
+"hot": 125.52,
+"hotof": 150.0
+}
+]
