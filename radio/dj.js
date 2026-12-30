@@ -2,7 +2,7 @@
 // Every clip is 8 beats long and starts and ends in the same pose, so they join without a seam. The player keeps each clip on the beat by its speed.
 window.Club=(cv,beat)=>{
   const c=cv.getContext('2d'),dance=document.getElementById('dv'),sign=document.getElementById('wv'),box=document.getElementById('club');
-  const HOT='#ff2e88',SKY='#22d9ff',SUN='#ffe14a',SIGNS=['wave','heart','kiss'],N=8,url=s=>'dj-'+s+'.mp4?v=4';let W=0,H=0,run=false,t0=0,shown=dance,ready='';
+  const HOT='#ff2e88',SKY='#22d9ff',SUN='#ffe14a',SIGNS=['wave','heart','spin','kiss','groove'],N=8,url=s=>'dj-'+s+'.mp4?v=5';let W=0,H=0,run=false,t0=0,shown=dance,ready='';
   const size=()=>{const d=Math.min(1.5,devicePixelRatio||1);W=cv.clientWidth;H=cv.clientHeight;cv.width=W*d;cv.height=H*d;c.setTransform(d,0,0,d,0,0)};
   // keep a clip on the beat: a small error is corrected by speed, a big one by a jump
   const follow=(v,b,rate)=>{const D=v.duration;if(!D||!isFinite(D))return;const want=((b%N)+N)%N/N*D;let e=want-v.currentTime;if(e>D/2)e-=D;if(e<-D/2)e+=D;
