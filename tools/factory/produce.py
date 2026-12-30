@@ -642,6 +642,35 @@ def afro(st,seed=1):
 def chord(root,ms):
     """a chord near the middle of the keyboard, whatever the key"""
     return [root+m+(48 if root+m>7 else 60) for m in ms]
+# ---- real synthesizers (DawDreamer with Faust, free) and our own singer (sing.py)
+FAUST=dict(
+ wall='s(d)=os.sawtooth(freq*(1+d)+d*3);L=(s(-.013)+s(-.007)+s(0)+s(.006)+s(.011))/3.2;R_=(s(-.010)+s(-.004)+s(0.001)+s(.008)+s(.014))/3.2;process=L,R_:par(i,2,ve.moog_vcf_2bn(.25,cut)*gate);',
+ pluck='w=.7*os.sawtooth(freq)+.35*os.square(freq*.5);process=w:ve.moog_vcf_2bn(.45,cut)*gate<:_,_;',
+ warm='w=os.triangle(freq)*.9+.35*os.sawtooth(freq)+.25*os.square(freq*1.002);process=w:ve.moog_vcf_2bn(.2,cut)*gate<:_,_;')
+def fsyn(s,notes,kind,cut=(300,3000),fall=.2,o=None,slide=.0):
+    """one line of notes (start, length in samples, midi, open 0..1) through a real ladder filter, every number moves with every sample"""
+    import dawdreamer as daw
+    n=s.n;fr=np.full(n,100.,np.float32);g=np.zeros(n,np.float32);c=np.full(n,float(cut[0]),np.float32);last=None
+    for a,l,m,q in notes:
+        e=min(n,int(a+l));k=np.arange(e-a)/R
+        if e<=a:continue
+        p=np.full(e-a,float(m));p+=(0 if last is None or not slide else (last-m))*np.exp(-k/max(slide,1e-3));last=m;fr[a:e]=hz(p);g[a:e]=np.minimum(1,np.minimum(k/.003,(k[-1]-k)/.012));c[a:e]=cut[0]+(cut[1]-cut[0])*q*np.exp(-k/fall)
+    E=daw.RenderEngine(R,512);x=E.make_faust_processor('x');x.set_dsp_string('import("stdfaust.lib");freq=hslider("freq",110,10,12000,.001);gate=hslider("gate",0,0,1,.001);cut=hslider("cut",800,30,19000,.1);'+FAUST[kind]);N={p['name'].split('/')[-1]:p['name'] for p in x.get_parameters_description()}
+    for k,v in dict(freq=fr,gate=g,cut=np.minimum(c,18000)).items():x.set_automation(N[k],v.astype(np.float32))
+    E.load_graph([(x,[])]);E.render(n/R);y=E.get_audio()[:,:n].astype(np.float32);return y/(abs(y).max()+1e-9)
+class Lines:
+    """a song of our own, sung by sing.py: four lines of two bars, one for each chord, in one or two voices. It always sings the line that belongs to the chord."""
+    def __init__(v,d,s):
+        v.s=s;J=json.load(open(d+'/song.json'));v.key=J['root'];v.song=J['lines'];v.P=J['lines'];v.W=[]
+        for q in('a','h'):
+            x,r=sf.read(f'{d}/{q}.wav');x=resample_poly(x,R,r);x=voice(np.stack([x,x]));k=int(.011*R);x=np.stack([x[0],np.r_[np.zeros(k),x[1][:-k]]*.5+x[1]*.5]) if q=='h' else x;v.W.append(x)
+        v.two=False
+    def sing(v,i,b,k=0,g=.95,most=None):
+        b-=b%2;i=(b//2)%4;a=int(i*32*v.s.st);n=int(35*v.s.st)
+        for q,x in enumerate(v.W):
+            if q and not v.two:continue
+            y=x[:,a:a+n].copy();e=int(3*v.s.st);y[:,-e:]*=np.linspace(1,0,e);y[:,:200]*=np.linspace(0,1,200);v.s.put('vox',y,v.s.at(b,0,0),g*(.5 if q else 1.))
+        return 1.6
 def deep(st,seed=1):
     global rng;rng=np.random.default_rng(seed);s=Song(124,96,.53);v=Voice(st,s,'deep');root=v.key;base=24+root;base+=12 if hz(base)<42 else 0;print('key',root,'phrases',len(v.P))
     K=kick(max(48,hz(base) if hz(base)<60 else 50),.17,150,.45,1.9,.46);C=clap(.12);RM=one('stick');HH=hat(.02,8200);HO=hat(.1,7000);keys=[];drop,brk,b2,drop2,brk2,drop3,out=16,40,48,52,72,76,92;A=lambda b:drop<=b<brk or drop2<=b<brk2 or drop3<=b<out
@@ -687,7 +716,7 @@ def deep(st,seed=1):
     fx(s,[drop,drop2,drop3],[drop,brk,drop2,drop3,out]);s.b['fx']*=.6;x=s.bus('vox');s.put('air',echo(x,3*s.st,.36)*.3+room(x,1.6)*.2+echo(s.b['keys'],3*s.st,.35)*.25+room(s.b['keys'],1.2)*.18+room(s.b['sax'],1.8)*.4+echo(s.b['sax'],4*s.st,.3)*.25+room(s.b['vib'],2.)*.4+room(s.b['snare'],.7)*.22+room(s.bus('perc'),.6)*.2,0)
     s.want=[-6.5,-4.2,-6.3,-9.,-11.5,-15.5,-19.5,-23,-27];s.falls=[(s.at(brk,0),s.at(brk+4,0),.42),(s.at(brk,0),s.at(drop2-1,0),.6),(s.at(brk2,0),s.at(drop3-1,0),.5)];return master(s,dict(kick=.95,snare=.28,roll=.3,hat=.24,perc=.4,sub=.6,bass=.3,slap=.5,keys=.68,pad=.42,vib=.3,sax=.34,vox=.5,air=.46,fx=.3,wild=.42),dict(sub=.85,bass=.5,slap=.4,keys=.38,pad=.6,vib=.2,sax=.15,air=.35,fx=.35,wild=.3),keys,-10.2)
 def trance(st,seed=1):
-    global rng;rng=np.random.default_rng(seed);s=Song(138,112);v=Voice(st,s,'trance');root=v.key;base=24+root;base+=12 if hz(base)<42 else 0;print('key',root,'phrases',len(v.P))
+    global rng;rng=np.random.default_rng(seed);s=Song(138,112);own=os.path.exists(st+'/song.json');v=Lines(st,s) if own else Voice(st,s,'trance');root=v.key;base=24+root;base+=12 if hz(base)<42 else 0;print('key',root,'phrases',len(v.P))
     K=kick(max(50,hz(base) if hz(base)<60 else 51),.12,240,.8,2.9);C=clap(.13);HH=hat(.016,8800);HO=hat(.085,7400);RD=one('ride');keys=[];drop,brk,b2,drop2,brk2,drop3,out=16,36,56,60,80,88,108;A=lambda b:drop<=b<brk or drop2<=b<brk2 or drop3<=b<out
     for b in range(112):
         quiet=brk<=b<drop2-4 or brk2<=b<drop3-2;last=b in(drop-1,drop2-1,drop3-1);build=0<drop2-b<=4 or 0<drop3-b<=2
@@ -704,7 +733,9 @@ def trance(st,seed=1):
         for d in(drop,drop2,drop3):rise(s,d,b,C,.5)
     prog=[(0,(0,3,7,12)),(-4,(0,4,7,12)),(3,(0,4,7,12)),(-2,(0,4,7,12))];P=lambda b:prog[(b//2)%4]
     # the bass rolls in the three sixteenths between the kicks, tight and plucked
-    nt=[(s.at(b,k),int(.82*s.st),base+P(b)[0]+(12 if k%4==3 and b%2 else 0),None,.75 if k%4==2 else .5) for b in range(4,112) if A(b) or b<drop-1 or b>=out for k in range(16) if k%4];sub,mid=bassline(s,nt,'roll');s.put('sub',sub,0);s.put('bass',f(mid,'low',1400,2),0)
+    nt=[(s.at(b,k),int(.82*s.st),base+P(b)[0]+(12 if k%4==3 and b%2 else 0),None,.75 if k%4==2 else .5) for b in range(4,112) if A(b) or b<drop-1 or b>=out for k in range(16) if k%4];sub,mid=bassline(s,nt,'roll');s.put('sub',sub,0)
+    if own:s.put('bass',fsyn(s,[(a,l,m,.5+.5*c*min(1,a/s.at(drop,0))) for a,l,m,g,c in nt],'pluck',(140,1900),.05),0,1.);s.put('bass',f(mid,'low',420,2),0,.5)
+    else:s.put('bass',f(mid,'low',1400,2),0)
     # the melody that the whole record waits for: first as small bells, then as a wall of saws
     M=[(0,3,12),(3,3,15),(6,4,19),(10,3,17),(13,3,15),(16,3,14),(19,3,12),(22,6,10),(28,4,12)],[(0,3,15),(3,3,14),(6,4,12),(10,3,10),(13,3,7),(16,3,10),(19,3,14),(22,6,17),(28,4,14)]
     up=60 if root<4 else 48
@@ -716,10 +747,21 @@ def trance(st,seed=1):
                 i=s.at(b0+2*j,k,0)
                 if wall:s.put(bus,sup([root+up+q,root+up+q-12],l*s.st/R*.98,.014,7,(2500+3500*o,2200+5200*o),.8,b0+k,.03),i,g)
                 else:s.put(bus,inst('kal',root+up+q,.9),i,g,(-.35,.35)[k%2])
+    if own:
+        A_l=[]
+        def lead(b0,bus,g,wall,o=1.):
+            for j in range(4):
+                for k,l,m in v.song[((b0+2*j)//2)%4]:
+                    if wall:A_l.append((s.at(b0+2*j,k,0),int(l*s.st*.97),m+12,o,g))
+                    else:s.put(bus,inst('kal',m+12,.9),s.at(b0+2*j,k,0),g,(-.35,.35)[k%4//2])
     lead(8,'bell',.5,0);lead(brk+4,'bell',.55,0);lead(b2-8,'lead',.42,1,.15);lead(brk2,'lead',.45,1,.2)
     lead(drop+4,'lead',.6,1,.45);lead(drop+12,'lead',.65,1,.55)
     for b in range(drop2,brk2-4,8):lead(b,'lead',.8,1,.75)
     for b in range(drop3,out-4,8):lead(b,'lead',.85,1,1.)
+    if own:
+        A_l.sort();N1=[(a,l,m,.25+.75*o) for a,l,m,o,g in A_l];gg=np.zeros(s.n,np.float32)
+        for a,l,m,o,g in A_l:gg[a:a+l+400]=g
+        gg=np.convolve(gg,np.ones(400)/400,'same');s.put('lead',fsyn(s,N1,'wall',(900,9500),.9,slide=.012)*gg+.7*fsyn(s,[(a,l,m-12,q) for a,l,m,q in N1],'wall',(700,7000),.9,slide=.012)*gg,0,1.)
     # chords cut by a gate in sixteenths, opening and closing over eight bars
     gate=[1,0,1,1,0,1,1,0,1,0,1,1,0,1,1,1];env16=np.repeat(gate,int(s.st)+1).astype(float);env16=np.convolve(env16,np.ones(260)/260,'same')
     for b in range(0,112):
@@ -731,15 +773,20 @@ def trance(st,seed=1):
             for k in range(16):
                 if (k*5+b)%4!=1:m=ch[(k*3+b)%4]+(12 if k%4==2 else 0);t=np.arange(int(.12*R))/R;w=saw(hz(m)*t)+.6*saw(hz(m)*1.006*t);s.put('arp',svf(w,900+3800*np.exp(-t/.04),1.6)[0]*np.exp(-t/.05)*np.minimum(1,(t[-1]-t)/.01),s.at(b,k),.3,(-.5,.5)[k%2])
     # the singer has the break for herself, her best lines come back over the peaks
-    v.sing(0,12,0,.75,2);b=brk;i=0
-    while b<drop2-5:b+=int(np.ceil(v.sing(i,b,0,1.1,3)+.35));i+=1
+    v.sing(0,8 if own else 12,0,.75,2);b=brk+4 if own else brk;i=0
+    while b<drop2-5:
+        if own:v.two=b>=brk+12
+        b+=int(np.ceil(v.sing(i,b,0,1.1,3)+.35));i+=1
     b=brk2
+    if own:v.two=True;v.sing(3,drop3-2,0,1.05)
     while b<drop3-3:b+=int(np.ceil(v.sing(i,b,0,1.05,2)+.3));i+=1
-    for j,b in enumerate([b for b in range(drop,out-2,4) if A(b) and A(b+2)]):v.sing(j,b+(0 if b<brk else 2),0,.9,1.9)
+    v.two=False
+    for j,b in enumerate([b for b in range(drop,out-2,4) if A(b) and A(b+2)]):v.two=b>=drop3;v.sing(j,b+(0 if b<brk else 2),0,.9,1.9)
+    if own:[v.sing(0,b,0,.95) for b in range(drop3,out-3,4)]
     an=[(16,12),(16,15),(16,14),(16,10),(16,12),(16,19),(32,17)];s.put('angel',angel([(l,m+root+up) for l,m in an],s.st),s.at(brk+8,0),.8);s.put('angel',angel([(l,m+root+up) for l,m in an],s.st,9),s.at(drop3+4,0),.4)
     wild(s,'waves',brk,.4,far=.25,low=150);wild(s,'birds',0,.3,far=.3,low=1200);wild(s,'thunder',drop2-2,.6,far=.3,low=50,sec=6);wild(s,'whale',brk2,.4,far=.6,low=200)
     fx(s,[drop,drop2,drop3],[drop,brk,drop2,drop3,out]);x=s.bus('vox');s.put('air',echo(x,3*s.st,.42)*.4+room(x,2.2)*.3+echo(s.bus('lead'),3*s.st,.42)*.45+room(s.b['lead'],1.8)*.25+echo(s.bus('bell'),3*s.st,.5)*.6+room(s.b['bell'],2.2)*.4+echo(s.b['arp'],3*s.st,.45)*.4+room(s.b['pad'],1.8)*.25+room(s.b['snare'],.6)*.15,0)
-    s.falls=[];s.lifts=[(s.at(brk,0),s.at(drop2-4,0),2.),(s.at(brk2,0),s.at(drop3-2,0),2.)];s.want=[-7.5,-5.,-8.,-9.5,-10.5,-12.5,-14.5,-17,-21];return master(s,dict(kick=.98,snare=.36,roll=.4,hat=.28,sub=.56,bass=.36,lead=.72,gate=.42,pad=.5,arp=.36,bell=.5,angel=.42,vox=.66,air=.6,fx=.45,wild=.4),dict(sub=.95,bass=.7,lead=.45,gate=.6,pad=.4,arp=.3,bell=.2,angel=.4,air=.5,fx=.4,hat=.12,wild=.3),keys,-9.8)
+    s.falls=[];s.lifts=[(s.at(brk,0),s.at(drop2-4,0),2.),(s.at(drop2-4,0),s.at(drop2-1,0),2.6),(s.at(brk2,0),s.at(drop3-1,0),2.)];s.want=[-9.,-7.,-8.5,-9.5,-10.,-11.5,-13.5,-15.5,-19];return master(s,dict(kick=1.,snare=.36,roll=.5,hat=.28,sub=.42,bass=.36,lead=.8,gate=.46,pad=.55,arp=.36,bell=.5,angel=.42,vox=.66,air=.6,fx=.45,wild=.4),dict(sub=.95,bass=.7,lead=.45,gate=.6,pad=.4,arp=.3,bell=.2,angel=.4,air=.5,fx=.4,hat=.12,wild=.3),keys,-9.8)
 def progressive(st,seed=1):
     global rng;rng=np.random.default_rng(seed);s=Song(124,104,.52);v=Voice(st,s,'progressive');root=v.key;base=24+root;base+=12 if hz(base)<42 else 0;print('key',root,'phrases',len(v.P))
     K=kick(max(48,hz(base) if hz(base)<60 else 50),.16,180,.5,2.3);C=clap(.1);HH=hat(.018,8400);HO=hat(.08,7400);RM=one('stick');keys=[];drop,brk,b2,drop2,brk2,drop3,out=20,44,56,60,80,84,100;A=lambda b:drop<=b<brk or drop2<=b<brk2 or drop3<=b<out

@@ -105,11 +105,14 @@ Before you start, read the last 48 hours of the table `work_log` in Supabase (pr
 6. A listener who asks us to take it down (info@gaiaspeakecosystem.com): take it off the same day, 'SONGDEL' + new line + id.
 7. The Architect hears about it in the evening report: how many came, how many are on air. "Like this" taps are in `radio_feedback`: three likes for one song = more like it; read them in the same step and set used_at.
 
-## Tools for the wow (candidates for loop 2, all free, checked 30 December)
-| Tool | Licence | What it gives | State |
-|---|---|---|---|
-| SoulX-Singer (huggingface Soul-AILab/SoulX-Singer) | Apache 2.0 | sings OUR words on OUR melody, without music around it: clear words, the voice exactly on the beat. English and Chinese. Only with a voice we may use: a synthetic one, never a real singer | try first; it is made for a graphics card, measure how slow it is here |
-| DawDreamer 0.9 with Faust | GPL 3 (we use it, we do not hand it out) | real synthesizers and effects written as formulas: own bass and lead for every style | installs here |
-| Pedalboard 0.9 | GPL 3 | studio compressor, reverb, limiter | installs here |
-| Matchering 2.1 | GPL 3 | brings our master close to the colour of a record we choose. Only the colour, nothing is copied | installs here; cures "every style has the same colour" |
-| Butterchurn 2.6 | MIT | pictures that dance with the music on the page, full screen | in npm, ready to try |
+## Tools for the wow (30 December, 12:00: tried on a real song, before and after)
+The song: trance, Wide Open Eyes (the voice of the big model) against **Carry Me Home** (our own singer and synthesizer, `songs/carry-me-home`). Enjoyment 6.71 to **7.15**, words heard 0.25 to **1.0**, quality 7.80 to 7.87, bass 46 to 50. Style place 6 to 7: not better.
+| Tool | Verdict |
+|---|---|
+| **sing.py, our own singer** (SoulX-Singer, Apache 2.0) | STAYS, the biggest step so far. Our words on our notes, nothing else in the recording. 30 of 30 notes in tune, exactly on the beat, all words understood. English only (and Chinese). 14 seconds of singing take about 4 minutes here. Twice with other notes = two voices. The example voice comes from our own artificial singers, never from a person |
+| **DawDreamer with Faust** (`fsyn` in produce.py: wall, pluck, warm) | STAYS. Real ladder filters for bass and lead. `pip install --target /tmp/pk dawdreamer pedalboard matchering` and `PYTHONPATH=/tmp/pk` |
+| **Matchering** | NOT NEEDED. Measured on 14 open house and 14 open techno records (Free Music Archive): their colour is within about 2 dB of ours in most bands. House, in dB for 20, 60, 120, 250, 500, 1000, 2000, 4000, 8000 Hz and up: -6.6 -4.5 -8.6 -13.2 -15.4 -15.4 -16.7 -18.8 -21.0. Techno: -7.6 -4.8 -10.1 -12.2 -13.9 -16.5 -18.9 -19.7 -22.7. So the colour is not why the judge misses the style |
+| **Butterchurn** | ON THE PAGE. 13 pictures, chosen by measuring flashes (all below one in two seconds). Off for people who ask their phone for less motion, and off by itself when the phone is too slow |
+
+A song of our own in five steps: `song.json` with four lines of two bars, one for each chord (root, then start, length, note in sixteenths); `a.json` the same in one row with the words, `h.json` a third below; `sing.py sing` for both; put the four files in one folder; `produce.py trance FOLDER out.wav`. When the folder has a song.json, the producer takes our singer, and the lead synthesizer plays the melody of the song.
+Next for loop 2: teach deep, progressive and garage to take a folder with our own song; find out what the style judge hears (it calls almost all our records acid or garage; test it on open records of known style before trusting it).
