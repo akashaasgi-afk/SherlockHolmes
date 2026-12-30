@@ -1,0 +1,1 @@
+Versilian Community Sample Library (github.com/sgossner/VCSL), CC0, public domain. tzk = the kalimba from Tanzania, every note tuned to the nearest semitone; the number is the MIDI note. Cut and levelled by us, 30 December 2026.
