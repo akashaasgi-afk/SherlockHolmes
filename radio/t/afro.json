@@ -1,10 +1,10 @@
 [
 {
 "id": "afro-mama-dunia",
-"ok": false,
+"ok": true,
 "title": "Mama Dunia",
 "bpm": 122.19,
-"beat": 0.108,
+"beat": 7.965,
 "sec": 150.0,
 "ts": 4,
 "lang": "sw",
@@ -16,14 +16,15 @@
 ],
 "meaning": "We thank Mother Earth and dance together with her",
 "ce": 7.66,
-"made": "2026-12-29"
+"made": "2026-12-29",
+"beat0": 0.108
 },
 {
 "id": "afro-asante-mungu",
-"ok": false,
+"ok": true,
 "title": "Asante Mungu",
 "bpm": 121.654,
-"beat": 0.256,
+"beat": 8.147,
 "sec": 150.0,
 "ts": 4,
 "lang": "sw",
@@ -35,14 +36,15 @@
 ],
 "meaning": "Thank you God for life: we sing, we dance, we rejoice",
 "ce": 7.72,
-"made": "2026-12-29"
+"made": "2026-12-29",
+"beat0": 0.256
 },
 {
 "id": "afro-old-tree-wisdom",
-"ok": false,
+"ok": true,
 "title": "Under the Old Tree",
 "bpm": 122.224,
-"beat": 0.336,
+"beat": 16.045,
 "sec": 150.0,
 "ts": 4,
 "lang": "en",
@@ -54,14 +56,15 @@
 ],
 "meaning": "The old tree teaches us to grow deep and high",
 "ce": 7.66,
-"made": "2026-12-29"
+"made": "2026-12-29",
+"beat0": 0.336
 },
 {
 "id": "afro-two-rivers",
-"ok": false,
+"ok": true,
 "title": "Two Rivers",
 "bpm": 123.964,
-"beat": 0.056,
+"beat": 11.672,
 "sec": 150.0,
 "ts": 4,
 "lang": "en",
@@ -73,6 +76,7 @@
 ],
 "meaning": "Two rivers meet in one sea, and God is the water in both",
 "ce": 7.88,
-"made": "2026-12-29"
+"made": "2026-12-29",
+"beat0": 0.056
 }
 ]

@@ -1,10 +1,10 @@
 [
 {
 "id": "minimal-the-water-knows",
-"ok": false,
+"ok": true,
 "title": "The Water Knows",
 "bpm": 126.236,
-"beat": 0.152,
+"beat": 3.954,
 "sec": 150.0,
 "ts": 4,
 "lang": "en",
@@ -16,11 +16,12 @@
 ],
 "meaning": "Every drop remembers the ocean it belongs to",
 "ce": 7.39,
-"made": "2026-12-29"
+"made": "2026-12-29",
+"beat0": 0.152
 },
 {
 "id": "minimal-the-mountain-does-not-hurry",
-"ok": false,
+"ok": true,
 "title": "The Mountain Does Not Hurry",
 "bpm": 125.848,
 "beat": 0.308,
@@ -35,11 +36,12 @@
 ],
 "meaning": "Wisdom walks in small, joyful steps",
 "ce": 7.36,
-"made": "2026-12-29"
+"made": "2026-12-29",
+"beat0": 0.308
 },
 {
 "id": "minimal-crece-la-luz",
-"ok": false,
+"ok": true,
 "title": "Crece la luz",
 "bpm": 126.044,
 "beat": 0.04,
@@ -54,11 +56,12 @@
 ],
 "meaning": "Mother Earth gives a flower, the light grows, and life dances without end",
 "ce": 7.56,
-"made": "2026-12-29"
+"made": "2026-12-29",
+"beat0": 0.04
 },
 {
 "id": "minimal-pey-zemya",
-"ok": false,
+"ok": true,
 "title": "Пей, Земя",
 "bpm": 130.008,
 "beat": 0.084,
@@ -73,6 +76,7 @@
 ],
 "meaning": "Sing, Mother Earth; wake up and dance with me",
 "ce": 7.11,
-"made": "2026-12-29"
+"made": "2026-12-29",
+"beat0": 0.084
 }
 ]

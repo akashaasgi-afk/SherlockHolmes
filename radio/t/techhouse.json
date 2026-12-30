@@ -1,10 +1,10 @@
 [
 {
 "id": "techhouse-shake-the-morning",
-"ok": false,
+"ok": true,
 "title": "Shake the Morning",
 "bpm": 126.03,
-"beat": 0.168,
+"beat": 19.211,
 "sec": 150.0,
 "ts": 4,
 "lang": "en",
@@ -16,14 +16,15 @@
 ],
 "meaning": "Dance is how the soul wakes up in the morning",
 "ce": 7.57,
-"made": "2026-12-29"
+"made": "2026-12-29",
+"beat0": 0.168
 },
 {
 "id": "techhouse-barefoot",
-"ok": false,
+"ok": true,
 "title": "Barefoot on the Ground",
 "bpm": 127.586,
-"beat": 0.264,
+"beat": 2.145,
 "sec": 150.0,
 "ts": 4,
 "lang": "en",
@@ -35,14 +36,15 @@
 ],
 "meaning": "Barefoot on the living ground we dance with Mother Earth",
 "ce": 7.4,
-"made": "2026-12-29"
+"made": "2026-12-29",
+"beat0": 0.264
 },
 {
 "id": "techhouse-baila-con-la-tierra",
-"ok": false,
+"ok": true,
 "title": "Baila con la Tierra",
 "bpm": 127.554,
-"beat": 0.02,
+"beat": 32.006,
 "sec": 150.0,
 "ts": 4,
 "lang": "es",
@@ -54,11 +56,12 @@
 ],
 "meaning": "Dance with the Earth, for life is a celebration",
 "ce": 7.07,
-"made": "2026-12-29"
+"made": "2026-12-29",
+"beat0": 0.02
 },
 {
 "id": "techhouse-raise-the-house",
-"ok": false,
+"ok": true,
 "title": "Raise This House of Light",
 "bpm": 128.146,
 "beat": 0.028,
@@ -73,6 +76,7 @@
 ],
 "meaning": "Together we raise a house of light and God dances with us",
 "ce": 7.22,
-"made": "2026-12-29"
+"made": "2026-12-29",
+"beat0": 0.028
 }
 ]

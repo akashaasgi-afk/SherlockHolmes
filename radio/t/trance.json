@@ -1,10 +1,10 @@
 [
 {
 "id": "trance-choir-of-the-stars",
-"ok": false,
+"ok": true,
 "title": "Choir of the Stars",
 "bpm": 138.2,
-"beat": 0.12,
+"beat": 8.803,
 "sec": 150.0,
 "ts": 4,
 "lang": "en",
@@ -16,14 +16,15 @@
 ],
 "meaning": "A thankful choir of people and stars sings to God",
 "ce": 6.77,
-"made": "2026-12-29"
+"made": "2026-12-29",
+"beat0": 0.12
 },
 {
 "id": "trance-slantse-v-men",
-"ok": false,
+"ok": true,
 "title": "Слънце в мен",
 "bpm": 139.044,
-"beat": 0.036,
+"beat": 34.557,
 "sec": 150.0,
 "ts": 4,
 "lang": "bg",
@@ -35,14 +36,15 @@
 ],
 "meaning": "The sun rises over the mountain, in me and in you, and we join the dance",
 "ce": 6.84,
-"made": "2026-12-29"
+"made": "2026-12-29",
+"beat0": 0.036
 },
 {
 "id": "trance-awake",
-"ok": false,
+"ok": true,
 "title": "Wide Awake",
 "bpm": 139.96,
-"beat": 0.26,
+"beat": 24.267,
 "sec": 150.0,
 "ts": 4,
 "lang": "en",
@@ -54,14 +56,15 @@
 ],
 "meaning": "Awakening with eyes wide open: the light was in the heart all along",
 "ce": 6.9,
-"made": "2026-12-29"
+"made": "2026-12-29",
+"beat0": 0.26
 },
 {
 "id": "trance-sunrise-in-my-hands",
-"ok": false,
+"ok": true,
 "title": "Sunrise in My Hands",
 "bpm": 137.962,
-"beat": 0.364,
+"beat": 36.896,
 "sec": 150.0,
 "ts": 4,
 "lang": "en",
@@ -73,6 +76,7 @@
 ],
 "meaning": "A new morning, held in both hands and shared in dance",
 "ce": 7.32,
-"made": "2026-12-29"
+"made": "2026-12-29",
+"beat0": 0.364
 }
 ]

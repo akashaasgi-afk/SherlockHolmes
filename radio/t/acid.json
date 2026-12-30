@@ -1,10 +1,10 @@
 [
 {
 "id": "acid-turn-with-the-earth",
-"ok": false,
+"ok": true,
 "title": "Turn with the Earth",
 "bpm": 139.996,
-"beat": 0.172,
+"beat": 5.315,
 "sec": 160.0,
 "ts": 4,
 "lang": "en",
@@ -16,6 +16,7 @@
 ],
 "meaning": "Every step of the dance is a prayer",
 "ce": 6.77,
-"made": "2026-12-29"
+"made": "2026-12-29",
+"beat0": 0.172
 }
 ]

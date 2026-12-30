@@ -1,10 +1,10 @@
 [
 {
 "id": "world-tz-bahari-inaimba",
-"ok": false,
+"ok": true,
 "title": "Bahari Inaimba",
 "bpm": 94.802,
-"beat": 0.4,
+"beat": 18.121,
 "sec": 170.0,
 "ts": 4,
 "lang": "sw",
@@ -16,11 +16,12 @@
 ],
 "meaning": "The ocean sings all night; love has no end",
 "ce": 7.28,
-"made": "2026-12-29"
+"made": "2026-12-29",
+"beat0": 0.4
 },
 {
 "id": "world-tz-twende-tucheze",
-"ok": false,
+"ok": true,
 "title": "Twende Tucheze",
 "bpm": 122.172,
 "beat": 0.08,
@@ -35,14 +36,15 @@
 ],
 "meaning": "The drum is calling, come, let us dance, joy belongs to all of us",
 "ce": 7.77,
-"made": "2026-12-29"
+"made": "2026-12-29",
+"beat0": 0.08
 },
 {
 "id": "world-tz-asante-kwa-siku-hii",
-"ok": false,
+"ok": true,
 "title": "Asante kwa Siku Hii",
 "bpm": 104.958,
-"beat": 0.044,
+"beat": 4.617,
 "sec": 160.0,
 "ts": 4,
 "lang": "sw",
@@ -54,14 +56,15 @@
 ],
 "meaning": "Thank you, God, for this day; your light leads me",
 "ce": 6.88,
-"made": "2026-12-29"
+"made": "2026-12-29",
+"beat0": 0.044
 },
 {
 "id": "world-tz-haba-na-haba",
-"ok": false,
+"ok": true,
 "title": "Haba na Haba",
 "bpm": 107.98,
-"beat": 0.116,
+"beat": 35.678,
 "sec": 165.0,
 "ts": 4,
 "lang": "sw",
@@ -73,14 +76,15 @@
 ],
 "meaning": "Little by little fills the measure (a Swahili proverb); slowly, we will arrive",
 "ce": 7.85,
-"made": "2026-12-29"
+"made": "2026-12-29",
+"beat0": 0.116
 },
 {
 "id": "world-tz-ardhi-yetu",
-"ok": false,
+"ok": true,
 "title": "Ardhi Yetu",
 "bpm": 113.64,
-"beat": 0.032,
+"beat": 8.48,
 "sec": 165.0,
 "ts": 4,
 "lang": "sw",
@@ -92,6 +96,7 @@
 ],
 "meaning": "Our land, our mother, we thank you with the whole heart",
 "ce": 7.64,
-"made": "2026-12-29"
+"made": "2026-12-29",
+"beat0": 0.032
 }
 ]
