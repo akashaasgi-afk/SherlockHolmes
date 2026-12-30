@@ -15,13 +15,13 @@ def frame(tok):
     if tok not in poses:poses[tok]=np.load('p_%s.npy'%tok[1:])
     return poses[tok]
   n,k=tok.split(':');use(n);return at(float(k))
-hand={'heart':(.5,.585,.17),'blow':(.42,.45,.2),'peace':(.3,.35,.16)}
+hand={'heart':(.5,.585,.17),'blow':(.56,.455,.2),'peace':(.3,.35,.16)}
 def alive(q,tok,b):  # sway from the mixer up, a nod of the head, hands that pulse on the beat
   t=b%1;hit=np.exp(-t*4.5);s=np.sin(np.pi*b/2);u=np.clip((Y0-Y)/Y0,0,1)
   dx=16*s*u**1.2;dy=np.zeros_like(X)
   hx,hy=.52*W+13*s,.27*H;r2=((X-hx)/(.27*W))**2+((Y-hy)/(.25*H))**2;m=np.exp(-r2**2);an=np.radians(3.2*np.sin(np.pi*b/2+.5));dx=dx+m*(-(Y-.42*H)*an);dy=dy+m*((X-hx)*an+7*hit)
   if tok[1:] in hand:
-    cx,cy,r=hand[tok[1:]];cx,cy=cx*W+9*s,cy*H;m=np.exp(-(((X-cx)/(r*W))**2+((Y-cy)/(r*W))**2)**2);z=.055*hit;dx=dx+m*(X-cx)*z;dy=dy+m*((Y-cy)*z-5*hit)
+    cx,cy,r=hand[tok[1:]];cx,cy=cx*W+9*s,cy*H;m=np.exp(-(((X-cx)/(r*W))**2+((Y-cy)/(r*W))**2)**2);z=(.11 if tok=='@blow' else .055)*hit;dx=dx+m*(X-cx)*z;dy=dy+m*((Y-cy)*z-5*hit)
   return cv2.remap(q,(X-dx).astype(np.float32),(Y-dy).astype(np.float32),cv2.INTER_LINEAR,borderMode=cv2.BORDER_REPLICATE)
 def person(j,t):
   a,b=plan[j],plan[j+1];e=.5-.5*np.cos(np.pi*t**.85)

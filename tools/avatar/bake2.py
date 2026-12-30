@@ -31,11 +31,11 @@ N=15
 HE=[float(v) for v in sys.argv[4].split(',')] if len(sys.argv)>4 else None
 th=np.linspace(0,2*np.pi,60);HX,HY=np.sin(th)**3,-(13*np.cos(th)-5*np.cos(2*th)-2*np.cos(3*th)-np.cos(4*th))/16
 def hearts(z,b):
-  x,y,b0,b1=HE;L=np.zeros((H,W),np.float32)
+  x,y,b0,b1=HE[:4];big=HE[4] if len(HE)>4 else 0;L=np.zeros((H,W),np.float32)
   for i in range(int((b1-b0)*2)):
     a=(b-b0-i*.5)/2.2
     if not 0<a<1:continue
-    sz=(16+34*a)*(1 if i%2 else 1.35);cx=x*W+(1 if i%2 else -1)*W*(.05+.4*a**.6+.03*np.sin(a*9+i));cy=y*H+H*.02-a*H*.34
+    sz=(16+(34+110*big*a)*a)*(1 if i%2 else 1.35);cx=x*W+(1 if i%2 else -1)*W*(.05+.4*a**.6+.03*np.sin(a*9+i));cy=y*H+H*.02-a*H*.34
     c=np.zeros_like(L);cv2.fillPoly(c,[np.int32(np.stack([cx+HX*sz,cy+HY*sz],1)*16)],1.,cv2.LINE_AA,4);L=np.maximum(L,c*min(1,a*8)*(1-a)**.6)
   g=cv2.GaussianBlur(L,(0,0),14)*1.1;m=(np.clip(L*.88,0,1))[...,None];z=z*(1-m)+np.float32([165,70,255])*m
   return 255-(255-z)*(1-np.clip(g,0,1)[...,None]*np.float32([.6,.25,1]))
