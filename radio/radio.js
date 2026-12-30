@@ -170,12 +170,12 @@ class Station extends DJ{
   constructor(...a){super(...a);this.lib={};this.plans=new Map();this.live=new Map();this.mode='';this.asked=0;this.ready=this.refresh()}
   async refresh(){this.asked=Date.now();const v=Math.floor(Date.now()/6e5),names=[...ORDER];for(const d of[0,18*36e5])names.push('world-'+nationAt(Date.now()+d).n);
     await Promise.all([...new Set(names)].map(async s=>{try{const r=await fetch(new URL('t/'+s+'.json?d='+v,CORE));if(r.ok){const l=await r.json();if(Array.isArray(l))this.lib[s]=l.filter(x=>x.ok===true&&/^[\w-]+$/.test(x.id)&&x.sec>40&&x.bpm>40)}}catch{}}))}
-  // the songs of one hour, in an order that is new every time; when a style has few, its closest relatives lend theirs
+  // the songs of one hour, in an order that is new every time; when a style has few, its closest relatives lend theirs (Swahili is never lent: the Architect wants it only in the hour of afro)
   set(ms){const w=super.where(ms),T=w.p.speed,name=w.p.nation?'world-'+w.p.nation.n:w.style,id=w.h+name+T;if(this.plans.has(id))return this.plans.get(id);
-    const own=this.lib[name]||[],near=w.p.nation?[]:FAMILY.filter(f=>f.includes(w.style)).flat().filter((s,i,a)=>s!==w.style&&a.indexOf(s)===i).flatMap(s=>this.lib[s]||[]).filter(t=>Math.abs(T/t.bpm-1)<.055);
+    const own=this.lib[name]||[],near=w.p.nation?[]:FAMILY.filter(f=>f.includes(w.style)).flat().filter((s,i,a)=>s!==w.style&&a.indexOf(s)===i).flatMap(s=>this.lib[s]||[]).filter(t=>t.lang!=='sw'&&Math.abs(T/t.bpm-1)<.055);
     let out=null;if(own.length>=(w.p.nation?3:1)&&own.length+near.length>=2){
       const r=rng(hash(w.h+name)),mix=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(r()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a},h0=w.h*HOUR,B=60/T;out=[];let beat=0,last=null,bag=[];
-      while(beat*B<3600){if(!bag.length){const top=own.filter(t=>t.id.includes('-p-'));bag=[...mix(top),...mix(own.filter(t=>!top.includes(t))),...mix(near),...(near.length+own.length-top.length>2?mix(top):[])];if(bag[0]===last)bag.push(bag.shift())}const t=last=bag.shift(),rate=w.p.nation?1:T/t.bpm,b=60/t.bpm,n=Math.floor((t.sec-t.beat-.5)/b/16)*16,over=w.p.nation?8:32,len=n*b/rate;
+      while(beat*B<3600){if(!bag.length){const top=own.filter(t=>t.id.includes('-p-'));bag=[...mix(top),...mix(own.filter(t=>!top.includes(t))),...mix(near),...(near.length+own.length-top.length>2?mix(top):[])];if(bag[0]===last){bag.shift();if(!bag.includes(last))bag.push(last)}}const t=last=bag.shift(),rate=w.p.nation?1:T/t.bpm,b=60/t.bpm,n=Math.floor((t.sec-t.beat-.5)/b/16)*16,over=w.p.nation?8:32,len=n*b/rate;
         out.push({t,rate,start:h0+beat*B*1e3,len,over:over*B,i:out.length,key:w.h+name+out.length,cut:h0+HOUR+4e3});beat+=Math.round((len-over*B)/B/4)*4}}
     if(this.plans.size>6)this.plans.delete(this.plans.keys().next().value);this.plans.set(id,out);return out}
   onDecks(ms=Date.now()){return!!this.set(ms)}
