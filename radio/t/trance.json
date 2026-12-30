@@ -1,134 +1,134 @@
 [
-{
-"id": "trance-choir-of-the-stars",
-"ok": true,
-"title": "Choir of the Stars",
-"bpm": 138.2,
-"beat": 8.803,
-"sec": 150.0,
-"ts": 4,
-"lang": "en",
-"words": [
-"God of the mountains, God of the sea",
-"You wrote the music inside of me",
-"Every star is a voice in the choir",
-"Every heart is a spark of the fire"
-],
-"meaning": "A thankful choir of people and stars sings to God",
-"ce": 6.77,
-"made": "2026-12-29",
-"beat0": 0.12,
-"hot": 121.68,
-"hotof": 150.0
-},
-{
-"id": "trance-slantse-v-men",
-"ok": true,
-"title": "Слънце в мен",
-"bpm": 139.044,
-"beat": 34.557,
-"sec": 150.0,
-"ts": 4,
-"lang": "bg",
-"words": [
-"Изгрява слънце над планината",
-"Събужда песен в мен земята",
-"Реката тича, гората пее",
-"И цялото небе светлее"
-],
-"meaning": "The sun rises over the mountain, in me and in you, and we join the dance",
-"ce": 6.84,
-"made": "2026-12-29",
-"beat0": 0.036,
-"hot": 91.52,
-"hotof": 150.0
-},
-{
-"id": "trance-awake",
-"ok": true,
-"title": "Wide Awake",
-"bpm": 139.96,
-"beat": 24.267,
-"sec": 150.0,
-"ts": 4,
-"lang": "en",
-"words": [
-"I was walking through a quiet town",
-"When the sky began to shake the ground",
-"Every window started to glow",
-"Something in me already knows"
-],
-"meaning": "Awakening with eyes wide open: the light was in the heart all along",
-"ce": 6.9,
-"made": "2026-12-29",
-"beat0": 0.26,
-"hot": 61.99,
-"hotof": 150.0
-},
-{
-"id": "trance-sunrise-in-my-hands",
-"ok": true,
-"title": "Sunrise in My Hands",
-"bpm": 137.962,
-"beat": 36.896,
-"sec": 150.0,
-"ts": 4,
-"lang": "en",
-"words": [
-"The night is turning into gold",
-"A brand new story will be told",
-"The mountains rise to greet the day",
-"And light is dancing on my way"
-],
-"meaning": "A new morning, held in both hands and shared in dance",
-"ce": 7.32,
-"made": "2026-12-29",
-"beat0": 0.364,
-"hot": 78.65,
-"hotof": 150.0
-},
-{
-"id": "trance-p-wide-open-eyes",
-"ok": true,
-"title": "Wide Open Eyes",
-"bpm": 138,
-"beat": 0.0,
-"sec": 196.82,
-"ts": 4,
-"lang": "en",
-"words": [
-"I was walking through a quiet town",
-"When the sky began to shake the ground",
-"Every window started to glow",
-"Something in me already knows"
-],
-"meaning": "Awakening with eyes wide open: the light was in the heart all along",
-"ce": 6.7,
-"made": "2026-12-30",
-"place": 6,
-"hot": 102.61,
-"hotof": 196.82
-},
-{
-"id": "trance-p-carry-me-home",
-"ok": true,
-"title": "Carry Me Home",
-"bpm": 138,
-"beat": 0.0,
-"sec": 196.82,
-"ts": 4,
-"lang": "en",
-"words": [
-"We are the light on the water",
-"We are the wind in the trees",
-"Carry me home to the morning",
-"Carry me home on the breeze"
-],
-"meaning": "We are light and wind, and every morning brings us home",
-"ce": 7.15,
-"made": "2026-12-30",
-"place": 7,
-"hot": 102.61,
-"hotof": 196.82
-}
+ {
+  "id": "trance-choir-of-the-stars",
+  "ok": true,
+  "title": "Choir of the Stars",
+  "bpm": 138.2,
+  "beat": 8.803,
+  "sec": 150.0,
+  "ts": 4,
+  "lang": "en",
+  "words": [
+   "God of the mountains, God of the sea",
+   "You wrote the music inside of me",
+   "Every star is a voice in the choir",
+   "Every heart is a spark of the fire"
+  ],
+  "meaning": "A thankful choir of people and stars sings to God",
+  "ce": 6.77,
+  "made": "2026-12-29",
+  "beat0": 0.12,
+  "hot": 121.68,
+  "hotof": 150.0
+ },
+ {
+  "id": "trance-slantse-v-men",
+  "ok": true,
+  "title": "Слънце в мен",
+  "bpm": 139.044,
+  "beat": 34.557,
+  "sec": 150.0,
+  "ts": 4,
+  "lang": "bg",
+  "words": [
+   "Изгрява слънце над планината",
+   "Събужда песен в мен земята",
+   "Реката тича, гората пее",
+   "И цялото небе светлее"
+  ],
+  "meaning": "The sun rises over the mountain, in me and in you, and we join the dance",
+  "ce": 6.84,
+  "made": "2026-12-29",
+  "beat0": 0.036,
+  "hot": 91.52,
+  "hotof": 150.0
+ },
+ {
+  "id": "trance-awake",
+  "ok": true,
+  "title": "Wide Awake",
+  "bpm": 139.96,
+  "beat": 24.267,
+  "sec": 150.0,
+  "ts": 4,
+  "lang": "en",
+  "words": [
+   "I was walking through a quiet town",
+   "When the sky began to shake the ground",
+   "Every window started to glow",
+   "Something in me already knows"
+  ],
+  "meaning": "Awakening with eyes wide open: the light was in the heart all along",
+  "ce": 6.9,
+  "made": "2026-12-29",
+  "beat0": 0.26,
+  "hot": 61.99,
+  "hotof": 150.0
+ },
+ {
+  "id": "trance-sunrise-in-my-hands",
+  "ok": true,
+  "title": "Sunrise in My Hands",
+  "bpm": 137.962,
+  "beat": 50.813,
+  "sec": 150.0,
+  "ts": 4,
+  "lang": "en",
+  "words": [
+   "The night is turning into gold",
+   "A brand new story will be told",
+   "The mountains rise to greet the day",
+   "And light is dancing on my way"
+  ],
+  "meaning": "A new morning, held in both hands and shared in dance",
+  "ce": 7.32,
+  "made": "2026-12-29",
+  "beat0": 0.364,
+  "hot": 78.65,
+  "hotof": 150.0
+ },
+ {
+  "id": "trance-p-wide-open-eyes",
+  "ok": true,
+  "title": "Wide Open Eyes",
+  "bpm": 138,
+  "beat": 0.0,
+  "sec": 196.82,
+  "ts": 4,
+  "lang": "en",
+  "words": [
+   "I was walking through a quiet town",
+   "When the sky began to shake the ground",
+   "Every window started to glow",
+   "Something in me already knows"
+  ],
+  "meaning": "Awakening with eyes wide open: the light was in the heart all along",
+  "ce": 6.7,
+  "made": "2026-12-30",
+  "place": 6,
+  "hot": 102.61,
+  "hotof": 196.82
+ },
+ {
+  "id": "trance-p-carry-me-home",
+  "ok": true,
+  "title": "Carry Me Home",
+  "bpm": 138,
+  "beat": 0.0,
+  "sec": 196.82,
+  "ts": 4,
+  "lang": "en",
+  "words": [
+   "We are the light on the water",
+   "We are the wind in the trees",
+   "Carry me home to the morning",
+   "Carry me home on the breeze"
+  ],
+  "meaning": "We are light and wind, and every morning brings us home",
+  "ce": 7.15,
+  "made": "2026-12-30",
+  "place": 7,
+  "hot": 102.61,
+  "hotof": 196.82
+ }
 ]
