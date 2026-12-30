@@ -86,5 +86,27 @@
 "beat0": 0.364,
 "hot": 78.65,
 "hotof": 150.0
+},
+{
+"id": "trance-p-wide-open-eyes",
+"ok": true,
+"title": "Wide Open Eyes",
+"bpm": 138,
+"beat": 0.0,
+"sec": 196.82,
+"ts": 4,
+"lang": "en",
+"words": [
+"I was walking through a quiet town",
+"When the sky began to shake the ground",
+"Every window started to glow",
+"Something in me already knows"
+],
+"meaning": "Awakening with eyes wide open: the light was in the heart all along",
+"ce": 6.7,
+"made": "2026-12-30",
+"place": 6,
+"hot": 102.61,
+"hotof": 196.82
 }
 ]

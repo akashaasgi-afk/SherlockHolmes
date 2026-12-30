@@ -43,5 +43,27 @@
 "made": "2026-12-30",
 "hot": 94.89,
 "hotof": 170.0
+},
+{
+"id": "deep-p-a-lamp-in-every-window",
+"ok": true,
+"title": "A Lamp in Every Window",
+"bpm": 124,
+"beat": 0.0,
+"sec": 187.85,
+"ts": 4,
+"lang": "en",
+"words": [
+"There is a lamp in every window",
+"There is a song in every stone",
+"Come closer, come closer to the light",
+"You were never alone"
+],
+"meaning": "A lamp in every window, a song in every stone: come closer to the light",
+"ce": 7.4,
+"made": "2026-12-30",
+"place": 5,
+"hot": 98.71,
+"hotof": 187.85
 }
 ]

@@ -86,5 +86,27 @@
 "beat0": 0.084,
 "hot": 64.7,
 "hotof": 150.0
+},
+{
+"id": "minimal-p-the-water-knows",
+"ok": true,
+"title": "The Water Knows",
+"bpm": 130,
+"beat": 0.0,
+"sec": 179.26,
+"ts": 4,
+"lang": "en",
+"words": [
+"Listen, listen",
+"The water knows",
+"Every drop remembers",
+"I am the motion"
+],
+"meaning": "Every drop remembers the ocean it belongs to",
+"ce": 7.2,
+"made": "2026-12-30",
+"place": 5,
+"hot": 131.08,
+"hotof": 179.26
 }
 ]
