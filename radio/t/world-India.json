@@ -64,7 +64,9 @@
 ],
 "meaning": "Mother Earth, we bow to you, your name is in every heartbeat",
 "ce": 7.16,
-"made": "2026-12-30"
+"made": "2026-12-30",
+"hot": 88.12,
+"hotof": 165.0
 },
 {
 "id": "world-in-ujiyala",
@@ -85,7 +87,9 @@
 ],
 "meaning": "God, your light lives in every heart; let a lamp burn in every soul",
 "ce": 6.8,
-"made": "2026-12-30"
+"made": "2026-12-30",
+"hot": 28.94,
+"hotof": 165.0
 },
 {
 "id": "world-in-boond-boond",
@@ -106,6 +110,8 @@
 ],
 "meaning": "Drop by drop the ocean is made (an Indian proverb); love makes the world beautiful",
 "ce": 7.68,
-"made": "2026-12-30"
+"made": "2026-12-30",
+"hot": 91.37,
+"hotof": 165.0
 }
 ]

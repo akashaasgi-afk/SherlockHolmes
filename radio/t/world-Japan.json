@@ -18,7 +18,9 @@
 ],
 "meaning": "The morning light shines on the mountain; thank you, Earth, let us sing together",
 "ce": 7.56,
-"made": "2026-12-30"
+"made": "2026-12-30",
+"hot": 127.53,
+"hotof": 165.0
 },
 {
 "id": "world-jp-matsuri",
@@ -39,7 +41,9 @@
 ],
 "meaning": "The taiko is calling, join hands, dance under the night sky with one heart",
 "ce": 7.44,
-"made": "2026-12-30"
+"made": "2026-12-30",
+"hot": 118.09,
+"hotof": 165.0
 },
 {
 "id": "world-jp-ippo",
@@ -60,6 +64,8 @@
 ],
 "meaning": "A thousand-mile road begins with one step (a proverb); step by step toward the light",
 "ce": 7.21,
-"made": "2026-12-30"
+"made": "2026-12-30",
+"hot": 104.21,
+"hotof": 165.0
 }
 ]
