@@ -270,7 +270,7 @@ const setupFeel=(T,auth,after)=>{let id=null,kind='';const q=$('fw'),st=$('fs'),
 // messages by sound (library: ggwave, MIT licence)
 let gw,gp;const wave=async()=>{if(!gw){gw=await ggwave_factory();gp=gw.getDefaultParameters();gp.sampleRateInp=gp.sampleRateOut=48000}return gw};
 const audio48=()=>new(window.AudioContext||webkitAudioContext)({sampleRate:48000});
-const sendSound=async(t,say,done)=>{const ac=audio48();await ac.resume();const g=await wave(),i=g.init(gp),b=g.encode(i,t,g.ProtocolId.GGWAVE_PROTOCOL_ULTRASOUND_NORMAL,25),x=new Float32Array(new Uint8Array(b).buffer);g.free(i);let pk=0;for(const v of x)pk=Math.max(pk,Math.abs(v));
+const sendSound=async(t,say,done)=>{const ac=audio48();await ac.resume();const g=await wave(),i=g.init(gp),b=g.encode(i,t,g.ProtocolId.GGWAVE_PROTOCOL_AUDIBLE_NORMAL,25),x=new Float32Array(new Uint8Array(b).buffer);g.free(i);let pk=0;for(const v of x)pk=Math.max(pk,Math.abs(v));
   const a=ac.createBuffer(1,x.length,48000),d=a.getChannelData(0);for(let k=0;k<x.length;k++)d[k]=x[k]/pk*.5;const n=ac.createBufferSource();n.buffer=a;n.connect(ac.destination);n.onended=()=>{ac.close();done()};n.start();say((x.length/48000).toFixed(1))};
 // anyone can play a sound, so only our own addresses become a link
 const ours=t=>{try{const u=new URL(t),h=u.hostname;return u.protocol==='https:'&&(h==='gaiaspeakecosystem.com'||h.endsWith('.gaiaspeakecosystem.com'))?u:null}catch{return null}};
