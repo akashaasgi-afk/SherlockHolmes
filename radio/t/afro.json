@@ -202,5 +202,30 @@
 "air": "2026-12-31T15:00:00Z",
 "hot": 55.27,
 "hotof": 155.72
+},
+{
+"id": "afro-kora-dawn",
+"ok": true,
+"title": "Kora at Daybreak",
+"bpm": 119.992,
+"beat": 0,
+"beat0": 0,
+"place": 1,
+"sec": 152.01,
+"ts": 4,
+"lang": "en",
+"words": [
+"Wake the village, wake the sun",
+"every string says we are one",
+"Wake the village, wake the sun",
+"every string says we are one"
+],
+"meaning": "A kora wakes the village and the village wakes the sun",
+"ce": 7.61,
+"made": "2026-12-31",
+"new": "mostly instrumental: a kora leads, with balafon answers",
+"air": "2026-12-31T19:00:00Z",
+"hot": 6.0,
+"hotof": 152.01
 }
 ]
