@@ -111,5 +111,28 @@
 "made": "2026-12-31",
 "hot": 101.94,
 "hotof": 210.0
+},
+{
+"id": "garage-same-street-2",
+"ok": true,
+"title": "Same Street, New Light",
+"bpm": 133.922,
+"beat": 0.216,
+"beat0": 0.216,
+"place": 1,
+"sec": 171.12,
+"ts": 4,
+"lang": "en",
+"words": [
+"Same street, new light, everybody is family tonight",
+"Same street, new light, leave your door open wide",
+"Open it up, open it up",
+"Somebody dancing with the washing on the line"
+],
+"meaning": "Your street is a family when the doors stand open",
+"ce": 6.69,
+"made": "2026-12-31",
+"hot": 66.52,
+"hotof": 171.12
 }
 ]

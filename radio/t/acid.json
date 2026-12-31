@@ -134,5 +134,28 @@
 "made": "2026-12-31",
 "hot": 142.37,
 "hotof": 168.57
+},
+{
+"id": "acid-lightning-bug",
+"ok": true,
+"title": "Lightning Bug",
+"bpm": 139.984,
+"beat": 0.1,
+"beat0": 0.1,
+"place": 1,
+"sec": 191.27,
+"ts": 4,
+"lang": "en",
+"words": [
+"Lightning bug, light my way",
+"Little green spark at the end of the day",
+"Blink, blink, glow",
+"Small is a giant when it learns to glow"
+],
+"meaning": "A small light is a giant when it learns to glow",
+"ce": 7.08,
+"made": "2026-12-31",
+"hot": 108.11,
+"hotof": 191.27
 }
 ]
