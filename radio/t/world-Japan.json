@@ -262,5 +262,83 @@
 "made": "2026-12-30",
 "hot": 58.1,
 "hotof": 150.0
+},
+{
+"id": "world-jp-e5-tako",
+"ok": true,
+"title": "凧よ舞え",
+"bpm": 116.006,
+"beat": 0,
+"beat0": 0,
+"place": 1,
+"sec": 191.56,
+"era": 5,
+"ts": 4,
+"lang": "ja",
+"words": [
+"凧よ舞え 風とあそべ",
+"新しい空へ 糸をのばせ",
+"ソレソレ 糸をのばせ",
+"糸をにぎる 小さな手"
+],
+"meaning": "Fly, kite: a new sky for everyone on the first morning of the year",
+"ce": 7.55,
+"made": "2026-12-31",
+"new": "kite song with kazoo-like children answers, clarinet and tsuzumi",
+"air": "2026-12-31T15:00:00Z",
+"hot": 130.34,
+"hotof": 191.56
+},
+{
+"id": "world-jp-e3-mochi",
+"ok": true,
+"title": "餅つきの歌",
+"bpm": 108.126,
+"beat": 0.252,
+"beat0": 0.252,
+"place": 1,
+"sec": 200.0,
+"era": 3,
+"ts": 4,
+"lang": "ja",
+"words": [
+"ぺったん ぺったん 餅をつけ",
+"ハイ ハイ 力をあわせて",
+"土が育てた ひと粒の米",
+"天の恵みを みんなで分ける"
+],
+"meaning": "Pounding rice together: one beat, many hands, one table",
+"ce": 7.54,
+"made": "2026-12-31",
+"new": "a rice pounding work rhythm with wooden mallets as the drum",
+"air": "2026-12-31T15:00:00Z",
+"hot": 146.75,
+"hotof": 200.0
+},
+{
+"id": "world-jp-e6-mezame",
+"ok": true,
+"title": "目覚めの太鼓",
+"bpm": 130.07,
+"beat": 0,
+"beat0": 0,
+"place": 1,
+"sec": 207.96,
+"era": 6,
+"ts": 4,
+"lang": "ja",
+"words": [
+"響け 響け 目覚めの太鼓",
+"大地と私 ひとつの鼓動",
+"響け 響け 目覚めの太鼓",
+"大地と私 ひとつの鼓動"
+],
+"meaning": "The drum of awakening: the Earth and I beat together",
+"ce": 6.93,
+"made": "2026-12-31",
+"new": "mostly instrumental: three taiko players talking with a rock band",
+"air": "2026-12-31T15:00:00Z",
+"hot": 68.27,
+"hotof": 207.96
 }
 ]
