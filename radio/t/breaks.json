@@ -117,10 +117,10 @@
 "ok": true,
 "title": "Joy Won't Sit Down",
 "bpm": 135.658,
-"beat": 7.501,
-"beat0": 0.424,
+"beat": 0.1,
+"beat0": 0.1,
 "place": 1,
-"sec": 210.0,
+"sec": 195.55,
 "ts": 4,
 "lang": "en",
 "words": [
@@ -132,7 +132,7 @@
 "meaning": "Joy does not know how to sit down",
 "ce": 7.67,
 "made": "2026-12-31",
-"hot": 136.65,
-"hotof": 210.0
+"hot": 122.17,
+"hotof": 195.55
 }
 ]

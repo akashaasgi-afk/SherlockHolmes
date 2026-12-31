@@ -94,10 +94,10 @@
 "ok": true,
 "title": "Honeybee",
 "bpm": 138.04,
-"beat": 17.486,
+"beat": 0.1,
 "beat0": 0.1,
 "place": 2,
-"sec": 210.0,
+"sec": 178.76,
 "ts": 4,
 "lang": "en",
 "words": [
@@ -109,18 +109,18 @@
 "meaning": "A thousand small wings move as one",
 "ce": 6.56,
 "made": "2026-12-31",
-"hot": 158.31,
-"hotof": 210.0
+"hot": 139.19,
+"hotof": 178.76
 },
 {
 "id": "acid-drop-by-drop",
 "ok": true,
 "title": "Drop by Drop",
 "bpm": 140.016,
-"beat": 0.22,
-"beat0": 0.22,
+"beat": 0.1,
+"beat0": 0.1,
 "place": 1,
-"sec": 175.5,
+"sec": 168.57,
 "ts": 4,
 "lang": "en",
 "words": [
@@ -132,7 +132,7 @@
 "meaning": "Drop by drop the water moves the mountain",
 "ce": 6.89,
 "made": "2026-12-31",
-"hot": 149.35,
-"hotof": 175.5
+"hot": 142.37,
+"hotof": 168.57
 }
 ]
