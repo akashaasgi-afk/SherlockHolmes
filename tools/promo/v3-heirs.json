@@ -1,0 +1,72 @@
+{
+ "film": "noir.mp4",
+ "music": "music-nr.mp3",
+ "mvol": 0.55,
+ "voice": "am_onyx",
+ "speed": 0.92,
+ "pitch": -1.2,
+ "bass": 3,
+ "code": "V03",
+ "url": "https://sherlock.gaiaspeakecosystem.com/?s=v3#heirs",
+ "small": "Sherlock Holmes Investigations is a trading name of GaiaSpeak Ecosystem LLC, 30 N Gould St, Sheridan, WY 82801, USA. Actor and voice made with AI.",
+ "lines": [
+  {
+   "say": "Somewhere in England, an estate is waiting.",
+   "cap": "Somewhere in England,<br>an <i>estate</i> is waiting.",
+   "film": [
+    0,
+    3.1
+   ]
+  },
+  {
+   "say": "No will. No known family.",
+   "cap": "No will.<br>No <i>known family</i>.",
+   "film": [
+    3.2,
+    5.4
+   ]
+  },
+  {
+   "say": "It could carry your family name.",
+   "cap": "It could carry<br><i>your family name</i>.",
+   "film": [
+    5.5,
+    7.4
+   ]
+  },
+  {
+   "say": "Check the name, free, on our website.",
+   "cap": "Check the name <i>free</i><br>on our website.",
+   "film": [
+    7.5,
+    9.2
+   ]
+  },
+  {
+   "say": "You can also claim from the government yourself, for free.",
+   "cap": "You can also claim from the government yourself, <i>for free</i>.",
+   "film": [
+    9.3,
+    11.4
+   ]
+  },
+  {
+   "say": "If we help you, our fee is twenty percent of what you receive. You keep eighty.",
+   "cap": "Fee: <i>20%</i> of what you receive.<br>You keep <i>80%</i>.",
+   "film": [
+    11.5,
+    14.2
+   ]
+  }
+ ],
+ "endsay": "Sherlock Holmes Investigations.",
+ "endfilm": [
+  14.2,
+  15
+ ],
+ "title": "Is it your family name?",
+ "sub": "Sherlock Holmes Investigations",
+ "cta": "Check it free",
+ "address": "sherlock.gaiaspeakecosystem.com",
+ "note": "A match is a clue, not proof that you are an heir. You can also claim from the government yourself, for free. Fee: 20% of what you receive, nothing if you receive nothing. GaiaSpeak Ecosystem LLC, 30 N Gould St, Sheridan, WY 82801, USA."
+}

@@ -1,0 +1,48 @@
+{
+ "film": "homes.mp4",
+ "music": "music-pr.mp3",
+ "mvol": 0.6,
+ "voice": "bf_emma",
+ "speed": 0.95,
+ "code": "V05",
+ "url": "https://sherlock.gaiaspeakecosystem.com/?s=v5#contact",
+ "small": "Illustration, not a real property. GaiaSpeak Ecosystem LLC, 30 N Gould St, Sheridan, WY 82801, USA. Voice made with AI.",
+ "mask": "split[#a][#b];[#b]crop=1080:300:0:1310,boxblur=30:3[#c];[#a][#c]overlay=0:1310",
+ "lines": [
+  {
+   "say": "Somewhere by the sea, a home is waiting to be seen.",
+   "cap": "Somewhere by the sea, a home is waiting <i>to be seen</i>.",
+   "film": [
+    0,
+    3.8
+   ]
+  },
+  {
+   "say": "Are you an estate agency?",
+   "cap": "Are you an <i>estate agency</i>?",
+   "film": [
+    4,
+    6.6
+   ]
+  },
+  {
+   "say": "We feature your property on our website. Free, and only with your permission.",
+   "cap": "On our website. <i>Free</i>, only with your permission.",
+   "film": [
+    35.0,
+    37.6
+   ]
+  }
+ ],
+ "endsay": "Write to us.",
+ "endfilm": [
+  1,
+  3
+ ],
+ "title": "Feature your property",
+ "sub": "Free, on our website",
+ "cta": "Write to us",
+ "address": "info@gaiaspeakecosystem.com",
+ "note": "Illustration, not a real property. Sherlock Holmes Investigations is a trading name of GaiaSpeak Ecosystem LLC, 30 N Gould St, Sheridan, WY 82801, USA.",
+ "top": "For estate agencies"
+}

@@ -276,6 +276,8 @@ const sendSound=async(t,say,done)=>{const ac=audio48();await ac.resume();const g
 const ours=t=>{try{const u=new URL(t),h=u.hostname;return u.protocol==='https:'&&(h==='gaiaspeakecosystem.com'||h.endsWith('.gaiaspeakecosystem.com'))?u:null}catch{return null}};
 // the codes of the radio: the sound carries only a short number, the page knows what it means. All of them open Sherlock Holmes for now
 const SH='https://sherlock.gaiaspeakecosystem.com/',CODES=['Ask your question','Every mystery has an answer','Look a little closer','The case is open','Look where nobody looks','The truth likes company','Follow the clue','You found the detective'].map((m,i)=>({id:'S0'+(i+1),t:'Sherlock Holmes',m,u:SH}));
+// codes that live only in our clips on the social networks: each opens the service of its clip
+const CLIPS=[['V03','Missing heirs','Is it your family name?','?s=v3c#heirs'],['V04','Investigations','Bring us your question','?s=v4c#investigations'],['V05','Contact us','Feature your property','?s=v5c#contact']].map(([id,t,m,p])=>({id,t,m,u:SH+p}));
 const waves={},codeWave=async id=>{if(!waves[id]){const g=await wave(),i=g.init(gp),x=new Float32Array(new Uint8Array(g.encode(i,id,g.ProtocolId.GGWAVE_PROTOCOL_ULTRASOUND_NORMAL,25)).buffer);g.free(i);let pk=0;for(const v of x)pk=Math.max(pk,Math.abs(v));waves[id]=x.map(v=>v/pk)}return waves[id]};
 const showCode=(c,open='Open')=>{const o=$('got');if(!o)return;o.replaceChildren();const a=document.createElement('a');a.href=c.u;a.target='_blank';a.rel='noopener';a.textContent=open+' '+c.t;const p=document.createElement('div');p.textContent=c.m;o.append(p,a)};
 // the phone has heard a code: one big card over the page, one tap opens it (a page may not open another by itself)
@@ -286,7 +288,7 @@ let bt=0;const badge=c=>{let b=$('cd');if(!b){b=document.createElement('button')
 const setupHear=T=>{let rec=null;const stop=()=>{rec?.s.getTracks().forEach(t=>t.stop());rec?.ac.close();if(rec)gw.free(rec.i);rec=null;$('rx').textContent=T.listen};
   $('rx').onclick=async()=>{if(rec){stop();$('rs').textContent='';return}
     try{const s=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:false,noiseSuppression:false,autoGainControl:false}}),ac=audio48();await ac.resume();const g=await wave(),i=g.init(gp),src=ac.createMediaStreamSource(s),p=ac.createScriptProcessor(1024,1,1);rec={s,ac,i};
-      p.onaudioprocess=e=>{if(!rec)return;const r=g.decode(i,new Int8Array(new Float32Array(e.inputBuffer.getChannelData(0)).buffer));if(!r?.length)return;const t=new TextDecoder().decode(r),k=CODES.find(c=>c.id===t);if(k){showCode(k,T.open);popCode(k,T);$('rs').textContent=T.heard;return}const u=ours(t),o=$('got');o.replaceChildren();
+      p.onaudioprocess=e=>{if(!rec)return;const r=g.decode(i,new Int8Array(new Float32Array(e.inputBuffer.getChannelData(0)).buffer));if(!r?.length)return;const t=new TextDecoder().decode(r),k=[...CODES,...CLIPS].find(c=>c.id===t);if(k){showCode(k,T.open);popCode(k,T);$('rs').textContent=T.heard;return}const u=ours(t),o=$('got');o.replaceChildren();
         if(u){const a=document.createElement('a');a.href=u.href;a.target='_blank';a.rel='noopener';a.textContent=T.open+' '+u.hostname;o.append(a)}else o.textContent=t;$('rs').textContent=!u&&/^\w+:\/\//.test(t)?T.unknown:T.heard};
       src.connect(p);p.connect(ac.destination);$('rx').textContent=T.stop;$('rs').textContent=T.on}
     catch{$('rs').textContent=T.no}}};
