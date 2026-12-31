@@ -579,7 +579,7 @@
 },
 {
 "id": "world-in-e3-basant",
-"ok": false,
+"ok": true,
 "title": "Basant Aayo (Spring Is Here)",
 "bpm": 112.436,
 "beat": 0.02,
@@ -603,7 +603,7 @@
 },
 {
 "id": "world-in-e2-chaak",
-"ok": false,
+"ok": true,
 "title": "Ghoome Re Chaak (The Potter's Wheel)",
 "bpm": 104.804,
 "beat": 0.02,
@@ -627,7 +627,7 @@
 },
 {
 "id": "world-in-e4-rail",
-"ok": false,
+"ok": true,
 "title": "Rail Chali Re (The Train Is Rolling)",
 "bpm": 125.618,
 "beat": 0.02,
@@ -651,7 +651,7 @@
 },
 {
 "id": "world-in-e5-chaabi",
-"ok": false,
+"ok": true,
 "title": "Taaron Ki Chaabi (The Key to the Stars)",
 "bpm": 116.17,
 "beat": 0.02,
@@ -675,7 +675,7 @@
 },
 {
 "id": "world-in-e6-mor",
-"ok": false,
+"ok": true,
 "title": "Naache Mor (The Peacock Dances)",
 "bpm": 127.61,
 "beat": 0.02,

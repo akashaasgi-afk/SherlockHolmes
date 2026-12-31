@@ -134,5 +134,26 @@
 "made": "2026-12-31",
 "hot": 5.3,
 "hotof": 164.63
+},
+{
+"id": "garage-bus-stop",
+"ok": false,
+"title": "Bus Stop Sunrise",
+"bpm": 133.716,
+"beat": 0.448,
+"beat0": 0.448,
+"place": 2,
+"sec": 192.22,
+"ts": 4,
+"lang": "en",
+"words": [
+"Dancing at the bus stop, sunrise in my shoes",
+"Everybody on the road has got good news",
+"Dancing at the bus stop, sunrise in my shoes",
+"Everybody on the road has got good news"
+],
+"meaning": "Good news travels with everyone who is awake at sunrise",
+"ce": 7.76,
+"made": "2026-12-31"
 }
 ]
