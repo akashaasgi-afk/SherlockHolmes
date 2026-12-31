@@ -9,7 +9,7 @@
 "bpm": 140,
 "ce": 6.05,
 "key": "2026-12-30178.390.0",
-"score": 40
+"score": 41
 },
 "acid-turn-with-the-earth": {
 "drive": 7.98,
@@ -21,7 +21,7 @@
 "bpm": 139.996,
 "ce": 6.77,
 "key": "2026-12-29160.087.603",
-"score": 40
+"score": 41
 },
 "acid-spiral-up": {
 "drive": 8.23,
@@ -57,7 +57,7 @@
 "bpm": 138.04,
 "ce": 6.56,
 "key": "2026-12-31178.760.1",
-"score": 48
+"score": 49
 },
 "acid-drop-by-drop": {
 "drive": 8.93,
@@ -69,7 +69,7 @@
 "bpm": 140.016,
 "ce": 6.89,
 "key": "2026-12-31168.570.1",
-"score": 70
+"score": 69
 },
 "acid-sunbeam": {
 "drive": 7.62,
@@ -81,7 +81,19 @@
 "bpm": 139.914,
 "ce": 6.99,
 "key": "2026-12-31193.40",
-"score": 48
+"score": 49
+},
+"acid-f-bamboo": {
+"drive": 6.82,
+"punch": 18.4,
+"move": 0.089,
+"start": 0.0,
+"dull": 12.5,
+"style": "acid",
+"bpm": 134,
+"ce": 6.09,
+"key": "2026-12-31202.630",
+"score": 36
 },
 "afro-p-one-family": {
 "drive": 8.68,
@@ -105,7 +117,7 @@
 "bpm": 122.224,
 "ce": 7.66,
 "key": "2026-12-29150.016.045",
-"score": 47
+"score": 53
 },
 "afro-mama-dunia-live": {
 "drive": 9.04,
@@ -117,7 +129,7 @@
 "bpm": 122.19,
 "ce": 7.62,
 "key": "2026-12-30150.07.965",
-"score": 53
+"score": 60
 },
 "afro-asante-mungu-live": {
 "drive": 8.61,
@@ -141,7 +153,7 @@
 "bpm": 123.964,
 "ce": 7.8,
 "key": "2026-12-30150.011.672",
-"score": 44
+"score": 43
 },
 "afro-mbegu": {
 "drive": 8.31,
@@ -153,7 +165,7 @@
 "bpm": 122.14,
 "ce": 7.66,
 "key": "2026-12-31155.720.252",
-"score": 50
+"score": 51
 },
 "breaks-p-everybody-come": {
 "drive": 8.54,
@@ -177,7 +189,7 @@
 "bpm": 134.384,
 "ce": 7.31,
 "key": "2026-12-31138.617.106",
-"score": 50
+"score": 49
 },
 "breaks-roots-like-lightning": {
 "drive": 7.23,
@@ -189,7 +201,7 @@
 "bpm": 135.954,
 "ce": 7.27,
 "key": "2026-12-30150.019.762",
-"score": 46
+"score": 48
 },
 "breaks-same-bassline": {
 "drive": 6.46,
@@ -213,7 +225,7 @@
 "bpm": 134.732,
 "ce": 7.44,
 "key": "2026-12-31165.07.313",
-"score": 44
+"score": 45
 },
 "breaks-paint-the-street": {
 "drive": 6.68,
@@ -237,7 +249,7 @@
 "bpm": 134.216,
 "ce": 7.59,
 "key": "2026-12-31174.920.22",
-"score": 46
+"score": 48
 },
 "breaks-giant": {
 "drive": 7.8,
@@ -249,7 +261,7 @@
 "bpm": 135.524,
 "ce": 7.49,
 "key": "2026-12-31187.170.436",
-"score": 50
+"score": 53
 },
 "deep-p-a-lamp-in-every-window": {
 "drive": 8.46,
@@ -261,7 +273,7 @@
 "bpm": 124,
 "ce": 7.4,
 "key": "2026-12-30187.850.0",
-"score": 38
+"score": 40
 },
 "deep-one-heartbeat-live": {
 "drive": 8.42,
@@ -285,7 +297,7 @@
 "bpm": 124.056,
 "ce": 7.7,
 "key": "2026-12-30170.013.638",
-"score": 52
+"score": 54
 },
 "deep-mango-rain": {
 "drive": 7.61,
@@ -297,7 +309,7 @@
 "bpm": 125.646,
 "ce": 7.87,
 "key": "2026-12-31192.370.1",
-"score": 47
+"score": 48
 },
 "deep-lighthouse": {
 "drive": 7.59,
@@ -309,7 +321,7 @@
 "bpm": 123.96,
 "ce": 7.16,
 "key": "2026-12-31188.790",
-"score": 58
+"score": 60
 },
 "deep-janela": {
 "drive": 7.06,
@@ -321,7 +333,7 @@
 "bpm": 124.008,
 "ce": 7.83,
 "key": "2026-12-31205.840",
-"score": 48
+"score": 49
 },
 "disco-first-page": {
 "drive": 7.5,
@@ -333,7 +345,7 @@
 "bpm": 118.61,
 "ce": 7.85,
 "key": "2026-12-31180.090",
-"score": 47
+"score": 48
 },
 "disco-sole-nuovo": {
 "drive": 6.31,
@@ -369,7 +381,7 @@
 "bpm": 174,
 "ce": 6.53,
 "key": "2026-12-30121.480.0",
-"score": 38
+"score": 40
 },
 "dnb-rivers-remember": {
 "drive": 8.99,
@@ -393,7 +405,7 @@
 "bpm": 173.859,
 "ce": 7.35,
 "key": "2026-12-30163.20.232",
-"score": 55
+"score": 58
 },
 "dnb-p-run-like-the-rain": {
 "drive": 8.61,
@@ -405,7 +417,7 @@
 "bpm": 172.136,
 "ce": 6.87,
 "key": "2026-12-30143.50.05",
-"score": 45
+"score": 49
 },
 "dnb-thunder-learning-to-sing": {
 "drive": 9.08,
@@ -429,7 +441,7 @@
 "bpm": 173.126,
 "ce": 7.54,
 "key": "2026-12-30150.00.1",
-"score": 56
+"score": 54
 },
 "dnb-flower-in-the-stone": {
 "drive": 9.99,
@@ -441,7 +453,7 @@
 "bpm": 173.918,
 "ce": 7.03,
 "key": "2026-12-31162.320.954",
-"score": 62
+"score": 59
 },
 "dnb-sun-is-a-drum": {
 "drive": 8.51,
@@ -453,7 +465,7 @@
 "bpm": 173.688,
 "ce": 7.08,
 "key": "2026-12-31167.940.14",
-"score": 54
+"score": 56
 },
 "dnb-fathers-tree": {
 "drive": 8.46,
@@ -465,7 +477,7 @@
 "bpm": 173.604,
 "ce": 7.18,
 "key": "2026-12-31167.910.378",
-"score": 50
+"score": 54
 },
 "electro-p-i-am-electric": {
 "drive": 7.0,
@@ -477,7 +489,7 @@
 "bpm": 130,
 "ce": 6.34,
 "key": "2026-12-30177.330.0",
-"score": 44
+"score": 50
 },
 "electro-p-signal": {
 "drive": 7.28,
@@ -489,7 +501,7 @@
 "bpm": 130,
 "ce": 6.5,
 "key": "2026-12-30177.230.0",
-"score": 38
+"score": 42
 },
 "electro-p-eight-billion-hearts": {
 "drive": 7.37,
@@ -501,7 +513,7 @@
 "bpm": 130,
 "ce": 6.56,
 "key": "2026-12-30177.230.0",
-"score": 40
+"score": 41
 },
 "electro-p-hello-moon": {
 "drive": 7.5,
@@ -513,6 +525,30 @@
 "bpm": 129.998,
 "ce": 6.64,
 "key": "2026-12-31179.230.456",
+"score": 43
+},
+"funk-shake-the-dust": {
+"drive": 6.64,
+"punch": 11.1,
+"move": 0.152,
+"start": 2.1,
+"dull": 4.2,
+"style": "funk",
+"bpm": 115.558,
+"ce": 7.71,
+"key": "2026-12-31180.690",
+"score": 38
+},
+"funk-brass-garden": {
+"drive": 6.39,
+"punch": 12.0,
+"move": 0.174,
+"start": 0.0,
+"dull": 8.4,
+"style": "funk",
+"bpm": 114.366,
+"ce": 7.87,
+"key": "2026-12-31205.660",
 "score": 42
 },
 "garage-p-take-me-higher-rough": {
@@ -537,7 +573,7 @@
 "bpm": 135.756,
 "ce": 6.96,
 "key": "2026-12-31164.630.0",
-"score": 57
+"score": 58
 },
 "garage-kettle": {
 "drive": 6.85,
@@ -549,7 +585,103 @@
 "bpm": 135.172,
 "ce": 7.47,
 "key": "2026-12-31174.550",
+"score": 47
+},
+"garage-u-come-in": {
+"drive": 7.68,
+"punch": 11.3,
+"move": 0.111,
+"start": 0.0,
+"dull": 0.0,
+"style": "garage",
+"bpm": 132,
+"ce": 6.72,
+"key": "2026-12-31205.690",
+"score": 55
+},
+"garage-u-fire": {
+"drive": 7.1,
+"punch": 9.6,
+"move": 0.116,
+"start": 0.0,
+"dull": 1.8,
+"style": "garage",
+"bpm": 133,
+"ce": 6.91,
+"key": "2026-12-31204.150",
 "score": 45
+},
+"garage-u-bread": {
+"drive": 7.21,
+"punch": 10.8,
+"move": 0.115,
+"start": 0.0,
+"dull": 10.7,
+"style": "garage",
+"bpm": 134,
+"ce": 6.89,
+"key": "2026-12-31202.630",
+"score": 41
+},
+"garage-u-clock": {
+"drive": 7.08,
+"punch": 11.4,
+"move": 0.117,
+"start": 0.0,
+"dull": 3.7,
+"style": "garage",
+"bpm": 130,
+"ce": 6.98,
+"key": "2026-12-31208.80",
+"score": 45
+},
+"garage-u-samba": {
+"drive": 7.7,
+"punch": 12.1,
+"move": 0.108,
+"start": 0.0,
+"dull": 3.6,
+"style": "garage",
+"bpm": 135,
+"ce": 6.9,
+"key": "2026-12-31201.140",
+"score": 51
+},
+"latin-semilla": {
+"drive": 6.51,
+"punch": 11.1,
+"move": 0.116,
+"start": 0.0,
+"dull": 9.5,
+"style": "latin",
+"bpm": 126.078,
+"ce": 7.58,
+"key": "2026-12-31165.610",
+"score": 35
+},
+"latin-roda": {
+"drive": 5.71,
+"punch": 11.6,
+"move": 0.134,
+"start": 0.0,
+"dull": 3.8,
+"style": "latin",
+"bpm": 126.538,
+"ce": 7.56,
+"key": "2026-12-31128.970",
+"score": 34
+},
+"latin-cumbia": {
+"drive": 6.47,
+"punch": 11.2,
+"move": 0.149,
+"start": 0.0,
+"dull": 3.9,
+"style": "latin",
+"bpm": 123.496,
+"ce": 7.5,
+"key": "2026-12-31207.940",
+"score": 41
 },
 "minimal-h-awake": {
 "drive": 7.97,
@@ -561,7 +693,7 @@
 "bpm": 132,
 "ce": 6.4,
 "key": "2026-12-30176.590.0",
-"score": 53
+"score": 54
 },
 "minimal-h-under": {
 "drive": 7.86,
@@ -573,7 +705,7 @@
 "bpm": 132,
 "ce": 6.74,
 "key": "2026-12-31176.590.0",
-"score": 52
+"score": 53
 },
 "minimal-h-rain": {
 "drive": 7.88,
@@ -585,7 +717,7 @@
 "bpm": 132,
 "ce": 7.04,
 "key": "2026-12-30176.590.0",
-"score": 53
+"score": 54
 },
 "minimal-h-atom": {
 "drive": 8.37,
@@ -621,7 +753,7 @@
 "bpm": 124.612,
 "ce": 7.51,
 "key": "2026-12-31150.025.287",
-"score": 64
+"score": 63
 },
 "progressive-p-a-thousand-small-streams": {
 "drive": 9.59,
@@ -633,7 +765,7 @@
 "bpm": 124,
 "ce": 7.0,
 "key": "2026-12-30203.330.0",
-"score": 46
+"score": 45
 },
 "progressive-river-of-light-live": {
 "drive": 9.76,
@@ -645,7 +777,7 @@
 "bpm": 124.564,
 "ce": 7.32,
 "key": "2026-12-30150.040.801",
-"score": 45
+"score": 46
 },
 "progressive-two-wings-live": {
 "drive": 9.1,
@@ -657,7 +789,7 @@
 "bpm": 126.074,
 "ce": 7.66,
 "key": "2026-12-30150.04.075",
-"score": 43
+"score": 44
 },
 "progressive-roots-and-sky-live": {
 "drive": 8.12,
@@ -669,7 +801,7 @@
 "bpm": 124.574,
 "ce": 7.46,
 "key": "2026-12-30150.08.13",
-"score": 36
+"score": 38
 },
 "techhouse-p-move-with-the-earth": {
 "drive": 6.42,
@@ -681,7 +813,7 @@
 "bpm": 128,
 "ce": 6.51,
 "key": "2026-12-31107.050.0",
-"score": 37
+"score": 39
 },
 "techhouse-shake-the-morning-live": {
 "drive": 8.38,
@@ -693,7 +825,7 @@
 "bpm": 126.03,
 "ce": 7.77,
 "key": "2026-12-30150.019.211",
-"score": 47
+"score": 52
 },
 "techhouse-barefoot-live": {
 "drive": 9.26,
@@ -705,7 +837,7 @@
 "bpm": 127.586,
 "ce": 7.6,
 "key": "2026-12-30150.02.145",
-"score": 51
+"score": 53
 },
 "techhouse-baila-con-la-tierra-live": {
 "drive": 8.47,
@@ -717,7 +849,7 @@
 "bpm": 127.554,
 "ce": 7.63,
 "key": "2026-12-30150.032.006",
-"score": 45
+"score": 48
 },
 "techhouse-raise-the-house-live": {
 "drive": 8.38,
@@ -729,7 +861,7 @@
 "bpm": 128.146,
 "ce": 7.22,
 "key": "2026-12-30150.00.028",
-"score": 48
+"score": 51
 },
 "techhouse-same-old-earth": {
 "drive": 7.13,
@@ -741,7 +873,7 @@
 "bpm": 128.214,
 "ce": 7.68,
 "key": "2026-12-3195.663.748",
-"score": 47
+"score": 48
 },
 "techhouse-thank-you-feet": {
 "drive": 7.49,
@@ -753,7 +885,7 @@
 "bpm": 128.2,
 "ce": 7.67,
 "key": "2026-12-31169.988.608",
-"score": 47
+"score": 49
 },
 "techhouse-nana": {
 "drive": 6.45,
@@ -765,7 +897,7 @@
 "bpm": 127.996,
 "ce": 7.71,
 "key": "2026-12-31169.210.448",
-"score": 38
+"score": 40
 },
 "techno-p-earth-is-the-drum-steel": {
 "drive": 9.27,
@@ -777,7 +909,7 @@
 "bpm": 136,
 "ce": 6.22,
 "key": "2026-12-30134.220.0",
-"score": 47
+"score": 46
 },
 "techno-earth-is-the-drum": {
 "drive": 8.43,
@@ -789,7 +921,7 @@
 "bpm": 135.976,
 "ce": 6.96,
 "key": "2026-12-29150.023.309",
-"score": 50
+"score": 51
 },
 "techno-ring-the-morning": {
 "drive": 10.07,
@@ -825,7 +957,7 @@
 "bpm": 135.062,
 "ce": 6.07,
 "key": "2026-12-29150.064.103",
-"score": 37
+"score": 38
 },
 "trance-choir-of-the-stars": {
 "drive": 10.41,
@@ -837,7 +969,7 @@
 "bpm": 138.2,
 "ce": 6.77,
 "key": "2026-12-31129.28.803",
-"score": 71
+"score": 73
 },
 "trance-slantse-v-men": {
 "drive": 9.12,
@@ -849,7 +981,7 @@
 "bpm": 139.002,
 "ce": 6.84,
 "key": "2026-12-31150.034.671",
-"score": 63
+"score": 64
 },
 "trance-awake": {
 "drive": 9.46,
@@ -861,7 +993,7 @@
 "bpm": 139.96,
 "ce": 6.9,
 "key": "2026-12-29150.024.267",
-"score": 57
+"score": 58
 },
 "trance-sunrise-in-my-hands": {
 "drive": 9.68,
@@ -873,7 +1005,7 @@
 "bpm": 137.962,
 "ce": 7.32,
 "key": "2026-12-29150.050.813",
-"score": 51
+"score": 52
 },
 "trance-p-wide-open-eyes": {
 "drive": 9.84,
@@ -885,7 +1017,7 @@
 "bpm": 138,
 "ce": 6.7,
 "key": "2026-12-30196.820.0",
-"score": 61
+"score": 62
 },
 "trance-p-carry-me-home": {
 "drive": 9.56,
@@ -909,7 +1041,7 @@
 "bpm": 137.648,
 "ce": 7.21,
 "key": "2026-12-31163.130.424",
-"score": 60
+"score": 61
 },
 "world-eg-ya-nil": {
 "drive": 6.11,
@@ -933,7 +1065,7 @@
 "bpm": 114.044,
 "ce": 6.72,
 "key": "2026-12-30165.052.727",
-"score": 65
+"score": 66
 },
 "world-eg-nour": {
 "drive": 8.43,
@@ -945,7 +1077,7 @@
 "bpm": 90.964,
 "ce": 7.25,
 "key": "2026-12-30165.018.613",
-"score": 54
+"score": 57
 },
 "world-eg-e2-nuba": {
 "drive": 7.39,
@@ -957,7 +1089,7 @@
 "bpm": 112.01,
 "ce": 7.31,
 "key": "2026-12-30165.00.36",
-"score": 46
+"score": 47
 },
 "world-eg-e1-ard": {
 "drive": 8.52,
@@ -981,7 +1113,7 @@
 "bpm": 104.248,
 "ce": 7.5,
 "key": "2026-12-31150.00.327",
-"score": 58
+"score": 60
 },
 "world-eg-e4-sabah": {
 "drive": 5.83,
@@ -993,19 +1125,19 @@
 "bpm": 115.598,
 "ce": 7.69,
 "key": "2026-12-31150.04.111",
-"score": 41
+"score": 39
 },
 "world-eg-sotouh": {
-"drive": 4.26,
-"punch": 16.5,
-"move": 0.114,
+"drive": 4.35,
+"punch": 16.2,
+"move": 0.106,
 "start": 0.0,
 "dull": 2.0,
 "style": "world-Egypt",
 "bpm": 120.02,
 "ce": 7.56,
-"key": "2026-12-31185.520.05",
-"score": 38
+"key": "2026-12-31182.00.05",
+"score": 37
 },
 "world-gr-e2-spire": {
 "drive": 6.7,
@@ -1029,7 +1161,7 @@
 "bpm": 124.189,
 "ce": 7.56,
 "key": "2026-12-31150.00.371",
-"score": 39
+"score": 40
 },
 "world-gr-e6-omo": {
 "drive": 6.91,
@@ -1041,18 +1173,18 @@
 "bpm": 128.128,
 "ce": 7.39,
 "key": "2026-12-30150.018.755",
-"score": 40
+"score": 41
 },
 "world-gr-chalkina": {
-"drive": 3.11,
-"punch": 17.9,
-"move": 0.139,
+"drive": 3.17,
+"punch": 17.6,
+"move": 0.122,
 "start": 0.0,
 "dull": 3.7,
 "style": "world-Greece",
 "bpm": 128.248,
 "ce": 7.41,
-"key": "2026-12-31211.140.05",
+"key": "2026-12-31203.250.05",
 "score": 38
 },
 "world-in-nayi-subah": {
@@ -1065,7 +1197,7 @@
 "bpm": 96.1,
 "ce": 7.46,
 "key": "2026-12-30165.010.214",
-"score": 35
+"score": 37
 },
 "world-in-nacho-re": {
 "drive": 8.82,
@@ -1089,7 +1221,7 @@
 "bpm": 60.154,
 "ce": 7.35,
 "key": "2026-12-30165.020.313",
-"score": 53
+"score": 56
 },
 "world-in-man-ke-aangan": {
 "drive": 6.08,
@@ -1125,7 +1257,7 @@
 "bpm": 96.032,
 "ce": 7.09,
 "key": "2026-12-30165.072.628",
-"score": 46
+"score": 49
 },
 "world-in-thirke-paon": {
 "drive": 6.42,
@@ -1137,7 +1269,7 @@
 "bpm": 112.998,
 "ce": 7.72,
 "key": "2026-12-30165.029.819",
-"score": 47
+"score": 48
 },
 "world-in-jaden-purani": {
 "drive": 6.68,
@@ -1161,7 +1293,7 @@
 "bpm": 136.376,
 "ce": 7.7,
 "key": "2026-12-30150.012.671",
-"score": 42
+"score": 41
 },
 "world-in-dhol-2": {
 "drive": 7.05,
@@ -1173,7 +1305,7 @@
 "bpm": 144.03,
 "ce": 7.43,
 "key": "2026-12-30150.016.843",
-"score": 44
+"score": 45
 },
 "world-in-e2-naiya": {
 "drive": 6.02,
@@ -1185,7 +1317,7 @@
 "bpm": 115.154,
 "ce": 7.43,
 "key": "2026-12-31170.00.416",
-"score": 39
+"score": 40
 },
 "world-in-e3-ropni": {
 "drive": 8.23,
@@ -1197,7 +1329,7 @@
 "bpm": 152.02,
 "ce": 7.63,
 "key": "2026-12-31165.00.112",
-"score": 59
+"score": 60
 },
 "world-in-e4-saath-2": {
 "drive": 8.11,
@@ -1209,7 +1341,7 @@
 "bpm": 124.218,
 "ce": 7.45,
 "key": "2026-12-31165.044.918",
-"score": 52
+"score": 53
 },
 "world-in-e5-ghunghroo": {
 "drive": 8.15,
@@ -1221,7 +1353,7 @@
 "bpm": 127.728,
 "ce": 7.44,
 "key": "2026-12-31185.570.1",
-"score": 48
+"score": 50
 },
 "world-in-e4-panchhi-2": {
 "drive": 6.83,
@@ -1233,7 +1365,7 @@
 "bpm": 128.322,
 "ce": 7.57,
 "key": "2026-12-31149.520.1",
-"score": 41
+"score": 42
 },
 "world-in-e6-dha-dhin-2": {
 "drive": 6.91,
@@ -1245,7 +1377,7 @@
 "bpm": 136.014,
 "ce": 6.93,
 "key": "2026-12-31164.440.1",
-"score": 44
+"score": 46
 },
 "world-in-e3-basant": {
 "drive": 6.89,
@@ -1257,7 +1389,7 @@
 "bpm": 112.436,
 "ce": 7.49,
 "key": "2026-12-31196.640.02",
-"score": 49
+"score": 50
 },
 "world-in-e2-chaak": {
 "drive": 6.41,
@@ -1281,7 +1413,7 @@
 "bpm": 125.618,
 "ce": 7.68,
 "key": "2026-12-31190.750.02",
-"score": 41
+"score": 40
 },
 "world-in-e5-chaabi": {
 "drive": 7.55,
@@ -1293,7 +1425,7 @@
 "bpm": 116.17,
 "ce": 7.58,
 "key": "2026-12-31189.060.02",
-"score": 38
+"score": 40
 },
 "world-in-e6-mor": {
 "drive": 8.36,
@@ -1317,7 +1449,7 @@
 "bpm": 118.07,
 "ce": 7.7,
 "key": "2026-12-30165.00.04",
-"score": 43
+"score": 45
 },
 "world-ie-le-cheile": {
 "drive": 7.89,
@@ -1329,7 +1461,7 @@
 "bpm": 113.024,
 "ce": 7.68,
 "key": "2026-12-30165.00.356",
-"score": 33
+"score": 35
 },
 "world-ie-an-crann": {
 "drive": 8.06,
@@ -1341,7 +1473,7 @@
 "bpm": 110.25,
 "ce": 7.62,
 "key": "2026-12-30165.00.1",
-"score": 58
+"score": 59
 },
 "world-ie-e1-failte": {
 "drive": 10.78,
@@ -1353,7 +1485,7 @@
 "bpm": 70.44,
 "ce": 7.09,
 "key": "2026-12-30165.00.7",
-"score": 77
+"score": 76
 },
 "world-ie-e2-eist": {
 "drive": 10.43,
@@ -1365,7 +1497,7 @@
 "bpm": 59.98,
 "ce": 7.21,
 "key": "2026-12-30165.00.036",
-"score": 66
+"score": 65
 },
 "world-ie-e3-maidin": {
 "drive": 11.04,
@@ -1377,7 +1509,7 @@
 "bpm": 84.124,
 "ce": 7.25,
 "key": "2026-12-30165.00.524",
-"score": 76
+"score": 75
 },
 "world-ie-e6-can2": {
 "drive": 6.93,
@@ -1389,7 +1521,43 @@
 "bpm": 119.992,
 "ce": 7.63,
 "key": "2026-12-30165.022.089",
-"score": 51
+"score": 52
+},
+"world-ie-greine": {
+"drive": 5.92,
+"punch": 11.2,
+"move": 0.13,
+"start": 3.9,
+"dull": 0.0,
+"style": "world-Ireland",
+"bpm": 122.384,
+"ce": 7.61,
+"key": "2026-12-31150.590.05",
+"score": 34
+},
+"world-ie-beach": {
+"drive": 5.36,
+"punch": 14.7,
+"move": 0.144,
+"start": 20.3,
+"dull": 10.2,
+"style": "world-Ireland",
+"bpm": 117.988,
+"ce": 7.43,
+"key": "2026-12-31172.410.05",
+"score": 28
+},
+"world-ie-cosa": {
+"drive": 6.81,
+"punch": 8.9,
+"move": 0.137,
+"start": 2.0,
+"dull": 4.0,
+"style": "world-Ireland",
+"bpm": 119.838,
+"ce": 7.62,
+"key": "2026-12-31182.00.05",
+"score": 34
 },
 "world-jp-asa-no-hikari": {
 "drive": 7.3,
@@ -1401,7 +1569,7 @@
 "bpm": 96.15,
 "ce": 7.56,
 "key": "2026-12-30165.015.205",
-"score": 48
+"score": 50
 },
 "world-jp-matsuri": {
 "drive": 6.45,
@@ -1425,7 +1593,7 @@
 "bpm": 106.02,
 "ce": 7.21,
 "key": "2026-12-30165.02.34",
-"score": 41
+"score": 40
 },
 "world-jp-odorou": {
 "drive": 6.96,
@@ -1437,7 +1605,7 @@
 "bpm": 126.43,
 "ce": 7.43,
 "key": "2026-12-30160.011.714",
-"score": 50
+"score": 52
 },
 "world-jp-e6-nanakorobi": {
 "drive": 8.07,
@@ -1449,7 +1617,7 @@
 "bpm": 131.73,
 "ce": 7.11,
 "key": "2026-12-30165.03.976",
-"score": 57
+"score": 59
 },
 "world-jp-e5-fuku-odori": {
 "drive": 5.81,
@@ -1461,7 +1629,7 @@
 "bpm": 118.054,
 "ce": 7.41,
 "key": "2026-12-30165.00.172",
-"score": 50
+"score": 51
 },
 "world-jp-e1-hatsuhi": {
 "drive": 9.43,
@@ -1473,7 +1641,7 @@
 "bpm": 60.03,
 "ce": 7.01,
 "key": "2026-12-30140.08.452",
-"score": 74
+"score": 75
 },
 "world-jp-e4-ano-oka": {
 "drive": 8.91,
@@ -1485,7 +1653,7 @@
 "bpm": 84.498,
 "ce": 7.5,
 "key": "2026-12-30165.00.56",
-"score": 69
+"score": 71
 },
 "world-jp-e3-umi-no-megumi": {
 "drive": 6.82,
@@ -1497,7 +1665,7 @@
 "bpm": 99.984,
 "ce": 7.48,
 "key": "2026-12-30165.00.484",
-"score": 53
+"score": 54
 },
 "world-jp-e2-wakamatsu": {
 "drive": 8.56,
@@ -1509,7 +1677,7 @@
 "bpm": 87.186,
 "ce": 7.73,
 "key": "2026-12-30150.00.288",
-"score": 72
+"score": 73
 },
 "world-jp-e5-tako": {
 "drive": 5.9,
@@ -1533,7 +1701,7 @@
 "bpm": 108.126,
 "ce": 7.54,
 "key": "2026-12-31200.00.252",
-"score": 52
+"score": 54
 },
 "world-jp-e6-mezame": {
 "drive": 8.71,
@@ -1545,7 +1713,7 @@
 "bpm": 130.07,
 "ce": 6.93,
 "key": "2026-12-31206.660",
-"score": 58
+"score": 60
 },
 "world-tz-mdundo-wa-bibi": {
 "drive": 5.82,
@@ -1557,7 +1725,7 @@
 "bpm": 200.654,
 "ce": 7.63,
 "key": "2026-12-30165.08.489",
-"score": 42
+"score": 43
 },
 "world-tz-twende-tucheze-ngoma": {
 "drive": 8.04,
@@ -1569,7 +1737,7 @@
 "bpm": 136.222,
 "ce": null,
 "key": "2026-12-30147.910.072",
-"score": 50
+"score": 51
 },
 "world-tz-haba-na-haba-ngoma": {
 "drive": 8.58,
@@ -1581,7 +1749,7 @@
 "bpm": 127.416,
 "ce": null,
 "key": "2026-12-30139.760.098",
-"score": 59
+"score": 60
 },
 "world-tz-ngoma-ya-ardhi-ngoma": {
 "drive": 8.75,
@@ -1593,7 +1761,7 @@
 "bpm": 130.813,
 "ce": null,
 "key": "2026-12-30142.190.034",
-"score": 65
+"score": 66
 },
 "world-tz-mtaa-mmoja-ngoma": {
 "drive": 8.14,
@@ -1605,7 +1773,7 @@
 "bpm": 133.36,
 "ce": null,
 "key": "2026-12-30145.9511.209",
-"score": 52
+"score": 53
 },
 "world-tz-kasi-ya-moyo-ngoma": {
 "drive": 9.43,
@@ -1653,7 +1821,7 @@
 "bpm": 87.474,
 "ce": 7.21,
 "key": "2026-12-30165.027.533",
-"score": 40
+"score": 42
 },
 "world-tr-gul": {
 "drive": 9.37,
@@ -1677,7 +1845,7 @@
 "bpm": 115.872,
 "ce": 7.72,
 "key": "2026-12-30160.050.066",
-"score": 62
+"score": 63
 },
 "world-tr-kokler": {
 "drive": 7.51,
@@ -1689,18 +1857,18 @@
 "bpm": 122.042,
 "ce": 7.59,
 "key": "2026-12-30165.015.972",
-"score": 38
+"score": 39
 },
 "world-tr-klarnet": {
-"drive": 5.41,
-"punch": 13.0,
-"move": 0.158,
+"drive": 5.82,
+"punch": 12.5,
+"move": 0.139,
 "start": 0.0,
-"dull": 6.0,
+"dull": 2.0,
 "style": "world-Turkey",
 "bpm": 120.186,
 "ce": 7.79,
-"key": "2026-12-31209.230.05",
-"score": 44
+"key": "2026-12-31192.760.05",
+"score": 48
 }
 }
