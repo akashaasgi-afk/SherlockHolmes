@@ -88,5 +88,51 @@
 "made": "2026-12-30",
 "hot": 6.91,
 "hotof": 107.02
+},
+{
+"id": "acid-honeybee",
+"ok": true,
+"title": "Honeybee",
+"bpm": 138.04,
+"beat": 17.486,
+"beat0": 0.1,
+"place": 2,
+"sec": 210.0,
+"ts": 4,
+"lang": "en",
+"words": [
+"Buzz with the honeybee, dance in the sun",
+"A thousand little wings and they move as one",
+"Higher, higher, round the flower",
+"Every little flower has a cup of gold"
+],
+"meaning": "A thousand small wings move as one",
+"ce": 6.56,
+"made": "2026-12-31",
+"hot": 158.31,
+"hotof": 210.0
+},
+{
+"id": "acid-drop-by-drop",
+"ok": true,
+"title": "Drop by Drop",
+"bpm": 140.016,
+"beat": 0.22,
+"beat0": 0.22,
+"place": 1,
+"sec": 175.5,
+"ts": 4,
+"lang": "en",
+"words": [
+"Drop by drop the water sings",
+"Drop by drop it moves all things",
+"Flow, let it flow",
+"Ask the river how it made the canyon"
+],
+"meaning": "Drop by drop the water moves the mountain",
+"ce": 6.89,
+"made": "2026-12-31",
+"hot": 149.35,
+"hotof": 175.5
 }
 ]

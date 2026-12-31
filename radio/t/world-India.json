@@ -504,5 +504,29 @@
 "made": "2026-12-31",
 "hot": 178.02,
 "hotof": 210.0
+},
+{
+"id": "world-in-e2-boond-sagar",
+"ok": true,
+"title": "Boond Mein Sagar (The Ocean in a Drop)",
+"bpm": 106.844,
+"beat": 38.503,
+"beat0": 0.316,
+"place": 1,
+"sec": 210.0,
+"era": 2,
+"ts": 4,
+"lang": "hi",
+"words": [
+"बूँद में सागर, सागर में बूँद",
+"बाहर क्या ढूँढे, भीतर है गूँज",
+"माटी का दीपक, नेह की बाती",
+"जलता रहे तो रात मुस्काती"
+],
+"meaning": "The ocean lives in the drop; what you look for outside sings inside you",
+"ce": 7.0,
+"made": "2026-12-31",
+"hot": 180.02,
+"hotof": 210.0
 }
 ]

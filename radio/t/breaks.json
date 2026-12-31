@@ -111,5 +111,28 @@
 "made": "2026-12-31",
 "hot": 130.22,
 "hotof": 165.0
+},
+{
+"id": "breaks-joy-wont-sit",
+"ok": true,
+"title": "Joy Won't Sit Down",
+"bpm": 135.658,
+"beat": 7.501,
+"beat0": 0.424,
+"place": 1,
+"sec": 210.0,
+"ts": 4,
+"lang": "en",
+"words": [
+"Blow that horn, wake that town",
+"Joy does not know how to sit down",
+"Get up, get up, get up",
+"Mother Earth has a drum in her chest"
+],
+"meaning": "Joy does not know how to sit down",
+"ce": 7.67,
+"made": "2026-12-31",
+"hot": 136.65,
+"hotof": 210.0
 }
 ]
