@@ -113,29 +113,6 @@
 "hotof": 165.0
 },
 {
-"id": "breaks-joy-wont-sit",
-"ok": false,
-"title": "Joy Won't Sit Down",
-"bpm": 135.658,
-"beat": 0.1,
-"beat0": 0.1,
-"place": 1,
-"sec": 195.55,
-"ts": 4,
-"lang": "en",
-"words": [
-"Blow that horn, wake that town",
-"Joy does not know how to sit down",
-"Get up, get up, get up",
-"Mother Earth has a drum in her chest"
-],
-"meaning": "Joy does not know how to sit down",
-"ce": 7.67,
-"made": "2026-12-31",
-"hot": 122.17,
-"hotof": 195.55
-},
-{
 "id": "breaks-paint-the-street",
 "ok": true,
 "title": "Paint the Street",

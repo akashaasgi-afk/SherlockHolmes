@@ -90,29 +90,6 @@
 "hotof": 128.86
 },
 {
-"id": "garage-same-street",
-"ok": false,
-"title": "Same Street, New Light",
-"bpm": 134.258,
-"beat": 19.712,
-"beat0": 0.048,
-"place": 2,
-"sec": 210.0,
-"ts": 4,
-"lang": "en",
-"words": [
-"Same street, new light, everybody is family tonight",
-"Same street, new light, leave your door open wide",
-"Somebody singing from a third floor window",
-"Somebody dancing with the washing on the line"
-],
-"meaning": "Your street is a family when the doors stand open",
-"ce": 7.46,
-"made": "2026-12-31",
-"hot": 101.94,
-"hotof": 210.0
-},
-{
 "id": "garage-same-street-2",
 "ok": true,
 "title": "Same Street, New Light",
@@ -120,7 +97,7 @@
 "beat": 0.216,
 "beat0": 0.216,
 "place": 1,
-"sec": 171.12,
+"sec": 142.44,
 "ts": 4,
 "lang": "en",
 "words": [
@@ -133,7 +110,7 @@
 "ce": 6.69,
 "made": "2026-12-31",
 "hot": 66.52,
-"hotof": 171.12
+"hotof": 142.44
 },
 {
 "id": "garage-good-love",
