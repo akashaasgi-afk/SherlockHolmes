@@ -135,5 +135,28 @@
 "made": "2026-12-31",
 "hot": 95.61,
 "hotof": 192.37
+},
+{
+"id": "deep-lighthouse",
+"ok": true,
+"title": "Be the Lighthouse",
+"bpm": 123.96,
+"beat": 0,
+"beat0": 0,
+"place": 3,
+"sec": 188.79,
+"ts": 4,
+"lang": "en",
+"words": [
+"Be the lighthouse, be the light",
+"Somebody's sailing through the night",
+"Be the lighthouse, be the light",
+"Somebody's sailing through the night"
+],
+"meaning": "Be a light for somebody who is sailing through the night",
+"ce": 7.16,
+"made": "2026-12-31",
+"hot": 58.08,
+"hotof": 188.79
 }
 ]
