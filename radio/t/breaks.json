@@ -187,5 +187,25 @@
 "hot": 158.05,
 "hotof": 187.17,
 "air": "2026-12-31T14:00:00Z"
+},
+{
+"id": "breaks-f-two-basses",
+"ok": true,
+"title": "Two Basses Talking",
+"bpm": 134,
+"beat": 0,
+"beat0": 0,
+"place": 1,
+"sec": 202.63,
+"ts": 4,
+"lang": "en",
+"words": [],
+"meaning": "One bass asks, the other one laughs",
+"new": "slap bass against horns, a live drummer",
+"ce": 6.92,
+"made": "2026-12-31",
+"air": "2026-12-31T18:00:00Z",
+"hot": 69.85,
+"hotof": 202.63
 }
 ]
