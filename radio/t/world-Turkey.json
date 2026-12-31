@@ -142,5 +142,25 @@
 "made": "2026-12-30",
 "hot": 128.06,
 "hotof": 165.0
+},
+{
+"id": "world-tr-klarnet",
+"ok": true,
+"title": "Kervan Sabahı (Morning of the Caravan)",
+"bpm": 120.186,
+"beat": 0.05,
+"beat0": 0.05,
+"place": 1,
+"sec": 209.23,
+"era": 5,
+"ts": 4,
+"lang": "tr",
+"words": [],
+"meaning": "The caravan wakes, and every bell tells the road",
+"ce": 7.79,
+"made": "2026-12-31",
+"air": "2026-12-31T17:00:00Z",
+"hot": 159.8,
+"hotof": 209.23
 }
 ]

@@ -170,5 +170,25 @@
 "steady": 1,
 "hotof": 150.0,
 "air": "2026-12-31T14:00:00Z"
+},
+{
+"id": "world-eg-sotouh",
+"ok": true,
+"title": "Rooftops of Cairo",
+"bpm": 120.02,
+"beat": 0.05,
+"beat0": 0.05,
+"place": 1,
+"sec": 185.52,
+"era": 6,
+"ts": 4,
+"lang": "ar",
+"words": [],
+"meaning": "On every roof somebody is hanging out the sun to dry",
+"ce": 7.56,
+"made": "2026-12-31",
+"air": "2026-12-31T17:00:00Z",
+"hot": 54.04,
+"hotof": 185.52
 }
 ]
