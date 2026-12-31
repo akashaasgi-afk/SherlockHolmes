@@ -29,3 +29,12 @@ Sources: beatstats.com/top10/home/list?genre=ID&period=21 (12 deep, 89 afro, 15 
 - **Human:** hits a little off the grid and never equally loud. No page gives a number for the swing; ours stays at 56 to 58%.
 - **Where from:** London, early to middle 1990s. **Wrong if** "funky hat loop and a bass of two notes", again and again.
 - Read: musicradar.com/how-to/tech-house-groove; attackmagazine.com (dirty tech house); edmprod.com/how-to-make-tech-house; articles.roland.com/the-tech-house-story; en.wikipedia.org/wiki/Tech_house
+
+## Lessons of producers and DJs, for every style (31 December 2026; his words: "monotonous, the rhythms do not change, read books until you are professors")
+- **Every eight bars one part comes or goes.** Kick at bar 1, hats 9, bass 17, chords 25, breakdown 33, tune in and bass out 41, build 49, drop 57 (Beat Kitchen). For our 2 to 3 minute songs: the same order in half the bars.
+- **A small surprise inside the eight:** one part is silent only in bar 7 and is back in bar 8; the last bass note changes in every second or fourth pass; a filter opens a few percent in every loop over 32 bars (Beat Kitchen). One-off sounds only at the ends of phrases, seldom; hits never equally loud; the tune of a loop moves to another instrument (iZotope).
+- **A new section may keep the chords and change how they are played:** short plucks become long notes (EDMProd). Take away before you add.
+- **In a set:** a song comes in on the first beat of a phrase of 32 beats. Never a breakdown after a breakdown, never a full peak into an empty intro (Mixed In Key). One main peak at about two thirds of the way (DJ.Studio).
+- No page gives a number for how long a song should stay in a set; ours stay about two minutes.
+- In the workshop: `turn8.py` does the first two lines to a finished song.
+- Read: beatkitchen.io/guides/electronic-music/10-from-loop-to-track; edmprod.com/how-to-avoid-the-8-bar-loop-trap; izotope.com/en/learn/how-to-keep-repetition-in-music-interesting; native-instruments.com/blogs/blog/tech-house (partly); dj.studio/blog/anatomy-great-dj-mix-structure-energy-flow-transition-logic; mixedinkey.com/book/control-the-energy-level-of-your-dj-sets
