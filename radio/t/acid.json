@@ -47,7 +47,7 @@
 "ok": true,
 "title": "Spiral Up",
 "bpm": 140.016,
-"beat": 17.173,
+"beat": 24.029,
 "beat0": 0.032,
 "place": 1,
 "sec": 150.0,
@@ -60,10 +60,11 @@
 "Every seed already knows"
 ],
 "meaning": "Life moves in a spiral, up; every seed already knows the way",
-"ce": 6.7,
-"made": "2026-12-30",
-"hot": 51.45,
-"hotof": 150.0
+"ce": 6.69,
+"made": "2026-12-31",
+"hotof": 150.0,
+"tool": "turn8.py",
+"hot": 51.45
 },
 {
 "id": "acid-let-the-ground-speak",
