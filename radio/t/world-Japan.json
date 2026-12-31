@@ -271,7 +271,7 @@
 "beat": 0,
 "beat0": 0,
 "place": 1,
-"sec": 191.56,
+"sec": 190.33,
 "era": 5,
 "ts": 4,
 "lang": "ja",
@@ -287,7 +287,7 @@
 "new": "kite song with kazoo-like children answers, clarinet and tsuzumi",
 "air": "2026-12-31T15:00:00Z",
 "hot": 130.34,
-"hotof": 191.56
+"hotof": 190.33
 },
 {
 "id": "world-jp-e3-mochi",
@@ -323,7 +323,7 @@
 "beat": 0,
 "beat0": 0,
 "place": 1,
-"sec": 207.96,
+"sec": 206.66,
 "era": 6,
 "ts": 4,
 "lang": "ja",
@@ -339,6 +339,6 @@
 "new": "mostly instrumental: three taiko players talking with a rock band",
 "air": "2026-12-31T15:00:00Z",
 "hot": 68.27,
-"hotof": 207.96
+"hotof": 206.66
 }
 ]

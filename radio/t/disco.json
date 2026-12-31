@@ -4,10 +4,10 @@
 "ok": true,
 "title": "First Page",
 "bpm": 118.61,
-"beat": 0.196,
-"beat0": 0.196,
+"beat": 0,
+"beat0": 0,
 "place": 1,
-"sec": 215.0,
+"sec": 180.09,
 "ts": 4,
 "lang": "en",
 "words": [
@@ -21,8 +21,8 @@
 "made": "2026-12-31",
 "new": "the first nu disco song: live strings and four on the floor with open hats",
 "air": "2026-12-31T15:00:00Z",
-"hot": 170.16,
-"hotof": 215.0
+"hot": 143.66,
+"hotof": 180.09
 },
 {
 "id": "disco-sole-nuovo",
@@ -32,7 +32,7 @@
 "beat": 0,
 "beat0": 0,
 "place": 1,
-"sec": 150.01,
+"sec": 135.31,
 "ts": 4,
 "lang": "it",
 "words": [
@@ -46,18 +46,18 @@
 "made": "2026-12-31",
 "new": "Italian, with a talkbox-free analog synth arpeggio and a male crooner",
 "air": "2026-12-31T15:00:00Z",
-"hot": 98.59,
-"hotof": 150.01
+"hot": 88.92,
+"hotof": 135.31
 },
 {
 "id": "disco-orbit",
 "ok": true,
 "title": "Mirrorball Orbit",
 "bpm": 119.514,
-"beat": 0.256,
-"beat0": 0.256,
+"beat": 0,
+"beat0": 0,
 "place": 1,
-"sec": 215.0,
+"sec": 206.84,
 "ts": 4,
 "lang": "en",
 "words": [
@@ -71,7 +71,7 @@
 "made": "2026-12-31",
 "new": "mostly instrumental space disco with a flute lead and bongos",
 "air": "2026-12-31T15:00:00Z",
-"hot": 6.28,
-"hotof": 215.0
+"hot": 6.02,
+"hotof": 206.84
 }
 ]
