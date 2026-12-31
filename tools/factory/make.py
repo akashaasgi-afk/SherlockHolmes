@@ -13,7 +13,8 @@ Every style has its own list, radio/t/<style>.json, so two workers with differen
 import sys,os,json,subprocess,time,re,glob
 HERE=os.path.dirname(os.path.abspath(__file__));LIB=os.path.join(HERE,'../../radio/t');M=os.environ.get('GAIA_MODEL','/tmp/gaia-model');W=os.environ.get('GAIA_WORK','/tmp/gaia-work');REPO='https://huggingface.co/Runware/acestep-v15-turbo-diffusers/resolve/main/'
 FILES='''condition_encoder/config.json condition_encoder/diffusion_pytorch_model.safetensors model_index.json scheduler/scheduler_config.json silence_latent.pt text_encoder/config.json text_encoder/model.safetensors tokenizer/chat_template.jinja tokenizer/tokenizer.json tokenizer/tokenizer_config.json transformer/config.json transformer/diffusion_pytorch_model.safetensors vae/config.json vae/diffusion_pytorch_model.safetensors'''.split()
-SPEED=dict(minimal=130,techhouse=128,deep=128,afro=122,techno=136,acid=140,progressive=124,trance=138,dnb=174,breaks=135,electro=130,garage=134)  # from the charts of 2026, see STYLES.md
+SPEED=dict(minimal=130,techhouse=128,deep=128,afro=122,techno=136,acid=140,progressive=124,trance=138,dnb=174,breaks=135,electro=130,garage=134,disco=121,latin=125,funk=124,house=124)  # from the charts of 2026, see STYLES.md
+SUNG=lambda j:any(l.strip() and l.strip()[0]!='[' for l in j.get('lyrics','').split('\n'))  # an instrumental has only tags, so no words are asked of it
 def setup():
     for p,i in(('torch','torch torchaudio --index-url https://download.pytorch.org/whl/cpu'),('diffusers','diffusers'),('transformers','transformers accelerate'),('soundfile','soundfile numpy'),('audiobox_aesthetics','audiobox_aesthetics'),('faster_whisper','faster-whisper')):
         if subprocess.run([sys.executable,'-c','import '+p],capture_output=True).returncode:
@@ -80,8 +81,8 @@ def make(path):
         if not q:print('FAILED check',j['id'],flush=True);continue
         # the ear decides: weak sound, an unsteady beat or unclear words do not go on air
         need=5.8 if j['style'].startswith('world') or j['style'] in('dnb','techno','acid','minimal') else 6.6
-        bad=[k for k,b in(('enjoyment',q['CE']<need),('quality',q['PQ']<7.2),('words',q['words'] is not None and j.get('lyrics') and q['words']<.25)) if b]
-        club=j['style'] in SPEED;import ear;k=ear.groove(w,q['beat'],q['bpm'],j.get('ts',4));e=ear.style(w,j['style']) if club else {'place':1,'like':[]}
+        bad=[k for k,b in(('enjoyment',q['CE']<need),('quality',q['PQ']<7.2),('words',q['words'] is not None and SUNG(j) and q['words']<.25)) if b]
+        club=j['style'] in SPEED;import ear;k=ear.groove(w,q['beat'],q['bpm'],j.get('ts',4));e=ear.style(w,j['style']) if j['style'] in ear.D else {'place':1,'like':[]}
         if e['place']>3:bad.append('style')          # it sounds like something else, most often a ballad
         if club and k>16:bad.append('slow start')
         print(j['id'],'style place',e['place'],'sounds like',e['like'],'groove from bar',k,flush=True)
@@ -96,7 +97,7 @@ if __name__=='__main__':
     elif a=='_sing':sing(json.load(open(sys.argv[2])),sys.argv[3]);print('{}')
     elif a=='_check':
         import soundfile as sf
-        j=json.load(open(sys.argv[2]));b,p,s=beat(sys.argv[3],j['bpm']);r,t=words(sys.argv[3],j.get('lang','en'),j.get('lyrics','')) if j.get('lyrics') else (None,'')
+        j=json.load(open(sys.argv[2]));b,p,s=beat(sys.argv[3],j['bpm']);r,t=words(sys.argv[3],j.get('lang','en'),j.get('lyrics','')) if SUNG(j) else (None,'')
         n=sf.info(sys.argv[3]);print(json.dumps({**hear(sys.argv[3]),'bpm':b,'beat':p,'steady':round(s,3),'words':r,'heard':t,'sec':n.frames/n.samplerate}))
     elif a=='list':
         for f in sorted(glob.glob(LIB+'/*.json')):L=json.load(open(f));print(os.path.basename(f)[:-5],len(L),'tracks',round(sum(x['sec'] for x in L)/60),'min',[(x['title'],x['ce']) for x in L])

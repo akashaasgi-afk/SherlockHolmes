@@ -186,5 +186,30 @@
 "hot": 111.86,
 "hotof": 174.55,
 "air": "2026-12-31T14:00:00Z"
+},
+{
+"id": "garage-kept-your-place",
+"ok": true,
+"title": "The Music Kept Your Place",
+"bpm": 134.198,
+"beat": 0.03,
+"beat0": 0.03,
+"place": 1,
+"sec": 209.84,
+"ts": 4,
+"lang": "en",
+"words": [
+"Come on in, come on in, the music kept your place",
+"Come on in, come on in, there is morning on your face",
+"Unlock the doors, the day is on the stairs",
+"Set one more plate, bring in the kitchen chairs"
+],
+"meaning": "Whoever you are, the music kept your place",
+"new": "a gospel choir that answers the singer; church organ",
+"ce": 7.09,
+"made": "2026-12-31",
+"air": "2026-12-31T15:00:00Z",
+"hot": 169.93,
+"hotof": 209.84
 }
 ]
