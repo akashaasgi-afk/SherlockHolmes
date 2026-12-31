@@ -72,5 +72,25 @@
 "made": "2026-12-30",
 "hot": 125.52,
 "hotof": 150.0
+},
+{
+"id": "world-gr-chalkina",
+"ok": true,
+"title": "Χάλκινα της αυγής (Brass of Dawn)",
+"bpm": 128.248,
+"beat": 0.05,
+"beat0": 0.05,
+"place": 1,
+"sec": 211.14,
+"era": 3,
+"ts": 4,
+"lang": "el",
+"words": [],
+"meaning": "A brass band walks through the village and wakes the sun",
+"ce": 7.41,
+"made": "2026-12-31",
+"air": "2026-12-31T17:00:00Z",
+"hot": 5.66,
+"hotof": 211.14
 }
 ]
