@@ -228,11 +228,11 @@
 "id": "techhouse-thank-you-feet",
 "ok": true,
 "title": "Say Thank You with Your Feet",
-"bpm": 127.93,
-"beat": 7.54,
-"beat0": 0.036,
-"place": 1,
-"sec": 170.0,
+"bpm": 128.2,
+"beat": 8.608,
+"beat0": 1.12,
+"place": 2,
+"sec": 169.98,
 "ts": 4,
 "lang": "en",
 "words": [
@@ -242,9 +242,10 @@
 "Say thank you to the ground"
 ],
 "meaning": "Dancing is a way to say thank you to the Earth",
-"ce": 7.61,
+"ce": 7.67,
 "made": "2026-12-31",
-"hot": 58.19,
-"hotof": 170.0
+"hotof": 169.98,
+"tool": "turn8.py",
+"hot": 81.62
 }
 ]

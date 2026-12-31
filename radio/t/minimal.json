@@ -133,7 +133,7 @@
 },
 {
 "id": "minimal-h-under",
-"ok": false,
+"ok": true,
 "title": "Under the Floor",
 "bpm": 132,
 "beat": 0.0,
@@ -147,11 +147,11 @@
 "It is yours"
 ],
 "meaning": "The heartbeat under the floor is your own",
-"ce": 6.61,
-"made": "2026-12-30",
+"ce": 6.74,
+"made": "2026-12-31",
 "place": 6,
-"hot": 116.36,
-"hotof": 176.59
+"hotof": 176.59,
+"hot": 63.64
 },
 {
 "id": "minimal-h-rain",
