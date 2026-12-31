@@ -157,5 +157,28 @@
 "made": "2026-12-31",
 "hot": 56.09,
 "hotof": 192.22
+},
+{
+"id": "garage-kettle",
+"ok": true,
+"title": "Put the Kettle On",
+"bpm": 135.172,
+"beat": 0,
+"beat0": 0,
+"place": 2,
+"sec": 188.73,
+"ts": 4,
+"lang": "en",
+"words": [
+"Put the kettle on, the whole street's coming",
+"Can you hear the pipes and the windows humming",
+"Put the kettle on, the whole street's coming",
+"Can you hear the pipes and the windows humming"
+],
+"meaning": "There is room at the table for the whole street",
+"ce": 7.47,
+"made": "2026-12-31",
+"hot": 126.06,
+"hotof": 188.73
 }
 ]
