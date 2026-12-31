@@ -87,5 +87,30 @@
 "hot": 70.61,
 "hotof": 179.23,
 "air": "2026-12-31T14:00:00Z"
+},
+{
+"id": "electro-clock",
+"ok": true,
+"title": "The Clock Forgot Its Numbers",
+"bpm": 130.146,
+"beat": 0.03,
+"beat0": 0.03,
+"place": 3,
+"sec": 209.92,
+"ts": 4,
+"lang": "en",
+"words": [
+"The clock forgot its numbers",
+"The numbers learned to dance",
+"The clock forgot its numbers",
+"The numbers learned to dance"
+],
+"meaning": "Time lets go of its numbers and dances: there is only now",
+"new": "a counting game that goes free; cowbell and arpeggio",
+"ce": 6.99,
+"made": "2026-12-31",
+"air": "2026-12-31T16:00:00Z",
+"hot": 116.21,
+"hotof": 209.92
 }
 ]

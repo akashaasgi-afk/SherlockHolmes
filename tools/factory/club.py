@@ -96,16 +96,18 @@ def club(style,d,bpm,seed=1,kit=0):
     s.put('sub',sub*g,0);s.put('bass',bd*(.2+.8*g),0);s.put('keys',nz(St['other']),0)
     if abs(St['vocals']).max()>.05 and lv(St['vocals']).mean()>.004:s.put('vox',.45*P.voice(St['vocals'])+.55*nz(St['vocals']),0)
     else:s.put('vox',np.zeros((2,n)),0)
+    if style=='electro' and abs(s.b['vox']).max()>0:             # only electro may have a machine beside the singer
+        r0=P.keyof(St['other']+.6*St['bass'])+36;y=P.vocode(s.b['vox'],(r0-12,r0,r0+7,r0+12),st);m=min(n,y.shape[1]);v=s.b['vox'];s.b['vox']=np.zeros_like(v);s.b['vox'][:,:m]=.75*y[:,:m]/(abs(y).max()+1e-9)+.45*v[:,:m]/(abs(v).max()+1e-9)
     s.put('own',P.f(nz(St['drums']),'high',300,2)*(.35+.65*(1-g)),0)                 # the colours of the song's own drums (cuica, timbales, clapsticks) stay behind ours
     root=P.keyof(St['other']+.6*St['bass']);base=24+root;base+=12 if P.hz(base)<42 else 0
-    if style in('techno','acid'):
+    if style in('techno','acid','electro'):
         r=.5 if style=='techno' else 0
         if r:                                                    # the rumble: every sixteenth but the kick
             L=[(at(b,k),int(st*.9),base+(12 if P.hz(base)<45 else 0),None,.3+.4*(k%4==2)) for b in range(N) if play(b) and b%8!=7 for k in range(16) if k%4];s.put('rum',P.f(P.bassline(s,L,'roll')[1],'low',240,2),0)
         pats=[[0,0,12,0,0,7,0,12,0,-2,0,10,0,0,12,7],[0,12,0,0,7,0,12,0,0,12,0,-2,0,7,10,12],[0,0,0,12,0,12,0,7,0,0,10,0,12,0,-2,0],[0,7,12,0,0,0,10,0,12,0,0,7,0,-2,0,12]]
         fr=np.zeros(n);gt=np.zeros(n);ag=np.zeros(n);cu=np.zeros(n)
-        for b in range(8 if style=='techno' else 2,N):
-            if style=='techno' and (b//8)%2==0:continue
+        for b in range(2 if style=='acid' else 8,N):
+            if style!='acid' and (b//8)%2==0:continue
             pt=pats[(b//8+seed)%4]
             for k in range(16):
                 if (k*5+b//8)%7 in(2,5):continue
