@@ -179,16 +179,15 @@ const DESK={g:0,s:0,b:0,m:-1.5};
 const WAYS={minimal:[0,0,1],deep:[0,0,1],progressive:[0,1],trance:[0,1,2],afro:[0,0,2],techhouse:[0,1,2],techno:[1,0,2],acid:[1,1,0],breaks:[2,0,2],electro:[2,1,0],garage:[2,0,2],dnb:[2,0,1]};
 // keys that sound good after each other: the same, one step round the wheel, or the same number with the other letter
 const fits=(a,b)=>{if(!a||!b)return false;const n=parseInt(a),m=parseInt(b),d=(n-m+12)%12,k=a.slice(-1)===b.slice(-1);return k?d<2||d===11:d===0};
-// styles that have no hour of their own yet, and the countries that already have songs: they travel between the hours
-const EXTRA=['disco','latin','funk','house'],NAMES={disco:'Nu disco',latin:'Latin house',funk:'Funky house',house:'Classic house'},WORLD=['Bulgaria','Egypt','Greece','India','Ireland','Japan','Tanzania','Turkey'].map(n=>'world-'+n),SOON=2,REST=2.1*36e5,SET=4;
+// styles that have no hour of their own yet, and the countries that already have songs: they wait until they have an hour of their own
+const EXTRA=['disco','latin','funk','house'],NAMES={disco:'Nu disco',latin:'Latin house',funk:'Funky house',house:'Classic house'},WORLD=['Bulgaria','Egypt','Greece','India','Ireland','Japan','Tanzania','Turkey'].map(n=>'world-'+n);
 class Station extends DJ{
   constructor(...a){super(...a);this.lib={};this.plans=new Map();this.live=new Map();this.mode='';this.asked=0;this.ready=this.refresh()}
   async refresh(){this.asked=Date.now();const v=Math.floor(Date.now()/6e5),names=[...ORDER,...EXTRA,...WORLD],was=JSON.stringify(this.lib);for(const d of[0,18*36e5])names.push('world-'+nationAt(Date.now()+d).n);
     await Promise.all([fetch(new URL('master.json?d='+v,CORE)).then(r=>r.ok?r.json():null).then(d=>{if(d&&typeof d==='object')this.desk=d}).catch(()=>{}),...[...new Set(names)].map(async s=>{try{const r=await fetch(new URL('t/'+s+'.json?d='+v,CORE));if(r.ok){const l=await r.json();if(Array.isArray(l))this.lib[s]=l.filter(x=>x.ok===true&&/^[\w-]+$/.test(x.id)&&x.sec>40&&x.bpm>40)}}catch{}})]);if(was!==JSON.stringify(this.lib)&&was!=='{}')this.replan()}
-  // THE LAW OF THE ARCHITECT, 31 December 2026: a song, its voice and its words do not come back; what was played is only the base for the next one. The hour opens with ALL songs of its own style,
-  // each once; then Gaia travels through sets of other styles and countries, always the ones that rested longest, and the page says which style it is. Nothing returns before the whole library was heard.
+  // THE FIRST LAW OF THE ARCHITECT, 31 December 2026, 17:27: ONE HOUR IS ONE STYLE, from the first second to the last. Never again sets of other styles or countries inside an hour, for no reason, also not to avoid repeats.
+  // Variety comes from new songs, voices and rhythms INSIDE the style. When a style has too few songs, make more songs of it (tools/factory). tools/ears/onestyle.js guards this: run it before every push of radio.js.
   // The order is calculated from Monday 00:00 of the listener, so everyone in one time zone hears the same. A song counts from the hour it went on air (`air`), so a new one never changes the past.
-  // Kept from before: Swahili is lent only to the hour of afro; electro lends nothing; the country of today and of the next day waits for 18:00; nothing slower than 100 travels.
   set(ms){const h=Math.floor(ms/HOUR);if(this.force||draft[super.where(ms).style]){const k='r'+h+this.force+JSON.stringify(draft);if(!this.plans.has(k))this.plans.set(k,this.hour(h,new Map(),true));return this.plans.get(k)}
     const l=h*HOUR-zone(h*HOUR),a=h-((Math.floor(l/864e5)+3)%7*24+Math.floor(l/HOUR)%24),id=a+order.join();let c=this.ch?.id===id?this.ch:null;
     if(!c){c={id,to:a-1,last:new Map()};for(let k=1;k<6;k++)for(const t of this.lib[super.where((a-k)*HOUR+1e3).style]||[])if(!c.last.has(sung(t)))c.last.set(sung(t),(a-k)*HOUR);this.ch=c;for(const k of this.plans.keys())if(k[0]!=='r'&&!(+k>=h-1&&+k<=h))this.plans.delete(k)}
@@ -198,16 +197,14 @@ class Station extends DJ{
   replan(){const n=Math.floor(Date.now()/HOUR);for(const k of[...this.plans.keys()])if(k[0]==='r'||+k>n)this.plans.delete(k);if(this.ch&&this.ch.to>n){const L=new Map();for(let k=n-200;k<=n;k++)for(const x of this.plans.get(String(k))||[])L.set(sung(x.t),x.start);this.ch.last=L;this.ch.to=n}}
   hour(h,last,solo){const h0=h*HOUR,home=q=>{const w=super.where(q*HOUR+1e3);return w.p.nation?'world-'+w.p.nation.n:w.style},w=super.where(h0+1e3),na=w.p.nation,own=home(h),all=n=>(this.lib[n]||[]).filter(t=>Date.parse(t.air||t.made||0)<=h0&&(na||n===own||t.bpm>=100)),speed=(n,t)=>n.startsWith('world-')?t.bpm:n===own?(draft[n]?.speed?w.p.speed:Math.max(w.p.speed,usual(all(n)))):Math.max(usual(all(n)),STYLES[n]?STYLES[n].speed-6:0);
     if(all(own).length<(na?3:1))return null;
-    const wait=new Set(['world-'+nationAt(h0).n,'world-'+nationAt(h0+864e5).n]);for(let k=1;k<=SOON;k++)wait.add(home(h+k));
-    const pool=solo?[own]:[own,...(na?WORLD:[...ORDER,...EXTRA,...WORLD]).filter(n=>n!==own&&n!=='electro'&&!wait.has(n)&&(n!=='world-Tanzania'||na||own==='afro')&&all(n).length)],r=rng(hash(h+own)),out=[],age=(t,at)=>at-(last.get(sung(t))??h0-6e8-hash(t.id)%1e8);
-    let at=h0,now=own,n=0;const old=(s,at)=>all(s).map(t=>age(t,at)).sort((a,b)=>b-a);
-    while(at<h0+HOUR){const mine=old(now,at)[0];
-      if(n&&(now===own?mine<1.9*HOUR:n>=SET||mine<REST)&&!solo){const T=out[out.length-1],bpm=T.t.bpm*T.rate,rank=pool.filter(s=>s!==now).map(s=>{const o=old(s,at);return[s,o[Math.min(2,o.length-1)],Math.abs(speed(s,all(s)[0])/bpm-1)]}),best=Math.max(...rank.map(x=>x[1]));if(rank.length&&(best>REST||mine<best)){now=rank.filter(x=>x[1]>=best*.8).sort((a,b)=>a[2]-b[2])[0][0];n=0}}
+    const r=rng(hash(h+own)),out=[],age=(t,at)=>at-(last.get(sung(t))??h0-6e8-hash(t.id)%1e8);
+    let at=h0;const now=own;
+    while(at<h0+HOUR){
       const L=all(now),m=Math.max(...L.map(t=>age(t,at))),ripe=L.filter(t=>age(t,at)>=m*.8),prev=out[out.length-1],key=t=>this.desk?.[t.id]?.k,tune=prev?ripe.filter(t=>fits(this.desk?.[prev.t.id]?.k,key(t))):[],t=(tune.length?tune:ripe).reduce((a,b)=>age(b,at)>age(a,at)?b:a);
       const nat=now.startsWith('world-'),T=speed(now,t),rate=Math.abs(T/t.bpm-1)<.055?T/t.bpm:1,B=60/(t.bpm*rate),beats=Math.floor((t.sec-t.beat-.5)*t.bpm/60/16)*16,len=beats*B,ways=nat?[0,1]:WAYS[STYLES[now]?now:own]||[0],same=prev&&prev.s===now&&!nat&&Math.abs(prev.beat-B)<1e-4;
       let start=at,over=0,way=0;if(prev){over=(same?32:8)*prev.beat;const adv=prev.len-over;start=prev.start+(same?Math.round(adv/prev.beat/4)*4*prev.beat:adv)*1e3;way=same||nat&&prev.s===now?ways[Math.floor(r()*ways.length)]:1+Math.floor(r()*2);prev.out=over;prev.away=way}
       if(start>=h0+HOUR)break;
-      out.push({t,s:now,rate,start,len,over,out:32*B,beat:B,way,away:0,i:out.length,key:h+own+out.length,cut:h0+HOUR+4e3});last.set(sung(t),start);n++;at=start+(len-(nat?8:32)*B)*1e3}
+      out.push({t,s:now,rate,start,len,over,out:32*B,beat:B,way,away:0,i:out.length,key:h+own+out.length,cut:h0+HOUR+4e3});last.set(sung(t),start);at=start+(len-(nat?8:32)*B)*1e3}
     return out}
   onDecks(ms=Date.now()){return!!this.set(ms)}
   now(ms=Date.now()){return this.mode==='decks'?(this.set(ms)||[]).filter(x=>ms>=x.start&&ms<Math.min(x.start+x.len*1e3,x.cut)).pop():null}
