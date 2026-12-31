@@ -158,5 +158,28 @@
 "made": "2026-12-31",
 "hot": 58.08,
 "hotof": 188.79
+},
+{
+"id": "deep-janela",
+"ok": true,
+"title": "Janela Aberta (Open Window)",
+"bpm": 124.008,
+"beat": 0,
+"beat0": 0,
+"place": 2,
+"sec": 205.84,
+"ts": 4,
+"lang": "pt",
+"words": [
+"Abre a janela, deixa o sol entrar",
+"A casa toda quer dançar",
+"Gratidão, terra, gratidão, mar",
+"Abre a janela, deixa o sol entrar"
+],
+"meaning": "Open the window and let the sun in: the whole house wants to dance",
+"ce": 7.83,
+"made": "2026-12-31",
+"hot": 145.15,
+"hotof": 205.84
 }
 ]
