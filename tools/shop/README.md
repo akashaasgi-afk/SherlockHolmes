@@ -1,0 +1,6 @@
+# The music shop (31 December 2026)
+Prices of the Architect: $1.50 a song, $15 a year, taxes included. Pages: radio/shop.html and radio/licence.html. Server: `worker-module.js`, a part of the LIVE Worker sherlockholmes (route /shop/, before `export`). Orders: table music_orders (no names, no emails).
+- It sells ONLY through Stripe Managed Payments (Stripe is the seller of record and pays VAT). Until the Architect switches it on at https://dashboard.stripe.com/settings/managed-payments, the page says "Opening soon"; within 10 minutes after that it opens by itself.
+- Full refund within 14 days, so no waiver of rights is needed (Lilith, 31 December). A refund in Stripe closes the download.
+- Songs of listeners (`guest`) are never sold. The files are the same MP3 as on air (128 kbit/s) and we say so. UPGRADE: keep a 320 kbit/s or WAV master of every new song in a private place and sell that.
+- Businesses: written licence only, not sold here.
