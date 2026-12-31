@@ -35,6 +35,14 @@
 3. Bass in the middle for the songs with `mono` under 0.9.
 4. New sounds: `sounds/808`, `sounds/linn`, `sounds/cr78`, `sounds/bass` (a real bass guitar), all free. Electro and techno first.
 
+## The desk and the mixes (31 December, 13:00, after his "I danced, this is what we were looking for; only clean the bass, clearer")
+19. **O The desk.** `master.py` measures every song on air and writes `radio/master.json`: level, sub, bass, mud, key. The player turns these knobs while it plays, so nothing is saved again and nothing is lost. **Run `python3 tools/factory/master.py` after every batch** and push the file. A song without a line plays with the middle settings.
+20. **C One bass in the middle.** The player makes everything under 120 Hz the same left and right (law 2 is now kept for every song by itself). Measured: the bass loses at most 1 dB in the worst song.
+21. **C Mixes are not always the same.** `WAYS` in `radio/radio.js`: 0 long blend, 1 filter, 2 echo, chosen by style (blend: minimal, deep; echo: breaks, garage, electro, tech house; filter: acid, techno, trance). The change of the two basses stays in all three.
+22. **C The order follows the key** (law 16): among the songs heard least that day, one that fits the last one. Mixes in key 48% to 69% (24 hours of 31 December).
+23. **C What makes each style itself** (he wants them clearly apart before any blending): tech house four kicks, rolling bass between them, talking or shouted hook; minimal 125 to 130, few sounds, the middle more than deep bass; deep house warm chords and round bass, 118 to 124; afro house hand drums in many layers; progressive long melodic growth; breakbeat and electro have NO four even kicks (electro: 808, syncopated kick, machine voice); UK garage about 130, shuffled hats, 2-step without the second and fourth kick; acid the squelching 303 leads; trance 136 to 140, big melody and long build; techno 130 to 140, dark and driving; drum and bass 170 to 176, fast broken drums over a slow heavy bass. A song that Gaia's ears take for another style waits.
+24. **C Kick and bass share 20 to 160 Hz**: short kick, bass notes between the kicks or ducked by them [iZotope].
+
 ## The books
 - [OMT] Open Music Theory, version 2, CC BY-SA 4.0: https://viva.pressbooks.pub/openmusictheory/ (PDF: /open/download?type=pdf, about 355,000 words). Read so far: drumbeats, form in popular music, four-chord schemas, pentatonic, metrical dissonance. Next: modal schemas, melody.
 - [Witek] Syncopation, body-movement and pleasure in groove music, 2014, CC BY: https://pmc.ncbi.nlm.nih.gov/articles/PMC3989225/
@@ -44,4 +52,5 @@
 - [EDMFormer] https://arxiv.org/html/2603.08759v1
 - [EBU] R 128: https://tech.ebu.ch/publications/r128
 - Recipes of single styles (read, link, never copy): https://www.attackmagazine.com/technique/beat-dissected/ ; keys: https://mixedinkey.com
+- [iZotope] kick and bass: https://www.izotope.com/en/learn/how-to-mix-kick-and-bass.html ; styles: Wikipedia, UK garage, Electro, Breakbeat, Minimal techno, Afro house; harmonic mixing: https://mixedinkey.com/harmonic-mixing-guide/ . The numbers of law 23 for deep, trance, techno and drum and bass are common practice, not measured by a source.
 - Not read, so no law from them: whole paid textbooks. No book was found with measured numbers for acid, minimal, breaks and electro.

@@ -173,10 +173,16 @@ const usual=L=>{const b=L.map(t=>t.bpm).sort((x,y)=>x-y);return b.length?Math.ro
 const sung=t=>t.title.replace(/\s*\(.*/,''); // two versions of a song are one voice
 // the voice of the Architect, recorded by himself; only the words he said, nothing is made from his voice
 const ARCHITECT=[['GaiaSpeak Ecosystem',1.9],['GaiaSpeak in Sound Waves',2.7],['Това е храмът на Гая',1.9,'This is the temple of Gaia'],['Music, spirituality, temple',2.3]];ARCHITECT.forEach((l,i)=>LINES['architect'+(i+1)]=l);
+// THE MASTERING DESK, 31 December 2026, the Architect: "clean the bass, make it clearer". radio/master.json (tools/factory/master.py) holds the knobs of every song: level, sub, bass, mud, key. New songs without a line get DESK.
+const DESK={g:0,s:0,b:0,m:-1.5};
+// THREE WAYS TO MIX, so the changes are not always the same: 0 long blend, 1 filter (the old song thins out, the new one opens), 2 echo (the old song is thrown into an echo on the first beat and the new one hits)
+const WAYS={minimal:[0,0,1],deep:[0,0,1],progressive:[0,1],trance:[0,1,2],afro:[0,0,2],techhouse:[0,1,2],techno:[1,0,2],acid:[1,1,0],breaks:[2,0,2],electro:[2,1,0],garage:[2,0,2],dnb:[2,0,1]};
+// keys that sound good after each other: the same, one step round the wheel, or the same number with the other letter
+const fits=(a,b)=>{if(!a||!b)return false;const n=parseInt(a),m=parseInt(b),d=(n-m+12)%12,k=a.slice(-1)===b.slice(-1);return k?d<2||d===11:d===0};
 class Station extends DJ{
   constructor(...a){super(...a);this.lib={};this.plans=new Map();this.live=new Map();this.mode='';this.asked=0;this.ready=this.refresh()}
   async refresh(){this.asked=Date.now();const v=Math.floor(Date.now()/6e5),names=[...ORDER];for(const d of[0,18*36e5])names.push('world-'+nationAt(Date.now()+d).n);
-    await Promise.all([...new Set(names)].map(async s=>{try{const r=await fetch(new URL('t/'+s+'.json?d='+v,CORE));if(r.ok){const l=await r.json();if(Array.isArray(l))this.lib[s]=l.filter(x=>x.ok===true&&/^[\w-]+$/.test(x.id)&&x.sec>40&&x.bpm>40)}}catch{}}))}
+    await Promise.all([fetch(new URL('master.json?d='+v,CORE)).then(r=>r.ok?r.json():null).then(d=>{if(d&&typeof d==='object')this.desk=d}).catch(()=>{}),...[...new Set(names)].map(async s=>{try{const r=await fetch(new URL('t/'+s+'.json?d='+v,CORE));if(r.ok){const l=await r.json();if(Array.isArray(l))this.lib[s]=l.filter(x=>x.ok===true&&/^[\w-]+$/.test(x.id)&&x.sec>40&&x.bpm>40)}}catch{}})])}
   // the songs of one hour. 31 December, a law of the Architect: no song and no singer twice in one day. While there are fewer songs than a day needs, the song that was
   // played least and longest ago is always next, and inside an hour nothing returns before everything else has been heard. Everyone in the same time zone hears the same order.
   // Swahili is never lent (only in the hour of afro), and electro lends nothing: its robot voice stays at home.
@@ -187,10 +193,12 @@ class Station extends DJ{
       const next=()=>{if(w.p.nation){if(!bag.length)bag=own.some(t=>t.era)?mix(own).sort((a,b)=>(a.era||6)-(b.era||6)):mix(own);return bag.shift()} // the hour of a country is a journey: from its oldest music to today, and round again
         if(heard.size>=voices)heard=new Set([...heard].slice(-Math.floor(voices/2)));
         const free=all.filter(t=>!heard.has(sung(t))),home=free.filter(t=>own.includes(t)),far=free.filter(t=>!own.includes(t)),calm=beat*B>2400?far.filter(t=>!soon.includes(t)):far,guests=calm.length||home.length?calm:far,pick=home.length&&(turn++<2||turn%2||!guests.length)?home:guests,rest=pick.filter(t=>h0+beat*B*1e3-(day.get(sung(t))?.[1]||0)>15e5),from=rest.length?rest:pick; // two songs of the style open, then its relatives take turns with it; near the end of the hour nothing is taken from the style that comes next
-        const at=t=>day.get(sung(t))||[0,0];return from.reduce((a,b)=>{const x=at(a),y=at(b);return y[0]<x[0]||y[0]===x[0]&&y[1]<x[1]?b:a})};
+        const at=t=>day.get(sung(t))||[0,0],few=Math.min(...from.map(t=>at(t)[0])),even=from.filter(t=>at(t)[0]===few),last=out.length?out[out.length-1].t.id:0,key=t=>this.desk?.[t.id]?.k,tune=last?even.filter(t=>fits(this.desk?.[last]?.k,key(t))):[]; // among the songs that were heard least, one whose key goes with the song before (law 16)
+        return(tune.length?tune:even).reduce((a,b)=>at(b)[1]<at(a)[1]?b:a)};
       while(beat*B<3600){const t=next(),rate=w.p.nation?1:T/t.bpm,b=60/t.bpm,n=Math.floor((t.sec-t.beat-.5)/b/16)*16,over=w.p.nation?8:32,len=n*b/rate,start=h0+beat*B*1e3;
         if(day){const k=sung(t);heard.delete(k);heard.add(k);day.set(k,[(day.get(k)?.[0]||0)+1,start])}
-        out.push({t,rate,start,len,over:over*B,i:out.length,key:w.h+name+out.length,cut:h0+HOUR+4e3});beat+=Math.round((len-over*B)/B/4)*4}}
+        const ways=w.p.nation?[0,1]:WAYS[w.style]||[0],way=out.length?ways[Math.floor(r()*ways.length)]:0;if(out.length)out[out.length-1].away=way;
+        out.push({t,rate,start,len,over:over*B,beat:B,way,away:0,i:out.length,key:w.h+name+out.length,cut:h0+HOUR+4e3});beat+=Math.round((len-over*B)/B/4)*4}}
     if(this.plans.size>60)this.plans.delete(this.plans.keys().next().value);this.plans.set(id,out);return out}
   // how often and when every voice was heard on this day of the listener, up to the hour of `ms`
   today(ms){const m=new Map(),h=Math.floor(ms/HOUR);let a=h;while(a>h-25&&Math.floor((a*HOUR-zone(a*HOUR))/864e5)===Math.floor((h*HOUR-zone(h*HOUR))/864e5))a--;
@@ -200,7 +208,10 @@ class Station extends DJ{
   cue(lead){this.halt(.3);if(!this.onDecks()){this.mode='live';return super.cue(lead)}
     this.mode='decks';this.id++;if(this.out){const o=this.out,t=this.ac.currentTime;this.out=null;o.gain.setValueAtTime(1,t);o.gain.linearRampToValueAtTime(0,t+.3);setTimeout(()=>o.disconnect(),600)}
     const ac=this.ac;this.at={ac:ac.currentTime,ms:Date.now()};this.deck=ac.createGain();this.lo=ac.createBiquadFilter();this.lo.type='lowshelf';this.lo.frequency.value=120;this.hi=ac.createBiquadFilter();this.hi.type='highshelf';this.hi.frequency.value=5000;
-    const p=cur().p,lim=x=>Math.max(-5,Math.min(5,x));this.lo.gain.value=lim((p.bass-65)/7);this.hi.gain.value=lim((35-p.dark)/9);this.deck.connect(this.lo).connect(this.hi).connect(this.bus);this.load()}
+    const p=cur().p,lim=x=>Math.max(-5,Math.min(5,x));this.lo.gain.value=lim((p.bass-65)/7);this.hi.gain.value=lim((35-p.dark)/9);this.deck.connect(this.lo).connect(this.hi);
+    // under 120 Hz left and right become one: a bass in the middle is clear and strong on every loudspeaker (law 2). Two halves that add up to the whole again
+    const F=(type,f)=>{const n=ac.createBiquadFilter();n.type=type;n.frequency.value=f;n.Q.value=-3.01;return n},one=ac.createGain();one.channelCount=1;one.channelCountMode='explicit';one.channelInterpretation='speakers';
+    this.hi.connect(F('lowpass',120)).connect(F('lowpass',120)).connect(one).connect(this.bus);this.hi.connect(F('highpass',120)).connect(F('highpass',120)).connect(this.bus);this.load()}
   halt(s){const ac=this.ac;for(const x of this.live.values()){x.dead=true;for(const n of x.extra||[])try{n.stop()}catch{}if(x.g){const t=ac.currentTime;x.g.gain.cancelScheduledValues(t);x.g.gain.setTargetAtTime(0,t,s/4);try{x.src.stop(t+s)}catch{}}}this.live.clear()}
   // a line of volume or bass over time, also when we come in the middle of it
   line(P,pts,now){let v=pts[0][1];for(let i=1;i<pts.length;i++)if(now>=pts[i-1][0])v=now>=pts[i][0]?pts[i][1]:pts[i-1][1]+(pts[i][1]-pts[i-1][1])*(now-pts[i-1][0])/Math.max(.001,pts[i][0]-pts[i-1][0]);P.setValueAtTime(v,now);let at=now;for(const[t,x]of pts)if(t>now){if(t>at&&P.last!==undefined)P.setValueAtTime(P.last,t);P.linearRampToValueAtTime(x,t);at=t}}
@@ -209,11 +220,17 @@ class Station extends DJ{
   async put(x){const h={x},ac=this.ac,id=this.id;this.live.set(x.key,h);
     const b=await ac.decodeAudioData(await(await fetch(new URL('t/'+x.t.id+'.mp3?v='+(x.t.made||1)+x.t.sec,CORE))).arrayBuffer());if(h.dead||id!==this.id||!this.on)return;
     const T=ms=>this.at.ac+(ms-this.at.ms)/1e3,s=T(x.start),e=Math.min(s+x.len,T(x.cut)),now=ac.currentTime+.06,src=ac.createBufferSource(),bass=ac.createBiquadFilter(),g=ac.createGain(),o=Math.min(x.over,x.len/3);bass.type='lowshelf';bass.frequency.value=180;
-    src.buffer=b;src.playbackRate.value=x.rate;src.connect(bass).connect(g).connect(this.deck);const begin=Math.max(s,now);if(begin>e-.5)return;
+    src.buffer=b;src.playbackRate.value=x.rate;
+    // the desk of this song, then its two sweeping filters
+    const K={...DESK,...this.desk?.[x.t.id]},N=(type,f,q,db)=>{const n=ac.createBiquadFilter();n.type=type;n.frequency.value=f;n.Q.value=q;if(db!==undefined)n.gain.value=db;return n},high=N('highpass',28,-3),low=N('lowpass',20000,-3),lvl=ac.createGain(),m=e-o*.5;lvl.gain.value=10**(K.g/20);
+    src.connect(high).connect(low).connect(N('peaking',45,1,K.s)).connect(N('peaking',90,1,K.b)).connect(N('peaking',260,.9,K.m)).connect(lvl).connect(bass).connect(g).connect(this.deck);
+    const glide=(a,b,from,to)=>Array.from({length:9},(_,i)=>[from+(to-from)*i/8,a*(b/a)**(i/8)]);const begin=Math.max(s,now);if(begin>e-.5)return;
     // the new song comes in without its bass; in the middle of the mix the two basses change places, so they never fight
-    this.line(g.gain,x.i?[[s,0],[s+o*.5,.85],[s+o,1],[e-o,1],[e-o*.5,.85],[e,0]]:[[s,1],[e-o,1],[e-o*.5,.85],[e,0]],begin);
+    const come=!x.i?[[s,1]]:x.way===2?[[s,0],[s+o*.47,.55],[s+o*.5,1]]:[[s,0],[s+o*.5,.85],[s+o,1]],go=x.away===2?[[m-.02,1],[m+.03,0],[e,0]]:[[e-o,1],[m,.85],[e,0]];this.line(g.gain,[...come,...go],begin);
+    if(x.i&&x.way===1)this.line(low.frequency,glide(350,20000,s,s+o*.5),begin);if(x.away===1)this.line(high.frequency,[[s,28],...glide(28,900,e-o*.7,e)],begin);
+    if(x.away===2&&m-x.beat>begin){const send=ac.createGain(),d=ac.createDelay(2),back=ac.createGain(),thin=N('highpass',300,-3);d.delayTime.value=x.beat*.75;back.gain.value=.5;send.gain.value=0;send.gain.setValueAtTime(0,m-x.beat);send.gain.linearRampToValueAtTime(.7,m-x.beat*.5);send.gain.setValueAtTime(.7,m);send.gain.linearRampToValueAtTime(0,m+.03);lvl.connect(send).connect(thin).connect(d).connect(this.deck);d.connect(back).connect(d);h.echo=()=>{back.gain.value=0;d.disconnect();send.disconnect()}}
     this.line(bass.gain,x.i?[[s,-26],[s+o*.5,-22],[s+o*.53,0],[e-o*.5,0],[e-o*.47,-22],[e,-26]]:[[s,0],[e-o*.5,0],[e-o*.47,-22],[e,-26]],begin);
-    src.start(begin,x.t.beat+(begin-s)*x.rate);src.stop(e+.05);src.onended=()=>{g.disconnect();h.src=h.g=null};h.src=src;h.g=g;
+    src.start(begin,x.t.beat+(begin-s)*x.rate);src.stop(e+.05);src.onended=()=>{g.disconnect();h.echo?.();h.src=h.g=null};h.src=src;h.g=g;
     const show=Math.max(0,(s+o*.5-ac.currentTime)*1e3);setTimeout(()=>{if(id===this.id&&this.on)this.words={t:'♪ '+x.t.title,m:x.t.meaning||'',until:Date.now()+9e3}},show);
     this.codes(x,s+o+6,e-o-6,id);
     // 31 December: the shouts of the computer voice are gone from the songs ("the robot voice is false, take it away"); once an hour the Architect himself says the name of the house
