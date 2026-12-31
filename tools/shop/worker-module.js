@@ -29,11 +29,16 @@ function shopParams(plan, song) {
     success_url: SHOP_SITE + "shop.html?s={CHECKOUT_SESSION_ID}", cancel_url: SHOP_SITE + "shop.html" };
 }
 async function shopOpen(env) {
-  if (Date.now() - shopSeen.at < 6e5) return shopSeen.open;
+  if (Date.now() - shopSeen.at < (shopSeen.open ? 6e4 : 2e4)) return shopSeen.open;
+  // the door: table shop_settings, id 1. Closed there = nothing is sold
+  const door = await sbFetch(env, "GET", "/shop_settings?id=eq.1&select=open");
+  if (!door.ok || door.data?.[0]?.open !== true) { shopSeen = { at: Date.now(), open: false }; return false; }
   const r = await shopStripe(env, "POST", "/checkout/sessions", shopParams("year", null));
   if (r.ok && r.data?.id) await shopStripe(env, "POST", "/checkout/sessions/" + r.data.id + "/expire", {});
   else console.log("shop closed:", String(r.data?.error?.message || "").slice(0, 200));
-  shopSeen = { at: Date.now(), open: !!(r.ok && r.data?.url) };
+  const mor = r.data?.managed_payments?.enabled === true;
+  if (r.ok && !mor) console.log("shop closed: Stripe is not the seller of record", JSON.stringify(r.data?.managed_payments ?? null));
+  shopSeen = { at: Date.now(), open: !!(r.ok && r.data?.url && mor), tax: r.data?.automatic_tax || null };
   return shopSeen.open;
 }
 async function shopOrder(env, s) {
@@ -52,14 +57,15 @@ function shopTag(t) {
 }
 async function shopRoute(request, url, env) {
   const p = url.pathname, q = url.searchParams;
-  if (p === "/shop/status") { const [open, songs] = await Promise.all([shopOpen(env), shopSongs()]); return jsonResponse({ open, price: SHOP_PRICE, songs }); }
+  if (p === "/shop/status") { const [open, songs] = await Promise.all([shopOpen(env), shopSongs()]); return jsonResponse({ open, tax: shopSeen.tax || null, price: SHOP_PRICE, songs }); }
   if (p === "/shop/buy" && request.method === "POST") {
     const b = await request.json().catch(() => ({})), plan = b.plan === "year" ? "year" : b.plan === "song" ? "song" : "";
     if (!plan || b.agree !== true) return jsonResponse({ error: "agree" }, 400);
+    if (!await shopOpen(env)) return jsonResponse({ error: "closed" }, 503);
     const song = plan === "song" ? (await shopSongs()).find((t) => t.id === b.song) : null;
     if (plan === "song" && !song) return jsonResponse({ error: "song" }, 404);
     const r = await shopStripe(env, "POST", "/checkout/sessions", shopParams(plan, song));
-    if (!r.ok || !r.data?.url) { console.log("shop buy:", String(r.data?.error?.message || "").slice(0, 200)); return jsonResponse({ error: "closed" }, 503); }
+    if (!r.ok || !r.data?.url || r.data.managed_payments?.enabled !== true) { console.log("shop buy:", String(r.data?.error?.message || "").slice(0, 200)); return jsonResponse({ error: "closed" }, 503); }
     return jsonResponse({ url: r.data.url });
   }
   const o = await shopOrder(env, q.get("s"));
