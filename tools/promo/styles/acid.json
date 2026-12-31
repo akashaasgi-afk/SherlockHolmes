@@ -1,0 +1,43 @@
+{
+ "song": "acid-turn-with-the-earth",
+ "bpm": 139.996,
+ "beats": 8,
+ "at": 94.46040824023542,
+ "hue": 130,
+ "tint": "#d8ff5e",
+ "url": "https://sherlock.gaiaspeakecosystem.com/radio/?s=r-acid",
+ "scenes": [
+  [
+   "groove",
+   "DJ Gaia plays",
+   "ACID"
+  ],
+  [
+   "dance",
+   "Her own song",
+   "Turn with the Earth"
+  ],
+  [
+   "peace",
+   "140 beats a minute",
+   "Feel it"
+  ],
+  [
+   "groove",
+   "Free on the radio",
+   "24 hours a day"
+  ],
+  [
+   "wave",
+   "12 styles",
+   "around the clock"
+  ]
+ ],
+ "end": [
+  "kiss",
+  "peace"
+ ],
+ "cta": "Come and dance",
+ "sub": "Scan and listen free",
+ "address": "sherlock.gaiaspeakecosystem.com/radio"
+}

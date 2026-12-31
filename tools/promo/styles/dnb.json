@@ -1,0 +1,33 @@
+{
+ "song": "dnb-rivers-remember",
+ "bpm": 173.868,
+ "beats": 16,
+ "at": 124.34817613361861,
+ "hue": 160,
+ "tint": "#7dffb8",
+ "url": "https://sherlock.gaiaspeakecosystem.com/radio/?s=r-dnb",
+ "scenes": [
+  [
+   "groove",
+   "DJ Gaia plays",
+   "DRUM AND BASS"
+  ],
+  [
+   "peace",
+   "Her own song",
+   "Rivers Remember"
+  ],
+  [
+   "groove",
+   "174 beats a minute",
+   "Feel it"
+  ]
+ ],
+ "end": [
+  "kiss",
+  "peace"
+ ],
+ "cta": "Come and dance",
+ "sub": "Scan and listen free",
+ "address": "sherlock.gaiaspeakecosystem.com/radio"
+}

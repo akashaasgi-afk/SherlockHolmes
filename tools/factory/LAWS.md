@@ -1,0 +1,47 @@
+# The laws of music, for Gaia and for everyone who makes or checks a song
+31 December 2026. The Architect: "Take textbooks on how to become a DJ and a producer, learn them, give them to Gaia. These are your laws. Without them we cannot go on evolving." Read this before every song. A law marked **M** was measured by scientists or is a standard; **C** is the common practice of the books; **O** is one producer's opinion: try it, keep it only if the numbers agree. `python3 tools/factory/laws.py STYLE` measures laws 1, 2, 3, 5 and the key.
+
+## The laws
+1. **M Clean peak.** True peak at most -1 dBTP in the finished mp3 [EBU]. The mp3 adds up to 1 dB, so the last step aims at -2.
+2. **O Bass in the middle.** Under 120 Hz left and right are the same (`mono` 0.9 or more), and only kick and bass live there: everything else is cut below about 120 Hz.
+3. **C Changes on the line.** Phrases are 2 bars, periods 4 bars. A new part begins on the first beat of a period, and it is heard: more or fewer hits, louder, another colour or another chord [Cue points].
+4. **C Energy has an order.** Opening low and thin, build rising, peak with the full rhythm and bass, break with melody and little rhythm, ending falling [EDMFormer]. A build always gains energy and leans away from the home chord; the peak gives the home chord back [OMT, prechorus and chorus].
+5. **M Middle syncopation.** People want to dance most when the rhythm surprises a little: too straight is dull, too broken stops the feet (50 drum breaks, a hill-shaped curve) [Witek]. The kick still comes on the first beat of the bar; the kick may be syncopated, the snare on 2 and 4 holds [OMT, drumbeats].
+6. **M No false "human" slips.** Notes exactly on the grid groove as well as the real timing of a drummer; exaggerated slips groove worse [Senn]. Life comes from loud and soft, from different samples and from swing, not from random lateness.
+7. **C Swing is a pattern, not a slip.** 50% is straight; one part always stays straight. At 125 beats a minute 60% puts the off sixteenth 24 ms later.
+8. **C Loud and soft.** Hats and shakers are never equally loud: the weak sixteenths 20 to 30% softer (O).
+9. **C The hook does not change.** The chorus keeps its words and its tune every time; verses change. Chorus: thicker, higher, more voices [OMT].
+10. **C Four chords are enough.** vi IV I V turns without a clear home: good for a long loop. For a clear arrival use a chord that asks for the home. A fragile home chord (not in root position) sounds lonely: not for a peak [OMT].
+11. **C Five notes travel everywhere.** The pentatonic has no half steps, so it can hardly sound wrong; good for hooks and for the hour of a country when its own scale allows it [OMT].
+12. **C Three against four.** A riff in groups of 3 over a straight 4 gives movement without more notes; it must fall back on the first beat after 2 or 4 bars [OMT].
+13. **O The voice.** Cut below 100 Hz, look for harshness at 5 to 8 kHz, one delay or reverb on its own channel.
+
+## The laws of the DJ (measured on 1,557 real sets, 20,765 changes [Mixes])
+14. **M A mix lasts whole blocks of 32 beats** (8 bars).
+15. **M Tempo is changed by less than 5%** (86% of all tracks; 95% stay under 10%).
+16. **M The key is left alone** (only 2.5% of tracks are moved, and then by one semitone). So the ORDER must fit: the same Camelot number, one up or down, or A to B; plus 2 as a rare lift (O).
+17. **M Good places to enter are places of the song itself.** Different DJs choose the same one within 8 bars in 74% of cases.
+18. **M About 4 minutes a track** on average.
+
+## What the laws found in our songs (31 December, 104 songs on air)
+- 84 of 104 go over the clean peak, middle about -0.5 dBTP. Fixed for new songs in make.py, ngoma.py, guest.py.
+- 84 of 104 have half or more of their big changes away from the 4-bar line. This is what he hears as "it wanders, it does not hit". The measure is new and rough: use it to compare, not to condemn.
+- 32 of 104 have a bass that is not in the middle, most in Ireland, India, Turkey.
+- Keys: many songs are 7A, 8A, 7B, 8B, so a set in key is possible now, but the order does not use it.
+
+## Upgrades, in this order (loop 2 takes ONE at a time, before and after, with laws.py, energy.py and check.py)
+1. Changes on the line: cut or stretch a part to whole 4 bars, and put a fill and a new sound exactly there. Goal: `grid` 0.5 or more.
+2. Order by key and energy in the player (laws 15, 16): add the Camelot key to every song in the lists.
+3. Bass in the middle for the songs with `mono` under 0.9.
+4. New sounds: `sounds/808`, `sounds/linn`, `sounds/cr78`, `sounds/bass` (a real bass guitar), all free. Electro and techno first.
+
+## The books
+- [OMT] Open Music Theory, version 2, CC BY-SA 4.0: https://viva.pressbooks.pub/openmusictheory/ (PDF: /open/download?type=pdf, about 355,000 words). Read so far: drumbeats, form in popular music, four-chord schemas, pentatonic, metrical dissonance. Next: modal schemas, melody.
+- [Witek] Syncopation, body-movement and pleasure in groove music, 2014, CC BY: https://pmc.ncbi.nlm.nih.gov/articles/PMC3989225/
+- [Senn] Microtiming and groove, 2016: https://pmc.ncbi.nlm.nih.gov/articles/PMC5050221
+- [Mixes] A computational analysis of real-world DJ mixes, 2020: https://arxiv.org/abs/2008.10267
+- [Cue points] Automatic detection of cue points for DJ mixing: https://arxiv.org/abs/2007.08411
+- [EDMFormer] https://arxiv.org/html/2603.08759v1
+- [EBU] R 128: https://tech.ebu.ch/publications/r128
+- Recipes of single styles (read, link, never copy): https://www.attackmagazine.com/technique/beat-dissected/ ; keys: https://mixedinkey.com
+- Not read, so no law from them: whole paid textbooks. No book was found with measured numbers for acid, minimal, breaks and electro.

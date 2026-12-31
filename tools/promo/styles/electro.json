@@ -1,0 +1,43 @@
+{
+ "song": "electro-p-i-am-electric",
+ "bpm": 130,
+ "beats": 8,
+ "at": 127.38461538461539,
+ "hue": -120,
+ "tint": "#7df0ff",
+ "url": "https://sherlock.gaiaspeakecosystem.com/radio/?s=r-electro",
+ "scenes": [
+  [
+   "dance",
+   "DJ Gaia plays",
+   "ELECTRO"
+  ],
+  [
+   "groove",
+   "Her own song",
+   "I Am Electric"
+  ],
+  [
+   "peace",
+   "130 beats a minute",
+   "Feel it"
+  ],
+  [
+   "dance",
+   "Free on the radio",
+   "24 hours a day"
+  ],
+  [
+   "groove",
+   "12 styles",
+   "around the clock"
+  ]
+ ],
+ "end": [
+  "kiss",
+  "peace"
+ ],
+ "cta": "Come and dance",
+ "sub": "Scan and listen free",
+ "address": "sherlock.gaiaspeakecosystem.com/radio"
+}

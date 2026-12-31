@@ -1,0 +1,43 @@
+{
+ "song": "breaks-one-sun-one-drum",
+ "bpm": 134.384,
+ "beats": 8,
+ "at": 105.77868686748424,
+ "hue": 60,
+ "tint": "#ffe14a",
+ "url": "https://sherlock.gaiaspeakecosystem.com/radio/?s=r-breaks",
+ "scenes": [
+  [
+   "wave",
+   "DJ Gaia plays",
+   "BREAKBEAT"
+  ],
+  [
+   "groove",
+   "Her own song",
+   "One Sun One Drum"
+  ],
+  [
+   "dance",
+   "134 beats a minute",
+   "Feel it"
+  ],
+  [
+   "groove",
+   "Free on the radio",
+   "24 hours a day"
+  ],
+  [
+   "peace",
+   "12 styles",
+   "around the clock"
+  ]
+ ],
+ "end": [
+  "kiss",
+  "peace"
+ ],
+ "cta": "Come and dance",
+ "sub": "Scan and listen free",
+ "address": "sherlock.gaiaspeakecosystem.com/radio"
+}

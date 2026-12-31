@@ -24,6 +24,6 @@ def hear(u):
 def add(u,style,bpm,i,title,artist=''):
     import make,soundfile as sf
     assert style in make.SPEED and re.fullmatch(r'guest-[a-z0-9-]{3,50}',i),'style or id (guest-...)';w=fetch(u);t,p,s=make.beat(w,float(bpm));assert abs(make.SPEED[style]/t-1)<.055,'the tempo does not fit the style'
-    f=T+i+'.mp3';subprocess.run(['ffmpeg','-y','-v','error','-i',w,'-map_metadata','-1','-af','loudnorm=I=-10.5:TP=-1:LRA=11','-ar','44100','-b:a','128k',f],check=True);sec=float(subprocess.check_output(['ffprobe','-v','error','-show_entries','format=duration','-of','csv=p=0',f]))
+    f=T+i+'.mp3';subprocess.run(['ffmpeg','-y','-v','error','-i',w,'-map_metadata','-1','-af','loudnorm=I=-10.5:TP=-2:LRA=11','-ar','44100','-b:a','128k',f],check=True);sec=float(subprocess.check_output(['ffprobe','-v','error','-show_entries','format=duration','-of','csv=p=0',f]))
     L=json.load(open(T+style+'.json'));L=[x for x in L if x['id']!=i]+[dict(id=i,ok=True,guest=True,title=title[:80]+(' by '+artist[:80] if artist else ''),bpm=round(t,3),beat=round(p,3),sec=round(sec,2),ts=4,lang='',words=[],meaning='A song from a listener',made=str(datetime.date.today()))];json.dump(L,open(T+style+'.json','w'),ensure_ascii=False,indent=1);print('added',i,round(t,2),'now: hot.py, push, look at the live page')
 if __name__=='__main__':{'hear':hear,'add':add}[sys.argv[1]](*sys.argv[2:])

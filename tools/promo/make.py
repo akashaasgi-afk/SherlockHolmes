@@ -4,12 +4,14 @@ import json,subprocess,sys,tempfile,pathlib,html
 import segno
 R=pathlib.Path(__file__).resolve().parents[2]/'radio'
 S=json.load(open(sys.argv[1]));out=sys.argv[2];d=pathlib.Path(tempfile.mkdtemp())
-beat=60/S['bpm'];seg=8*beat
+HUE=f",hue=h={S['hue']}" if S.get('hue') else ''
+beat=60/S['bpm'];seg=S.get('beats',8)*beat
 segno.make(S['url'],error='m').save(str(d/'qr.png'),scale=14,border=3)
 css='''<style>*{box-sizing:border-box;margin:0}body{width:1080px;height:1920px;font-family:Montserrat;color:#fff;position:relative;text-align:center;background:transparent}
-.t{position:absolute;left:70px;right:70px;top:150px}.s{font-size:44px;font-weight:600;letter-spacing:.02em;color:#ffd9a0}.b{font-size:92px;font-weight:900;line-height:1.04;margin-top:14px;text-shadow:0 6px 30px #12062b}
+.t{position:absolute;left:70px;right:70px;top:150px}.s{font-size:44px;font-weight:600;letter-spacing:.02em;color:TINT}.b{font-size:92px;font-weight:900;line-height:1.04;margin-top:14px;text-shadow:0 6px 30px #12062b}
 .n{position:absolute;left:0;right:0;top:78px;font-size:30px;font-weight:700;letter-spacing:.14em}
-.e{position:absolute;left:0;right:0;top:985px;height:935px;background:linear-gradient(transparent,#12062b 18%)}.e img{width:430px;border-radius:28px;margin-top:135px}.c{font-size:62px;font-weight:900;margin-top:20px}.u{font-size:35px;font-weight:700;color:#ffd9a0;margin-top:8px}.k{position:absolute;left:50%;top:1012px;transform:translateX(-50%);white-space:nowrap;background:#ffe14a;color:#1a0423;border-radius:99px;padding:14px 38px;font-size:38px;font-weight:800;box-shadow:0 0 50px #ffe14a88}.a{position:absolute;left:0;right:0;top:1660px;font-size:26px;font-weight:600;opacity:.85}</style>'''
+.e{position:absolute;left:0;right:0;top:985px;height:935px;background:linear-gradient(transparent,#12062b 18%)}.e img{width:430px;border-radius:28px;margin-top:135px}.c{font-size:62px;font-weight:900;margin-top:20px}.u{font-size:35px;font-weight:700;color:TINT;margin-top:8px}.k{position:absolute;left:50%;top:1012px;transform:translateX(-50%);white-space:nowrap;background:#ffe14a;color:#1a0423;border-radius:99px;padding:14px 38px;font-size:38px;font-weight:800;box-shadow:0 0 50px #ffe14a88}.a{position:absolute;left:0;right:0;top:1660px;font-size:26px;font-weight:600;opacity:.85}</style>'''
+css=css.replace('TINT',S.get('tint','#ffd9a0'))
 N='<div class="n">GAIASPEAK IN SOUND WAVES</div>';A='<div class="a">DJ, voice and music made with AI</div>'
 E=html.escape
 pages=[css+N+f'<div class="t"><div class="s">{E(a)}</div><div class="b">{E(b)}</div></div>'+A for _,a,b in S['scenes']]
@@ -26,7 +28,7 @@ cmd=['ffmpeg','-v','error','-y'];f=[]
 for i,c in enumerate(clips):
     cmd+=['-i',str(R/f'dj-{c}.mp4')]
     # the clip is 8 beats in 4 s; stretched to 8 beats of the song. Soft copy behind, sharp picture in front with melted edges
-    f.append(f"[{i}:v]setpts=PTS*{seg/4:.6f},fps=30,trim=duration={seg:.5f},setpts=PTS-STARTPTS,split[x{i}][y{i}];[x{i}]scale=270:480:force_original_aspect_ratio=increase,crop=270:480,boxblur=14:2,scale=1080:1920,eq=brightness=-0.16[z{i}];[y{i}]scale=1180:-2:flags=lanczos,crop=1080:1500,format=yuva420p,geq=lum='lum(X,Y)':cb='cb(X,Y)':cr='cr(X,Y)':a='255*min(1,min(Y/150,(1500-Y)/190))'[w{i}];[z{i}][w{i}]overlay=0:330,format=yuv420p[v{i}]")
+    f.append(f"[{i}:v]setpts=PTS*{seg/4:.6f},fps=30,trim=duration={seg:.5f},setpts=PTS-STARTPTS,split[x{i}][y{i}];[x{i}]scale=270:480:force_original_aspect_ratio=increase,crop=270:480,boxblur=14:2,scale=1080:1920,eq=brightness=-0.16{HUE}[z{i}];[y{i}]scale=1180:-2:flags=lanczos,crop=1080:1500,format=yuva420p,geq=lum='lum(X,Y)':cb='cb(X,Y)':cr='cr(X,Y)':a='255*min(1,min(Y/150,(1500-Y)/190))'[w{i}];[z{i}][w{i}]overlay=0:330,format=yuv420p[v{i}]")
 f.append(''.join(f'[v{i}]' for i in range(n))+f'concat=n={n}:v=1:a=0[c0]')
 k=len(S['scenes'])
 for i in range(k+1):
@@ -34,12 +36,12 @@ for i in range(k+1):
     a=i*seg;z=tot if i==k else (i+1)*seg
     f.append(f"[{n+i}:v]format=rgba,fade=in:st={a:.4f}:d=0.2:alpha=1[o{i}];[c{i}][o{i}]overlay=0:0:enable='between(t,{a:.4f},{z-.001:.4f})'[c{i+1}]")
 # the code: ggwave AUDIBLE_NORMAL, because the networks cut everything above about 16 kHz and the high code of the radio dies there
-CT=[k*seg+.25,k*seg+4*beat*2-.05];CL=1.6
+CT=[k*seg+.25,(k+1)*seg-.25];CL=1.6
 cmd+=['-loop','1','-framerate','30','-t',f'{tot:.4f}','-i',str(d/f'{k+1}.png')]
 en='+'.join(f'between(t,{c-.2:.3f},{c+CL:.3f})' for c in CT)
 f.append(f"[c{k+1}][{n+k+1}:v]overlay=0:0:enable='{en}'[cc]")
 cmd+=['-ss',f"{S['at']:.4f}",'-t',f'{tot:.4f}','-i',str(R/'t'/(S['song']+'.mp3'))]
-cmd+=['-i',str(pathlib.Path(__file__).parent/'code-S02.wav')]
+cmd+=['-i',str(pathlib.Path(__file__).parent/f"code-{S.get('code','S02')}.wav")]
 f.append(f"[{n+k+2}:a]loudnorm=I=-14:TP=-1.2,aresample=48000,afade=in:d=0.05,afade=out:st={tot-0.8:.3f}:d=0.8[m];[{n+k+3}:a]volume=0.15,aformat=channel_layouts=stereo,asplit[k1][k2];[k1]adelay={int(CT[0]*1000)}:all=1[k3];[k2]adelay={int(CT[1]*1000)}:all=1[k4];[m][k3][k4]amix=3:normalize=0:duration=first,alimiter=limit=0.9[a]")
 cmd+=['-filter_complex',';'.join(f),'-map','[cc]','-map','[a]','-t',f'{tot:.4f}','-c:v','libx264','-crf','19','-preset','medium','-pix_fmt','yuv420p','-c:a','aac','-b:a','192k','-ar','48000','-movflags','+faststart',out]
 subprocess.run(cmd,check=True);print(out,round(tot,2),'s')

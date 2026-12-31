@@ -1,0 +1,43 @@
+{
+ "song": "techno-ring-the-morning",
+ "bpm": 135.804,
+ "beats": 8,
+ "at": 106.03516833082973,
+ "hue": -100,
+ "tint": "#c8f0ff",
+ "url": "https://sherlock.gaiaspeakecosystem.com/radio/?s=r-techno",
+ "scenes": [
+  [
+   "groove",
+   "DJ Gaia plays",
+   "TECHNO"
+  ],
+  [
+   "groove",
+   "Her own song",
+   "Ring the Morning"
+  ],
+  [
+   "dance",
+   "136 beats a minute",
+   "Feel it"
+  ],
+  [
+   "peace",
+   "Free on the radio",
+   "24 hours a day"
+  ],
+  [
+   "groove",
+   "12 styles",
+   "around the clock"
+  ]
+ ],
+ "end": [
+  "kiss",
+  "peace"
+ ],
+ "cta": "Come and dance",
+ "sub": "Scan and listen free",
+ "address": "sherlock.gaiaspeakecosystem.com/radio"
+}

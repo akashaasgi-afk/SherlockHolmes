@@ -69,4 +69,4 @@ y=y[:n];Z=Z[:n];room=np.random.default_rng(1).normal(0,1,(int(.5*SR),2))*np.exp(
 y=sosfilt(butter(2,45,'high',fs=SR,output='sos'),y,axis=0);r=lambda z:np.sqrt((z**2).mean());y*=r(x)/r(y)*(.3 if club else .62);Z*=r(x)/(r(Z)+1e-9)*(.13 if club else .2)
 env=np.abs(y).max(1);h=int(.012*SR);env=np.convolve(env,np.ones(h)/h,'same');z=x*(1-.28*np.clip(env/np.percentile(env,98),0,1))[:,None]+y+Z
 z=np.tanh(z/np.percentile(np.abs(z),99.8)*1.05)*.93
-subprocess.run(['ffmpeg','-v','error','-y','-f','f32le','-ac','2','-ar',str(SR),'-i','-','-af','loudnorm=I=-11:TP=-1:LRA=9','-ar',str(SR),'-b:a','192k',out],input=z.astype(np.float32).tobytes());print(os.path.basename(out),'bpm',round(bpm,3),'beat0',round(b0,3),'sec',round(n/SR,2))
+subprocess.run(['ffmpeg','-v','error','-y','-f','f32le','-ac','2','-ar',str(SR),'-i','-','-af','loudnorm=I=-11:TP=-2:LRA=9','-ar',str(SR),'-b:a','192k',out],input=z.astype(np.float32).tobytes());print(os.path.basename(out),'bpm',round(bpm,3),'beat0',round(b0,3),'sec',round(n/SR,2))

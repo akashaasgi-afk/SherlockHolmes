@@ -1,0 +1,43 @@
+{
+ "song": "progressive-two-wings-live",
+ "bpm": 126.074,
+ "beats": 8,
+ "at": 40.244521725335915,
+ "hue": -70,
+ "tint": "#a9ffe0",
+ "url": "https://sherlock.gaiaspeakecosystem.com/radio/?s=r-progressive",
+ "scenes": [
+  [
+   "heart",
+   "DJ Gaia plays",
+   "PROGRESSIVE"
+  ],
+  [
+   "dance",
+   "Her own song",
+   "Two Wings"
+  ],
+  [
+   "wave",
+   "126 beats a minute",
+   "Feel it"
+  ],
+  [
+   "groove",
+   "Free on the radio",
+   "24 hours a day"
+  ],
+  [
+   "dance",
+   "12 styles",
+   "around the clock"
+  ]
+ ],
+ "end": [
+  "wave",
+  "peace"
+ ],
+ "cta": "Come and dance",
+ "sub": "Scan and listen free",
+ "address": "sherlock.gaiaspeakecosystem.com/radio"
+}

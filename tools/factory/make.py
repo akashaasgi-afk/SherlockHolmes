@@ -85,7 +85,7 @@ def make(path):
         print(j['id'],'style place',e['place'],'sounds like',e['like'],'groove from bar',k,flush=True)
         print(('REJECTED '+','.join(bad)) if bad else 'GOOD',j['id'],{k:q[k] for k in('CE','PQ','words','bpm','steady')},'heard:',q['heard'][:120],round(time.time()-t),'s',flush=True)
         if bad:continue
-        subprocess.run(['ffmpeg','-y','-v','error','-i',w,'-af','loudnorm=I=-11:TP=-1.2:LRA=9','-ar','44100','-b:a','128k',os.path.join(LIB,j['id']+'.mp3')],check=True)
+        subprocess.run(['ffmpeg','-y','-v','error','-i',w,'-af','loudnorm=I=-11:TP=-2:LRA=9','-ar','44100','-b:a','128k',os.path.join(LIB,j['id']+'.mp3')],check=True)
         L.append({'id':j['id'],'ok':False,'title':j.get('title',j['id']),'bpm':round(q['bpm'],3),'beat':round(q['beat']+max(0,k-(4 if club else 2))*60*j.get('ts',4)/q['bpm'],3),'beat0':round(q['beat'],3),'place':e['place'],'sec':round(q['sec'],2),**({'era':j['era']} if 'era' in j else {}),'ts':j.get('ts',4),'lang':j.get('lang','en'),'words':[l for l in j.get('lyrics','').split('\n') if l.strip() and l[0]!='['][:4],'meaning':j.get('meaning',''),'ce':q['CE'],'made':time.strftime('%Y-%m-%d')});json.dump(L,open(lst,'w'),ensure_ascii=False,indent=0);os.remove(w)
 if __name__=='__main__':
     a=sys.argv[1] if len(sys.argv)>1 else ''

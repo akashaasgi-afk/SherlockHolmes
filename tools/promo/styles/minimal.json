@@ -1,0 +1,43 @@
+{
+ "song": "minimal-h-older",
+ "bpm": 132,
+ "beats": 8,
+ "at": 112.72727272727272,
+ "hue": -55,
+ "tint": "#e6e6ff",
+ "url": "https://sherlock.gaiaspeakecosystem.com/radio/?s=r-minimal",
+ "scenes": [
+  [
+   "dance",
+   "DJ Gaia plays",
+   "MINIMAL"
+  ],
+  [
+   "peace",
+   "Her own song",
+   "Older than the Mountains"
+  ],
+  [
+   "dance",
+   "132 beats a minute",
+   "Feel it"
+  ],
+  [
+   "groove",
+   "Free on the radio",
+   "24 hours a day"
+  ],
+  [
+   "dance",
+   "12 styles",
+   "around the clock"
+  ]
+ ],
+ "end": [
+  "kiss",
+  "peace"
+ ],
+ "cta": "Come and dance",
+ "sub": "Scan and listen free",
+ "address": "sherlock.gaiaspeakecosystem.com/radio"
+}

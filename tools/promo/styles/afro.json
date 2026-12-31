@@ -1,0 +1,43 @@
+{
+ "song": "afro-old-tree-wisdom",
+ "bpm": 122.224,
+ "beats": 8,
+ "at": 59.24423406205,
+ "hue": 70,
+ "tint": "#ffb45e",
+ "url": "https://sherlock.gaiaspeakecosystem.com/radio/?s=r-afro",
+ "scenes": [
+  [
+   "groove",
+   "DJ Gaia plays",
+   "AFRO HOUSE"
+  ],
+  [
+   "wave",
+   "Her own song",
+   "Under the Old Tree"
+  ],
+  [
+   "groove",
+   "122 beats a minute",
+   "Feel it"
+  ],
+  [
+   "heart",
+   "Free on the radio",
+   "24 hours a day"
+  ],
+  [
+   "dance",
+   "12 styles",
+   "around the clock"
+  ]
+ ],
+ "end": [
+  "kiss",
+  "peace"
+ ],
+ "cta": "Come and dance",
+ "sub": "Scan and listen free",
+ "address": "sherlock.gaiaspeakecosystem.com/radio"
+}

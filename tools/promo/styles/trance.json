@@ -1,0 +1,43 @@
+{
+ "song": "trance-choir-of-the-stars",
+ "bpm": 138.2,
+ "beats": 8,
+ "at": 118.20972503617946,
+ "hue": -20,
+ "tint": "#ffc4f2",
+ "url": "https://sherlock.gaiaspeakecosystem.com/radio/?s=r-trance",
+ "scenes": [
+  [
+   "heart",
+   "DJ Gaia plays",
+   "TRANCE"
+  ],
+  [
+   "groove",
+   "Her own song",
+   "Choir of the Stars"
+  ],
+  [
+   "kiss",
+   "138 beats a minute",
+   "Feel it"
+  ],
+  [
+   "dance",
+   "Free on the radio",
+   "24 hours a day"
+  ],
+  [
+   "groove",
+   "12 styles",
+   "around the clock"
+  ]
+ ],
+ "end": [
+  "wave",
+  "peace"
+ ],
+ "cta": "Come and dance",
+ "sub": "Scan and listen free",
+ "address": "sherlock.gaiaspeakecosystem.com/radio"
+}
