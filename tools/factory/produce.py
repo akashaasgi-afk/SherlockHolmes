@@ -287,6 +287,10 @@ HOOKS=dict(
  older=('af_nova',-1,[[(0,'Older'),(4,'than the mountains')],[(0,'Younger'),(4,'than the rain')],[(0,'This is'),(4,'your drum')],[(0,'Play it,'),(4,'play it')]]),
  signal=('am_onyx',-2,[[(0,'I hear'),(4,'the signal')],[(0,'It comes'),(4,'from the stars')],[(0,'Every cell'),(6,'is a light')],[(0,'Switch on'),(4,'your soul')]]),
  billion=('af_heart',1,[[(0,'Press play,'),(6,'planet!')],[(0,'Eight billion'),(6,'hearts')],[(0,'One'),(3,'rhythm')],[(0,'Move as'),(4,'one Earth')]]),
+ moon=('bf_emma',-1,[[(0,'Hello,'),(4,'moon')],[(0,'The sea'),(4,'is dancing for you')],[(0,'Pull me'),(4,'like a tide')],[(0,'We are'),(4,'made of water')]]),
+ firefly=('am_fenrir',1,[[(0,'Blink, blink,'),(6,'little light')],[(0,'Ten thousand'),(6,'fireflies')],[(0,'One of them'),(6,'is you')],[(0,'Glow,'),(4,'and they follow')]]),
+ iron=('bm_george',-3,[[(0,'Iron flower,'),(6,'open wide')],[(0,"There's a furnace"),(7,'of joy inside')],[(0,'Melt it down'),(6,'and make it sing')],[(0,'Iron flower,'),(6,'sing')]]),
+ gravity=('bf_isabella',-1,[[(0,'Gravity'),(6,'is love')],[(0,'It keeps us'),(6,'near')],[(0,'The planet'),(5,'is holding everyone')],[(0,'Feel it'),(4,'hold you')]]),
  garage=('af_heart',3,[[(0,'Take me'),(4,'higher')],[(0,'Over'),(4,'the sky')],[(0,'Feel it'),(4,'in your soul')],[(0,'Never'),(3,'let it go')]]))
 def speak(style,st,voice=None):
     """every line as one piece of sound, its words set on the sixteenths of the bar"""
@@ -389,12 +393,17 @@ def dnb(st,seed=1):
     fx(s,[drop,drop2],[drop,brk,drop2,out]);x=s.bus('vox');s.put('air',echo(x,3*s.st*2,.4)*.4+room(x,1.4)*.25+room(s.b['snare'],.45)*.16+room(s.b['pad'],1.2)*.25,0)
     s.b['break']=s.b['break']*.5+.8*crush(s.b['break'],4.);s.b['pad']=f(s.b['pad'],'high',220)
     return master(s,dict(kick=1.,snare=.72,roll=.5,hat=.26,**{'break':.36},sub=.75,bass=.55,pad=.3,keys=.3,vox=.5,air=.5,fx=.5),dict(sub=.9,bass=.5,pad=.5,keys=.35,air=.4,fx=.3,hat=.1),keys,-9.8)
-def techno(st,seed=1):
-    global rng;rng=np.random.default_rng(seed);s=Song(136,76);v=Voice(st,s,'techno');root=v.key;print('key',root,'phrases',len(v.P));base=24+root;base+=12 if hz(base)<42 else 0
-    K=kick(max(47,hz(base) if hz(base)<58 else 49),.17,240,.9,4.,.4);C=clap(.13);H=hat(.016,8500);HO=hat(.085,7200);RD=one('ride');AN=one('anvil');BR=one('brake');keys=[];drop,brk,b2,drop2,out=16,36,44,48,72
+TECHNO=dict(
+ old=dict(bpm=136,t=(16,36,48,72,72,76),hook='techno',metal=('anvil','brake'),ch=(0,3,7),seq=([(3,0),(6,0),(11,1),(14,0)],[(3,0),(6,0),(9,0),(11,1),(14,-2)]),q=[0,0,12,0,0,3,0,12,0,0,10,0,-2,0,12,3],gap=0),
+ iron=dict(bpm=134,t=(16,40,48,76,108,112),hook='iron',metal=('anvil','cow'),ch=(0,3,10),seq=([(2,0),(5,0),(8,3),(11,0),(14,-2)],[(2,0),(5,0),(10,3),(13,5)]),q=[0,12,0,0,7,0,0,10,0,12,0,3,0,0,5,0],gap=4),
+ gravity=dict(bpm=138,t=(16,40,48,76,108,112),hook='gravity',metal=('agoh','brake'),ch=(0,5,7),seq=([(3,0),(7,0),(10,7),(15,0)],[(3,3),(7,3),(10,2),(12,0)]),q=[0,0,7,12,0,0,3,0,0,12,0,0,5,0,3,-2],gap=4))
+def techno(st,seed=1,name='old'):
+    Z=TECHNO[name]
+    global rng;rng=np.random.default_rng(seed);s=Song(Z['bpm'],Z['t'][5]);v=Voice(st,s,Z['hook']);root=v.key;print('key',root,'phrases',len(v.P));base=24+root;base+=12 if hz(base)<42 else 0
+    K=kick(max(47,hz(base) if hz(base)<58 else 49),.17,240,.9,4.,.4);C=clap(.13);H=hat(.016,8500);HO=hat(.085,7200);RD=one('ride');AN=one(Z['metal'][0]);BR=one(Z['metal'][1]);keys=[];drop,brk,drop2,g0,out,end=Z['t'];g1=g0+Z['gap'];gone=lambda b:g0<=b<g1
     # the rumble: the kick's own tail, thrown into a dark room, driven, and pushed away by the next kick
-    for b in range(76):
-        quiet=brk<=b<drop2 or b in(drop-1,);A=drop<=b<brk or drop2<=b<out
+    for b in range(end):
+        quiet=brk<=b<drop2 or b in(drop-1,) or gone(b);A=drop<=b<brk or drop2<=b<out and not gone(b)
         if not quiet:
             for k in(0,4,8,12):
                 if b%16==15 and k==12:continue
@@ -409,34 +418,35 @@ def techno(st,seed=1):
             for k in range(16):                                  # metal in loops of 3 and 5 steps, so it never lands the same way
                 if (b*16+k)%5==3:s.put('metal',AN,s.at(b,k),.22+.1*rng.random(),.45)
                 if (b*16+k)%6==4 and b%8>=4:s.put('metal',BR,s.at(b,k),.3,-.45)
-        if drop2<=b<out:[s.put('hat',RD,s.at(b,k),.5,.25) for k in(0,2,4,6,8,10,12,14)]
+        if drop2<=b<out and not gone(b):[s.put('hat',RD,s.at(b,k),.5,.25) for k in(0,2,4,6,8,10,12,14)]
         if b%16==15 and not quiet:[s.put('metal',one('tml'),s.at(b,k),.7,-.3+.15*j) for j,k in enumerate((10,12,13,14,15))]
         rise(s,drop,b,C,.45);rise(s,drop2,b,C,.45)
+        if Z['gap']:rise(s,g1,b,C,.45)
     # one hypnotic voice of the machine: two notes, a filter that takes the whole part to open, a delay that answers off the beat
     def stab(m,o):
-        n=int(.34*R);t=np.arange(n)/R;w=sum(saw(hz(m+q)*(1+d)*t+q*.1) for q in(0,3,7) for d in(-.006,.006))/6+.5*np.sin(2*np.pi*hz(m)*t+3*o*np.exp(-t/.05)*np.sin(2*np.pi*hz(m)*2.01*t));return drive(svf(w,(250+4200*o**2)*np.exp(-t/.11)+180,2.2)[0],2.4)*np.minimum(1,t/.002)*np.minimum(1,(t[-1]-t)/.03)
-    seq=[(3,0),(6,0),(11,1),(14,0)],[(3,0),(6,0),(9,0),(11,1),(14,-2)]
+        n=int(.34*R);t=np.arange(n)/R;w=sum(saw(hz(m+q)*(1+d)*t+q*.1) for q in Z['ch'] for d in(-.006,.006))/6+.5*np.sin(2*np.pi*hz(m)*t+3*o*np.exp(-t/.05)*np.sin(2*np.pi*hz(m)*2.01*t));return drive(svf(w,(250+4200*o**2)*np.exp(-t/.11)+180,2.2)[0],2.4)*np.minimum(1,t/.002)*np.minimum(1,(t[-1]-t)/.03)
+    seq=Z['seq']
     for b in range(6,out):
         o=(b-6)/(drop-6)*.55 if b<drop else .5+.5*(b-drop)/(brk-drop) if b<brk else .25+.75*(b-brk)/12 if b<drop2 else 1-.35*abs(((b-drop2)%16)/8-1)
-        if b in(drop-1,drop2-1):continue
+        if b in(drop-1,drop2-1,g1-1 if Z['gap'] else -1):continue
         for k,m in seq[b%2]:s.put('stab',stab(root+48+m,o),s.at(b,k),.75,.12)
     # acid in the second peak: one bar, slides and accents, the filter opens over sixteen bars
-    q=[0,0,12,0,0,3,0,12,0,0,10,0,-2,0,12,3];n=int(24*16*s.st);fr=np.zeros(n);gt=np.zeros(n);ac=np.zeros(n);ag=np.zeros(n)
-    for j in range(24*16):
+    q=Z['q'];n=int((out-drop2)*16*s.st);fr=np.zeros(n);gt=np.zeros(n);ac=np.zeros(n);ag=np.zeros(n)
+    for j in range((out-drop2)*16):
         a,e=int(j*s.st),int((j+1)*s.st)
-        if j%16 in(1,4,9,13):continue
+        if j%16 in(1,4,9,13) or gone(drop2+j//16):continue
         m=base+24+q[j%16];p=np.full(e-a,float(m))
         if j%16 in(3,8,15):p+=(q[(j-1)%16]-q[j%16])*np.exp(-np.arange(e-a)/R/.02)
         fr[a:e]=hz(p);ag[a:e]=np.arange(e-a)/R;ac[a:e]=j%16 in(2,7,14);gt[a:e]=np.minimum(1,np.arange(e-a)[::-1]/400)
     fr[fr==0]=90;t=np.minimum(1,np.arange(n)/n*1.4);w=saw(np.cumsum(fr)/R)*gt;lo,ba=svf(w,200+700*t**2+(300+3200*t)*(.6+.8*ac)*np.exp(-ag/(.06+.05*ac)),11.);s.put('acid',drive((lo+.25*ba)*(.8+.5*ac),3.2),s.at(drop2,0),1,-.12)
     for b in range(brk,drop2-1,2):s.put('pad',np.stack([inst('ooh',root+48+m,2*16*s.st,.3) if False else np.tile(inst('ooh',root+48+m,1.9,.2),3)[:int(2*16*s.st)] for m in(0,7)]).repeat(1,0)*np.repeat([[1,.15]],1,0).repeat(int(8),0).ravel()[np.minimum(15,(np.arange(int(2*16*s.st))/(2*s.st)).astype(int))],s.at(b,0),.8);s.put('pad',np.tile(inst('ooh',root+51,1.9,.2),3)[:int(2*16*s.st)],s.at(b,0),.35)
-    sub=[(s.at(b,k),int(s.st*.9),base,None,.3) for b in list(range(drop,brk))+list(range(drop2,out)) for k in range(16) if k%4];_,m=bassline(s,sub,'roll');s.put('bass',f(m,'low',420,2),0)
+    sub=[(s.at(b,k),int(s.st*.9),base,None,.3) for b in list(range(drop,brk))+list(range(drop2,out)) for k in range(16) if k%4 and not gone(b)];_,m=bassline(s,sub,'roll');s.put('bass',f(m,'low',420,2),0)
     b=8;v.say(0,b,0,.8,3);v.say(0,12,0,.9,3);b=brk;i=1
     while b<drop2-2:v.sing(i,b,0,.35,2);b+=int(np.ceil(v.say(i,b,0,1.,4)+.6));i+=1
     for a,z in((drop,brk),(drop2,out)):
         for j,b in enumerate(range(a,z-2,8)):v.say(j,b+4,0,.85,2.5)
         for b in range(a,z,4):[v.cut(b//4,b+1,k,1.5,0,.55,p) for k,p in((6,-.4),(9,.4),(14,0))]
-    fx(s,[drop,drop2],[drop,brk,drop2,out]);r=room(s.b['rum'],.9,40,260,7);r=np.stack([drive(c/(np.percentile(abs(c),99)+1e-9),2.2) for c in f(r,'low',135)]);s.b['rum']=np.repeat(r.mean(0)[None],2,0);x=s.bus('vox')
+    fx(s,[drop,drop2]+([g1] if Z['gap'] else []),[drop,brk,drop2]+([g1] if Z['gap'] else [])+[out]);r=room(s.b['rum'],.9,40,260,7);r=np.stack([drive(c/(np.percentile(abs(c),99)+1e-9),2.2) for c in f(r,'low',135)]);s.b['rum']=np.repeat(r.mean(0)[None],2,0);x=s.bus('vox')
     s.put('air',echo(x,3*s.st,.42,6)*.32+room(x,1.4)*.16+echo(s.b['stab'],3*s.st,.52,8)*.6+room(s.b['stab'],1.5)*.2+room(s.b['snare'],.6)*.18+room(s.b['metal'],1.2)*.35+room(s.b['pad'],1.6)*.4+echo(s.b['acid'],3*s.st,.35)*.25,0)
     return master(s,dict(kick=1.1,snare=.36,roll=.35,hat=.26,metal=.3,rum=.42,bass=.36,stab=.34,acid=.2,pad=.3,vox=.72,air=.5,fx=.45),dict(rum=1.,bass=.9,stab=.45,acid=.35,pad=.6,air=.6,hat=.15,fx=.4,metal=.2),keys,-9.8)
 def breaks(st,seed=1):
@@ -972,6 +982,12 @@ MACHINE=dict(
  signal=dict(base=31,kicks=((0,7,10),(0,3,7,10),(0,7,10),(0,7,10,13)),bell='cow',bells=((3,6,11),(2,6,8,11,14)),
   bass=[[(0,2,0),(3,1,12),(4,1,0),(6,1,0),(8,2,0),(11,1,12),(14,2,10)],[(0,2,0),(3,1,12),(6,2,3),(9,1,3),(10,1,15),(12,1,5),(14,1,7)],[(0,2,-4),(3,1,8),(4,1,-4),(6,1,-4),(8,2,-4),(11,1,8),(14,2,3)],[(0,2,-2),(3,1,10),(6,2,-2),(9,1,-2),(10,1,10),(12,2,2),(14,2,5)]],
   ch=((0,3,7,10),(0,3,7,14),(-4,0,3,7),(-2,2,5,9)),lead=[(0,3,12),(3,3,15),(6,4,19),(12,2,17),(14,2,15),(16,6,14),(24,2,10),(26,2,12),(28,4,14),(32,3,15),(35,3,12),(38,6,8),(46,2,10),(48,3,14),(51,3,17),(54,8,14)],keys='vib',robot=(36,43,48,51),angel=((32,67),(32,70),(32,63),(32,65)),wild=('storm','whale'),human=0),
+ moon=dict(base=29,kicks=((0,3,10),(0,7,10,11),(0,3,10),(0,6,10,14)),bell='slith',bells=((0,3,7,10,13),(2,5,8,12)),
+  bass=[[(0,3,0),(4,1,12),(6,2,0),(10,1,7),(11,1,10),(14,2,12)],[(0,3,-4),(4,1,8),(6,2,-4),(10,1,3),(12,2,8)],[(0,3,3),(4,1,15),(6,2,3),(10,1,10),(11,1,7),(14,2,3)],[(0,3,-2),(4,1,10),(6,2,-2),(10,1,5),(13,1,2),(14,2,-1)]],
+  ch=((0,3,7,10),(-4,0,3,7),(3,7,10,14),(-2,2,5,10)),lead=[(0,6,19),(6,2,15),(8,4,12),(14,2,14),(16,6,15),(22,2,12),(24,6,8),(32,4,10),(36,2,14),(38,6,17),(46,2,19),(48,3,17),(51,3,14),(54,8,10)],keys='pno',robot=(29,41,48,56),angel=((32,65),(32,68),(32,67),(32,65)),wild=('waves','whale'),human=1),
+ firefly=dict(base=36,kicks=((0,5,10),(0,3,8,10),(0,5,10,13),(0,7,10,14)),bell='agol',bells=((2,3,6,10,11),(0,4,7,12,14)),
+  bass=[[(0,1,0),(1,1,0),(4,1,12),(5,1,0),(8,2,3),(11,1,12),(13,1,10),(15,1,7)],[(0,1,5),(1,1,5),(4,1,17),(5,1,5),(8,2,9),(11,1,17),(14,2,3)],[(0,1,0),(1,1,0),(4,1,12),(5,1,0),(8,2,7),(11,1,10),(13,1,12),(15,1,10)],[(0,1,-2),(1,1,-2),(4,1,10),(5,1,-2),(8,2,2),(11,1,5),(14,2,-1)]],
+  ch=((0,3,7,10),(5,9,12,15),(0,3,7,14),(-2,2,5,9)),lead=[(0,1,12),(2,1,15),(4,1,19),(6,3,22),(10,4,19),(16,1,21),(18,1,17),(20,1,21),(22,6,24),(32,1,22),(34,1,19),(36,1,15),(38,3,14),(42,4,12),(48,2,14),(50,2,17),(52,2,14),(54,7,10)],keys='kal',robot=(36,48,55,60),angel=((32,72),(32,69),(32,67),(32,74)),wild=('birds','frogs'),human=0),
  billion=dict(base=33,kicks=((0,7,10),(0,6,10,14),(0,3,7,10),(0,5,7,10,13)),bell='agoh',bells=((0,3,6,10,12),(2,4,7,10,13)),
   bass=[[(0,1,0),(2,1,0),(3,2,12),(6,1,0),(7,1,0),(10,2,7),(13,1,10),(14,2,12)],[(0,1,0),(2,1,0),(3,2,12),(6,1,0),(7,1,0),(10,2,3),(13,1,5),(14,2,7)],[(0,1,5),(2,1,5),(3,2,17),(6,1,5),(7,1,5),(10,2,0),(13,1,3),(14,2,5)],[(0,1,-2),(2,1,-2),(3,2,10),(6,1,-2),(7,1,-2),(10,2,5),(13,1,2),(14,2,-1)]],
   ch=((0,3,7,10),(0,3,7,10),(0,5,8,12),(-2,2,5,10)),lead=[(0,2,24),(2,2,22),(4,2,19),(7,3,22),(12,4,19),(18,2,15),(20,2,17),(23,5,19),(32,2,20),(34,2,19),(36,2,17),(39,3,20),(44,4,17),(50,2,14),(52,2,17),(55,6,19)],keys='fmp',robot=(33,45,52,57),angel=((32,69),(32,72),(32,65),(32,67)),wild=('waves','dolphins'),human=1))
@@ -1054,4 +1070,4 @@ def machine(name,seed=1):
     return master(s,dict(kick=1.02,snare=.6,roll=.42,hat=.3,perc=.36,sub=.68,bass=.6,arp=.3,stab=.3,keys=.4,pad=.26,lead=.56,angel=.4,vox=.72,air=.38,fx=.42,wild=.36),dict(sub=.8,bass=.45,stab=.4,arp=.2,keys=.25,pad=.5,lead=.12,air=.4,fx=.35,wild=.3),keys,-10.8)
 last_=lambda b,d:any(b==q-1 for q in d)
 if __name__=='__main__':
-    x=dict(garage=garage,techhouse=techhouse,dnb=dnb,techno=techno,breaks=breaks,electro=electro,acid=acid,afro=afro,deep=deep,trance=trance,progressive=progressive,minimal=minimal,hypno=hypno,machine=machine)[sys.argv[1]](sys.argv[2],int(sys.argv[4]) if len(sys.argv)>4 else 1);sf.write(sys.argv[3],x,R);print(sys.argv[3],round(len(x)/R,1),'s peak',round(float(abs(x).max()),2))
+    x=dict(garage=garage,techhouse=techhouse,dnb=dnb,techno=techno,breaks=breaks,electro=electro,acid=acid,afro=afro,deep=deep,trance=trance,progressive=progressive,minimal=minimal,hypno=hypno,machine=machine,iron=lambda a,b:techno(a,b,'iron'),gravity=lambda a,b:techno(a,b,'gravity'))[sys.argv[1]](sys.argv[2],int(sys.argv[4]) if len(sys.argv)>4 else 1);sf.write(sys.argv[3],x,R);print(sys.argv[3],round(len(x)/R,1),'s peak',round(float(abs(x).max()),2))
