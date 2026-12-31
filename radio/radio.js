@@ -173,6 +173,8 @@ const usual=L=>{const b=L.map(t=>t.bpm).sort((x,y)=>x-y);return b.length?Math.ro
 const sung=t=>t.title.replace(/\s*\(.*/,''); // two versions of a song are one voice
 // the voice of the Architect, recorded by himself; only the words he said, nothing is made from his voice
 const ARCHITECT=[['GaiaSpeak Ecosystem',1.9],['GaiaSpeak in Sound Waves',2.7],['Това е храмът на Гая',1.9,'This is the temple of Gaia'],['Music, spirituality, temple',2.3]];ARCHITECT.forEach((l,i)=>LINES['architect'+(i+1)]=l);
+// 1 January, 00:00 of the listener: Gaia wishes a happy new year (asked for by the Architect, 31 December 2026)
+LINES.newyear=['Happy New Year! An awake soul, an open heart, the freedom to be yourself',9.59,'Честита нова година! Бъдещето е на будните души'];const isNewYear=ms=>{const d=new Date(ms);return d.getMonth()===0&&d.getDate()===1&&d.getHours()===0&&d.getMinutes()<1};
 // THE MASTERING DESK, 31 December 2026, the Architect: "clean the bass, make it clearer". radio/master.json (tools/factory/master.py) holds the knobs of every song: level, sub, bass, mud, key. New songs without a line get DESK.
 const DESK={g:0,s:0,b:0,m:-1.5};
 // THREE WAYS TO MIX, so the changes are not always the same: 0 long blend, 1 filter (the old song thins out, the new one opens), 2 echo (the old song is thrown into an echo on the first beat and the new one hits)
@@ -233,6 +235,7 @@ class Station extends DJ{
     src.start(begin,x.t.beat+(begin-s)*x.rate);src.stop(e+.05);src.onended=()=>{g.disconnect();h.echo?.();h.src=h.g=null};h.src=src;h.g=g;
     const show=Math.max(0,(s+o*.5-ac.currentTime)*1e3);setTimeout(()=>{if(id===this.id&&this.on)this.words={t:'♪ '+x.t.title,m:x.t.meaning||'',until:Date.now()+9e3}},show);
     this.codes(x,s+o+6,e-o-6,id);
+    if(!x.i&&isNewYear(x.start+500)&&s>now)this.speak('newyear',s+.05,id).catch(()=>{});
     // 31 December: the shouts of the computer voice are gone from the songs ("the robot voice is false, take it away"); once an hour the Architect himself says the name of the house
     if(x.i===5+x.t.id.length%4&&!cur().p.nation&&s+o*.3>now)this.speak('architect'+(Math.floor(x.start/HOUR)%ARCHITECT.length+1),s+o*.3,id).catch(()=>{})}
   // sound codes at moments nobody can guess, but the same for every listener; 30 December: they are so high (15 to 19.5 kHz) that most grown-ups do not hear them, a phone does, and the music never steps back

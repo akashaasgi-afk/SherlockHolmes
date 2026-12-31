@@ -1,0 +1,20 @@
+{
+ "song": "garage-same-street-2",
+ "bpm": 133.922,
+ "beats": 8,
+ "at": 66.52,
+ "tint": "#ffe29a",
+ "url": "https://sherlock.gaiaspeakecosystem.com/radio/?s=v6",
+ "scenes": [
+  ["dance", "A new beginning", "starts with a dance"],
+  ["wave", "Wake up", "Open your heart"],
+  ["groove", "Same street, new light", "everybody is family tonight"],
+  ["heart", "Choose love", "and move your feet"],
+  ["groove", "DJ Gaia plays all night", "free, on the radio"]
+ ],
+ "end": ["kiss", "peace"],
+ "cta": "Dance into 2027",
+ "sub": "Scan and listen free",
+ "address": "sherlock.gaiaspeakecosystem.com/radio",
+ "cvol": 0.2
+}
