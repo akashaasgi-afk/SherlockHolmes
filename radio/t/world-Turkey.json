@@ -162,5 +162,30 @@
 "air": "2026-12-31T17:00:00Z",
 "hot": 41.99,
 "hotof": 192.76
+},
+{
+"id": "world-tr-kasik",
+"ok": true,
+"title": "Kaşıklar Konuşur",
+"bpm": 117.986,
+"beat": 0.05,
+"beat0": 0.05,
+"place": 1,
+"sec": 142.5,
+"era": 4,
+"ts": 4,
+"lang": "tr",
+"words": [
+"Tak tak tak, kaşıklar konuşur",
+"Küsler barışır, eller kavuşur",
+"Sofra büyük, kapı açık",
+"Kim gelirse dosttur artık"
+],
+"meaning": "Tak tak tak, the spoons are talking: those who quarrelled make peace and join hands",
+"ce": 7.59,
+"made": "2026-12-31",
+"air": "2026-12-31T19:00:00Z",
+"hot": 69.21,
+"hotof": 142.5
 }
 ]
