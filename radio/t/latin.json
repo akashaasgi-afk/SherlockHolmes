@@ -1,0 +1,77 @@
+[
+{
+"id": "latin-semilla",
+"ok": true,
+"title": "Semilla de sol",
+"bpm": 126.078,
+"beat": 0,
+"beat0": 0,
+"place": 1,
+"sec": 165.61,
+"ts": 4,
+"lang": "es",
+"words": [
+"Semilla de sol en la palma de mi mano",
+"la siembro bailando, florece, hermano",
+"Tierra querida, despierta el tambor",
+"que cada paso te diga mi amor"
+],
+"meaning": "A seed of sun in every hand: plant it dancing",
+"ce": 7.58,
+"made": "2026-12-31",
+"new": "the first latin house song: live montuno piano and trombones",
+"air": "2026-12-31T16:00:00Z",
+"hot": 108.5,
+"hotof": 165.61
+},
+{
+"id": "latin-roda",
+"ok": true,
+"title": "Roda da vida",
+"bpm": 126.538,
+"beat": 0,
+"beat0": 0,
+"place": 1,
+"sec": 128.97,
+"ts": 4,
+"lang": "pt",
+"words": [
+"Abre a roda, a vida quer girar",
+"tem lugar pra quem quiser chegar",
+"Meu avô dizia: quem canta semeia",
+"cada voz acende mais uma candeia"
+],
+"meaning": "The wheel of life opens: there is always room for one more",
+"ce": 7.56,
+"made": "2026-12-31",
+"new": "Portuguese, a samba batucada under a house kick with cuica and cavaquinho",
+"air": "2026-12-31T16:00:00Z",
+"hot": 32.24,
+"hotof": 128.97
+},
+{
+"id": "latin-cumbia",
+"ok": true,
+"title": "Río que baila",
+"bpm": 123.496,
+"beat": 0,
+"beat0": 0,
+"place": 1,
+"sec": 207.94,
+"ts": 4,
+"lang": "es",
+"words": [
+"Baja el río, baja cantando",
+"y la montaña se va soltando",
+"Baja el río, baja cantando",
+"y la montaña se va soltando"
+],
+"meaning": "The river dances down from the mountain and invites us",
+"ce": 7.5,
+"made": "2026-12-31",
+"new": "mostly instrumental: cumbia rhythm with accordion and gaita flute",
+"air": "2026-12-31T16:00:00Z",
+"hot": 159.36,
+"hotof": 207.94
+}
+]
