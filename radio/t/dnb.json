@@ -131,5 +131,77 @@
 "tool": "steady.py+redrum.py",
 "hot": 99.91,
 "hotof": 150.0
+},
+{
+"id": "dnb-flower-in-the-stone",
+"ok": true,
+"title": "Flower Breaking Through the Stone",
+"bpm": 173.918,
+"beat": 0.954,
+"beat0": 0.264,
+"place": 2,
+"sec": 162.32,
+"ts": 4,
+"lang": "en",
+"words": [
+"There's a flower breaking through the stone",
+"Nobody told her no",
+"There's a flower breaking through the stone",
+"Nobody told her no"
+],
+"meaning": "A small flower breaks through the stone: nobody told her no",
+"ce": 7.03,
+"made": "2026-12-31",
+"tool": "redrum.py",
+"hot": 121.7,
+"hotof": 162.32
+},
+{
+"id": "dnb-sun-is-a-drum",
+"ok": true,
+"title": "The Sun Is a Drum",
+"bpm": 173.688,
+"beat": 0.14,
+"beat0": 0.14,
+"place": 3,
+"sec": 167.94,
+"ts": 4,
+"lang": "en",
+"words": [
+"The sun is a drum and the day is a song",
+"Get up, get up, sing along",
+"The sun is a drum and the day is a song",
+"Get up, get up, sing along"
+],
+"meaning": "The sun is a drum and the day is a song: get up and sing along",
+"ce": 7.08,
+"made": "2026-12-31",
+"tool": "redrum.py",
+"hot": 120.36,
+"hotof": 167.94
+},
+{
+"id": "dnb-fathers-tree",
+"ok": true,
+"title": "My Father's Tree",
+"bpm": 173.604,
+"beat": 0.378,
+"beat0": 0.032,
+"place": 3,
+"sec": 167.91,
+"ts": 4,
+"lang": "en",
+"words": [
+"My father's hands planted this tree",
+"Now it's dancing over me",
+"My father's hands planted this tree",
+"Now it's dancing over me"
+],
+"meaning": "My father planted this tree, now it dances over me; every leaf is a thank you",
+"ce": 7.18,
+"made": "2026-12-31",
+"tool": "redrum.py",
+"hot": 87.13,
+"hotof": 167.91
 }
 ]
