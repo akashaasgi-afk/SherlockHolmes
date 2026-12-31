@@ -5,7 +5,7 @@
 "title": "Move with the Earth",
 "bpm": 128,
 "beat": 0.0,
-"sec": 112.6,
+"sec": 107.05,
 "ts": 4,
 "lang": "en",
 "words": [
@@ -16,9 +16,9 @@
 ],
 "meaning": "The Earth never stops dancing, so move with her",
 "ce": 6.51,
-"made": "2026-12-30",
-"hot": 73.12,
-"hotof": 112.6
+"made": "2026-12-31",
+"hot": 65.62,
+"hotof": 107.05
 },
 {
 "id": "techhouse-shake-the-morning",
@@ -208,7 +208,7 @@
 "beat": 3.748,
 "beat0": 0.004,
 "place": 2,
-"sec": 110.6,
+"sec": 95.66,
 "ts": 4,
 "lang": "en",
 "words": [
@@ -219,10 +219,10 @@
 ],
 "meaning": "My grandmother danced on this same ground: the old Earth under a brand new sound.",
 "ce": 7.68,
-"made": "2026-12-30",
+"made": "2026-12-31",
 "tool": "fall.py",
-"hot": 76.75,
-"hotof": 110.6
+"hot": 33.7,
+"hotof": 95.66
 },
 {
 "id": "techhouse-thank-you-feet",

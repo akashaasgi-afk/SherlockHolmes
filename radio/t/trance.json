@@ -5,7 +5,7 @@
 "title": "Choir of the Stars",
 "bpm": 138.2,
 "beat": 8.803,
-"sec": 150.0,
+"sec": 129.2,
 "ts": 4,
 "lang": "en",
 "words": [
@@ -16,10 +16,10 @@
 ],
 "meaning": "A thankful choir of people and stars sings to God",
 "ce": 6.77,
-"made": "2026-12-29",
+"made": "2026-12-31",
 "beat0": 0.12,
-"hot": 121.68,
-"hotof": 150.0
+"hot": 100.84,
+"hotof": 129.2
 },
 {
 "id": "trance-slantse-v-men",

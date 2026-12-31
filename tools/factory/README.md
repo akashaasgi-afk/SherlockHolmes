@@ -156,3 +156,11 @@ The song: trance, Wide Open Eyes (the voice of the big model) against **Carry Me
 
 A song of our own in five steps: `song.json` with four lines of two bars, one for each chord (root, then start, length, note in sixteenths); `a.json` the same in one row with the words, `h.json` a third below; `sing.py sing` for both; put the four files in one folder; `produce.py trance FOLDER out.wav`. When the folder has a song.json, the producer takes our singer, and the lead synthesizer plays the melody of the song.
 Next for loop 2: teach deep, progressive and garage to take a folder with our own song; find out what the style judge hears (it calls almost all our records acid or garage; test it on open records of known style before trusting it).
+
+## Gaia's ears, and songs in batches (31 December 2026)
+- **Ears.** `select gaia_hear('SONG-ID','STYLE')` in Supabase sends the song on the live page to free Gemini, which listens; a minute later `select gaia_keep()` and read `gaia_opinions` (energy, fits, voice, mix, boring_at, best_moment, problem, fix, bg). The song must already be on the page. Two hearings of one song can differ by a point: a hint, not a judge. Only our own songs, never a listener's.
+- **What she heard in 40 songs:** the breakdown drags. So: a breakdown of 8 bars at most, the beat inside the first 4 bars, never the same hook more than 4 times in a row without a change.
+- **tighten.py** cuts a dragging break on the 4 bar line. 8 songs tried, 5 kept (trance 7 to 8, tech house Move With the Earth 7 to 8, breaks mix 6 to 7, two equal and shorter), 3 thrown away.
+- **Why listeners hear the same songs:** 57 club songs are about 135 minutes of music for 23 hours. The cure is quantity: batches of 12 to 16 songs of 200 to 240 seconds in a run, every one with a new text, a new hook and another voice than the last three of its style.
+- **Room:** the published site may be 1 GB. Songs are about 1 MB a minute, so about 700 MB = 12 hours without a repeat. After that the files must move to a bigger store: ask the General.
+- **Dossier.** For every new song write one line in `tools/factory/dossier.jsonl`: id, date, who wrote the words and what was changed by hand, seed, recipe, what was arranged, cut or replayed after the model, and the tools. It is our proof of human and own work.

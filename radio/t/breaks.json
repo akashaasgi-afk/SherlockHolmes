@@ -26,7 +26,7 @@
 "title": "One Sun One Drum",
 "bpm": 134.384,
 "beat": 7.106,
-"sec": 160.0,
+"sec": 138.61,
 "ts": 4,
 "lang": "en",
 "words": [
@@ -39,9 +39,9 @@
 "ce": 7.31,
 "made": "2026-12-31",
 "beat0": 0.409,
-"hot": 108.9,
 "steady": 1,
-"hotof": 160.0
+"hot": 87.47,
+"hotof": 138.61
 },
 {
 "id": "breaks-roots-like-lightning",
