@@ -20,3 +20,12 @@ Ranks: BeatStats 2026 (points from the Beatport Top 100 of the genre; a third pa
 | breaks | Yo Speed (Ondamike, Guau, Krafty Kuts) | 134-137 | sampled funk break, kick 1/7/11, snare 5/13, swing from the drummer | fuzzed, often one note | brass and guitar stabs, sirens | shouts, short hook | loop in by bar 16, break 40, drop 64 | 4x4, clean sine bass, break chopped to dust |
 
 Sources: beatstats.com/top10/home/list?genre=ID&period=21 (12 deep, 89 afro, 15 progressive, 11 tech, 14 minimal, 6 techno, 7 trance, 94 electro, 86 garage, 1 drum and bass, 9 breaks); djmag.com/top100djs; djmag.com Best of British 2026; Beatport "Chart Toppers 2026"; stepatlas.eu; zynthion.com; theproducerschool.com; luketyler.xyz; musicradar.com (Silva Bumpa); attackmagazine.com (Cybotron).
+
+## Tech house, a closer look (30 December 2026, for his words on Shake the Morning: "learn what counts as a style")
+- **Speed and drums:** 122 to 128 (the pages do not agree on more). Short, punchy kick on every beat; clap on 2 and 4, one of them a hair early; closed or open hat exactly between the kicks; shaker with the hat; one tom off the beat every two bars; a double snare at the end of every two bars, a fill every 8 or 16.
+- **Bass:** few notes, saw or square, short release (about 150 ms) with slides between some notes, F to G minor; it steps back under the kick. If kick and bass are not both clearly heard, the groove is wrong.
+- **Voice:** a short phrase cut to the beat, often lower and rougher than sung. A big "diva" voice was refused in the first years: keep it small.
+- **Form:** 16 + 16 bars of opening, 8 of breakdown and build, 32 of drop in four parts, kick and bass silent for the last 2 bars before the second part, then again.
+- **Human:** hits a little off the grid and never equally loud. No page gives a number for the swing; ours stays at 56 to 58%.
+- **Where from:** London, early to middle 1990s. **Wrong if** "funky hat loop and a bass of two notes", again and again.
+- Read: musicradar.com/how-to/tech-house-groove; attackmagazine.com (dirty tech house); edmprod.com/how-to-make-tech-house; articles.roland.com/the-tech-house-story; en.wikipedia.org/wiki/Tech_house

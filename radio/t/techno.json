@@ -1,111 +1,112 @@
 [
- {
-  "id": "techno-p-earth-is-the-drum-steel",
-  "ok": true,
-  "title": "Earth Is the Drum (Steel)",
-  "bpm": 136,
-  "beat": 0.0,
-  "sec": 134.22,
-  "ts": 4,
-  "lang": "en",
-  "words": [
-   "Earth is the drum",
-   "We are the dance",
-   "Rise with the roots",
-   "Rise with the thunder"
-  ],
-  "meaning": "Mother Earth is the drum and we are her dance",
-  "ce": 6.22,
-  "made": "2026-12-30",
-  "hot": 82.94,
-  "hotof": 134.22
- },
- {
-  "id": "techno-earth-is-the-drum",
-  "ok": true,
-  "title": "Earth Is the Drum",
-  "bpm": 135.976,
-  "beat": 23.309,
-  "sec": 150.0,
-  "ts": 4,
-  "lang": "en",
-  "words": [
-   "Earth is the drum, we are the dance",
-   "Rise with the roots, rise with the thunder",
-   "Mother Earth is drumming under our feet",
-   "Rise with the roots, rise with the thunder"
-  ],
-  "meaning": "Mother Earth is the drum and we are her dance",
-  "ce": 6.96,
-  "made": "2026-12-29",
-  "beat0": 0.364,
-  "hot": 102.73,
-  "hotof": 150.0
- },
- {
-  "id": "techno-ring-the-morning",
-  "ok": true,
-  "title": "Ring the Morning",
-  "bpm": 135.774,
-  "beat": 0.248,
-  "sec": 150.0,
-  "ts": 4,
-  "lang": "en",
-  "words": [
-   "Ring, iron, ring, the morning is here",
-   "Awake, awake, the light is calling",
-   "Glory to God in the morning light",
-   "Awake, awake, the light is calling"
-  ],
-  "meaning": "Bells wake the world and give thanks to God for the light",
-  "ce": 7.03,
-  "made": "2026-12-29",
-  "beat0": 0.248,
-  "hot": 109.84,
-  "hotof": 150.0
- },
- {
-  "id": "techno-dawn-machine",
-  "ok": true,
-  "title": "Dawn Machine",
-  "bpm": 135.054,
-  "beat": 81.761,
-  "sec": 150.0,
-  "ts": 4,
-  "lang": "en",
-  "words": [
-   "Something is waking, waking in me",
-   "Higher, higher, wake up the sky",
-   "I am awake and I am light",
-   "Higher, higher, wake up the sky"
-  ],
-  "meaning": "The sunrise outside wakes the sunrise within",
-  "ce": 6.52,
-  "made": "2026-12-29",
-  "beat0": 0.016,
-  "hot": 88.87,
-  "hotof": 150.0
- },
- {
-  "id": "techno-this-floor-is-a-cathedral",
-  "ok": true,
-  "title": "This Floor Is a Cathedral",
-  "bpm": 135.062,
-  "beat": 64.103,
-  "sec": 150.0,
-  "ts": 4,
-  "lang": "en",
-  "words": [
-   "This floor is a cathedral, this beat is a prayer",
-   "Lift it up, lift it up, dance with the Lord",
-   "Love knows your name and joy is the word",
-   "Lift it up, lift it up, dance with the Lord"
-  ],
-  "meaning": "The dance floor is a cathedral and joy is the prayer",
-  "ce": 6.07,
-  "made": "2026-12-29",
-  "beat0": 0.132,
-  "hot": 69.43,
-  "hotof": 150.0
- }
+{
+"id": "techno-p-earth-is-the-drum-steel",
+"ok": true,
+"title": "Earth Is the Drum (Steel)",
+"bpm": 136,
+"beat": 0.0,
+"sec": 134.22,
+"ts": 4,
+"lang": "en",
+"words": [
+"Earth is the drum",
+"We are the dance",
+"Rise with the roots",
+"Rise with the thunder"
+],
+"meaning": "Mother Earth is the drum and we are her dance",
+"ce": 6.22,
+"made": "2026-12-30",
+"hot": 82.94,
+"hotof": 134.22
+},
+{
+"id": "techno-earth-is-the-drum",
+"ok": true,
+"title": "Earth Is the Drum",
+"bpm": 135.976,
+"beat": 23.309,
+"sec": 150.0,
+"ts": 4,
+"lang": "en",
+"words": [
+"Earth is the drum, we are the dance",
+"Rise with the roots, rise with the thunder",
+"Mother Earth is drumming under our feet",
+"Rise with the roots, rise with the thunder"
+],
+"meaning": "Mother Earth is the drum and we are her dance",
+"ce": 6.96,
+"made": "2026-12-29",
+"beat0": 0.364,
+"hot": 102.73,
+"hotof": 150.0
+},
+{
+"id": "techno-ring-the-morning",
+"ok": true,
+"title": "Ring the Morning",
+"bpm": 135.804,
+"beat": 0.44,
+"sec": 150.0,
+"ts": 4,
+"lang": "en",
+"words": [
+"Ring, iron, ring, the morning is here",
+"Awake, awake, the light is calling",
+"Glory to God in the morning light",
+"Awake, awake, the light is calling"
+],
+"meaning": "Bells wake the world and give thanks to God for the light",
+"ce": 7.03,
+"made": "2026-12-29",
+"beat0": 0,
+"hot": 110.01,
+"steady": 1,
+"hotof": 150.0
+},
+{
+"id": "techno-dawn-machine",
+"ok": true,
+"title": "Dawn Machine",
+"bpm": 135.054,
+"beat": 81.761,
+"sec": 150.0,
+"ts": 4,
+"lang": "en",
+"words": [
+"Something is waking, waking in me",
+"Higher, higher, wake up the sky",
+"I am awake and I am light",
+"Higher, higher, wake up the sky"
+],
+"meaning": "The sunrise outside wakes the sunrise within",
+"ce": 6.52,
+"made": "2026-12-29",
+"beat0": 0.016,
+"hot": 88.87,
+"hotof": 150.0
+},
+{
+"id": "techno-this-floor-is-a-cathedral",
+"ok": true,
+"title": "This Floor Is a Cathedral",
+"bpm": 135.062,
+"beat": 64.103,
+"sec": 150.0,
+"ts": 4,
+"lang": "en",
+"words": [
+"This floor is a cathedral, this beat is a prayer",
+"Lift it up, lift it up, dance with the Lord",
+"Love knows your name and joy is the word",
+"Lift it up, lift it up, dance with the Lord"
+],
+"meaning": "The dance floor is a cathedral and joy is the prayer",
+"ce": 6.07,
+"made": "2026-12-29",
+"beat0": 0.132,
+"hot": 69.43,
+"hotof": 150.0
+}
 ]

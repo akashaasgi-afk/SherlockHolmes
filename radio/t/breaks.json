@@ -24,8 +24,8 @@
 "id": "breaks-one-sun-one-drum",
 "ok": true,
 "title": "One Sun One Drum",
-"bpm": 134.47,
-"beat": 7.175,
+"bpm": 134.384,
+"beat": 7.106,
 "sec": 160.0,
 "ts": 4,
 "lang": "en",
@@ -38,8 +38,9 @@
 "meaning": "One sun over all of us, one drum for everybody",
 "ce": 7.31,
 "made": "2026-12-29",
-"beat0": 0.036,
-"hot": 108.91,
+"beat0": 0.409,
+"hot": 108.9,
+"steady": 1,
 "hotof": 160.0
 },
 {

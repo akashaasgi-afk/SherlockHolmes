@@ -27,9 +27,9 @@
 "id": "world-gr-e3-fota",
 "ok": true,
 "title": "Ανοίξτε πόρτες, γειτονιά",
-"bpm": 124.166,
-"beat": 0.324,
-"beat0": 0.324,
+"bpm": 124.189,
+"beat": 0.371,
+"beat0": 0.371,
 "place": 1,
 "sec": 150.0,
 "era": 3,
@@ -44,7 +44,8 @@
 "meaning": "Open your doors, neighbours, the Lights are dawning: we bring sun and joy from house to house.",
 "ce": 7.56,
 "made": "2026-12-30",
-"hot": 81.51,
+"hot": 81.54,
+"steady": 1,
 "hotof": 150.0
 },
 {

@@ -97,6 +97,18 @@ India: "Hindi film dance song, dhol, tabla, sitar, shehnai, unison strings, play
 **A deeper fall: `fall.py`.** Three tries on three songs. Same Bassline: fall 6.4 to 11.8 dB, enjoyment 7.62 to 7.60, words 1.0, kept. Roots Like Lightning 5.6 to at most 6.3, Let the Ground Speak lost its words: not kept. Its weak side is finding the right bar by itself; next idea: give the bar by hand.
 **Missing in the repository:** row 81 of `work_log` speaks of `energy.py`, `liven.py`, `ngoma.py` and of a newest decision at the top of this file (learn one style in every run, better than before, nothing slow). They were never pushed; only `energy.json` is here. The chat that has them, please push them.
 
+## One even tempo: `steady.py` (31 December, 00:40)
+The model sings with a tempo that wanders (Ten Thousand Birds: 174.1 in the first half, 172.4 in the second), so our drums and the two decks slid away from the song by up to a fifth of a second. `steady.py fix song.wav out.wav BPM` puts it on one grid; `measure` only looks.
+Order for a new song: `make.py`, **`steady.py fix`**, then demucs and `redrum.py`, or `fall.py`. Then `check.py`.
+Measured on 12 songs that were on air, judged by a second measure (`grid`: 1 = every sixteenth of the song on one grid): 8 better and kept, sixteenths 0.48 to 0.91 on average, enjoyment and quality unchanged; 4 worse (they were steady already, or the song turns its beat round) and put back. First try, following only the eighth notes, let the beat slip by half a beat in quiet parts: thrown away before anything was published. The two new drum and bass songs were made with that first version and checked with `grid`: eighths 0.32 to 0.97 and 0.14 to 1.0.
+Open: songs of `liven.py` lie on a wandering song (Asante Mungu, Two Wings); they must be made again from the straight song, by whoever has `liven.py`. Slow and free country songs are left as they are: there the wandering is life.
+
+## Late start but everything else good (30 December, 23:30)
+Same Old Earth passed with everything but its groove came in bar 25: cut 4 bars before the groove, style place 3 became 1 (2 after `fall.py` with depth 11.5), enjoyment 7.61 to 7.68, fall 0.6 to 8.8 dB.
+
+## Greece and Egypt, 30 December
+Egypt has now eras 1 to 6. Greece has eras 2, 3 and 6; 1, 4 and 5 are missing. All five sing clearly (words 1.0, enjoyment 7.39 to 7.69), but the country ear is not content: Egypt era 3 place 8, era 4 place 16, Greece 12, 14, 11; it hears Mexico, Cuba, Brazil. All five prompts asked for a fast, festive, joyful song. Next for loop 2: the same texts with fewer and older instruments in the prompt and no "festive" or "cheerful"; or real hand drums, zurna and fiddle from `radio/s` over the finished song.
+
 ## Turkey (30 December, 18:20)
 Six songs by the study, one for each era, all passed `make.py` the first time (enjoyment 6.43 to 7.72, words 0.67 to 1.0). Country ear: eras 1 to 4 at place 2, 2, 6, 3; eras 5 and 6 at place 13 and 10. A second try of both with the same texts and seeds of their own, zurna, davul, saz and makam named first in the prompt, was not better (13 and 14, enjoyment lower) and was dropped. So the words of the prompt do not repair a modern song; next idea: real zurna and darbuka from `radio/s` over the finished song. When the end of a song is only humming, a smaller `sec` in the list ends it earlier; the file stays as it is.
 

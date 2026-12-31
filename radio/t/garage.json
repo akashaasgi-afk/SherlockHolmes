@@ -46,9 +46,9 @@
 "id": "garage-sun-in-your-chest",
 "ok": true,
 "title": "Sun in Your Chest",
-"bpm": 133.928,
-"beat": 8.964,
-"beat0": 0.004,
+"bpm": 133.925,
+"beat": 8.958,
+"beat0": 0,
 "place": 3,
 "sec": 150.0,
 "ts": 4,
@@ -63,6 +63,7 @@
 "ce": 7.51,
 "made": "2026-12-30",
 "hot": 86.02,
+"steady": 1,
 "hotof": 150.0
 },
 {
