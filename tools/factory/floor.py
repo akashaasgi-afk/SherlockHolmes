@@ -151,14 +151,14 @@ def techno(q,seed,C):
             s.put('tom',club.smp('808/lt25',1.12 if (k*3+b)%5==0 else .94),at(b,k),(.0,.35,.5,.42)[k%4]*(.8+.3*rng.random()),(-.35,.35)[k%2])
         if q['ride'] and b>=16 and zone(b)!=6 and b//8%2==0:[s.put('hat',RD,at(b,k),.5 if k%4==2 else .3,.3) for k in range(0,16,2)]
         for k in((3,7,10,15) if b//8%2 else (1,6,9,14)):s.put('rim',club.smp(('808/rs','808/cl')[b//16%2]),at(b,k),.5*(.6+.5*rng.random()),(-.45,.45)[k%2])
-    sub,mid=P.bassline(s,L,'roll');s.put('rum',f(mid,'low',210,2),0);s.put('sub',sub,0);s.b['tom']=f(s.b['tom'],'low',900,2)
+    sub,mid=P.bassline(s,L,'roll');rm=P.room(P.f(s.b['kick'],'low',400,2),.55,40,260,5);s.put('rum',.7*f(mid,'low',210,2)+1.3*rm/(abs(rm).max()+1e-9)*abs(mid).max(),0);s.put('sub',sub,0);s.b['tom']=f(s.b['tom'],'low',900,2)
     top=q['root']+36-(12 if q['root']>=31 else 0);x=np.arange(N);cu=np.interp(x,[0,16,30,32,39,40,56,71,72,79,80,96,104,112],[300,500,1100,350,2600,600,1300,2400,400,3000,1100,2600,1200,300])
     for b in range(6,N):
         if hole(b):continue
         z=zone(b);pt=q['stab'] if z in(0,1,2,6) or b//8%2 else q['st2'];sh=0 if b%8<6 else (1 if q['ch'][1]==1 else -2)
         for j,k in enumerate(pt):
             if b//8%4==1 and z!=2 and j%2:continue
-            y=P.sup([top+m+sh for m in q['ch']],.16,n=5,cut=(cu[b]*(1.3 if j%3==0 else .8),180+cu[b]*.12),q=1.1,seed=b*7+k);s.put('stab',y,at(b,k),.7*(.75+.3*rng.random()),(-.2,.2)[j%2])
+            y=P.sup([top+m+sh for m in q['ch']],.16,n=5,cut=(cu[b]*(1.3 if j%3==0 else .8),180+cu[b]*.12),q=1.1,seed=b*7+k);y=np.stack([P.drive(c,3.2) for c in y]);s.put('stab',y,at(b,k),.7*(.75+.3*rng.random()),(-.2,.2)[j%2])
     if q['box']:
         nt=[(at(b,k),int(st*.6),r+12+m,None,k%5==0) for b in range(B,out) if not rest(b) and not hole(b) and b//8%2 for k,m in((0,0),(2,0),(3,12),(6,1),(8,0),(11,12),(14,10))];s.put('box',box(s,nt,np.full(s.n,1500.),5.,3.5),0)
     for b in range(8,out):
@@ -167,13 +167,14 @@ def techno(q,seed,C):
         if q['color']=='taiko' and (rest(b) or z in(3,5) and b//8%2==0):
             for k,g in(((0,1.),(3,.6),(6,.8),(10,.6),(12,1.),(14,.7)) if b%2 else ((0,1.),(6,.7),(8,.9),(11,.5),(14,.6),(15,.8))):s.put('col',club.smp('tai',1.+.12*(k%3)),at(b,k),g,(-.3,.3)[k%2])
         if q['color']=='bell' and (rest(b) or z in(3,5) and b//8%2==0):[s.put('col',P.inst('hit' if 'hit' in P.PITCH and 0 else 'vib',top+12+m,.8,.2),at(b,k),.5,p) for k,m,p in(((0,q['ch'][1],-.4),(6,q['ch'][2],.4)) if b%2 else ((3,q['ch'][3]-12,.3),(11,0,-.3)))]
-        if q['color']=='drone' and b%4==0 and (rest(b) or b//8%2):y=P.sup([r+12,r+19,r+24],4*16*st/R,det=.02,n=5,cut=(200,1400),q=1.6,seed=b,rel=.3);s.put('col',y,at(b,0),.5)
+        if q['color']=='drone' and b%4==0 and (rest(b) or b//8%2):y=P.sup([r+12,r+19,r+24],4*16*st/R,det=.02,n=5,cut=(160,900),q=1.6,seed=b,rel=.3);s.put('col',y,at(b,0),.5)
         if q['color']=='clap' and z in(3,5):[s.put('col',club.smp(('clap1','clap2')[k%2]),at(b,k),g,p) for k,g,p in(((3,.5,.4),(7,.4,-.4),(10,.6,.4),(15,.4,-.4)) if b%2 else ((6,.5,-.4),(11,.5,.4)))]
         if q['color']=='anvil' and (z in(3,5) or rest(b)):[s.put('col',club.smp(('anvil','brake')[k%2]),at(b,k),g,.35) for k,g in(((4,.7),(11,.4)) if b%2 else ((2,.4),(7,.6),(12,.7)))]
         if q['color']=='choir' and (rest(b) or b//8%2==0) and b%2==0:
             for m in(0,7,12,15 if b%8<4 else 14):
                 y=P.inst('cho',top+m,2*16*st/R,.2);g=np.zeros(len(y));t=(np.arange(len(y))/st).astype(int);g=np.where(np.isin(t%16,(0,2,3,6,8,10,11,14)),1.,.12);s.put('col',y*np.convolve(g,np.ones(300)/300,'same'),at(b,0),.45,(-.5,.5)[m%2])
     words(s,C,top,[b for b in range(15,out,16)],.6,((0,0),(3,0),(6,0)))
+    s.b['kick']=np.stack([.6*c+.6*P.drive(c,6.) for c in s.b['kick']]);h=s.b['hat'];s.b['hat']=np.stack([.7*c+.35*P.drive(c/(abs(c).max()+1e-9),5.) for c in h])
     for d in(A,B,D):swell(s,d)
     s.put('air',P.echo(s.b['stab'],3*st,.5,6,400,5000)*.42+P.room(s.b['stab'],1.6)*.2+P.room(s.b['snare'],.6)*.2+P.room(s.b['rim'],.4)*.25+(P.room(s.b['col'],1.3)*.35 if 'col' in s.b else 0)+(P.echo(s.b['vox'],3*st,.55,7)*.8 if 'vox' in s.b else 0),0)
     return finish(s,dict(kick=1.45,snare=.36,hat=.42,rim=.14,tom=.3,rum=.8,sub=.6,stab=.36,box=.34,col=.44,vox=.34,air=.42,fx=.34),dict(sub=1.,rum=.95,tom=.7,stab=.45,box=.35,col=.3,air=.55),keys,-10.2,[-4.2,-3.2,-8.2,-12.5,-15.5,-18.5,-21,-23.5,-27])
