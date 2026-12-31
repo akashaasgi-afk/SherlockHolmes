@@ -1,5 +1,5 @@
 /* MUSIC SHOP v1, 31 December 2026 (tools/shop in GitHub). Prices of the Architect: 1.50 dollars a song, 15 dollars a year. The year is one payment and never renews by itself.
-   Stripe Managed Payments is the seller of record: it works out, collects and pays the tax. Without it nothing is sold: the shop says "Opening soon" and opens by itself on the day he switches it on. */
+   Stripe Managed Payments (Sold through Link, LLC) is the merchant of record, our company is the seller of record: it works out, collects and pays the tax. Without it nothing is sold: the shop says "Opening soon" and opens by itself on the day he switches it on. */
 const SHOP_SITE = "https://sherlock.gaiaspeakecosystem.com/radio/", SHOP_PRICE = { song: 150, year: 1500 }, SHOP_YEAR = 366 * 864e5;
 let shopSeen = { at: 0, open: false }, shopList = { at: 0, songs: [] };
 async function shopStripe(env, method, path, params) {
