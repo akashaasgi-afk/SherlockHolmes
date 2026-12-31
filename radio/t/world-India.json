@@ -342,7 +342,7 @@
 "ok": true,
 "title": "Naiya",
 "bpm": 115.154,
-"beat": 25.426,
+"beat": 0.416,
 "beat0": 0.416,
 "place": 1,
 "sec": 170.0,
@@ -358,15 +358,15 @@
 "meaning": "In the way of the wandering singers: the boat goes on, love is its oar; every shore drinks the same water",
 "ce": 7.43,
 "made": "2026-12-31",
-"hot": 94.2,
-"hotof": 170.0
+"hotof": 170.0,
+"hot": 6.67
 },
 {
 "id": "world-in-e3-ropni",
 "ok": true,
 "title": "Ropni Ke Din",
 "bpm": 152.02,
-"beat": 40.37,
+"beat": 0.112,
 "beat0": 0.112,
 "place": 1,
 "sec": 165.0,
@@ -382,7 +382,31 @@
 "meaning": "A song of the rice fields: planting day has come, friends, sing together; the water is in the field and we love the earth",
 "ce": 7.63,
 "made": "2026-12-31",
-"hot": 87.73,
+"hotof": 165.0,
+"hot": 87.73
+},
+{
+"id": "world-in-e4-saath-chalo",
+"ok": true,
+"title": "Saath Chalo",
+"bpm": 125.152,
+"beat": 0.156,
+"beat0": 0.156,
+"place": 1,
+"sec": 165.0,
+"era": 4,
+"ts": 4,
+"lang": "hi",
+"words": [
+"खुली सड़क है, ठंडी हवा है",
+"साथ चलो तो बात बने",
+"पेड़ झुके हैं करने सलाम",
+"बादल ने लिखा है तेरा नाम"
+],
+"meaning": "Golden cinema: the road is open, the wind is cool, come along with me; laugh on the way and the whole world is home",
+"ce": 7.58,
+"made": "2026-12-31",
+"hot": 5.91,
 "hotof": 165.0
 }
 ]
