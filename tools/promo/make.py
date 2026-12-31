@@ -42,6 +42,6 @@ en='+'.join(f'between(t,{c-.2:.3f},{c+CL:.3f})' for c in CT)
 f.append(f"[c{k+1}][{n+k+1}:v]overlay=0:0:enable='{en}'[cc]")
 cmd+=['-ss',f"{S['at']:.4f}",'-t',f'{tot:.4f}','-i',str(R/'t'/(S['song']+'.mp3'))]
 cmd+=['-i',str(pathlib.Path(__file__).parent/f"code-{S.get('code','S02')}.wav")]
-f.append(f"[{n+k+2}:a]loudnorm=I=-14:TP=-1.2,aresample=48000,afade=in:d=0.05,afade=out:st={tot-0.8:.3f}:d=0.8[m];[{n+k+3}:a]volume=0.15,aformat=channel_layouts=stereo,asplit[k1][k2];[k1]adelay={int(CT[0]*1000)}:all=1[k3];[k2]adelay={int(CT[1]*1000)}:all=1[k4];[m][k3][k4]amix=3:normalize=0:duration=first,alimiter=limit=0.9[a]")
+f.append(f"[{n+k+2}:a]loudnorm=I=-14:TP=-1.2,aresample=48000,afade=in:d=0.05,afade=out:st={tot-0.8:.3f}:d=0.8[m];[{n+k+3}:a]volume={S.get('cvol',.15)},aformat=channel_layouts=stereo,asplit[k1][k2];[k1]adelay={int(CT[0]*1000)}:all=1[k3];[k2]adelay={int(CT[1]*1000)}:all=1[k4];[m][k3][k4]amix=3:normalize=0:duration=first,alimiter=limit=0.9[a]")
 cmd+=['-filter_complex',';'.join(f),'-map','[cc]','-map','[a]','-t',f'{tot:.4f}','-c:v','libx264','-crf','19','-preset','medium','-pix_fmt','yuv420p','-c:a','aac','-b:a','192k','-ar','48000','-movflags','+faststart',out]
 subprocess.run(cmd,check=True);print(out,round(tot,2),'s')
