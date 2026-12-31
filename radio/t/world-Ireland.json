@@ -217,7 +217,7 @@
 },
 {
 "id": "world-ie-greine",
-"ok": true,
+"ok": false,
 "title": "Five Minutes Before Sunrise",
 "bpm": 122.384,
 "beat": 0.05,
@@ -230,14 +230,14 @@
 "words": [],
 "meaning": "The five minutes in which the whole hill holds its breath, and then the light",
 "ce": 7.61,
-"made": "2026-12-31",
+"made": "2026-12-31b",
 "air": "2026-12-31T17:00:00Z",
 "hot": 7.89,
 "hotof": 150.59
 },
 {
 "id": "world-ie-beach",
-"ok": true,
+"ok": false,
 "title": "Damhsa na mBeach (The Dance of the Bees)",
 "bpm": 117.988,
 "beat": 0.05,
@@ -250,14 +250,14 @@
 "words": [],
 "meaning": "The bees dance to tell one another where the flowers are",
 "ce": 7.43,
-"made": "2026-12-31",
+"made": "2026-12-31b",
 "air": "2026-12-31T17:00:00Z",
 "hot": 82.43,
 "hotof": 172.41
 },
 {
 "id": "world-ie-cosa",
-"ok": true,
+"ok": false,
 "title": "Buail an tUrlár",
 "bpm": 119.838,
 "beat": 0.05,
@@ -275,9 +275,59 @@
 ],
 "meaning": "Take off your shoes and strike the floor: the night is young and the music is fine",
 "ce": 7.62,
-"made": "2026-12-31",
+"made": "2026-12-31b",
 "air": "2026-12-31T17:00:00Z",
 "hot": 140.24,
 "hotof": 182.0
+},
+{
+"id": "world-ie-bad",
+"ok": true,
+"title": "Bád Beag",
+"bpm": 114.232,
+"beat": 0.05,
+"beat0": 0.05,
+"place": 1,
+"sec": 169.63,
+"era": 3,
+"ts": 6,
+"lang": "ga",
+"words": [
+"Ardaígí an seol, a bhádóirí",
+"Tá an ghaoth ar ár gcúl anois",
+"Bád beag ar fharraige mhór",
+"Is tá an baile ag glaoch orainn"
+],
+"meaning": "Raise the sail, boatmen, the wind is behind us: a small boat on a big sea, and home is calling",
+"ce": 7.37,
+"made": "2026-12-31",
+"air": "2026-12-31T18:00:00Z",
+"hot": 129.26,
+"hotof": 169.63
+},
+{
+"id": "world-ie-tus",
+"ok": true,
+"title": "Tús Nua",
+"bpm": 124.822,
+"beat": 0.05,
+"beat0": 0.05,
+"place": 1,
+"sec": 178.44,
+"era": 6,
+"ts": 4,
+"lang": "ga",
+"words": [
+"Is tús nua é, scaoil amach an t-éan",
+"Tá an spéir chomh mór leat féin",
+"Las an lampa, tosaigh an port",
+"Seo é an chéad lá den solas"
+],
+"meaning": "A new beginning: let the bird go free, the sky is as big as you are",
+"ce": 7.7,
+"made": "2026-12-31",
+"air": "2026-12-31T18:00:00Z",
+"hot": 101.96,
+"hotof": 178.44
 }
 ]
