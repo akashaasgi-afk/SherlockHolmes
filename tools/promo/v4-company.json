@@ -12,8 +12,8 @@
  "small": "Sherlock Holmes Investigations is a trading name of GaiaSpeak Ecosystem LLC (Wyoming), 30 N Gould St, Sheridan, WY 82801, USA. info@gaiaspeakecosystem.com. Made with AI.",
  "lines": [
   {
-   "say": "Before you pay, or sign: is the company real?",
-   "cap": "Before you pay or sign:<br>is the company <i>real</i>?",
+   "say": "Before you pay, or sign: is the company registered?",
+   "cap": "Before you pay or sign:<br>is it <i>registered</i>?",
    "film": [
     5.4,
     6.1
@@ -61,7 +61,7 @@
  "sub": "Sherlock Holmes Investigations",
  "cta": "Scan and ask",
  "address": "sherlock.gaiaspeakecosystem.com",
- "note": "Company check: £100 including all taxes, for one UK company, whatever the result. No delivery charge. Paid searches in other registers only if you agree to the cost first. The delivery date is agreed in writing before you pay. The register is public and free to search yourself. Sherlock Holmes Investigations is a trading name of GaiaSpeak Ecosystem LLC (Wyoming), 30 N Gould St, Sheridan, WY 82801, USA. info@gaiaspeakecosystem.com. Made with AI.",
+ "note": "Company check: £100 including all taxes, for one UK company, whatever the result. No delivery charge. Paid searches in other registers only if you agree to the cost first. The delivery date is agreed in writing before you pay. The report shows what is registered. It is not a guarantee of trustworthiness. The register is public and free to search yourself. Sherlock Holmes Investigations is a trading name of GaiaSpeak Ecosystem LLC (Wyoming), 30 N Gould St, Sheridan, WY 82801, USA. info@gaiaspeakecosystem.com. Made with AI.",
  "captop": 140,
  "foot": 1600
 }
