@@ -43,7 +43,8 @@
 "steady": 1,
 "hot": 87.47,
 "hotof": 138.61,
-"voice": "everybody"
+"voice": "everybody",
+"air": "2026-12-31T14:00:00Z"
 },
 {
 "id": "breaks-roots-like-lightning",
@@ -112,7 +113,8 @@
 "ce": 7.44,
 "made": "2026-12-31",
 "hot": 130.22,
-"hotof": 165.0
+"hotof": 165.0,
+"air": "2026-12-31T14:00:00Z"
 },
 {
 "id": "breaks-paint-the-street",
@@ -135,7 +137,8 @@
 "ce": 7.79,
 "made": "2026-12-31",
 "hot": 94.41,
-"hotof": 178.36
+"hotof": 178.36,
+"air": "2026-12-31T14:00:00Z"
 },
 {
 "id": "breaks-tambourine-moon",
@@ -158,7 +161,8 @@
 "ce": 7.59,
 "made": "2026-12-31",
 "hot": 123.6,
-"hotof": 174.92
+"hotof": 174.92,
+"air": "2026-12-31T14:00:00Z"
 },
 {
 "id": "breaks-giant",
@@ -181,6 +185,7 @@
 "ce": 7.49,
 "made": "2026-12-31",
 "hot": 158.05,
-"hotof": 187.17
+"hotof": 187.17,
+"air": "2026-12-31T14:00:00Z"
 }
 ]

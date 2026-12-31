@@ -156,7 +156,8 @@
 "made": "2026-12-31",
 "tool": "redrum.py",
 "hot": 121.7,
-"hotof": 162.32
+"hotof": 162.32,
+"air": "2026-12-31T14:00:00Z"
 },
 {
 "id": "dnb-sun-is-a-drum",
@@ -180,7 +181,8 @@
 "made": "2026-12-31",
 "tool": "redrum.py",
 "hot": 120.36,
-"hotof": 167.94
+"hotof": 167.94,
+"air": "2026-12-31T14:00:00Z"
 },
 {
 "id": "dnb-fathers-tree",
@@ -204,6 +206,7 @@
 "made": "2026-12-31",
 "tool": "redrum.py",
 "hot": 87.13,
-"hotof": 167.91
+"hotof": 167.91,
+"air": "2026-12-31T14:00:00Z"
 }
 ]

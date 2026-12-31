@@ -86,7 +86,8 @@
 "beat0": 0.249,
 "hot": 100.4,
 "steady": 1,
-"hotof": 150.0
+"hotof": 150.0,
+"air": "2026-12-31T14:00:00Z"
 },
 {
 "id": "progressive-p-a-thousand-small-streams",

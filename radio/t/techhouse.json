@@ -18,7 +18,8 @@
 "ce": 6.51,
 "made": "2026-12-31",
 "hot": 65.62,
-"hotof": 107.05
+"hotof": 107.05,
+"air": "2026-12-31T14:00:00Z"
 },
 {
 "id": "techhouse-shake-the-morning",
@@ -222,7 +223,8 @@
 "made": "2026-12-31",
 "tool": "fall.py",
 "hot": 33.7,
-"hotof": 95.66
+"hotof": 95.66,
+"air": "2026-12-31T14:00:00Z"
 },
 {
 "id": "techhouse-thank-you-feet",
@@ -246,6 +248,7 @@
 "made": "2026-12-31",
 "hotof": 169.98,
 "tool": "turn8.py",
-"hot": 81.62
+"hot": 81.62,
+"air": "2026-12-31T14:00:00Z"
 }
 ]

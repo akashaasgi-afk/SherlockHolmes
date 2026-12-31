@@ -64,7 +64,8 @@
 "made": "2026-12-31",
 "hot": 86.02,
 "steady": 1,
-"hotof": 150.0
+"hotof": 150.0,
+"air": "2026-12-31T14:00:00Z"
 },
 {
 "id": "garage-midnight-river",
@@ -87,7 +88,8 @@
 "ce": 7.16,
 "made": "2026-12-31",
 "hot": 25.08,
-"hotof": 128.86
+"hotof": 128.86,
+"air": "2026-12-31T14:00:00Z"
 },
 {
 "id": "garage-same-street-2",
@@ -110,7 +112,8 @@
 "ce": 6.69,
 "made": "2026-12-31",
 "hot": 66.52,
-"hotof": 142.44
+"hotof": 142.44,
+"air": "2026-12-31T14:00:00Z"
 },
 {
 "id": "garage-good-love",
@@ -133,7 +136,8 @@
 "ce": 6.96,
 "made": "2026-12-31",
 "hot": 5.3,
-"hotof": 164.63
+"hotof": 164.63,
+"air": "2026-12-31T14:00:00Z"
 },
 {
 "id": "garage-bus-stop",
@@ -156,7 +160,8 @@
 "ce": 7.76,
 "made": "2026-12-31",
 "hot": 56.09,
-"hotof": 192.22
+"hotof": 192.22,
+"air": "2026-12-31T14:00:00Z"
 },
 {
 "id": "garage-kettle",
@@ -166,7 +171,7 @@
 "beat": 0,
 "beat0": 0,
 "place": 2,
-"sec": 188.73,
+"sec": 174.55,
 "ts": 4,
 "lang": "en",
 "words": [
@@ -178,7 +183,8 @@
 "meaning": "There is room at the table for the whole street",
 "ce": 7.47,
 "made": "2026-12-31",
-"hot": 126.06,
-"hotof": 188.73
+"hot": 111.86,
+"hotof": 174.55,
+"air": "2026-12-31T14:00:00Z"
 }
 ]

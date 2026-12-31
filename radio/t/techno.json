@@ -65,7 +65,8 @@
 "beat0": 0,
 "hot": 110.01,
 "steady": 1,
-"hotof": 150.0
+"hotof": 150.0,
+"air": "2026-12-31T14:00:00Z"
 },
 {
 "id": "techno-dawn-machine",
