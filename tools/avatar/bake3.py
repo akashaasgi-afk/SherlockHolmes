@@ -23,7 +23,7 @@ def alive(q,tok,b):  # sway from the mixer up, a nod of the head, hands that pul
   if tok[1:] in hand:
     cx,cy,r=hand[tok[1:]];cx,cy=cx*W+9*s,cy*H;m=np.exp(-(((X-cx)/(r*W))**2+((Y-cy)/(r*W))**2)**2);z=(.11 if tok=='@blow' else .055)*hit;dx=dx+m*(X-cx)*z;dy=dy+m*((Y-cy)*z-5*hit)
   return cv2.remap(q,(X-dx).astype(np.float32),(Y-dy).astype(np.float32),cv2.INTER_LINEAR,borderMode=cv2.BORDER_REPLICATE)
-head={'down':(.012,.068)}  # how far the head travels from the clip to the pose (part of W, H): the two pictures meet on the way, so no double face
+head={'down':(.012,.068),'ear':(.0,.03)}  # how far the head travels from the clip to the pose (part of W, H): the two pictures meet on the way, so no double face
 def nod(q,f,k):
   dx,dy=f[0]*W*k,f[1]*H*k;m=np.exp(-(((X-.5*W)/(.36*W))**2+((Y-.25*H)/(.3*H))**2)**2)
   return cv2.remap(q,(X-dx*m).astype(np.float32),(Y-dy*m).astype(np.float32),cv2.INTER_LINEAR,borderMode=cv2.BORDER_REPLICATE)
