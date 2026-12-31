@@ -410,30 +410,6 @@
 "hotof": 165.0
 },
 {
-"id": "world-in-e6-dhoop",
-"ok": false,
-"title": "Dhoop Ki Beti (Daughter of Sunlight)",
-"bpm": 124.764,
-"beat": 0.1,
-"beat0": 0.1,
-"place": 1,
-"sec": 174.58,
-"era": 6,
-"ts": 4,
-"lang": "hi",
-"words": [
-"धूप की बेटी हूँ मैं, हवा की सहेली",
-"जहाँ भी जाऊँ मैं, नहीं मैं अकेली",
-"पर्बत ने सिखलाया मुझको सर उठा के चलना",
-"नदिया ने सिखलाया मुझको हर साँचे में ढलना"
-],
-"meaning": "I am the daughter of sunlight and a friend of the wind; I am never alone",
-"ce": 7.48,
-"made": "2026-12-31",
-"hot": 28.95,
-"hotof": 174.58
-},
-{
 "id": "world-in-e5-ghunghroo",
 "ok": true,
 "title": "Ghunghroo (Ankle Bells)",
@@ -458,80 +434,8 @@
 "hotof": 185.57
 },
 {
-"id": "world-in-e4-panchhi",
-"ok": false,
-"title": "Panchhi Re (Hey Little Bird)",
-"bpm": 120.23,
-"beat": 0.1,
-"beat0": 0.1,
-"place": 1,
-"sec": 199.13,
-"era": 4,
-"ts": 4,
-"lang": "hi",
-"words": [
-"पंछी रे, ओ पंछी रे, आसमाँ तेरा है",
-"पंख तो खोल ज़रा, नया सवेरा है",
-"डाली डाली फूल खिले हैं, हवा ने छेड़ा साज़",
-"नदिया बोली, पर्बत बोले, तू भी दे आवाज़"
-],
-"meaning": "The sky is yours, little bird: open your wings, it is a new morning",
-"ce": 7.42,
-"made": "2026-12-31",
-"hot": 161.79,
-"hotof": 199.13
-},
-{
-"id": "world-in-e6-dha-dhin",
-"ok": false,
-"title": "Dha Dhin Dha (The Tabla Speaks)",
-"bpm": 132.414,
-"beat": 0.1,
-"beat0": 0.1,
-"place": 1,
-"sec": 184.37,
-"era": 6,
-"ts": 4,
-"lang": "hi",
-"words": [
-"तबला बोले धा धिन धिन धा",
-"मन का मोर है नाच उठा",
-"धा धिन धा, धा धिन धा",
-"धरती माँ के आँगन में"
-],
-"meaning": "The tabla speaks and the peacock of the heart begins to dance; one sun is near to all",
-"ce": 7.74,
-"made": "2026-12-31",
-"hot": 152.35,
-"hotof": 184.37
-},
-{
-"id": "world-in-e2-boond-sagar",
-"ok": false,
-"title": "Boond Mein Sagar (The Ocean in a Drop)",
-"bpm": 106.844,
-"beat": 0.1,
-"beat0": 0.1,
-"place": 1,
-"sec": 171.62,
-"era": 2,
-"ts": 4,
-"lang": "hi",
-"words": [
-"बूँद में सागर, सागर में बूँद",
-"बाहर क्या ढूँढे, भीतर है गूँज",
-"माटी का दीपक, नेह की बाती",
-"जलता रहे तो रात मुस्काती"
-],
-"meaning": "The ocean lives in the drop; what you look for outside sings inside you",
-"ce": 7.0,
-"made": "2026-12-31",
-"hot": 141.61,
-"hotof": 171.62
-},
-{
 "id": "world-in-e6-dhoop-2",
-"ok": true,
+"ok": false,
 "title": "Dhoop Ki Beti (Daughter of Sunlight)",
 "bpm": 131.996,
 "beat": 0.1,
@@ -579,7 +483,7 @@
 },
 {
 "id": "world-in-e2-boond-sagar-2",
-"ok": true,
+"ok": false,
 "title": "Boond Mein Sagar (The Ocean in a Drop)",
 "bpm": 126.1,
 "beat": 0.1,
