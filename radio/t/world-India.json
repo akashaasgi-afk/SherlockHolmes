@@ -408,5 +408,101 @@
 "made": "2026-12-31",
 "hot": 50.71,
 "hotof": 165.0
+},
+{
+"id": "world-in-e6-dhoop",
+"ok": true,
+"title": "Dhoop Ki Beti (Daughter of Sunlight)",
+"bpm": 124.764,
+"beat": 40.552,
+"beat0": 0.156,
+"place": 1,
+"sec": 215.0,
+"era": 6,
+"ts": 4,
+"lang": "hi",
+"words": [
+"धूप की बेटी हूँ मैं, हवा की सहेली",
+"जहाँ भी जाऊँ मैं, नहीं मैं अकेली",
+"पर्बत ने सिखलाया मुझको सर उठा के चलना",
+"नदिया ने सिखलाया मुझको हर साँचे में ढलना"
+],
+"meaning": "I am the daughter of sunlight and a friend of the wind; I am never alone",
+"ce": 7.48,
+"made": "2026-12-31",
+"hot": 69.41,
+"hotof": 215.0
+},
+{
+"id": "world-in-e5-ghunghroo",
+"ok": true,
+"title": "Ghunghroo (Ankle Bells)",
+"bpm": 127.728,
+"beat": 24.567,
+"beat0": 0.14,
+"place": 1,
+"sec": 210.0,
+"era": 5,
+"ts": 4,
+"lang": "hi",
+"words": [
+"घुँघरू बोले छम छम छम, साथ में नाचें तुम और हम",
+"धरती घूमे गोल गोल, तू भी मीठे बोल बोल",
+"नानी ने जो गीत सिखाया, आज वही होंठों पे आया",
+"आँगन आँगन धूम मची है, सबने मिलकर ढोल बजाया"
+],
+"meaning": "Ankle bells ring, grandmother and child dance under the neem tree",
+"ce": 7.44,
+"made": "2026-12-31",
+"hot": 133.55,
+"hotof": 210.0
+},
+{
+"id": "world-in-e4-panchhi",
+"ok": true,
+"title": "Panchhi Re (Hey Little Bird)",
+"bpm": 120.23,
+"beat": 16.001,
+"beat0": 0.032,
+"place": 1,
+"sec": 215.0,
+"era": 4,
+"ts": 4,
+"lang": "hi",
+"words": [
+"पंछी रे, ओ पंछी रे, आसमाँ तेरा है",
+"पंख तो खोल ज़रा, नया सवेरा है",
+"डाली डाली फूल खिले हैं, हवा ने छेड़ा साज़",
+"नदिया बोली, पर्बत बोले, तू भी दे आवाज़"
+],
+"meaning": "The sky is yours, little bird: open your wings, it is a new morning",
+"ce": 7.42,
+"made": "2026-12-31",
+"hot": 177.69,
+"hotof": 215.0
+},
+{
+"id": "world-in-e6-dha-dhin",
+"ok": true,
+"title": "Dha Dhin Dha (The Tabla Speaks)",
+"bpm": 132.414,
+"beat": 25.771,
+"beat0": 0.396,
+"place": 1,
+"sec": 210.0,
+"era": 6,
+"ts": 4,
+"lang": "hi",
+"words": [
+"तबला बोले धा धिन धिन धा",
+"मन का मोर है नाच उठा",
+"धा धिन धा, धा धिन धा",
+"धरती माँ के आँगन में"
+],
+"meaning": "The tabla speaks and the peacock of the heart begins to dance; one sun is near to all",
+"ce": 7.74,
+"made": "2026-12-31",
+"hot": 178.02,
+"hotof": 210.0
 }
 ]
