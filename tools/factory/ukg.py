@@ -34,6 +34,11 @@ TABLE=dict(
  night=dict(bpm=133,sw=.6,kit=1,bass='reese',riff=('talk','roll'),move='dark',stab='piano',spark='kal',four=0,up=0,form=1),
  ladder=dict(bpm=135,sw=.58,kit=0,bass='organ',riff=('offb','roll'),move='lift',stab='brass',spark=None,four=1,up=0,form=2),
  cellar=dict(bpm=131,sw=.62,kit=1,bass='warp',riff=('deepq','drag'),move='climb',stab='sax',spark='piz',four=0,up=0,form=0),
+ window=dict(bpm=132,sw=.6,kit=0,bass='organ',riff=('roll','stairs'),move='climb',stab='guitar',spark='pan',four=1,up=0,form=1),
+ biscuit=dict(bpm=134,sw=.61,kit=1,bass='warp',riff=('bump','offb'),move='float',stab='harp',spark='mar',four=0,up=0,form=2),
+ market=dict(bpm=136,sw=.58,kit=2,bass='organ',riff=('talk','hopp'),move='dark',stab='sax',spark='vib',four=1,up=0,form=0),
+ umbrella=dict(bpm=130,sw=.63,kit=0,bass='warp',riff=('stairs','skip'),move='lift',stab='organ',spark='hrp',four=0,up=0,form=1),
+ parrot=dict(bpm=133,sw=.6,kit=2,bass='organ',riff=('drag','bump'),move='warm',stab='rhodes',spark='flt',four=0,up=0,form=2),
  samba=dict(bpm=135,sw=.57,kit=1,bass='warp',riff=('roll','talk'),move='warm',stab='piano',spark='mar',four=0,up=2))
 KICK=[(0,10),(0,7,10),(0,10,13),(0,3,10)];RIM=['...x.....x....x.','.x....x....x..x.','...x..x..x......','......x..x.x..x.']
 def pitch(x):
