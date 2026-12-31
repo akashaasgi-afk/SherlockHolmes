@@ -1,0 +1,52 @@
+[
+{
+"id": "funk-shake-the-dust",
+"ok": true,
+"title": "Shake the Dust",
+"bpm": 115.558,
+"beat": 0,
+"beat0": 0,
+"place": 1,
+"sec": 180.69,
+"ts": 4,
+"lang": "en",
+"words": [
+"Shake the dust off your shoulders, shine",
+"You've been carrying the night, now carry sunshine",
+"Boots on the boards, hear the old wood sing",
+"Give me a bassline and a bell to ring"
+],
+"meaning": "Shake off the old dust and shine",
+"ce": 7.71,
+"made": "2026-12-31",
+"new": "the first funky house song: slap bass and a real horn section",
+"air": "2026-12-31T17:00:00Z",
+"hot": 122.54,
+"hotof": 180.69
+},
+{
+"id": "funk-brass-garden",
+"ok": true,
+"title": "Brass Garden",
+"bpm": 114.366,
+"beat": 0,
+"beat0": 0,
+"place": 1,
+"sec": 203.56,
+"ts": 4,
+"lang": "en",
+"words": [
+"Plant a horn and watch it grow",
+"up through the pavement, row by row",
+"Plant a horn and watch it grow",
+"up through the pavement, row by row"
+],
+"meaning": "A garden that grows out of horns",
+"ce": 7.87,
+"made": "2026-12-31",
+"new": "mostly instrumental: a street brass band with sousaphone as the bass",
+"air": "2026-12-31T17:00:00Z",
+"hot": 123.81,
+"hotof": 203.56
+}
+]
