@@ -164,5 +164,25 @@
 "hot": 162.96,
 "hotof": 193.4,
 "air": "2026-12-31T14:00:00Z"
+},
+{
+"id": "acid-f-bamboo",
+"ok": true,
+"title": "Bamboo Circuit",
+"bpm": 134,
+"beat": 0,
+"beat0": 0,
+"place": 1,
+"sec": 202.63,
+"ts": 4,
+"lang": "en",
+"words": [],
+"meaning": "Wood and wire play the same game",
+"new": "marimba in threes against the 303",
+"ce": 6.09,
+"made": "2026-12-31",
+"air": "2026-12-31T17:00:00Z",
+"hot": 69.85,
+"hotof": 202.63
 }
 ]

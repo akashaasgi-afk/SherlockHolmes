@@ -1,0 +1,219 @@
+#!/usr/bin/env python3
+"""Real club records without a song on top: acid, techno, trance, breaks. The Architect, 31 December 2026: "learn every style to the smallest detail before you play it again; little songs are dead".
+Read first (Attack: Armando acid, rolling techno; Native Instruments acid house and breakbeat; musicradar TB-303 and trance tips; EDMProd and Beatport techno):
+acid = one bar of 303, saw through a sharp 18 dB filter, resonance about two thirds, accents open the filter, few slides, a 12 step line over 16, 909, rimshots in the gaps, clap fill in bar 4; the filter IS the form
+techno = hard kick, a rumble of sixteenths that ducks under it, offbeat hats, ride on eighths, low toms on every sixteenth, one stab of 1 or 2 bars whose filter moves, 3/16 delay; claps sparingly; voice only as one word far away
+trance = tight kick, bass slap-bang BETWEEN the kicks, gated chords, detuned saws in a big room, one tune, a break of melody, snares like a machine gun, the key lifts for the last peak
+breaks = a live drummer who never plays four even kicks, ghost notes, rolls into the bar, fuzzed bass locked to the kick, horns and guitar that answer
+  python3 tools/factory/floor.py NAME out.wav [seed] [STEMS of our own unused song, only for single syllables]      NAME = a row of the tables"""
+import sys,os,numpy as np,soundfile as sf
+sys.dont_write_bytecode=True;sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)))
+import produce as P,club,ukg
+R=P.R;hz=P.hz;f=P.f;_=None
+N=112;A,b1,B,b2,D,out=8,32,40,72,80,104
+zone=lambda b:0 if b<A else 1 if b<b1 else 2 if b<B else 3 if b<b2 else 4 if b<D else 5 if b<out else 6
+hole=lambda b:b in(A-1,B-1,D-1);rest=lambda b:zone(b) in(2,4)
+ACID=dict(
+ honey=dict(bpm=136,root=33,lines=([0,_,12,0,_,3,0,_,0,12,_,10,0,_,7,_],[0,0,_,12,_,0,15,_,0,_,10,0,_,12,3,_]),slide=(3,11,14),acc=(2,5,9,14),l2=[0,_,7,_,12,_,_,10,_,3,_,_],color='did',kit=0),
+ tuba=dict(bpm=139,root=31,lines=([0,12,_,0,_,0,3,_,0,_,12,5,_,0,_,10],[0,_,0,12,0,_,_,7,0,_,3,_,12,_,0,-2]),slide=(1,6,15),acc=(1,4,10,13),l2=[12,_,_,0,_,15,_,_,10,_,0,_],color='brs',kit=1),
+ bamboo=dict(bpm=134,root=28,lines=([0,_,_,12,0,_,10,_,_,0,12,_,3,_,0,_],[0,_,5,_,12,_,0,0,_,7,_,12,_,0,_,3]),slide=(6,10,12),acc=(3,6,10),l2=[0,_,12,_,_,7,_,10,_,_,5,_],color='mar',kit=2))
+TECHNO=dict(
+ mountain=dict(bpm=137,root=29,stab=[0,3,6,9,14],ch=(0,3,7,10),st2=[2,7,10,13],color='taiko',ride=1,box=0),
+ foundry=dict(bpm=139,root=31,stab=[3,6,11],ch=(0,1,7),st2=[0,3,6,9,12,15],color='anvil',ride=0,box=1),
+ northwind=dict(bpm=134,root=28,stab=[2,5,8,11,14],ch=(0,7,12,15),st2=[6,14],color='choir',ride=1,box=0))
+TRANCE=dict(
+ snowmelt=dict(bpm=138,root=31,prog=(0,-4,3,-2),tune=[(0,3,19),(3,3,15),(6,2,14),(8,6,12),(14,2,14),(16,3,15),(19,3,19),(22,2,20),(24,8,19),(32,3,22),(35,3,19),(38,2,15),(40,6,14),(46,2,15),(48,6,17),(54,2,14),(56,8,10)],lead2='dul',pad='vln'),
+ lantern=dict(bpm=140,root=28,prog=(-4,-2,0,0),tune=[(0,4,20),(4,2,19),(6,4,15),(12,2,12),(14,2,14),(16,4,17),(20,2,15),(22,4,14),(28,4,10),(32,6,12),(38,2,15),(40,6,19),(48,3,24),(51,3,22),(54,2,19),(56,8,15)],lead2='vib',pad='cho'))
+BREAKS=dict(
+ tworivals=dict(bpm=134,root=28,ph=(('funk',1),('funk',4),('soul',2),('funk',7)),bass='slp',horn='brs',gtr='gmu',riff=[(0,2,0),(3,1,12),(6,2,10),(10,1,0),(11,1,3),(14,2,5),(16,2,0),(19,1,12),(22,2,15),(26,3,7),(30,1,3)]),
+ icecream=dict(bpm=137,root=33,ph=(('soul',4),('funk',6),('hip',2),('funk',3)),bass='ebf',horn='tbn',gtr='ovg',riff=[(0,3,0),(4,1,0),(7,2,-2),(10,3,3),(16,3,0),(20,1,12),(23,2,10),(26,2,7),(29,2,5)]))
+def fresh(bpm,seed):P.rng=np.random.default_rng(seed);s=P.Song(bpm,N,.5);return s,P.rng
+def box(s,notes,cut,q=4.8,dirt=2.3):
+    """a 303: notes (start, length, midi, slide from, accent). Three poles, envelope into the filter, accent opens it wider and shorter"""
+    n=s.n;fr=np.zeros(n);g=np.zeros(n);c=np.full(n,200.)
+    for i,l,m,sl,ac in notes:
+        e=min(n,i+l);t=np.arange(e-i)/R;p=np.full(e-i,float(m))
+        if sl is not None:p+=(sl-m)*np.exp(-t/.028)
+        fr[i:e]=hz(p);k=cut[min(i,n-1)];g[i:e]=(1.2 if ac else .8)*np.minimum(1,t/.002)*np.minimum(1,(t[-1]-t)/.005);c[i:e]=180+k*(1+(1.3 if ac else 0))*np.exp(-t/(.055 if ac else .13))+k*.22
+    fr[fr==0]=55;ph=np.cumsum(fr)/R;x=P.saw(ph);x=P.svf(x,np.minimum(c*1.5,9000),.7)[0];lo,ba=P.svf(x,np.minimum(c,8000),q);return P.drive(P.drive(lo+.35*ba,dirt)*g,1.4)
+def syll(d,st):
+    if not d:return []
+    return ukg.pieces(P.voice(P.load(d)['vocals']),st)
+def swell(s,d_,bars=4,g=.32):
+    n=int(bars*16*s.st);w=P.rng.standard_normal((2,n));t=np.arange(n)/n;s.put('fx',np.stack([P.svf(c,300+8500*t**2,1.6)[1] for c in w])*t**2*g,s.at(d_,0)-n)
+def four(s,rng,K,CL,hc,ho,style,keys,clapb=2):
+    """909 floor: kick on every beat, clap, sixteenth hats with loud and soft, an edit at the end of every eight"""
+    at=s.at
+    for b in range(N):
+        if hole(b):
+            for k in range(0,12):s.put('snare',CL,at(b,k),.15+.035*k)
+            continue
+        z=zone(b);e=b//8;last=b%8==7
+        if not rest(b):
+            for k in(0,4,8,12):
+                if last and (e%3==0 and k==12 or e%3==1 and k>=8):continue
+                i=at(b,k);s.put('kick',K,i);keys.append(i)
+            if b>=clapb:[s.put('snare',CL,at(b,k),.75) for k in(4,12)]
+            if b%4==3 and b>=8:[s.put('snare',CL,at(b,k),g) for k,g in(((14,.3),(15,.45)) if e%2 else ((10,.25),(15,.4)))]
+            if last:[s.put('snare',CL,at(b,k),.2+.06*j) for j,k in enumerate((9,11,13,14,15))]
+        for k in range(16):
+            if rest(b) and k%4!=2:continue
+            if b>=2:s.put('hat',hc,at(b,k),(.22,.34,.12,.3)[k%4]*(.8+.35*rng.random()),-.2)
+        if (b>=4 and not rest(b)) or z==2 and b>=b1+4:
+            for k in(2,6,10,14):s.put('hat',ho,at(b,k),(.55 if not rest(b) else .25)*(1 if k!=10 or e%2 else .7),.12)
+        if b%16==0:s.put('fx',club.smp('808/cy2525'),at(b,0),.6 if b else .25)
+def words(s,C,root,bars,g=.6,run=(0,)):
+    """one syllable of our own singer, far away, with an echo: never a line, never a verse"""
+    for j,b in enumerate(bars):
+        if C:
+            _,p,x=C[j%min(6,len(C))]
+            for k,m in run:s.put('vox',ukg.tune(x,p,root+m,2.6*s.st),s.at(b,k),g,(-.25,.25)[j%2])
+def finish(s,bus,duck,keys,loud=-10.8,want=None):
+    if 'vox' not in s.b:s.put('vox',np.zeros((2,10)),0)
+    s.falls=[(s.at(b1,0),s.at(b1+4,0),.27),(s.at(b1+4,0),s.at(B-1,0),.42),(s.at(b2,0),s.at(b2+4,0),.3),(s.at(b2+4,0),s.at(D-1,0),.45)]
+    if want:s.want=want
+    return P.master(s,bus,duck,keys,loud)
+def acid(q,seed,C):
+    s,rng=fresh(q['bpm'],seed);at=s.at;st=s.st;keys=[];K=P.kick(52,.15,230,1.,3.2);CL=club.smp(('808/cp','linn/snare-h','808/cp')[q['kit']]);hc=P.hat(.016,8600);ho=P.hat(.09,7200);RM=club.smp('808/rs')
+    four(s,rng,K,CL,hc,ho,'acid',keys);x=np.arange(s.n)/(16*st)            # bars
+    cut=350+np.interp(x,[0,6,16,30,32,36,39.5,40,56,70,72,76,79.5,80,96,104,112],[150,500,900,2600,700,1500,4200,1200,2000,4200,600,1500,4800,2200,4800,3000,300])
+    L1,L2=[],[];base=q['root']+12
+    for b in range(N):
+        if hole(b) and b!=D-1:continue
+        z=zone(b);l=q['lines'][(b//8)%2 if z<5 else (b//4)%2]
+        for k in range(16):
+            m=l[k]
+            if m is None or (b%8==7 and k>=12 and b%16==7):continue
+            if b%8==7 and k>=8:m=l[(k+4)%16] if l[(k+4)%16] is not None else m      # the last bar of eight turns the line round
+            pr=l[(k-1)%16];sl=k in q['slide'] and pr is not None;L1.append((at(b,k),int(st*(1.02 if (k+1)%16 in q['slide'] else .62)),base+m,base+pr if sl else None,k in q['acc']))
+            if z in(3,5) and k%12 is not None:
+                n=(b*16+k)%12;w=q['l2'][n]
+                if w is not None and (b//8)%2:L2.append((at(b,k),int(st*.55),base+12+w,None,n%5==0))
+        if not rest(b):
+            for k in((3,6,11) if b%2 else (3,10,14)):s.put('rim',RM,at(b,k),.5*(.7+.4*rng.random()),.35)
+            if b//8%2:[s.put('rim',club.smp('cr78/tamb-short'),at(b,k),.45,-.4) for k in((4,12,15) if b%4==2 else (4,12))]
+            if b//8%3==2:[s.put('rim',club.smp(('conga','cr78/bongo-h','linn/conga-m')[q['kit']]),at(b,k),.5*(.6+.5*rng.random()),-.3) for k in(2,3,6,9,11,14)]
+    s.put('box',box(s,L1,cut),0,1,-.12);s.put('box2',box(s,L2,cut*.8+300,5.,2.),0,1,.4) if L2 else 0
+    # under the box a clean sub on the offbeats, so that the floor has a body
+    for b in range(4,N):
+        if rest(b) or hole(b) or zone(b)==6 and b>=out+4:continue
+        for k in(2,6,10,14):l=int(st*1.5);t=np.arange(l)/R;m=q['root']+(q['lines'][0][8] or 0)*0;s.put('sub',P.drive(np.sin(2*np.pi*hz(m+(12 if hz(m)<40 else 0))*t),1.5)*np.minimum(1,t/.004)*np.minimum(1,(t[-1]-t)/.02),at(b,k),.9)
+    top=q['root']+36
+    for b in range(8,out):
+        z=zone(b)
+        if hole(b) or not(rest(b) or b//8%2==0 and z>1):continue
+        if q['color']=='did':
+            if b%2==0:x=P.inst('did',q['root']+12,1.9*16*st/R,.2) if 'did' in P.PITCH else club.smp('did0');s.put('col',x,at(b,0),.45,.2)
+        elif q['color']=='brs':[s.put('col',P.inst('tbn',q['root']+24+m,.22,.05),at(b,k),.8,.2) for k,m in(((0,0),(3,0),(6,3),(10,5)) if b%4<2 else ((0,7),(4,5),(7,3),(12,-2)))]
+        else:[s.put('col',P.inst('mar',top+m,.5,.1),at(b,k),.7*(.7+.4*rng.random()),(-.4,.4)[j%2]) for j,(k,m) in enumerate(((0,0),(3,7),(5,10),(8,3),(11,12),(13,7)) if b%2 else ((1,3),(4,0),(7,7),(10,15),(14,10)))]
+    words(s,C,top,[b for b in range(11,out,8)],.6,((8,0),))
+    for b in range(8,out):                                       # a warm short chord behind the box, so that it has somebody to talk to
+        if hole(b) or b//8%2==0 and not rest(b):continue
+        for k in((3,10) if b%2 else (6,)):[s.put('org',ukg.organ(top-12+m,.16 if not rest(b) else .3),at(b,k),.5,p) for m,p in((0,-.3),(3,.1),(7,.3),(10,-.1))]
+    for d in(A,B,D):swell(s,d)
+    s.put('air',P.echo(s.b['box'],3*st,.38,4)*.22+P.room(s.b['snare'],.5)*.2+P.room(s.b['rim'],.25)*.3+(P.room(s.b['col'],1.2)*.35)+P.room(s.b['org'],1.)*.3+(P.echo(s.b['vox'],3*st,.5,6)*.7 if 'vox' in s.b else 0),0)
+    return finish(s,dict(kick=1.1,snare=.42,hat=.32,rim=.34,sub=.62,box=.62,box2=.3,col=.34,org=.34,vox=.4,air=.4,fx=.32),dict(sub=.95,box=.35,box2=.3,col=.4,air=.4),keys)
+def techno(q,seed,C):
+    s,rng=fresh(q['bpm'],seed);at=s.at;st=s.st;keys=[];r=q['root']+(12 if hz(q['root'])<41 else 0);K=P.kick(max(46,hz(r)) if hz(r)<56 else 49,.17,240,1.1,4.);CL=club.smp('808/cp');hc=club.smp('808/ch');ho=P.hat(.08,7600);RD=club.smp('linn/ride')
+    four(s,rng,K,CL,hc,ho,'techno',keys,8);L=[]
+    for b in range(N):
+        if rest(b) or hole(b) or b>=out+4:continue
+        for k in range(16):
+            if k%4:L.append((at(b,k),int(st*.92),r+(0 if not(b%4==3 and k>12) else 3),None,.25+.5*(k%4==2)))
+        for k in range(16):                                      # low toms on every sixteenth, filtered: they roll, they are not heard one by one
+            s.put('tom',club.smp('808/lt25',1.12 if (k*3+b)%5==0 else .94),at(b,k),(.0,.35,.5,.42)[k%4]*(.8+.3*rng.random()),(-.35,.35)[k%2])
+        if q['ride'] and b>=16 and zone(b)!=6 and b//8%2==0:[s.put('hat',RD,at(b,k),.5 if k%4==2 else .3,.3) for k in range(0,16,2)]
+        for k in((3,7,10,15) if b//8%2 else (1,6,9,14)):s.put('rim',club.smp(('808/rs','808/cl')[b//16%2]),at(b,k),.5*(.6+.5*rng.random()),(-.45,.45)[k%2])
+    sub,mid=P.bassline(s,L,'roll');s.put('rum',f(mid,'low',210,2),0);s.put('sub',sub,0);s.b['tom']=f(s.b['tom'],'low',900,2)
+    top=q['root']+36-(12 if q['root']>=31 else 0);x=np.arange(N);cu=np.interp(x,[0,16,30,32,39,40,56,71,72,79,80,96,104,112],[500,900,2200,500,5200,1200,2600,5200,600,6500,2400,5600,2500,500])
+    for b in range(6,N):
+        if hole(b):continue
+        z=zone(b);pt=q['stab'] if z in(0,1,2,6) or b//8%2 else q['st2'];sh=0 if b%8<6 else (1 if q['ch'][1]==1 else -2)
+        for j,k in enumerate(pt):
+            if b//8%4==1 and z!=2 and j%2:continue
+            y=P.sup([top+m+sh for m in q['ch']],.16,n=5,cut=(cu[b]*(1.3 if j%3==0 else .8),180+cu[b]*.12),q=2.4,seed=b*7+k);s.put('stab',y,at(b,k),.7*(.75+.3*rng.random()),(-.2,.2)[j%2])
+    if q['box']:
+        nt=[(at(b,k),int(st*.6),r+12+m,None,k%5==0) for b in range(B,out) if not rest(b) and not hole(b) and b//8%2 for k,m in((0,0),(2,0),(3,12),(6,1),(8,0),(11,12),(14,10))];s.put('box',box(s,nt,np.full(s.n,1500.),5.,3.5),0)
+    for b in range(8,out):
+        if hole(b):continue
+        z=zone(b)
+        if q['color']=='taiko' and (rest(b) or z in(3,5) and b//8%2==0):
+            for k,g in(((0,1.),(3,.6),(6,.8),(10,.6),(12,1.),(14,.7)) if b%2 else ((0,1.),(6,.7),(8,.9),(11,.5),(14,.6),(15,.8))):s.put('col',club.smp('tai',1.+.12*(k%3)),at(b,k),g,(-.3,.3)[k%2])
+        if q['color']=='anvil' and (z in(3,5) or rest(b)):[s.put('col',club.smp(('anvil','brake')[k%2]),at(b,k),g,.35) for k,g in(((4,.7),(11,.4)) if b%2 else ((2,.4),(7,.6),(12,.7)))]
+        if q['color']=='choir' and (rest(b) or b//8%2==0) and b%2==0:
+            for m in(0,7,12,15 if b%8<4 else 14):
+                y=P.inst('cho',top+m,2*16*st/R,.2);g=np.zeros(len(y));t=(np.arange(len(y))/st).astype(int);g=np.where(np.isin(t%16,(0,2,3,6,8,10,11,14)),1.,.12);s.put('col',y*np.convolve(g,np.ones(300)/300,'same'),at(b,0),.45,(-.5,.5)[m%2])
+    words(s,C,top,[b for b in range(15,out,16)],.6,((0,0),(3,0),(6,0)))
+    for d in(A,B,D):swell(s,d)
+    s.put('air',P.echo(s.b['stab'],3*st,.5,6,400,5000)*.42+P.room(s.b['stab'],1.6)*.2+P.room(s.b['snare'],.6)*.2+P.room(s.b['rim'],.4)*.25+(P.room(s.b['col'],1.3)*.35 if 'col' in s.b else 0)+(P.echo(s.b['vox'],3*st,.55,7)*.8 if 'vox' in s.b else 0),0)
+    return finish(s,dict(kick=1.22,snare=.36,hat=.34,rim=.24,tom=.3,rum=.62,sub=.6,stab=.46,box=.34,col=.44,vox=.34,air=.42,fx=.34),dict(sub=1.,rum=.95,tom=.7,stab=.45,box=.35,col=.3,air=.55),keys,-10.2)
+def trance(q,seed,C):
+    s,rng=fresh(q['bpm'],seed);at=s.at;st=s.st;keys=[];K=P.kick(53,.12,250,1.,3.);CL=P.clap(.12);hc=P.hat(.014,9000);ho=P.hat(.1,7400)
+    four(s,rng,K,CL,hc,ho,'trance',keys);NT=[];lift=lambda b:2 if b>=D else 0;TR={0:(0,3,7,12),-4:(-4,0,3,8),3:(3,7,10,15),-2:(-2,2,5,10)};top=q['root']+36;x=np.arange(N);cu=np.interp(x,[0,8,24,32,39,40,56,72,79,80,104,112],[500,1200,2600,900,7000,3000,5000,900,8500,5000,6500,700])
+    for b in range(N):
+        if hole(b):continue
+        z=zone(b);r=q['prog'][(b//2)%4]+lift(b);c=[top+m+lift(b) for m in TR[q['prog'][(b//2)%4]]]
+        if not rest(b) and b>=4 and b<out+4:
+            for k in range(16):
+                if k%4:NT.append((at(b,k),int(st*.8),q['root']+r+(12 if hz(q['root']+r)<41 else 0)+(12 if k%4==3 and b%4==3 else 0),None,.5+.5*(k%4==2)))
+        if b>=6 and (z!=1 or b//8%2):                            # the gate: chords cut into a rhythm
+            y=P.sup(c,16*st/R,det=.011,n=7,cut=(cu[b],cu[b]*1.15),seed=b,rel=.01);g=np.isin((np.arange(y.shape[1])/st).astype(int)%16,(0,1,3,4,6,8,9,11,12,14) if b//8%2 else (0,2,3,5,6,8,10,11,13,14)).astype(float);s.put('pad',y*np.convolve(g,np.ones(260)/260,'same'),at(b,0),.8)
+        for k in range(16):                                      # a small bell of sixteenths that climbs
+            if z in(1,3,5) and b//8%2==0 or z==4:
+                m=c[(k*3+b)%4]+12;t=np.arange(int(.14*R))/R;s.put('arp',P.svf(P.saw(hz(m)*t)+P.saw(hz(m)*1.006*t),300+cu[b]*np.exp(-t/.05),1.5)[0]*np.exp(-t/.06),at(b,k),.3,(-.5,.5)[k%2])
+        if rest(b):[s.put('str',P.inst(q['pad'],m-12,16*st/R,.15),at(b,0),.5,p) for m,p in zip(c[:3],(-.4,0,.4))]
+        if z in(3,5):[s.put('hat',club.smp('linn/ride'),at(b,k),.25,.35) for k in(0,4,8,12)]
+        if b in range(B-4,B-1) or b in range(D-4,D-1):[s.put('snare',CL,at(b,k),.1+.12*(b%4)+.01*k) for k in range(0,16,2 if b%4==0 else 1)]
+    sub,mid=P.bassline(s,NT,'roll');s.put('sub',sub,0);s.put('bass',mid,0);LD=[]
+    for b0 in range(0,out,4):
+        z=zone(b0);lead=z in(3,5);soft=z in(2,4)
+        if not(lead or soft or b0>=24 and z==1):continue
+        for a,l,m in q['tune']:
+            b=b0+a//16
+            if hole(b) or z==1 and a>=32 or (b0//8)%4==3 and a%8 and lead and z==3:continue
+            n=top-12+m+lift(b)
+            if lead:LD.append((at(b,a%16),int(l*st*.94),n))
+            if soft or z==1 or z==5:y=P.inst(q['lead2'],n+(12 if z==5 else 0),max(.5,l*st/R),.15);s.put('real',y,at(b,a%16),.8,.1)
+    for i,l,n in LD:y=P.sup([n],l/R,det=.014,n=7,cut=(6500,3200),seed=n,rel=.03);s.put('lead',y,i,.8)
+    words(s,C,top,[b1+2,b1+4,b2+2,b2+4],.6,((0,7),(6,3)))
+    for d in(A,B,D):swell(s,d,4,.4)
+    s.put('air',P.echo(s.b['lead'],3*st,.42,5,500,6500)*.4+P.room(s.b['lead'],2.2)*.35+P.room(s.b['pad'],1.6)*.2+P.room(s.b['real'],1.8)*.4+P.echo(s.b['arp'],3*st,.45)*.4+P.room(s.b['snare'],.8)*.2+(P.room(s.b['vox'],2.)*.7 if 'vox' in s.b else 0),0)
+    return finish(s,dict(kick=1.08,snare=.42,hat=.32,sub=.62,bass=.55,pad=.36,arp=.3,str=.42,real=.42,lead=.5,vox=.35,air=.42,fx=.36),dict(sub=.95,bass=.8,pad=.6,arp=.3,lead=.2,real=.2,air=.4),keys,-10.6)
+def breaks(q,seed,C):
+    s,rng=fresh(q['bpm'],seed);at=s.at;st=s.st;keys=[];K=P.kick(54,.11,220,.9,2.8);SN=P.snare(192,.12,1.1,4);DR=P.DRUM;ph=[P.phrase(DR[a][i]) for a,i in q['ph']];fl=[P.phrase(t) for t in DR['fill']];r=q['root'];top=r+36-(12 if r>31 else 0)
+    M={'s':('sn1',1.),'x':('stick',.7),'h':('hc1',.62),'p':('hc2',.45),'o':('ho',.5),'r':('ride',.34),'b':('ride',.36),'t':('tmh',1.),'u':('tmm',1.),'v':('tml',1.),'k':('cajon1',.5)};L=[]
+    for b in range(N):
+        z=zone(b);e=b//8;fill=b%8==7
+        if hole(b):[s.put('snare',SN,at(b,k),.3+.05*k) for k in(0,3,6,8,10,11)];continue
+        quiet=rest(b)
+        for t,c,g in(fl[(e+seed)%len(fl)] if fill else ph[(e+b//4%2)%4]):
+            if not fill and not (b%4)*16<=t<(b%4)*16+16:continue
+            t=t if fill else t-(b%4)*16;i=int((b*16+t)*st)
+            if quiet and c in'kstuv' and b%8<4:continue
+            if c in M:x=M[c];s.put('brk',P.one('sng' if c=='s' and g<.5 else x[0],1.+.06*(e%2)),i,x[1]*(.25+.75*g)*(.6 if quiet else 1),{'h':-.25,'o':.2,'r':.3,'t':.35,'v':-.35}.get(c,0))
+            if quiet:continue
+            if c=='k':s.put('kick',K,i,.6+.4*g);keys.append(i)
+            if c=='s' and g>=.55:s.put('snare',SN,i,.55+.35*g)
+        if not quiet and b>=8:
+            for k in((3,6,10,11,14) if e%2 else (2,5,8,11,13)):s.put('perc',P.one(('conga','quinto','cow')[(k+e)%3]),at(b,k),.35*(.6+.6*rng.random()),(-.4,.4)[k%2])
+            if e%3==1:[s.put('perc',club.smp('linn/tamb'),at(b,k),.4,.4) for k in(4,12)]
+        if b>=4 and not quiet and b<out+4:
+            for a,l,m in q['riff']:
+                if a//16==b%2 and not(fill and a%16>=8):
+                    m2=r+m+(5 if b%8 in(4,5) else 0);L.append((at(b,a%16),int(l*st*.88),m2+(12 if hz(m2)<41 else 0),None,.6+.4*(a%4==0)));s.put('slap',P.inst(q['bass'],m2+12,min(.4,l*st/R),.04),at(b,a%16),.8)
+        c=(0,3,7,10) if b%8 not in(4,5) else (5,8,12,15)
+        if b>=8 and (z in(3,5) or quiet or e%2):
+            if b%4 in((0,1) if e%2 else (2,3)):[s.put('horn',P.inst(q['horn'],top+m-(12 if m>9 else 0),.2 if k!=10 else .5,.05),at(b,k),.55,p) for k in((0,3,10) if b%2 else (6,14)) for m,p in zip(c,(-.4,-.1,.2,.4))]
+        if b>=4 and (e%4!=2):[s.put('gtr',P.inst(q['gtr'],top+m-12*(m>9),.13,.03),at(b,k)+int(j*.007*R),.6*g,.35) for k,g in((2,.8),(3,.4),(6,1.),(9,.4),(10,.9),(14,.8),(15,.5)) for j,m in enumerate(c[1:])]
+        if z==3 and e%2 or quiet and b%8>=4:[s.put('keys',P.inst('org',top+m,.18,.03),at(b,k),.5,-.3) for k in((1,4,7,12) if b%2 else (3,8,11)) for m in c[:3]]
+    sub,mid=P.bassline(s,L,'roll');s.put('sub',sub,0);m=P.drive(mid/(abs(mid).max()+1e-9),3.,.15);s.put('bass',mid*.7+.3*f(m,'band',(200,2600),2),0)
+    words(s,C,top,[b for b in range(9,out) if b%4==1 and not hole(b)],.75,((4,0),(7,3),(10,0)))
+    for d in(A,B,D):swell(s,d,2)
+    s.b['brk']=s.b['brk']*.8+.5*P.crush(s.b['brk'],2.6,120,8500);s.put('air',P.room(s.b['brk'],.4)*.12+P.room(s.b['horn'],.8)*.25+P.echo(s.b['gtr'],3*st,.3)*.2+(P.echo(s.b['vox'],4*st,.4,4)*.5 if 'vox' in s.b else 0),0)
+    return finish(s,dict(kick=.95,snare=.5,brk=.55,perc=.32,sub=.7,bass=.55,slap=.45,horn=.42,gtr=.4,keys=.38,vox=.42,air=.42,fx=.36),dict(sub=.8,bass=.45,slap=.3,horn=.2,gtr=.2,air=.35,brk=.1),keys,-10.)
+TAB=[('acid',ACID,acid),('techno',TECHNO,techno),('trance',TRANCE,trance),('breaks',BREAKS,breaks)]
+def make(name,seed=1,stems=None):
+    for sty,T,fn in TAB:
+        if name in T:return fn(T[name],seed,syll(stems,15*R/T[name]['bpm']))
+if __name__=='__main__':
+    x=make(sys.argv[1],int(sys.argv[3]) if len(sys.argv)>3 else 1,sys.argv[4] if len(sys.argv)>4 else None);sf.write(sys.argv[2],x,R);print(sys.argv[2],round(len(x)/R,1),'s')

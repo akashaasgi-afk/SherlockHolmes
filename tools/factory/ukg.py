@@ -116,7 +116,8 @@ def make(name,d,seed=1):
                 for j,k in enumerate((0,2,4,6,8,9,10,11,12,13)):s.put('vox',tune(x,p,top+(0,0,3,3,7,7,10,10,12,12)[j],1.1*st),at(b,k,0),.55+.05*j,(-.2,.2)[j%2])
                 continue
             if z==6 and b%2 or z==1 and b%8<1:continue
-            two=[(2*e)%len(C),(2*e+1)%len(C)]                    # other syllables in every block of eight
+            if e%2 and b%4<2 and z!=2:continue                    # Gaia's ears: the syllables tire after four bars, so in every second block they only answer
+            two=[(2*e+b%8//4)%len(C),(2*e+1+3*(b%8//4))%len(C)]                    # other syllables in every block of eight
             for k,i,m,l in W[(b%2)+2*((e+b//4%2)%2)]:
                 _,p,x=C[two[i]];n=top+m+mv[(b//2)%4]*(m%12==0);s.put('vox',tune(x,p,n+(q['up']>=4)*0,l*st),at(b,k),.85*(.8+.25*rng.random()),(-.25,.25)[i])
             if b%4==3:
@@ -126,8 +127,8 @@ def make(name,d,seed=1):
     for d_ in(A,B,D):
         n=int(2*16*st);w=rng.standard_normal((2,n));t=np.arange(n)/n;y=np.stack([P.svf(c,400+8000*t**2,1.6)[1] for c in w])*t**2*.35;s.put('fx',y,at(d_,0)-n)
     for k in('snare','rim','hat'):x=s.b[k];g=abs(x).max();s.b[k]=.7*x+.45*np.round(np.repeat(x[:,::2],2,1)[:,:x.shape[1]]/g*48)/48*g      # crunch of an old sampler
-    v=s.b['vox'];v=f(v,'high',220);s.b['vox']=v;s.put('air',P.echo(v,3*st,.42,5,500,5000)*.5+P.room(v,.9)*.28+P.room(s.b.get('stab',s.bus('stab')),.8)*.3+P.room(s.b['snare'],.3)*.16+P.room(s.b.get('spark',s.bus('spark')),1.)*.3,0)
+    v=s.b['vox'];v=f(f(v,'high',220),'low',7500,2);s.b['vox']=v;s.put('air',P.echo(v,3*st,.42,5,500,5000)*.5+P.room(v,.9)*.28+P.room(s.b.get('stab',s.bus('stab')),.8)*.3+P.room(s.b['snare'],.3)*.16+P.room(s.b.get('spark',s.bus('spark')),1.)*.3,0)
     s.falls=[(at(b1,0),at(b1+4,0),.27),(at(b1+4,0),at(B-1,0),.4),(at(b2,0),at(D-1,0),.34)]
-    return P.master(s,dict(kick=1.05,snare=.62,rim=.4,hat=.4,sub=.8,bass=.62,stab=.36,spark=.24,vox=.5,air=.42,fx=.35),dict(sub=.75,bass=.5,stab=.4,air=.45,vox=.12,spark=.2),keys,-10.8)
+    return P.master(s,dict(kick=1.05,snare=.62,rim=.4,hat=.4,sub=.8,bass=.62,stab=.36,spark=.24,vox=.43,air=.46,fx=.35),dict(sub=.75,bass=.5,stab=.4,air=.45,vox=.12,spark=.2),keys,-10.8)
 if __name__=='__main__':
     x=make(sys.argv[1],sys.argv[2],int(sys.argv[4]) if len(sys.argv)>4 else 1);sf.write(sys.argv[3],x,R);print(sys.argv[3],round(len(x)/R,1),'s')
