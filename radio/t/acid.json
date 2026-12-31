@@ -137,7 +137,7 @@
 },
 {
 "id": "acid-lightning-bug",
-"ok": true,
+"ok": false,
 "title": "Lightning Bug",
 "bpm": 139.984,
 "beat": 0.1,

@@ -157,5 +157,28 @@
 "made": "2026-12-31",
 "hot": 94.41,
 "hotof": 178.36
+},
+{
+"id": "breaks-tambourine-moon",
+"ok": true,
+"title": "Tambourine Moon",
+"bpm": 134.216,
+"beat": 0.22,
+"beat0": 0.22,
+"place": 2,
+"sec": 174.92,
+"ts": 4,
+"lang": "en",
+"words": [
+"Shake it like a tambourine moon",
+"Nobody here is leaving too soon",
+"Shake, shake, shake it",
+"The night has a pocket and it is full of light"
+],
+"meaning": "The night has a pocket full of light, and dancing gives the heart its wings",
+"ce": 7.59,
+"made": "2026-12-31",
+"hot": 123.6,
+"hotof": 174.92
 }
 ]

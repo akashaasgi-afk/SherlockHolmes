@@ -134,5 +134,28 @@
 "made": "2026-12-31",
 "hot": 66.52,
 "hotof": 171.12
+},
+{
+"id": "garage-good-love",
+"ok": true,
+"title": "Good Love Knocking",
+"bpm": 135.756,
+"beat": 0.0,
+"beat0": 0.0,
+"place": 1,
+"sec": 164.63,
+"ts": 4,
+"lang": "en",
+"words": [
+"Upstairs, downstairs, lift the floor",
+"Good love knocking at the door",
+"Let it in, let it in",
+"God bless the hands that built this sound"
+],
+"meaning": "Good love knocks at the door: let it in and the whole house sings",
+"ce": 6.96,
+"made": "2026-12-31",
+"hot": 5.3,
+"hotof": 164.63
 }
 ]

@@ -131,5 +131,28 @@
 "place": 7,
 "hot": 102.61,
 "hotof": 196.82
+},
+{
+"id": "trance-eagles",
+"ok": true,
+"title": "Where the Eagles Learn",
+"bpm": 137.648,
+"beat": 0.424,
+"beat0": 0.424,
+"place": 3,
+"sec": 163.13,
+"ts": 4,
+"lang": "en",
+"words": [
+"Take me up where the eagles learn",
+"Every feather waits its turn",
+"Open, open your wings",
+"I stood a while at the edge of the sky"
+],
+"meaning": "You were born to fly: go up where the eagles learn",
+"ce": 7.21,
+"made": "2026-12-31",
+"hot": 115.5,
+"hotof": 163.13
 }
 ]
