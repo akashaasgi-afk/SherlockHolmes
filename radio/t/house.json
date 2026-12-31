@@ -1,0 +1,77 @@
+[
+{
+"id": "house-key-under-the-mat",
+"ok": true,
+"title": "Key Under the Mat",
+"bpm": 124.076,
+"beat": 0,
+"beat0": 0,
+"place": 1,
+"sec": 199.23,
+"ts": 4,
+"lang": "en",
+"words": [
+"There's a key under the mat, come in, come in",
+"Heaven leaves a light on, let the night begin",
+"I walked a long road with my shoes in my hand",
+"You were humming my name before I could stand"
+],
+"meaning": "God leaves the key under the mat: come home any hour",
+"ce": 7.56,
+"made": "2026-12-31",
+"new": "the first classic house song: gospel piano and a full choir",
+"air": "2026-12-31T17:00:00Z",
+"hot": 125.73,
+"hotof": 199.23
+},
+{
+"id": "house-hlyab",
+"ok": true,
+"title": "Хляб и песен",
+"bpm": 123.028,
+"beat": 0,
+"beat0": 0,
+"place": 1,
+"sec": 197.03,
+"ts": 4,
+"lang": "bg",
+"words": [
+"Хляб и песен, нов ден на прага",
+"влизай, приятелю, сложена е трапеза",
+"Баба меси, тестото диша",
+"слънцето пише по бялата стряха"
+],
+"meaning": "Bread and a song: this is how a new day starts",
+"ce": 7.62,
+"made": "2026-12-31",
+"new": "Bulgarian, with a hammond organ bass and a kaval melody",
+"air": "2026-12-31T17:00:00Z",
+"hot": 99.49,
+"hotof": 197.03
+},
+{
+"id": "house-fox",
+"ok": true,
+"title": "Fox in a Golden Coat",
+"bpm": 125.114,
+"beat": 0,
+"beat0": 0,
+"place": 1,
+"sec": 201.42,
+"ts": 4,
+"lang": "en",
+"words": [
+"Little red fox in a golden coat",
+"taught the whole forest a brand new note",
+"Little red fox in a golden coat",
+"taught the whole forest a brand new note"
+],
+"meaning": "A small fox is brave enough to teach the forest a new note",
+"ce": 7.55,
+"made": "2026-12-31",
+"new": "mostly instrumental: vibraphone and upright bass over a jacking beat",
+"air": "2026-12-31T17:00:00Z",
+"hot": 5.75,
+"hotof": 201.42
+}
+]
