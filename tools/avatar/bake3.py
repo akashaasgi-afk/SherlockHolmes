@@ -23,6 +23,10 @@ def alive(q,tok,b):  # sway from the mixer up, a nod of the head, hands that pul
   if tok[1:] in hand:
     cx,cy,r=hand[tok[1:]];cx,cy=cx*W+9*s,cy*H;m=np.exp(-(((X-cx)/(r*W))**2+((Y-cy)/(r*W))**2)**2);z=(.11 if tok=='@blow' else .055)*hit;dx=dx+m*(X-cx)*z;dy=dy+m*((Y-cy)*z-5*hit)
   return cv2.remap(q,(X-dx).astype(np.float32),(Y-dy).astype(np.float32),cv2.INTER_LINEAR,borderMode=cv2.BORDER_REPLICATE)
+head={'down':(.012,.068)}  # how far the head travels from the clip to the pose (part of W, H): the two pictures meet on the way, so no double face
+def nod(q,f,k):
+  dx,dy=f[0]*W*k,f[1]*H*k;m=np.exp(-(((X-.5*W)/(.36*W))**2+((Y-.25*H)/(.3*H))**2)**2)
+  return cv2.remap(q,(X-dx*m).astype(np.float32),(Y-dy*m).astype(np.float32),cv2.INTER_LINEAR,borderMode=cv2.BORDER_REPLICATE)
 def person(j,t):
   a,b=plan[j],plan[j+1];e=.5-.5*np.cos(np.pi*t**.85)
   if a[0]=='@' and b==a:return alive(frame(a),a,j+t)
@@ -36,7 +40,11 @@ def person(j,t):
     if up:f=at(x+(y-x)*min(1,t/.8)**1.3);w=np.clip((t-.62)/.26,0,1);fa,fb=f,alive(frame(b),b,j+t)
     else:f=at(y+(x-y)*max(0,(t-.15)/.85)**.8);w=np.clip((t-.04)/.24,0,1);fa,fb=alive(frame(a),a,j+t),f
   else:w=np.clip((t-.68)/.26,0,1);fa,fb=alive(frame(a),a,j+t),alive(frame(b),b,j+t)
-  w=w*w*(3-2*w);A1=fa.astype(np.float32);B1=fb.astype(np.float32);al=A1[...,3:]*(1-w)+B1[...,3:]*w
+  w=w*w*(3-2*w);h=head.get((b if b[0]=='@' else a)[1:])
+  if c and h:
+    if up:v=np.clip((t-.45)/.5,0,1);v=v*v*(3-2*v);fa,fb=nod(fa,h,v),nod(fb,h,v-1)
+    else:v=np.clip(t/.45,0,1);v=v*v*(3-2*v);fa,fb=nod(fa,h,-v),nod(fb,h,1-v)
+  A1=fa.astype(np.float32);B1=fb.astype(np.float32);al=A1[...,3:]*(1-w)+B1[...,3:]*w
   rgb=np.where(al>8,(A1[...,:3]*A1[...,3:]*(1-w)+B1[...,:3]*B1[...,3:]*w)/np.maximum(al,1),A1[...,:3]*(1-w)+B1[...,:3]*w);return np.dstack([rgb,al]).astype(np.uint8)
 seq=list(range(len(plan)))
 body="p=subprocess.Popen"+tail
