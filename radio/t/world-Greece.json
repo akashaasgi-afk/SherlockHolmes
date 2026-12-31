@@ -92,5 +92,80 @@
 "air": "2026-12-31T17:00:00Z",
 "hot": 164.73,
 "hotof": 203.25
+},
+{
+"id": "world-gr-roloi",
+"ok": true,
+"title": "Το ρολόι του καφενείου",
+"bpm": 118.04,
+"beat": 0.05,
+"beat0": 0.05,
+"place": 1,
+"sec": 196.74,
+"era": 4,
+"ts": 4,
+"lang": "el",
+"words": [
+"Το ρολόι του καφενείου σταμάτησε",
+"κι η παρέα χορεύει ακόμα",
+"Βάλε, φίλε, ένα τραγούδι",
+"να χαμογελάσει το χώμα"
+],
+"meaning": "The clock of the coffee house stopped, and the friends are still dancing",
+"ce": 7.54,
+"made": "2026-12-31",
+"air": "2026-12-31T19:00:00Z",
+"hot": 174.91,
+"hotof": 196.74
+},
+{
+"id": "world-gr-archi",
+"ok": true,
+"title": "Πάλι απ' την αρχή",
+"bpm": 115.49,
+"beat": 0.05,
+"beat0": 0.05,
+"place": 1,
+"sec": 192.74,
+"era": 5,
+"ts": 4,
+"lang": "el",
+"words": [
+"Πάμε πάλι απ' την αρχή",
+"με καινούργια την ψυχή",
+"Άσπρισα τον τοίχο, άνοιξα τη μέρα",
+"έβαλα στην πόρτα θάλασσα κι αέρα"
+],
+"meaning": "Let us start again from the beginning, with a soul made new",
+"ce": 7.69,
+"made": "2026-12-31",
+"air": "2026-12-31T19:00:00Z",
+"hot": 49.92,
+"hotof": 192.74
+},
+{
+"id": "world-gr-lemonia",
+"ok": true,
+"title": "Σαν λεμονιά",
+"bpm": 133.916,
+"beat": 0.05,
+"beat0": 0.05,
+"place": 1,
+"sec": 202.27,
+"era": 2,
+"ts": 4,
+"lang": "el",
+"words": [
+"Σαν τη βροχή η μουσική πέφτει και μας ποτίζει",
+"κι όποιος χορεύει με καρδιά σαν λεμονιά ανθίζει",
+"Έλα κι εσύ, έλα κι εσύ",
+"στον κύκλο χωράμε όλοι"
+],
+"meaning": "Music falls like rain, and who dances with the heart blossoms like a lemon tree",
+"ce": 7.38,
+"made": "2026-12-31",
+"air": "2026-12-31T19:00:00Z",
+"hot": 175.68,
+"hotof": 202.27
 }
 ]
