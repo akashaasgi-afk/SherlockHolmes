@@ -48,5 +48,30 @@
 "air": "2026-12-31T15:00:00Z",
 "hot": 98.59,
 "hotof": 150.01
+},
+{
+"id": "disco-orbit",
+"ok": true,
+"title": "Mirrorball Orbit",
+"bpm": 119.514,
+"beat": 0.256,
+"beat0": 0.256,
+"place": 1,
+"sec": 215.0,
+"ts": 4,
+"lang": "en",
+"words": [
+"Round and round the morning star",
+"light finds us right where we are",
+"Round and round the morning star",
+"light finds us right where we are"
+],
+"meaning": "One planet, one mirror ball: we turn together",
+"ce": 7.48,
+"made": "2026-12-31",
+"new": "mostly instrumental space disco with a flute lead and bongos",
+"air": "2026-12-31T15:00:00Z",
+"hot": 6.28,
+"hotof": 215.0
 }
 ]
