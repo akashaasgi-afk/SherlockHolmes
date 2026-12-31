@@ -157,5 +157,28 @@
 "made": "2026-12-31",
 "hot": 123.6,
 "hotof": 174.92
+},
+{
+"id": "breaks-giant",
+"ok": true,
+"title": "Stamp Like a Giant",
+"bpm": 135.524,
+"beat": 0.436,
+"beat0": 0.436,
+"place": 2,
+"sec": 208.42,
+"ts": 4,
+"lang": "en",
+"words": [
+"Stamp like a giant, laugh like a child",
+"Let the big drum drive you wild",
+"The hills are clapping, the hills are clapping",
+"Stamp like a giant, laugh like a child"
+],
+"meaning": "Stamp like a giant and laugh like a child: the hills clap with you",
+"ce": 7.49,
+"made": "2026-12-31",
+"hot": 179.3,
+"hotof": 208.42
 }
 ]
