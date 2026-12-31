@@ -134,5 +134,28 @@
 "made": "2026-12-31",
 "hot": 142.37,
 "hotof": 168.57
+},
+{
+"id": "acid-sunbeam",
+"ok": true,
+"title": "Slide on a Sunbeam",
+"bpm": 139.914,
+"beat": 0,
+"beat0": 0,
+"place": 1,
+"sec": 193.4,
+"ts": 4,
+"lang": "en",
+"words": [
+"Slide on a sunbeam, ride it down",
+"Paint a smile on the whole wide town",
+"Everybody shines a different way",
+"Slide on a sunbeam, ride it down"
+],
+"meaning": "Everybody shines in a different way: ride the light and share it",
+"ce": 6.99,
+"made": "2026-12-31",
+"hot": 162.96,
+"hotof": 193.4
 }
 ]

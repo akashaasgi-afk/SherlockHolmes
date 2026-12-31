@@ -137,7 +137,7 @@
 },
 {
 "id": "garage-bus-stop",
-"ok": false,
+"ok": true,
 "title": "Bus Stop Sunrise",
 "bpm": 133.716,
 "beat": 0.448,
@@ -154,6 +154,8 @@
 ],
 "meaning": "Good news travels with everyone who is awake at sunrise",
 "ce": 7.76,
-"made": "2026-12-31"
+"made": "2026-12-31",
+"hot": 56.09,
+"hotof": 192.22
 }
 ]

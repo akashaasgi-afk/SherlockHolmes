@@ -66,7 +66,7 @@
 },
 {
 "id": "electro-p-hello-moon",
-"ok": false,
+"ok": true,
 "title": "Hello, Moon",
 "bpm": 129.998,
 "beat": 0.456,
