@@ -177,5 +177,48 @@
 "hot": 108.31,
 "hotof": 150.0,
 "tool": "liven.py"
+},
+{
+"id": "progressive-violin-sunrise",
+"ok": true,
+"title": "The Violin Opens the Window",
+"bpm": 125,
+"beat": 0,
+"beat0": 0,
+"place": 2,
+"sec": 217.04,
+"ts": 4,
+"lang": "en",
+"words": [],
+"meaning": "Light comes in slowly and then all at once",
+"ce": 7.18,
+"made": "2026-12-31",
+"new": "violin tune over a harp pluck, no words",
+"air": "2026-12-31T19:00:00Z",
+"hot": 74.88,
+"hotof": 217.04
+},
+{
+"id": "progressive-lantern-bay",
+"ok": true,
+"title": "Lantern Migration",
+"bpm": 124,
+"beat": 0,
+"beat0": 0,
+"place": 2,
+"sec": 218.77,
+"ts": 4,
+"lang": "en",
+"words": [
+"Lantern by lantern we cross the bay",
+"carry the light and it carries the way"
+],
+"meaning": "Lanterns moving over water, each one someone awake",
+"ce": 6.67,
+"made": "2026-12-31",
+"new": "clarinet tune with a vibraphone pluck and a sung line",
+"air": "2026-12-31T19:00:00Z",
+"hot": 75.48,
+"hotof": 218.77
 }
 ]

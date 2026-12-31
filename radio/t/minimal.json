@@ -228,7 +228,7 @@
 "beat": 0,
 "beat0": 0,
 "place": 2,
-"sec": 175.07,
+"sec": 160.32,
 "ts": 4,
 "lang": "es",
 "words": [
@@ -243,7 +243,7 @@
 "new": "castanets and palmas: hand claps of flamenco in a minimal loop",
 "air": "2026-12-31T19:00:00Z",
 "hot": 73.71,
-"hotof": 175.07
+"hotof": 160.32
 },
 {
 "id": "minimal-clockwork",
@@ -253,7 +253,7 @@
 "beat": 0,
 "beat0": 0,
 "place": 1,
-"sec": 136.84,
+"sec": 122.05,
 "ts": 4,
 "lang": "en",
 "words": [
@@ -268,6 +268,46 @@
 "new": "prepared piano and a ticking clock as percussion",
 "air": "2026-12-31T19:00:00Z",
 "hot": 40.68,
-"hotof": 136.84
+"hotof": 122.05
+},
+{
+"id": "minimal-bell-under-ice",
+"ok": true,
+"title": "Bell Under the Ice",
+"bpm": 131,
+"beat": 0,
+"beat0": 0,
+"place": 5,
+"sec": 207.19,
+"ts": 4,
+"lang": "en",
+"words": [],
+"meaning": "Something is waking under the quiet surface",
+"ce": 6.65,
+"made": "2026-12-31",
+"new": "glockenspiel bubble in a loop of 5 over cajon and anvil, French syllables only",
+"air": "2026-12-31T19:00:00Z",
+"hot": 122.75,
+"hotof": 207.19
+},
+{
+"id": "minimal-harpsichord-ants",
+"ok": true,
+"title": "Ants on the Harpsichord",
+"bpm": 126,
+"beat": 0,
+"beat0": 0,
+"place": 5,
+"sec": 215.33,
+"ts": 4,
+"lang": "en",
+"words": [],
+"meaning": "Small steps, one direction, together",
+"ce": 7.16,
+"made": "2026-12-31",
+"new": "harpsichord bubble in a loop of 5, minimal without a word",
+"air": "2026-12-31T19:00:00Z",
+"hot": 127.62,
+"hotof": 215.33
 }
 ]
