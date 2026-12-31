@@ -168,20 +168,33 @@ else if (typeof exports === 'object')
 // Minimal borrows only from tech house and techno: the soft songs of deep and progressive made its hour smooth (the Architect, 30 December: chill is forbidden there)
 const FAMILY=[['deep','afro','progressive','techhouse'],['minimal','techhouse','techno'],['garage','breaks','electro','acid'],['trance','techno','acid'],['dnb']];
 // 30 December, his word: nothing slow. A style never plays its songs slower than this, only his own hand in the studio may
-const LIFT={deep:126,afro:126,progressive:128,acid:140,breaks:137,electro:133,garage:136};
+// 31 December, the Architect: speed is not energy. A style plays at the speed its own songs were sung at (the middle one), or faster only when he asked for it himself.
+const usual=L=>{const b=L.map(t=>t.bpm).sort((x,y)=>x-y);return b.length?Math.round(b[b.length>>1]):0};
+const sung=t=>t.title.replace(/\s*\(.*/,''); // two versions of a song are one voice
+// the voice of the Architect, recorded by himself; only the words he said, nothing is made from his voice
+const ARCHITECT=[['GaiaSpeak Ecosystem',1.9],['GaiaSpeak in Sound Waves',2.7],['Това е храмът на Гая',1.9,'This is the temple of Gaia'],['Music, spirituality, temple',2.3]];ARCHITECT.forEach((l,i)=>LINES['architect'+(i+1)]=l);
 class Station extends DJ{
   constructor(...a){super(...a);this.lib={};this.plans=new Map();this.live=new Map();this.mode='';this.asked=0;this.ready=this.refresh()}
   async refresh(){this.asked=Date.now();const v=Math.floor(Date.now()/6e5),names=[...ORDER];for(const d of[0,18*36e5])names.push('world-'+nationAt(Date.now()+d).n);
     await Promise.all([...new Set(names)].map(async s=>{try{const r=await fetch(new URL('t/'+s+'.json?d='+v,CORE));if(r.ok){const l=await r.json();if(Array.isArray(l))this.lib[s]=l.filter(x=>x.ok===true&&/^[\w-]+$/.test(x.id)&&x.sec>40&&x.bpm>40)}}catch{}}))}
-  // the songs of one hour, in an order that is new every time; when a style has few, its closest relatives lend theirs (Swahili is never lent: the Architect wants it only in the hour of afro)
-  set(ms){const w=super.where(ms),T=w.p.nation||draft[w.style]?.speed?w.p.speed:Math.max(w.p.speed,LIFT[w.style]||0),name=w.p.nation?'world-'+w.p.nation.n:w.style,id=w.h+name+T;if(this.plans.has(id))return this.plans.get(id);
-    const own=this.lib[name]||[],near=w.p.nation?[]:FAMILY.filter(f=>f.includes(w.style)).flat().filter((s,i,a)=>s!==w.style&&a.indexOf(s)===i).flatMap(s=>this.lib[s]||[]).filter(t=>t.lang!=='sw'&&Math.abs(T/t.bpm-1)<.055);
+  // the songs of one hour. 31 December, a law of the Architect: no song and no singer twice in one day. While there are fewer songs than a day needs, the song that was
+  // played least and longest ago is always next, and inside an hour nothing returns before everything else has been heard. Everyone in the same time zone hears the same order.
+  // Swahili is never lent (only in the hour of afro), and electro lends nothing: its robot voice stays at home.
+  set(ms){const w=super.where(ms),name=w.p.nation?'world-'+w.p.nation.n:w.style,own=this.lib[name]||[],T=w.p.nation||draft[w.style]?.speed?w.p.speed:Math.max(w.p.speed,usual(own)),id=w.h+name+T;if(this.plans.has(id))return this.plans.get(id);
+    const near=w.p.nation?[]:FAMILY.filter(f=>f.includes(w.style)).flat().filter((s,i,a)=>s!==w.style&&s!=='electro'&&a.indexOf(s)===i).flatMap(s=>this.lib[s]||[]).filter(t=>t.lang!=='sw'&&Math.abs(T/t.bpm-1)<.055);
     let out=null;if(own.length>=(w.p.nation?3:1)&&own.length+near.length>=2){
-      const r=rng(hash(w.h+name)),mix=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(r()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a},h0=w.h*HOUR,B=60/T;out=[];let beat=0,last=null,bag=[];
-      while(beat*B<3600){if(!bag.length&&w.p.nation&&own.some(t=>t.era))bag=mix(own).sort((a,b)=>(a.era||6)-(b.era||6)); // the hour of a country is a journey: from its oldest music to today, and round again
-        if(!bag.length){const top=own.filter(t=>t.id.includes('-p-'));bag=[...mix(top),...mix(own.filter(t=>!top.includes(t))),...mix(near),...(near.length+own.length-top.length>2?mix(top):[])];if(bag[0]===last){bag.shift();if(!bag.includes(last))bag.push(last)}}const t=last=bag.shift(),rate=w.p.nation?1:T/t.bpm,b=60/t.bpm,n=Math.floor((t.sec-t.beat-.5)/b/16)*16,over=w.p.nation?8:32,len=n*b/rate;
-        out.push({t,rate,start:h0+beat*B*1e3,len,over:over*B,i:out.length,key:w.h+name+out.length,cut:h0+HOUR+4e3});beat+=Math.round((len-over*B)/B/4)*4}}
-    if(this.plans.size>6)this.plans.delete(this.plans.keys().next().value);this.plans.set(id,out);return out}
+      const r=rng(hash(w.h+name)),mix=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(r()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a},h0=w.h*HOUR,B=60/T;out=[];let beat=0,bag=[],heard=new Set(),turn=0;const soon=w.p.nation?[]:this.lib[super.where((w.h+1)*HOUR+1e3).style]||[],day=w.p.nation?null:this.today(ms),all=[...mix(own),...mix(near)],voices=new Set(all.map(sung)).size;
+      const next=()=>{if(w.p.nation){if(!bag.length)bag=own.some(t=>t.era)?mix(own).sort((a,b)=>(a.era||6)-(b.era||6)):mix(own);return bag.shift()} // the hour of a country is a journey: from its oldest music to today, and round again
+        if(heard.size>=voices)heard=new Set([...heard].slice(-Math.floor(voices/2)));
+        const free=all.filter(t=>!heard.has(sung(t))),home=free.filter(t=>own.includes(t)),far=free.filter(t=>!own.includes(t)),calm=beat*B>2400?far.filter(t=>!soon.includes(t)):far,guests=calm.length||home.length?calm:far,pick=home.length&&(turn++<2||turn%2||!guests.length)?home:guests,rest=pick.filter(t=>h0+beat*B*1e3-(day.get(sung(t))?.[1]||0)>15e5),from=rest.length?rest:pick; // two songs of the style open, then its relatives take turns with it; near the end of the hour nothing is taken from the style that comes next
+        const at=t=>day.get(sung(t))||[0,0];return from.reduce((a,b)=>{const x=at(a),y=at(b);return y[0]<x[0]||y[0]===x[0]&&y[1]<x[1]?b:a})};
+      while(beat*B<3600){const t=next(),rate=w.p.nation?1:T/t.bpm,b=60/t.bpm,n=Math.floor((t.sec-t.beat-.5)/b/16)*16,over=w.p.nation?8:32,len=n*b/rate,start=h0+beat*B*1e3;
+        if(day){const k=sung(t);heard.delete(k);heard.add(k);day.set(k,[(day.get(k)?.[0]||0)+1,start])}
+        out.push({t,rate,start,len,over:over*B,i:out.length,key:w.h+name+out.length,cut:h0+HOUR+4e3});beat+=Math.round((len-over*B)/B/4)*4}}
+    if(this.plans.size>60)this.plans.delete(this.plans.keys().next().value);this.plans.set(id,out);return out}
+  // how often and when every voice was heard on this day of the listener, up to the hour of `ms`
+  today(ms){const m=new Map(),h=Math.floor(ms/HOUR);let a=h;while(a>h-25&&Math.floor((a*HOUR-zone(a*HOUR))/864e5)===Math.floor((h*HOUR-zone(h*HOUR))/864e5))a--;
+    for(let k=a+1;k<h;k++)for(const x of this.set(k*HOUR+1e3)||[]){const v=sung(x.t);m.set(v,[(m.get(v)?.[0]||0)+1,x.start])}return m}
   onDecks(ms=Date.now()){return!!this.set(ms)}
   now(ms=Date.now()){return this.mode==='decks'?(this.set(ms)||[]).filter(x=>ms>=x.start&&ms<Math.min(x.start+x.len*1e3,x.cut)).pop():null}
   cue(lead){this.halt(.3);if(!this.onDecks()){this.mode='live';return super.cue(lead)}
@@ -203,7 +216,8 @@ class Station extends DJ{
     src.start(begin,x.t.beat+(begin-s)*x.rate);src.stop(e+.05);src.onended=()=>{g.disconnect();h.src=h.g=null};h.src=src;h.g=g;
     const show=Math.max(0,(s+o*.5-ac.currentTime)*1e3);setTimeout(()=>{if(id===this.id&&this.on)this.words={t:'♪ '+x.t.title,m:x.t.meaning||'',until:Date.now()+9e3}},show);
     this.codes(x,s+o+6,e-o-6,id);
-    if(x.i%2===1&&s+o*.3>now)this.speak(CALLS[(hash(x.key)>>3)%CALLS.length],s+o*.3,id).catch(()=>{})}
+    // 31 December: the shouts of the computer voice are gone from the songs ("the robot voice is false, take it away"); once an hour the Architect himself says the name of the house
+    if(x.i===5+x.t.id.length%4&&!cur().p.nation&&s+o*.3>now)this.speak('architect'+(Math.floor(x.start/HOUR)%ARCHITECT.length+1),s+o*.3,id).catch(()=>{})}
   // sound codes at moments nobody can guess, but the same for every listener; 30 December: they are so high (15 to 19.5 kHz) that most grown-ups do not hear them, a phone does, and the music never steps back
   async codes(x,from,to,id){const r=rng(hash('code'+x.key)),L=[];let t=from+r()*25;while(t<to-2){L.push([t,CODES[Math.floor(r()*CODES.length)]]);t+=35+r()*45}
     for(const[at,c]of L){if(at<this.ac.currentTime+.5)continue;const w=await codeWave(c.id);if(id!==this.id||!this.on)return;if(at<this.ac.currentTime+.3)continue;
@@ -212,7 +226,7 @@ class Station extends DJ{
       setTimeout(()=>{if(id===this.id&&this.on)badge(c)},(at-ac.currentTime)*1e3)}}
   // Gaia speaks over the mix; the music steps back for her
   async speak(i,at,id){const ac=this.ac,b=await ac.decodeAudioData(await(await fetch(new URL(DJ.path(i),CORE))).arrayBuffer());if(id!==this.id||!this.on||at<ac.currentTime)return;const s=ac.createBufferSource(),g=ac.createGain();g.gain.value=1.1;s.buffer=b;s.connect(g).connect(this.bus);s.start(at);
-    const d=this.deck.gain;d.setValueAtTime(1,at-.15);d.linearRampToValueAtTime(.42,at);d.setValueAtTime(.42,at+b.duration);d.linearRampToValueAtTime(1,at+b.duration+.5);const L=LINES[i];setTimeout(()=>{if(id===this.id&&this.on)this.words={t:L[0],m:L[2]||'',until:Date.now()+L[1]*1e3+2200}},(at-ac.currentTime)*1e3)}
+    const d=this.deck.gain;d.setValueAtTime(1,at-.15);d.linearRampToValueAtTime(.22,at);d.setValueAtTime(.22,at+b.duration);d.linearRampToValueAtTime(1,at+b.duration+.5);const L=LINES[i];setTimeout(()=>{if(id===this.id&&this.on)this.words={t:L[0],m:L[2]||'',until:Date.now()+L[1]*1e3+2200}},(at-ac.currentTime)*1e3)}
   more(){if(this.mode==='live')super.more()}
   watch(){if(!this.on)return;if(Date.now()-this.asked>9e5)this.refresh();if((this.mode==='decks')!==this.onDecks())return this.cue(.35);if(this.mode==='live')return super.watch();if(this.ac.state!=='running')return;
     if(Math.abs((this.ac.currentTime-this.at.ac)*1e3-(Date.now()-this.at.ms))>1500)return this.cue(.3);this.load()}

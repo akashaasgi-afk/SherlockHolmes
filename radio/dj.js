@@ -1,20 +1,20 @@
-// DJ Gaia as a living avatar: short clips that follow the beat of the radio, with club lights around her.
-// Every clip is 8 beats long and starts and ends in the same pose, so they join without a seam. The player keeps each clip on the beat by its speed.
+// DJ Gaia as a living avatar: short clips, with club lights around her that follow the beat of the radio.
+// Every clip is 4 seconds long and starts and ends in the same pose, so they join without a seam. 31 December, the Architect: she moves in her own natural time, not on the beat; every clip plays at the speed it was made.
 window.Club=(cv,beat)=>{
   const c=cv.getContext('2d'),dance=document.getElementById('dv'),sign=document.getElementById('wv'),box=document.getElementById('club');
-  const HOT='#ff2e88',SKY='#22d9ff',SUN='#ffe14a',SIGNS=['wave','heart','spin','peace','kiss','groove'],N=8,url=s=>'dj-'+s+'.mp4?v=6';let W=0,H=0,run=false,t0=0,shown=dance,ready='';
+  const HOT='#ff2e88',SKY='#22d9ff',SUN='#ffe14a',SIGNS=['wave','heart','spin','peace','kiss','groove'],N=8,CLIP=4,url=s=>'dj-'+s+'.mp4?v=6';let W=0,H=0,run=false,t0=0,shown=dance,ready='';
   const size=()=>{const d=Math.min(1.5,devicePixelRatio||1);W=cv.clientWidth;H=cv.clientHeight;cv.width=W*d;cv.height=H*d;c.setTransform(d,0,0,d,0,0)};
-  // keep a clip on the beat: a small error is corrected by speed, a big one by a jump
+  // keep the clips in step with each other: a small error is corrected by speed, a big one by a jump
   const follow=(v,b,rate)=>{const D=v.duration;if(!D||!isFinite(D))return;const want=((b%N)+N)%N/N*D;let e=want-v.currentTime;if(e>D/2)e-=D;if(e<-D/2)e+=D;
     if(Math.abs(e)>.3&&!v.seeking){v.currentTime=want;e=0}v.playbackRate=Math.min(3,Math.max(.3,D/N*rate+e*1.6));if(v.paused)v.play().catch(()=>{})};
   const show=v=>{if(v===shown)return;shown=v;dance.classList.toggle('up',v===dance);sign.classList.toggle('up',v===sign)};
   const load=s=>{if(ready===s)return;ready=s;sign.src=url(s);sign.load()};
   const stop=()=>{run=false;dance.pause();sign.pause();show(dance);box.style.removeProperty('--hit');c.clearRect(0,0,W,H)};
   const draw=()=>{
-    const{on,n,bpm}=beat();if(!on){if(run)stop();return}
-    const half=bpm>150?.5:1,q=n/4,b=q*half,f=q%1,hit=Math.exp(-f*4.5),rate=bpm*half/60;
+    const{on,n}=beat();if(!on){if(run)stop();return}
+    const q=n/4,f=q%1,hit=Math.exp(-f*4.5),rate=N/CLIP,b=performance.now()/1e3*rate;
     if(!run||Math.abs(b-t0)>1e5||b<t0-N){run=true;t0=Math.ceil(b/N)*N}
-    // eight beats of a sign, eight beats of dance: one after the other
+    // four seconds of a sign, four seconds of dance: one after the other
     const k=b-t0,turn=Math.floor(k/N),now=k>=0&&turn%2===0,s=SIGNS[((now?turn/2:Math.floor(turn/2)+1)%SIGNS.length+SIGNS.length)%SIGNS.length];
     follow(dance,b,rate);
     if(now&&ready===s&&sign.readyState>2){follow(sign,b,rate);if(!sign.seeking)show(sign)}
