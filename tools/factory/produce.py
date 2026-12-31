@@ -91,24 +91,27 @@ def phrases(v,least=.35):
 def keyof(x):
     x=x.mean(0);F=np.abs(np.fft.rfft(x));fr=np.fft.rfftfreq(len(x),1/R);c=np.zeros(12);ok=(fr>150)&(fr<1500);np.add.at(c,(np.round(69+12*np.log2(fr[ok]/440)).astype(int))%12,F[ok]**1.5)
     p=np.array([6.33,2.68,3.52,5.38,2.6,3.53,2.54,4.75,3.98,2.69,3.34,3.17]);return max(range(12),key=lambda k:np.corrcoef(c,np.roll(p,k))[0,1])
+import scipy.fft as sfft
+from scipy.signal import oaconvolve
+conv=lambda a,k,mode:oaconvolve(a,k,mode)          # the same sums, but five times faster on a long song
 def master(s,bus,ducks,keys,loud=-10.5):
     n=s.n;d=np.ones(n);L=int(.17*R);sh=1-np.exp(-np.arange(L)/R/.055)
     for i in keys:
         if i<n:m=min(L,n-i);d[i:i+m]=np.minimum(d[i:i+m],sh[:m])
-    d=np.convolve(d,np.ones(96)/96,'same');mix=np.zeros((2,n));gain=np.ones(n)
+    d=conv(d,np.ones(96)/96,'same');mix=np.zeros((2,n));gain=np.ones(n)
     for a,z,g in getattr(s,'falls',[]):gain[a:z]=np.minimum(gain[a:z],g)
     for a,z,g in getattr(s,'lifts',[]):gain[a:z]*=g
-    gain=np.convolve(np.pad(gain,2400,mode='edge'),np.ones(4801)/4801,'valid')[:n]
+    gain=conv(np.pad(gain,2400,mode='edge'),np.ones(4801)/4801,'valid')[:n]
     # the message is always heard: while the voice sounds, everything that lives in its range steps back
-    u=np.abs(s.b['vox']).max(0);u=np.convolve(u,np.ones(4800)/4800,'same');u=np.clip(u/(np.percentile(u[u>1e-4],70)+1e-9),0,1) if (u>1e-4).any() else u
+    u=np.abs(s.b['vox']).max(0);u=conv(u,np.ones(4800)/4800,'same');u=np.clip(u/(np.percentile(u[u>1e-4],70)+1e-9),0,1) if (u>1e-4).any() else u
     for k,x in s.b.items():
         a=ducks.get(k,0);y=x*bus.get(k,1)*(1-a+a*d)
         if k not in('vox','kick','sub','snare','fx','rum','roll'):
             z=f(y,'band',(350,5000),2);y=y-z*u*.6
         mix+=y*(1.55*(.35+.65*gain) if k=='vox' else gain)
     for _ in range(3):
-        q=mix[:,int(n*.3):int(n*.5)].mean(0);F=np.abs(np.fft.rfft(q))**2;fr=np.fft.rfftfreq(len(q),1/R);E=np.array([20,60,120,250,500,1000,2000,4000,8000,16000]);have=np.array([F[(fr>=a)&(fr<b)].sum() for a,b in zip(E,E[1:])]);have=10*np.log10(have/have.sum()+1e-9);want=np.array(getattr(s,'want',[-5.,-3.6,-8,-12,-14,-16.5,-18,-19.5,-22.5]));g=np.clip(want-have,-8,9)
-        c=np.sqrt(E[1:]*E[:-1]);fq=np.fft.rfftfreq(n,1/R);G=10**(np.interp(np.log(np.maximum(fq,1)),np.log(c),g)/20);mix=np.fft.irfft(np.fft.rfft(mix,axis=1)*G,n,axis=1)
+        q=mix[:,int(n*.3):int(n*.5)].mean(0);L_=sfft.next_fast_len(len(q),True);F=np.abs(sfft.rfft(q,L_))**2;fr=np.fft.rfftfreq(L_,1/R);E=np.array([20,60,120,250,500,1000,2000,4000,8000,16000]);have=np.array([F[(fr>=a)&(fr<b)].sum() for a,b in zip(E,E[1:])]);have=10*np.log10(have/have.sum()+1e-9);want=np.array(getattr(s,'want',[-5.,-3.6,-8,-12,-14,-16.5,-18,-19.5,-22.5]));g=np.clip(want-have,-8,9)
+        c=np.sqrt(E[1:]*E[:-1]);nf=sfft.next_fast_len(n,True);fq=np.fft.rfftfreq(nf,1/R);G=10**(np.interp(np.log(np.maximum(fq,1)),np.log(c),g)/20);mix=np.stack([sfft.irfft(sfft.rfft(c,nf)*G,nf)[:n] for c in mix])
     print('last tone correction',np.round(g,1))
     lo=f(mix,'low',120,2);mix=mix-lo+lo.mean(0);mix=f(mix,'high',28,2)
     # glue: slow compression, then tape-like saturation, then a limiter that looks ahead

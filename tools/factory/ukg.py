@@ -16,12 +16,24 @@ RIFF=dict(
  skip=[(0,3,0,None),(5,1,12,None),(7,2,10,None),(11,2,0,None),(14,1,0,None),(18,2,0,None),(21,1,7,None),(23,2,12,None),(27,2,10,12),(30,2,3,None)],
  talk=[(0,4,0,12),(6,1,0,None),(7,1,0,None),(10,4,7,0),(17,2,0,None),(20,3,12,0),(24,1,10,None),(26,5,0,10)],
  roll=[(0,1,0,None),(2,1,0,None),(3,2,12,None),(6,1,0,None),(8,1,7,None),(10,2,0,None),(13,1,10,None),(15,1,12,None),(16,1,0,None),(18,1,0,None),(19,2,15,None),(22,1,12,None),(24,1,0,None),(26,2,7,None),(29,2,3,None)],
+ stairs=[(0,2,0,None),(3,2,3,None),(6,2,5,None),(10,3,7,5),(16,2,10,None),(19,2,7,None),(22,1,5,None),(26,2,3,None),(30,1,0,None)],
+ offb=[(2,2,0,None),(6,2,0,None),(9,1,12,None),(10,2,0,None),(14,2,-2,None),(18,2,0,None),(22,2,7,None),(25,1,10,None),(27,2,12,0),(31,1,7,None)],
+ drag=[(0,6,0,-5),(8,1,0,None),(11,4,3,7),(16,1,0,None),(18,1,0,None),(20,6,-2,5),(29,2,7,None)],
+ hopp=[(0,1,0,None),(3,1,0,None),(5,1,7,None),(8,2,0,None),(11,1,12,None),(13,2,10,None),(17,1,0,None),(20,1,3,None),(21,1,5,None),(24,2,0,None),(27,1,12,None),(30,2,-5,None)],
  deepq=[(0,5,0,None),(7,2,-5,None),(10,4,0,-5),(16,3,0,None),(22,2,3,None),(25,2,5,3),(28,3,0,None)])
 TABLE=dict(
  comein=dict(bpm=132,sw=.60,kit=1,bass='organ',riff=('bump','roll'),move='climb',stab='organ',spark='vib',four=0,up=3),
  bread=dict(bpm=134,sw=.58,kit=0,bass='warp',riff=('talk','skip'),move='dark',stab='brass',spark=None,four=1,up=0),
  fire=dict(bpm=133,sw=.62,kit=2,bass='reese',riff=('deepq','skip'),move='float',stab='strings',spark='piz',four=0,up=5),
  clock=dict(bpm=130,sw=.60,kit=0,bass='organ',riff=('skip','bump'),move='lift',stab='rhodes',spark='kal',four=1,up=4),
+ gate=dict(bpm=131,sw=.63,kit=2,bass='organ',riff=('stairs','offb'),move='dark',stab='harp',spark='vib',four=0,up=0,form=1),
+ bakery=dict(bpm=136,sw=.57,kit=2,bass='warp',riff=('drag','hopp'),move='climb',stab='organ',spark=None,four=1,up=0,form=1),
+ torch=dict(bpm=132,sw=.61,kit=0,bass='warp',riff=('hopp','bump'),move='lift',stab='rhodes',spark='flt',four=0,up=0,form=2),
+ gears=dict(bpm=134,sw=.59,kit=1,bass='reese',riff=('offb','drag'),move='warm',stab='strings',spark='pan',four=1,up=0,form=1),
+ patio=dict(bpm=130,sw=.62,kit=2,bass='organ',riff=('hopp','stairs'),move='float',stab='guitar',spark='mar',four=0,up=0,form=2),
+ night=dict(bpm=133,sw=.6,kit=1,bass='reese',riff=('talk','roll'),move='dark',stab='piano',spark='kal',four=0,up=0,form=1),
+ ladder=dict(bpm=135,sw=.58,kit=0,bass='organ',riff=('offb','roll'),move='lift',stab='brass',spark=None,four=1,up=0,form=2),
+ cellar=dict(bpm=131,sw=.62,kit=1,bass='warp',riff=('deepq','drag'),move='climb',stab='sax',spark='piz',four=0,up=0,form=0),
  samba=dict(bpm=135,sw=.57,kit=1,bass='warp',riff=('roll','talk'),move='warm',stab='piano',spark='mar',four=0,up=2))
 KICK=[(0,10),(0,7,10),(0,10,13),(0,3,10)];RIM=['...x.....x....x.','.x....x....x..x.','...x..x..x......','......x..x.x..x.']
 def pitch(x):
@@ -43,7 +55,7 @@ def organ(m,sec,lo=True):
 def make(name,d,seed=1):
     q=TABLE[name];rng=P.rng=np.random.default_rng(seed);N=112;s=P.Song(q['bpm'],N,.5);st=s.st;sw=(q['sw']-.5)*2;S=P.load(d);V=P.voice(S['vocals']);root=P.keyof(S['vocals']+.5*S['other']);C=pieces(V,st);print(name,'key',root,'pieces',len(C))
     at=lambda b,k,a=1.:int((b*16+k+(sw*a if k%2 else 0))*st);base=24+root+(12 if hz(24+root)<41 else 0);top=60+root-(12 if root>6 else 0);mv=MOVE[q['move']]
-    A,b1,B,b2,D,out=8,32,40,72,76,104          # opening 8, first drop 24, break 8, second drop 32, breath 4, third drop 28, end 8
+    A,b1,B,b2,D,out=((8,32,40,72,76,104),(8,40,44,68,76,104),(8,24,32,64,68,104))[q.get('form',0)]          # opening 8, first drop 24, break 8, second drop 32, breath 4, third drop 28, end 8
     zone=lambda b:0 if b<A else 1 if b<b1 else 2 if b<B else 3 if b<b2 else 4 if b<D else 5 if b<out else 6;hole=lambda b:b in(A-1,B-1,D-1);rest=lambda b:zone(b) in(2,4)
     K=P.kick(58,.075,210,1.,2.6,.24);sn,hc,ho=(club.smp(x) for x in club.KITS['garage'][q['kit']]);CL=P.clap(.09);SG=club.smp('sng');RM=[club.smp('cr78/rim'),club.smp('linn/stick-h'),club.smp('stick')][q['kit']];SH=club.smp('shd');TB=club.smp('cr78/tamb-short');WD=club.smp(('wood','cr78/bongo-h','linn/conga-hh')[q['kit']]);keys=[]
     four=lambda b:q['four'] and (zone(b)==5 or zone(b)==3 and b%16>=8) or not q['four'] and zone(b)==5 and b%16<8
@@ -95,7 +107,7 @@ def make(name,d,seed=1):
         ns=[top+x-(12 if x>12 else 0) for x in c]
         if q['stab']=='organ':x=sum(organ(m,.2) for m in ns)
         elif q['stab']=='strings':x=P.sup([m-12 for m in ns],.26,cut=(2600,500),seed=3).mean(0)
-        else:x=sum(np.pad(y,(0,int(.4*R)-len(y))) for y in(P.inst(dict(rhodes='fmp',piano='pno',brass='tru')[q['stab']],m,.22 if q['stab']!='rhodes' else .3,.06)[:int(.4*R)] for m in ns))
+        else:x=sum(np.pad(y,(0,int(.4*R)-len(y))) for y in(P.inst(dict(rhodes='fmp',piano='pno',brass='tru',harp='hrp',guitar='gmu',sax='sax')[q['stab']],m,.22 if q['stab']!='rhodes' else .3,.06)[:int(.4*R)] for m in ns))
         s.put('stab',x/(abs(x).max()+1e-9),i,g,.12)
     SP=[(3,10),(3,6,11),(1,6,13),(6,11,14)]
     for b in range(N):
