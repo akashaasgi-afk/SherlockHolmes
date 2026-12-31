@@ -114,6 +114,8 @@ Drum and bass, 3 of 3 rejected songs saved by `steady.py`, demucs, `redrum.py`, 
 **Waiting in `voices/` (sung, not finished, more than eight songs in one run are not allowed):** deep Хляб и сол (style place 2, enjoyment 7.43, groove only from bar 29), tech house Bring the Drum Down to the River (3, 7.72, bar 32), deep The Porch Light (6, 7.84, bar 16). Next: `steady.py`, demucs, `turn8.py`, cut four bars before the groove.
 In the hour of a country the whole song may play from its first beat when `energy.py` gives `start` 0: `make.py` cuts too much there (Saath Chalo lost 40 seconds for nothing).
 
+India, 31 December: Naiya (era 2) country ear 4, Ropni Ke Din (era 3) 1, Saath Chalo (era 4) 13 with "horse cart, mandolin, clarinet, accordion", 6 with the same text and "tabla, dholak, sitar, shehnai, bansuri, unison strings" (enjoyment 7.58 to 7.45): the second one is on air. The instruments of the country belong in the prompt even when the old film orchestra had others.
+
 ## One even tempo: `steady.py` (31 December, 00:40)
 The model sings with a tempo that wanders (Ten Thousand Birds: 174.1 in the first half, 172.4 in the second), so our drums and the two decks slid away from the song by up to a fifth of a second. `steady.py fix song.wav out.wav BPM` puts it on one grid; `measure` only looks.
 Order for a new song: `make.py`, **`steady.py fix`**, then demucs and `redrum.py`, or `fall.py`. Then `check.py`.

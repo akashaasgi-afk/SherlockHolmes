@@ -386,12 +386,12 @@
 "hot": 87.73
 },
 {
-"id": "world-in-e4-saath-chalo",
+"id": "world-in-e4-saath-2",
 "ok": true,
 "title": "Saath Chalo",
-"bpm": 125.152,
-"beat": 0.156,
-"beat0": 0.156,
+"bpm": 124.218,
+"beat": 44.918,
+"beat0": 0.48,
 "place": 1,
 "sec": 165.0,
 "era": 4,
@@ -404,9 +404,9 @@
 "बादल ने लिखा है तेरा नाम"
 ],
 "meaning": "Golden cinema: the road is open, the wind is cool, come along with me; laugh on the way and the whole world is home",
-"ce": 7.58,
+"ce": 7.45,
 "made": "2026-12-31",
-"hot": 5.91,
+"hot": 50.71,
 "hotof": 165.0
 }
 ]

@@ -297,7 +297,7 @@
 "bpm": 173.688,
 "ce": 7.08,
 "key": "2026-12-31167.940.14",
-"score": 50
+"score": 49
 },
 "dnb-fathers-tree": {
 "drive": 8.46,
@@ -321,7 +321,7 @@
 "bpm": 130,
 "ce": 6.34,
 "key": "2026-12-30177.330.0",
-"score": 43
+"score": 45
 },
 "electro-p-signal": {
 "drive": 7.28,
@@ -369,7 +369,7 @@
 "bpm": 133.394,
 "ce": 7.11,
 "key": "2026-12-29150.09.064",
-"score": 63
+"score": 62
 },
 "garage-sun-in-your-chest": {
 "drive": 7.01,
@@ -549,7 +549,7 @@
 "bpm": 127.586,
 "ce": 7.6,
 "key": "2026-12-30150.02.145",
-"score": 51
+"score": 54
 },
 "techhouse-baila-con-la-tierra-live": {
 "drive": 8.47,
@@ -753,7 +753,7 @@
 "bpm": 114.044,
 "ce": 6.72,
 "key": "2026-12-30165.052.727",
-"score": 63
+"score": 62
 },
 "world-eg-nour": {
 "drive": 8.43,
@@ -789,7 +789,7 @@
 "bpm": 105.036,
 "ce": 7.25,
 "key": "2026-12-30165.00.548",
-"score": 51
+"score": 50
 },
 "world-eg-e3-ward": {
 "drive": 8.33,
@@ -801,7 +801,7 @@
 "bpm": 104.248,
 "ce": 7.5,
 "key": "2026-12-31150.00.327",
-"score": 61
+"score": 60
 },
 "world-eg-e4-sabah": {
 "drive": 5.83,
@@ -873,7 +873,7 @@
 "bpm": 113.084,
 "ce": 7.42,
 "key": "2026-12-30165.00.168",
-"score": 51
+"score": 50
 },
 "world-in-bhor": {
 "drive": 7.11,
@@ -885,7 +885,7 @@
 "bpm": 60.154,
 "ce": 7.35,
 "key": "2026-12-30165.020.313",
-"score": 54
+"score": 55
 },
 "world-in-man-ke-aangan": {
 "drive": 6.08,
@@ -933,7 +933,7 @@
 "bpm": 112.998,
 "ce": 7.72,
 "key": "2026-12-30165.029.819",
-"score": 48
+"score": 47
 },
 "world-in-jaden-purani": {
 "drive": 6.68,
@@ -995,17 +995,17 @@
 "key": "2026-12-31165.00.112",
 "score": 57
 },
-"world-in-e4-saath-chalo": {
-"drive": 8.22,
-"punch": 5.7,
-"move": 0.171,
-"start": 0.0,
-"dull": 1.9,
+"world-in-e4-saath-2": {
+"drive": 8.11,
+"punch": 5.9,
+"move": 0.229,
+"start": 1.9,
+"dull": 0.0,
 "style": "world-India",
-"bpm": 125.152,
-"ce": 7.58,
-"key": "2026-12-31165.00.156",
-"score": 51
+"bpm": 124.218,
+"ce": 7.45,
+"key": "2026-12-31165.044.918",
+"score": 49
 },
 "world-ie-eirigh": {
 "drive": 7.63,
@@ -1077,7 +1077,7 @@
 "bpm": 84.124,
 "ce": 7.25,
 "key": "2026-12-30165.00.524",
-"score": 75
+"score": 74
 },
 "world-ie-e6-can2": {
 "drive": 6.93,
@@ -1269,7 +1269,7 @@
 "bpm": 133.36,
 "ce": null,
 "key": "2026-12-30145.9511.209",
-"score": 51
+"score": 52
 },
 "world-tz-kasi-ya-moyo-ngoma": {
 "drive": 9.43,
@@ -1341,7 +1341,7 @@
 "bpm": 115.872,
 "ce": 7.72,
 "key": "2026-12-30160.050.066",
-"score": 61
+"score": 60
 },
 "world-tr-kokler": {
 "drive": 7.51,
