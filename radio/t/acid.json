@@ -18,7 +18,8 @@
 "ce": 6.05,
 "made": "2026-12-30",
 "hot": 128.57,
-"hotof": 178.39
+"hotof": 178.39,
+"voice": "turn"
 },
 {
 "id": "acid-turn-with-the-earth",
@@ -40,7 +41,8 @@
 "made": "2026-12-29",
 "beat0": 0.172,
 "hot": 97.89,
-"hotof": 160.0
+"hotof": 160.0,
+"voice": "turn"
 },
 {
 "id": "acid-spiral-up",
@@ -87,7 +89,8 @@
 "ce": 7.06,
 "made": "2026-12-30",
 "hot": 6.91,
-"hotof": 107.02
+"hotof": 107.02,
+"voice": "drum"
 },
 {
 "id": "acid-honeybee",

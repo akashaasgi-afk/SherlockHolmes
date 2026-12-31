@@ -165,12 +165,10 @@ else if (typeof exports === 'object')
 ;
 // Gaia's two decks: they play the finished songs from radio/t and mix them like a DJ, on the beat, all from one clock,
 // so every listener hears the same moment. A style without enough songs is still played by the live engine (core.js).
-// Minimal borrows only from tech house and techno: the soft songs of deep and progressive made its hour smooth (the Architect, 30 December: chill is forbidden there)
-const FAMILY=[['deep','afro','progressive','techhouse'],['minimal','techhouse','techno'],['garage','breaks','electro','acid'],['trance','techno','acid'],['dnb']];
 // 30 December, his word: nothing slow. A style never plays its songs slower than this, only his own hand in the studio may
 // 31 December, the Architect: speed is not energy. A style plays at the speed its own songs were sung at (the middle one), or faster only when he asked for it himself.
 const usual=L=>{const b=L.map(t=>t.bpm).sort((x,y)=>x-y);return b.length?Math.round(b[b.length>>1]):0};
-const sung=t=>t.title.replace(/\s*\(.*/,''); // two versions of a song are one voice
+const sung=t=>t.voice||t.title.replace(/\s*\(.*/,''); // two versions of a song are one voice
 // the voice of the Architect, recorded by himself; only the words he said, nothing is made from his voice
 const ARCHITECT=[['GaiaSpeak Ecosystem',1.9],['GaiaSpeak in Sound Waves',2.7],['Това е храмът на Гая',1.9,'This is the temple of Gaia'],['Music, spirituality, temple',2.3]];ARCHITECT.forEach((l,i)=>LINES['architect'+(i+1)]=l);
 // 1 January, 00:00 of the listener: Gaia wishes a happy new year (asked for by the Architect, 31 December 2026)
@@ -181,30 +179,36 @@ const DESK={g:0,s:0,b:0,m:-1.5};
 const WAYS={minimal:[0,0,1],deep:[0,0,1],progressive:[0,1],trance:[0,1,2],afro:[0,0,2],techhouse:[0,1,2],techno:[1,0,2],acid:[1,1,0],breaks:[2,0,2],electro:[2,1,0],garage:[2,0,2],dnb:[2,0,1]};
 // keys that sound good after each other: the same, one step round the wheel, or the same number with the other letter
 const fits=(a,b)=>{if(!a||!b)return false;const n=parseInt(a),m=parseInt(b),d=(n-m+12)%12,k=a.slice(-1)===b.slice(-1);return k?d<2||d===11:d===0};
+// styles that have no hour of their own yet, and the countries that already have songs: they travel between the hours
+const EXTRA=['disco','latin','funk','house'],NAMES={disco:'Nu disco',latin:'Latin house',funk:'Funky house',house:'Classic house'},WORLD=['Bulgaria','Egypt','Greece','India','Ireland','Japan','Tanzania','Turkey'].map(n=>'world-'+n),SOON=2,REST=2.1*36e5,SET=4;
 class Station extends DJ{
   constructor(...a){super(...a);this.lib={};this.plans=new Map();this.live=new Map();this.mode='';this.asked=0;this.ready=this.refresh()}
-  async refresh(){this.asked=Date.now();const v=Math.floor(Date.now()/6e5),names=[...ORDER];for(const d of[0,18*36e5])names.push('world-'+nationAt(Date.now()+d).n);
-    await Promise.all([fetch(new URL('master.json?d='+v,CORE)).then(r=>r.ok?r.json():null).then(d=>{if(d&&typeof d==='object')this.desk=d}).catch(()=>{}),...[...new Set(names)].map(async s=>{try{const r=await fetch(new URL('t/'+s+'.json?d='+v,CORE));if(r.ok){const l=await r.json();if(Array.isArray(l))this.lib[s]=l.filter(x=>x.ok===true&&/^[\w-]+$/.test(x.id)&&x.sec>40&&x.bpm>40)}}catch{}})])}
-  // the songs of one hour. 31 December, a law of the Architect: no song and no singer twice in one day. While there are fewer songs than a day needs, the song that was
-  // played least and longest ago is always next, and inside an hour nothing returns before everything else has been heard. Everyone in the same time zone hears the same order.
-  // Swahili is never lent (only in the hour of afro), and electro lends nothing: its robot voice stays at home.
-  set(ms){const w=super.where(ms),name=w.p.nation?'world-'+w.p.nation.n:w.style,own=this.lib[name]||[],T=w.p.nation||draft[w.style]?.speed?w.p.speed:Math.max(w.p.speed,usual(own)),id=w.h+name+T;if(this.plans.has(id))return this.plans.get(id);
-    const near=w.p.nation?[]:FAMILY.filter(f=>f.includes(w.style)).flat().filter((s,i,a)=>s!==w.style&&s!=='electro'&&a.indexOf(s)===i).flatMap(s=>this.lib[s]||[]).filter(t=>t.lang!=='sw'&&Math.abs(T/t.bpm-1)<.055);
-    let out=null;if(own.length>=(w.p.nation?3:1)&&own.length+near.length>=2){
-      const r=rng(hash(w.h+name)),mix=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(r()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a},h0=w.h*HOUR,B=60/T;out=[];let beat=0,bag=[],heard=new Set(),turn=0;const soon=w.p.nation?[]:this.lib[super.where((w.h+1)*HOUR+1e3).style]||[],day=w.p.nation?null:this.today(ms),all=[...mix(own),...mix(near)],voices=new Set(all.map(sung)).size;
-      const next=()=>{if(w.p.nation){if(!bag.length)bag=own.some(t=>t.era)?mix(own).sort((a,b)=>(a.era||6)-(b.era||6)):mix(own);return bag.shift()} // the hour of a country is a journey: from its oldest music to today, and round again
-        if(heard.size>=voices)heard=new Set([...heard].slice(-Math.floor(voices/2)));
-        const free=all.filter(t=>!heard.has(sung(t))),home=free.filter(t=>own.includes(t)),far=free.filter(t=>!own.includes(t)),calm=beat*B>2400?far.filter(t=>!soon.includes(t)):far,guests=calm.length||home.length?calm:far,pick=home.length&&(turn++<2||turn%2||!guests.length)?home:guests,rest=pick.filter(t=>h0+beat*B*1e3-(day.get(sung(t))?.[1]||0)>15e5),from=rest.length?rest:pick; // two songs of the style open, then its relatives take turns with it; near the end of the hour nothing is taken from the style that comes next
-        const at=t=>day.get(sung(t))||[0,0],few=Math.min(...from.map(t=>at(t)[0])),even=from.filter(t=>at(t)[0]===few),last=out.length?out[out.length-1].t.id:0,key=t=>this.desk?.[t.id]?.k,tune=last?even.filter(t=>fits(this.desk?.[last]?.k,key(t))):[]; // among the songs that were heard least, one whose key goes with the song before (law 16)
-        return(tune.length?tune:even).reduce((a,b)=>at(b)[1]<at(a)[1]?b:a)};
-      while(beat*B<3600){const t=next(),rate=w.p.nation?1:T/t.bpm,b=60/t.bpm,n=Math.floor((t.sec-t.beat-.5)/b/16)*16,over=w.p.nation?8:32,len=n*b/rate,start=h0+beat*B*1e3;
-        if(day){const k=sung(t);heard.delete(k);heard.add(k);day.set(k,[(day.get(k)?.[0]||0)+1,start])}
-        const ways=w.p.nation?[0,1]:WAYS[w.style]||[0],way=out.length?ways[Math.floor(r()*ways.length)]:0;if(out.length)out[out.length-1].away=way;
-        out.push({t,rate,start,len,over:over*B,beat:B,way,away:0,i:out.length,key:w.h+name+out.length,cut:h0+HOUR+4e3});beat+=Math.round((len-over*B)/B/4)*4}}
-    if(this.plans.size>60)this.plans.delete(this.plans.keys().next().value);this.plans.set(id,out);return out}
-  // how often and when every voice was heard on this day of the listener, up to the hour of `ms`
-  today(ms){const m=new Map(),h=Math.floor(ms/HOUR);let a=h;while(a>h-25&&Math.floor((a*HOUR-zone(a*HOUR))/864e5)===Math.floor((h*HOUR-zone(h*HOUR))/864e5))a--;
-    for(let k=a+1;k<h;k++)for(const x of this.set(k*HOUR+1e3)||[]){const v=sung(x.t);m.set(v,[(m.get(v)?.[0]||0)+1,x.start])}return m}
+  async refresh(){this.asked=Date.now();const v=Math.floor(Date.now()/6e5),names=[...ORDER,...EXTRA,...WORLD],was=JSON.stringify(this.lib);for(const d of[0,18*36e5])names.push('world-'+nationAt(Date.now()+d).n);
+    await Promise.all([fetch(new URL('master.json?d='+v,CORE)).then(r=>r.ok?r.json():null).then(d=>{if(d&&typeof d==='object')this.desk=d}).catch(()=>{}),...[...new Set(names)].map(async s=>{try{const r=await fetch(new URL('t/'+s+'.json?d='+v,CORE));if(r.ok){const l=await r.json();if(Array.isArray(l))this.lib[s]=l.filter(x=>x.ok===true&&/^[\w-]+$/.test(x.id)&&x.sec>40&&x.bpm>40)}}catch{}})]);if(was!==JSON.stringify(this.lib)&&was!=='{}')this.replan()}
+  // THE LAW OF THE ARCHITECT, 31 December 2026: a song, its voice and its words do not come back; what was played is only the base for the next one. The hour opens with ALL songs of its own style,
+  // each once; then Gaia travels through sets of other styles and countries, always the ones that rested longest, and the page says which style it is. Nothing returns before the whole library was heard.
+  // The order is calculated from Monday 00:00 of the listener, so everyone in one time zone hears the same. A song counts from the hour it went on air (`air`), so a new one never changes the past.
+  // Kept from before: Swahili is lent only to the hour of afro; electro lends nothing; the country of today and of the next day waits for 18:00; nothing slower than 100 travels.
+  set(ms){const h=Math.floor(ms/HOUR);if(this.force||draft[super.where(ms).style]){const k='r'+h+this.force+JSON.stringify(draft);if(!this.plans.has(k))this.plans.set(k,this.hour(h,new Map(),true));return this.plans.get(k)}
+    const l=h*HOUR-zone(h*HOUR),a=h-((Math.floor(l/864e5)+3)%7*24+Math.floor(l/HOUR)%24),id=a+order.join();let c=this.ch?.id===id?this.ch:null;
+    if(!c){c={id,to:a-1,last:new Map()};for(let k=1;k<6;k++)for(const t of this.lib[super.where((a-k)*HOUR+1e3).style]||[])if(!c.last.has(sung(t)))c.last.set(sung(t),(a-k)*HOUR);this.ch=c;for(const k of this.plans.keys())if(k[0]!=='r'&&!(+k>=h-1&&+k<=h))this.plans.delete(k)}
+    while(c.to<h){const k=++c.to,g=String(k),p=this.plans.get(g);if(p)for(const x of p)c.last.set(sung(x.t),x.start);else this.plans.set(g,this.hour(k,c.last))}
+    return this.plans.get(String(h))}
+  // new songs came: the hour that is playing stays as it is, the coming hours are planned again
+  replan(){const n=Math.floor(Date.now()/HOUR);for(const k of[...this.plans.keys()])if(k[0]==='r'||+k>n)this.plans.delete(k);if(this.ch&&this.ch.to>n){const L=new Map();for(let k=n-200;k<=n;k++)for(const x of this.plans.get(String(k))||[])L.set(sung(x.t),x.start);this.ch.last=L;this.ch.to=n}}
+  hour(h,last,solo){const h0=h*HOUR,home=q=>{const w=super.where(q*HOUR+1e3);return w.p.nation?'world-'+w.p.nation.n:w.style},w=super.where(h0+1e3),na=w.p.nation,own=home(h),all=n=>(this.lib[n]||[]).filter(t=>Date.parse(t.air||t.made||0)<=h0&&(na||n===own||t.bpm>=100)),speed=(n,t)=>n.startsWith('world-')?t.bpm:n===own?(draft[n]?.speed?w.p.speed:Math.max(w.p.speed,usual(all(n)))):Math.max(usual(all(n)),STYLES[n]?STYLES[n].speed-6:0);
+    if(all(own).length<(na?3:1))return null;
+    const wait=new Set(['world-'+nationAt(h0).n,'world-'+nationAt(h0+864e5).n]);for(let k=1;k<=SOON;k++)wait.add(home(h+k));
+    const pool=solo?[own]:[own,...(na?WORLD:[...ORDER,...EXTRA,...WORLD]).filter(n=>n!==own&&n!=='electro'&&!wait.has(n)&&(n!=='world-Tanzania'||na||own==='afro')&&all(n).length)],r=rng(hash(h+own)),out=[],age=(t,at)=>at-(last.get(sung(t))??h0-6e8-hash(t.id)%1e8);
+    let at=h0,now=own,n=0;const old=(s,at)=>all(s).map(t=>age(t,at)).sort((a,b)=>b-a);
+    while(at<h0+HOUR){const mine=old(now,at)[0];
+      if(n&&(now===own?mine<1.9*HOUR:n>=SET||mine<REST)&&!solo){const T=out[out.length-1],bpm=T.t.bpm*T.rate,rank=pool.filter(s=>s!==now).map(s=>{const o=old(s,at);return[s,o[Math.min(2,o.length-1)],Math.abs(speed(s,all(s)[0])/bpm-1)]}),best=Math.max(...rank.map(x=>x[1]));if(rank.length&&(best>REST||mine<best)){now=rank.filter(x=>x[1]>=best*.8).sort((a,b)=>a[2]-b[2])[0][0];n=0}}
+      const L=all(now),m=Math.max(...L.map(t=>age(t,at))),ripe=L.filter(t=>age(t,at)>=m*.8),prev=out[out.length-1],key=t=>this.desk?.[t.id]?.k,tune=prev?ripe.filter(t=>fits(this.desk?.[prev.t.id]?.k,key(t))):[],t=(tune.length?tune:ripe).reduce((a,b)=>age(b,at)>age(a,at)?b:a);
+      const nat=now.startsWith('world-'),T=speed(now,t),rate=Math.abs(T/t.bpm-1)<.055?T/t.bpm:1,B=60/(t.bpm*rate),beats=Math.floor((t.sec-t.beat-.5)*t.bpm/60/16)*16,len=beats*B,ways=nat?[0,1]:WAYS[STYLES[now]?now:own]||[0],same=prev&&prev.s===now&&!nat&&Math.abs(prev.beat-B)<1e-4;
+      let start=at,over=0,way=0;if(prev){over=(same?32:8)*prev.beat;const adv=prev.len-over;start=prev.start+(same?Math.round(adv/prev.beat/4)*4*prev.beat:adv)*1e3;way=same||nat&&prev.s===now?ways[Math.floor(r()*ways.length)]:1+Math.floor(r()*2);prev.out=over;prev.away=way}
+      if(start>=h0+HOUR)break;
+      out.push({t,s:now,rate,start,len,over,out:32*B,beat:B,way,away:0,i:out.length,key:h+own+out.length,cut:h0+HOUR+4e3});last.set(sung(t),start);n++;at=start+(len-(nat?8:32)*B)*1e3}
+    return out}
   onDecks(ms=Date.now()){return!!this.set(ms)}
   now(ms=Date.now()){return this.mode==='decks'?(this.set(ms)||[]).filter(x=>ms>=x.start&&ms<Math.min(x.start+x.len*1e3,x.cut)).pop():null}
   cue(lead){this.halt(.3);if(!this.onDecks()){this.mode='live';return super.cue(lead)}
@@ -221,20 +225,20 @@ class Station extends DJ{
     for(const x of L)if(x.start<ms+5e4&&Math.min(x.start+x.len*1e3,x.cut)>ms+1500&&!this.live.has(x.key))this.put(x).catch(()=>{this.live.delete(x.key)})}
   async put(x){const h={x},ac=this.ac,id=this.id;this.live.set(x.key,h);
     const b=await ac.decodeAudioData(await(await fetch(new URL('t/'+x.t.id+'.mp3?v='+(x.t.made||1)+x.t.sec,CORE))).arrayBuffer());if(h.dead||id!==this.id||!this.on)return;
-    const T=ms=>this.at.ac+(ms-this.at.ms)/1e3,s=T(x.start),e=Math.min(s+x.len,T(x.cut)),now=ac.currentTime+.06,src=ac.createBufferSource(),bass=ac.createBiquadFilter(),g=ac.createGain(),o=Math.min(x.over,x.len/3);bass.type='lowshelf';bass.frequency.value=180;
+    const T=ms=>this.at.ac+(ms-this.at.ms)/1e3,s=T(x.start),e=Math.min(s+x.len,T(x.cut)),now=ac.currentTime+.06,src=ac.createBufferSource(),bass=ac.createBiquadFilter(),g=ac.createGain(),o=Math.min(x.over,x.len/3),q=Math.min(x.out,x.len/3);bass.type='lowshelf';bass.frequency.value=180;
     src.buffer=b;src.playbackRate.value=x.rate;
     // the desk of this song, then its two sweeping filters
-    const K={...DESK,...this.desk?.[x.t.id]},N=(type,f,q,db)=>{const n=ac.createBiquadFilter();n.type=type;n.frequency.value=f;n.Q.value=q;if(db!==undefined)n.gain.value=db;return n},high=N('highpass',28,-3),low=N('lowpass',20000,-3),lvl=ac.createGain(),m=e-o*.5;lvl.gain.value=10**(K.g/20);
+    const K={...DESK,...this.desk?.[x.t.id]},N=(type,f,q,db)=>{const n=ac.createBiquadFilter();n.type=type;n.frequency.value=f;n.Q.value=q;if(db!==undefined)n.gain.value=db;return n},high=N('highpass',28,-3),low=N('lowpass',20000,-3),lvl=ac.createGain(),m=e-q*.5;lvl.gain.value=10**(K.g/20);
     src.connect(high).connect(low).connect(N('peaking',45,1,K.s)).connect(N('peaking',90,1,K.b)).connect(N('peaking',260,.9,K.m)).connect(lvl).connect(bass).connect(g).connect(this.deck);
     const glide=(a,b,from,to)=>Array.from({length:9},(_,i)=>[from+(to-from)*i/8,a*(b/a)**(i/8)]);const begin=Math.max(s,now);if(begin>e-.5)return;
     // the new song comes in without its bass; in the middle of the mix the two basses change places, so they never fight
-    const come=!x.i?[[s,1]]:x.way===2?[[s,0],[s+o*.47,.55],[s+o*.5,1]]:[[s,0],[s+o*.5,.85],[s+o,1]],go=x.away===2?[[m-.02,1],[m+.03,0],[e,0]]:[[e-o,1],[m,.85],[e,0]];this.line(g.gain,[...come,...go],begin);
-    if(x.i&&x.way===1)this.line(low.frequency,glide(350,20000,s,s+o*.5),begin);if(x.away===1)this.line(high.frequency,[[s,28],...glide(28,900,e-o*.7,e)],begin);
+    const come=!x.i?[[s,1]]:x.way===2?[[s,0],[s+o*.47,.55],[s+o*.5,1]]:[[s,0],[s+o*.5,.85],[s+o,1]],go=x.away===2?[[m-.02,1],[m+.03,0],[e,0]]:[[e-q,1],[m,.85],[e,0]];this.line(g.gain,[...come,...go],begin);
+    if(x.i&&x.way===1)this.line(low.frequency,glide(350,20000,s,s+o*.5),begin);if(x.away===1)this.line(high.frequency,[[s,28],...glide(28,900,e-q*.7,e)],begin);
     if(x.away===2&&m-x.beat>begin){const send=ac.createGain(),d=ac.createDelay(2),back=ac.createGain(),thin=N('highpass',300,-3);d.delayTime.value=x.beat*.75;back.gain.value=.5;send.gain.value=0;send.gain.setValueAtTime(0,m-x.beat);send.gain.linearRampToValueAtTime(.7,m-x.beat*.5);send.gain.setValueAtTime(.7,m);send.gain.linearRampToValueAtTime(0,m+.03);lvl.connect(send).connect(thin).connect(d).connect(this.deck);d.connect(back).connect(d);h.echo=()=>{back.gain.value=0;d.disconnect();send.disconnect()}}
-    this.line(bass.gain,x.i?[[s,-26],[s+o*.5,-22],[s+o*.53,0],[e-o*.5,0],[e-o*.47,-22],[e,-26]]:[[s,0],[e-o*.5,0],[e-o*.47,-22],[e,-26]],begin);
+    this.line(bass.gain,x.i?[[s,-26],[s+o*.5,-22],[s+o*.53,0],[e-q*.5,0],[e-q*.47,-22],[e,-26]]:[[s,0],[e-q*.5,0],[e-q*.47,-22],[e,-26]],begin);
     src.start(begin,x.t.beat+(begin-s)*x.rate);src.stop(e+.05);src.onended=()=>{g.disconnect();h.echo?.();h.src=h.g=null};h.src=src;h.g=g;
     const show=Math.max(0,(s+o*.5-ac.currentTime)*1e3);setTimeout(()=>{if(id===this.id&&this.on)this.words={t:'♪ '+x.t.title,m:x.t.meaning||'',until:Date.now()+9e3}},show);
-    this.codes(x,s+o+6,e-o-6,id);
+    this.codes(x,s+o+6,e-q-6,id);
     if(!x.i&&isNewYear(x.start+500)&&s>now)this.speak('newyear',s+.05,id).catch(()=>{});
     // 31 December: the shouts of the computer voice are gone from the songs ("the robot voice is false, take it away"); once an hour the Architect himself says the name of the house
     if(x.i===5+x.t.id.length%4&&!cur().p.nation&&s+o*.3>now)this.speak('architect'+(Math.floor(x.start/HOUR)%ARCHITECT.length+1),s+o*.3,id).catch(()=>{})}
@@ -275,6 +279,8 @@ const bpmNow=()=>{const n=Date.now(),x=(dj.set(n)||[]).filter(y=>n>=y.start).pop
 {let last=0;const calm=matchMedia('(prefers-reduced-motion:reduce)').matches,loop=t=>{if(!document.hidden&&dj.on&&t-last>30){last=t;paint()}requestAnimationFrame(loop)};if(!calm)requestAnimationFrame(loop)}
 // the program as this listener hears it: 24 hours from now, with the world hour at 18:00 local time
 const ahead=i=>{const t=(Math.floor(Date.now()/HOUR)+i)*HOUR,s=styleAt(t,h=>order[h]);return{t,h:new Date(t).getUTCHours(),s,n:styleName(s,t)}};
+// the style that is really heard now, and its set
+const setAt=(n=Date.now())=>dj.now?.(n)||(dj.set(n)||[]).filter(y=>n>=y.start).pop(),styleNow=()=>{const x=setAt(),w=cur();return!x?styleName(w.style,Date.now()):x.s.startsWith('world-')?'Music of '+x.s.slice(6):NAMES[x.s]||STYLES[x.s].n};
 // this chapter of the hour
 const mood=w=>w.p.nation?danceName(Date.now()):FEELS[feelAt(w.key,(w.n*w.st))][0];
 const words=()=>{const o=dj.on&&dj.words&&dj.words.until>Date.now()?dj.words:null,e=$('say2');if(!e)return;const k=o?o.t+o.m:'';if(e.dataset.k===k)return;e.dataset.k=k;e.replaceChildren();if(o){const a=document.createElement('b');a.textContent=o.t;e.append(a);if(o.m){const i=document.createElement('span');i.textContent=o.m;e.append(i)}}};setInterval(words,200);
@@ -286,7 +292,7 @@ const talker=(b,T,done)=>{let mr=null;b.onclick=async()=>{if(mr){mr.stop();retur
     mr.onstop=async()=>{clearTimeout(lim);s.getTracks().forEach(t=>t.stop());const type=mr.mimeType;mr=null;if(dj.on)dj.vol.gain.value=1;b.textContent=T.speak;const blob=new Blob(c,{type}),u=new Uint8Array(await blob.arrayBuffer());let x='';for(let i=0;i<u.length;i+=32768)x+=String.fromCharCode(...u.subarray(i,i+32768));done(btoa(x),blob)};
     mr.start();b.textContent=T.stop;T.say(T.on)}catch{mr=null;T.say(T.no)}}};
 // the exact place in the music, so that it can be played again and repaired
-const moment=()=>{const w=cur(),x=dj.now?.();if(x)return{style:w.style,feel:'',country:w.p.nation?.n||'',song:x.t.id.slice(0,40),story:'',part:'deck',hour:w.h,sec:(Date.now()-x.start)/1e3*x.rate+x.t.beat,bar:w.bar,track:x.i,speed:w.p.speed};const p=w.p.nation?w.p:colour(w.p,w.style,feelAt(w.key,(w.k*STEP+MIX)*16*w.st)),t=plan(w.key,w.k,p),b=w.bar-w.k*STEP;return{style:w.style,feel:w.p.nation?'':p.feel,country:w.p.nation?.n||'',song:t.song||'',story:t.story?t.story[0].slice(0,-1):'',part:t.drops?String(where(t,b).S):'',hour:w.h,sec:w.n*w.st,bar:b,track:w.k,speed:w.p.speed}};
+const moment=()=>{const w=cur(),x=dj.now?.();if(x)return{style:x.s.startsWith('world-')?'world':STYLES[x.s]?x.s:w.style,feel:'',country:x.s.startsWith('world-')?x.s.slice(6):'',song:x.t.id.slice(0,40),story:'',part:'deck',hour:w.h,sec:(Date.now()-x.start)/1e3*x.rate+x.t.beat,bar:w.bar,track:x.i,speed:Math.round(x.t.bpm*x.rate)};const p=w.p.nation?w.p:colour(w.p,w.style,feelAt(w.key,(w.k*STEP+MIX)*16*w.st)),t=plan(w.key,w.k,p),b=w.bar-w.k*STEP;return{style:w.style,feel:w.p.nation?'':p.feel,country:w.p.nation?.n||'',song:t.song||'',story:t.story?t.story[0].slice(0,-1):'',part:t.drops?String(where(t,b).S):'',hour:w.h,sec:w.n*w.st,bar:b,track:w.k,speed:w.p.speed}};
 // "I love this" and "I am bored", and then why
 // An open page keeps itself up to date: it looks for a newer version, reloads by itself while nothing plays, and otherwise offers a button so the music never stops on its own
 const setupFresh=(text,quiet)=>{const mine=(document.getElementById('core').getAttribute('src').match(/v=(\w+)/)||[])[1];let bar=null,at=Date.now();

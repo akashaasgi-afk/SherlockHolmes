@@ -64,7 +64,8 @@
 "made": "2026-12-30",
 "place": 5,
 "hot": 98.71,
-"hotof": 187.85
+"hotof": 187.85,
+"voice": "lamp"
 },
 {
 "id": "deep-one-heartbeat-live",
@@ -111,7 +112,8 @@
 "made": "2026-12-30",
 "hot": 94.89,
 "hotof": 170.0,
-"tool": "liven.py"
+"tool": "liven.py",
+"voice": "lamp"
 },
 {
 "id": "deep-mango-rain",

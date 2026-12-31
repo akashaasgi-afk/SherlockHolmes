@@ -64,7 +64,8 @@
 "made": "2026-12-29",
 "beat0": 0.26,
 "hot": 61.99,
-"hotof": 150.0
+"hotof": 150.0,
+"voice": "awake"
 },
 {
 "id": "trance-sunrise-in-my-hands",
@@ -108,7 +109,8 @@
 "made": "2026-12-30",
 "place": 6,
 "hot": 102.61,
-"hotof": 196.82
+"hotof": 196.82,
+"voice": "awake"
 },
 {
 "id": "trance-p-carry-me-home",

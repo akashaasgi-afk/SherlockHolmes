@@ -18,7 +18,8 @@
 "ce": 5.96,
 "made": "2026-12-30",
 "hot": 56.89,
-"hotof": 106.77
+"hotof": 106.77,
+"voice": "everybody"
 },
 {
 "id": "breaks-one-sun-one-drum",
@@ -41,7 +42,8 @@
 "beat0": 0.409,
 "steady": 1,
 "hot": 87.47,
-"hotof": 138.61
+"hotof": 138.61,
+"voice": "everybody"
 },
 {
 "id": "breaks-roots-like-lightning",

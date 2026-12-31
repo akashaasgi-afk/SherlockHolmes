@@ -72,6 +72,8 @@ def make(path):
     for i,j in enumerate(json.load(open(path))):
         t=time.time();lst=os.path.join(LIB,j['style']+'.json');L=json.load(open(lst)) if os.path.exists(lst) else []
         if any(x['id']==j['id'] for x in L):continue
+        import norepeat;r=norepeat.same(j,norepeat.past())
+        if r:print('REJECTED words already sung in',r,j['id'],flush=True);continue
         j.setdefault('bpm',SPEED.get(j['style'],110));w=os.path.join(W,j['id']+'.wav');rj=os.path.join(W,j['id']+'.json');json.dump(j,open(rj,'w'),ensure_ascii=False)
         if step('_sing',rj,w) is None:print('FAILED',j['id'],flush=True);continue
         q=step('_check',rj,w)

@@ -18,7 +18,8 @@
 "ce": 6.53,
 "made": "2026-12-30",
 "hot": 75.86,
-"hotof": 121.48
+"hotof": 121.48,
+"voice": "river"
 },
 {
 "id": "dnb-rivers-remember",
@@ -40,7 +41,8 @@
 "made": "2026-12-29",
 "beat0": 0.116,
 "hot": 136.77,
-"hotof": 165.0
+"hotof": 165.0,
+"voice": "river"
 },
 {
 "id": "dnb-p-hold-on-to-the-light",
