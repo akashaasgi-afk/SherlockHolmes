@@ -134,5 +134,28 @@
 "made": "2026-12-31",
 "hot": 122.17,
 "hotof": 195.55
+},
+{
+"id": "breaks-paint-the-street",
+"ok": true,
+"title": "Paint the Street",
+"bpm": 134.868,
+"beat": 0.1,
+"beat0": 0.1,
+"place": 2,
+"sec": 178.36,
+"ts": 4,
+"lang": "en",
+"words": [
+"Paint the street with your dancing shoes",
+"Every colour you can use",
+"Step, step, stomp",
+"Yellow for the sunrise, green for the tree"
+],
+"meaning": "Dance, and the street gets every colour",
+"ce": 7.79,
+"made": "2026-12-31",
+"hot": 94.41,
+"hotof": 178.36
 }
 ]

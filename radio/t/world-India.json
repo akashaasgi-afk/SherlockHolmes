@@ -528,5 +528,53 @@
 "made": "2026-12-31",
 "hot": 102.44,
 "hotof": 164.44
+},
+{
+"id": "world-in-e5-mela",
+"ok": true,
+"title": "Mele Mein Aao (Come to the Fair)",
+"bpm": 129.954,
+"beat": 0.1,
+"beat0": 0.1,
+"place": 1,
+"sec": 187.12,
+"era": 5,
+"ts": 4,
+"lang": "hi",
+"words": [
+"मेले में आओ, झूले पे झूलो",
+"हँस दो ज़रा, सब ग़म तुम भूलो",
+"लाल पतंग है, पीली पतंग है",
+"आज हवा भी अपने संग है"
+],
+"meaning": "Come to the fair: kites, turbans, colours and love to give away",
+"ce": 7.7,
+"made": "2026-12-31",
+"hot": 133.07,
+"hotof": 187.12
+},
+{
+"id": "world-in-e6-baadal",
+"ok": true,
+"title": "Baadal Raja (King of the Clouds)",
+"bpm": 129.15,
+"beat": 0.1,
+"beat0": 0.1,
+"place": 1,
+"sec": 185.0,
+"era": 6,
+"ts": 4,
+"lang": "hi",
+"words": [
+"बादल राजा, पानी ला",
+"सूखी धरती को नहला",
+"मेंढक बोले, मोर भी बोले",
+"बिजली अपना घूँघट खोले"
+],
+"meaning": "King of the clouds, bring the rain: frogs, peacocks and children dance",
+"ce": 7.27,
+"made": "2026-12-31",
+"hot": 135.76,
+"hotof": 185.0
 }
 ]
