@@ -395,8 +395,8 @@ def dnb(st,seed=1):
     return master(s,dict(kick=1.,snare=.72,roll=.5,hat=.26,**{'break':.36},sub=.75,bass=.55,pad=.3,keys=.3,vox=.5,air=.5,fx=.5),dict(sub=.9,bass=.5,pad=.5,keys=.35,air=.4,fx=.3,hat=.1),keys,-9.8)
 TECHNO=dict(
  old=dict(bpm=136,t=(16,36,48,72,72,76),hook='techno',metal=('anvil','brake'),ch=(0,3,7),seq=([(3,0),(6,0),(11,1),(14,0)],[(3,0),(6,0),(9,0),(11,1),(14,-2)]),q=[0,0,12,0,0,3,0,12,0,0,10,0,-2,0,12,3],gap=0),
- iron=dict(bpm=134,t=(16,40,48,76,108,112),hook='iron',metal=('anvil','cow'),ch=(0,3,10),seq=([(2,0),(5,0),(8,3),(11,0),(14,-2)],[(2,0),(5,0),(10,3),(13,5)]),q=[0,12,0,0,7,0,0,10,0,12,0,3,0,0,5,0],gap=4),
- gravity=dict(bpm=138,t=(16,40,48,76,108,112),hook='gravity',metal=('agoh','brake'),ch=(0,5,7),seq=([(3,0),(7,0),(10,7),(15,0)],[(3,3),(7,3),(10,2),(12,0)]),q=[0,0,7,12,0,0,3,0,0,12,0,0,5,0,3,-2],gap=4))
+ iron=dict(bpm=134,t=(16,40,48,76,108,112),hook='iron',metal=('anvil','slith'),ch=(0,3,10),seq=([(2,0),(5,0),(8,3),(11,0),(14,-2)],[(2,0),(5,0),(10,3),(13,5)]),q=[0,12,0,0,7,0,0,10,0,12,0,3,0,0,5,0],gap=4),
+ gravity=dict(bpm=138,t=(16,40,48,76,108,112),hook='gravity',metal=('brake','anvil'),ch=(0,5,7),seq=([(3,0),(7,0),(10,7),(15,0)],[(3,3),(7,3),(10,2),(12,0)]),q=[0,0,7,12,0,0,3,0,0,12,0,0,5,0,3,-2],gap=4))
 def techno(st,seed=1,name='old'):
     Z=TECHNO[name]
     global rng;rng=np.random.default_rng(seed);s=Song(Z['bpm'],Z['t'][5]);v=Voice(st,s,Z['hook']);root=v.key;print('key',root,'phrases',len(v.P));base=24+root;base+=12 if hz(base)<42 else 0
@@ -448,7 +448,8 @@ def techno(st,seed=1,name='old'):
         for b in range(a,z,4):[v.cut(b//4,b+1,k,1.5,0,.55,p) for k,p in((6,-.4),(9,.4),(14,0))]
     fx(s,[drop,drop2]+([g1] if Z['gap'] else []),[drop,brk,drop2]+([g1] if Z['gap'] else [])+[out]);r=room(s.b['rum'],.9,40,260,7);r=np.stack([drive(c/(np.percentile(abs(c),99)+1e-9),2.2) for c in f(r,'low',135)]);s.b['rum']=np.repeat(r.mean(0)[None],2,0);x=s.bus('vox')
     s.put('air',echo(x,3*s.st,.42,6)*.32+room(x,1.4)*.16+echo(s.b['stab'],3*s.st,.52,8)*.6+room(s.b['stab'],1.5)*.2+room(s.b['snare'],.6)*.18+room(s.b['metal'],1.2)*.35+room(s.b['pad'],1.6)*.4+echo(s.b['acid'],3*s.st,.35)*.25,0)
-    return master(s,dict(kick=1.1,snare=.36,roll=.35,hat=.26,metal=.3,rum=.42,bass=.36,stab=.34,acid=.2,pad=.3,vox=.72,air=.5,fx=.45),dict(rum=1.,bass=.9,stab=.45,acid=.35,pad=.6,air=.6,hat=.15,fx=.4,metal=.2),keys,-9.8)
+    if Z['gap']:s.want=[-7.6,-4.8,-10.1,-12.2,-13.9,-16.5,-18.9,-19.7,-22.7]      # the colour of 14 open techno records
+    return master(s,dict(kick=1.1,snare=.36,roll=.35,hat=.26 if not Z['gap'] else .34,metal=.3 if not Z['gap'] else .2,rum=.42 if not Z['gap'] else .56,bass=.36,stab=.34 if not Z['gap'] else .25,acid=.2 if not Z['gap'] else .03,pad=.3,vox=.72,air=.5,fx=.45),dict(rum=1.,bass=.9,stab=.45,acid=.35,pad=.6,air=.6,hat=.15,fx=.4,metal=.2),keys,-9.8)
 def breaks(st,seed=1):
     global rng;rng=np.random.default_rng(seed);s=Song(135,60);v=Voice(st,s,'breaks');root=v.key;print('key',root,'phrases',len(v.P));base=24+root;base+=12 if hz(base)<40 else 0
     K=kick(max(50,hz(base) if hz(base)<62 else 52),.12,210,.8,2.8);SN=snare(188,.12,1.1,4);keys=[];ph=[phrase(DRUM['funk'][i]) for i in(0,5,2,9)]+[phrase(DRUM['hip'][1])];fl=[phrase(t) for t in DRUM['fill']];drop,brk,b2,drop2,out=12,28,34,38,56
