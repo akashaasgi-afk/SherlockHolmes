@@ -8,7 +8,7 @@ Rules of the Architect, 31 December 2026: one clip every day; the General makes 
 - Do not use the spin clip in a first scene: her face is away.
 - Buffer: Instagram akashasgi, TikTok gaiaspeak6, YouTube (automatic publishing is not in the free plan). Metricool brand 9191300 is free for YouTube and Facebook, up to 20 posts a month, once he connects them.
 - UPGRADES: one line for each try, with a number before and after.
-- wrap.py: a new clip from parts of an older film (src/): new voice (Kokoro am_onyx, one tone lower, for the man; bf_emma for the homes), our own music (src/music-*.mp3 from the factory), captions, "Ad", the name and address of the company, QR code and sound code that open the service. v3-heirs, v4-services, v5-homes.
+- wrap.py: a new clip from parts of an older film (src/): new voice (Kokoro am_onyx, one tone lower, for the man; bf_emma for the homes), our own music (src/music-*.mp3 from the factory), captions, "Ad", the name and address of the company, QR code and sound code that open the service. v3-heirs, v4-company, v5-homes.
 - Every clip has its own code number: the list CLIPS in radio/radio.js says which page it opens. New clip = new line there, new v= in the two pages, new code-ID.wav.
 - 31 December 2026: LILITH DECIDES. The Architect approves automatically what she approves. Send her the exact words (team_bridge, kind bell) and publish only after GO; correct by her lines and ask again.
 - Never in a clip until it is open and checked: tickets, prizes and the rules of the property competition or the Grand Draw (may be an illegal lottery), GSG and GSS tokens (advertising of crypto needs approval in the UK), Legal Shield, "investigations by request".

@@ -8,7 +8,7 @@
  "bass": 3,
  "code": "V03",
  "url": "https://sherlock.gaiaspeakecosystem.com/?s=v3#heirs",
- "small": "Sherlock Holmes Investigations is a trading name of GaiaSpeak Ecosystem LLC, 30 N Gould St, Sheridan, WY 82801, USA. Actor and voice made with AI.",
+ "small": "Sherlock Holmes Investigations is a trading name of GaiaSpeak Ecosystem LLC (Wyoming), 30 N Gould St, Sheridan, WY 82801, USA. info@gaiaspeakecosystem.com. Made with AI.",
  "lines": [
   {
    "say": "Somewhere in England, an estate is waiting.",
@@ -51,8 +51,8 @@
    ]
   },
   {
-   "say": "If we help you, our fee is twenty percent of what you receive. You keep eighty.",
-   "cap": "Fee: <i>20%</i> of what you receive.<br>You keep <i>80%</i>.",
+   "say": "If we help you, our fee is twenty percent of the amount you receive.",
+   "cap": "Our fee: <i>20%</i> of the amount<br>you receive.",
    "film": [
     11.5,
     14.2
@@ -68,5 +68,5 @@
  "sub": "Sherlock Holmes Investigations",
  "cta": "Check it free",
  "address": "sherlock.gaiaspeakecosystem.com",
- "note": "A match is a clue, not proof that you are an heir. You can also claim from the government yourself, for free. Fee: 20% of what you receive, nothing if you receive nothing. GaiaSpeak Ecosystem LLC, 30 N Gould St, Sheridan, WY 82801, USA."
+ "note": "Our fee is 20% of the amount you receive. The fee includes all taxes. We charge you nothing else. If you receive nothing, you pay nothing. A match is a clue, not proof that you are an heir. You can also claim from the government yourself, for free. Sherlock Holmes Investigations is a trading name of GaiaSpeak Ecosystem LLC (Wyoming), 30 N Gould St, Sheridan, WY 82801, USA. info@gaiaspeakecosystem.com. Made with AI."
 }
