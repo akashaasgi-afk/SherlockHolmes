@@ -40,6 +40,15 @@ def grow(style,seed):
             l[0]=0 if v==0 else pick((0,12));l[8]=l[8] if l[8] is not None else 0;ln.append(l)
         l2=[int(pick(sc))+pick((0,12)) if r.random()<.5 else _ for k in range(12)];l2[0]=0
         return dict(bpm=int(r.integers(132,142)),root=int(r.integers(27,34)),lines=tuple(ln),slide=tuple(sorted(r.choice(range(1,16),3,replace=False).tolist())),acc=tuple(sorted(r.choice(16,4,replace=False).tolist())),l2=l2,color=pick(('did','brs','mar','kal','vib','flt','std','gmu','ovg','pan','bal','clr','acc','hrp')),kit=int(r.integers(3)),form=int(r.integers(4)))
+    if style=='trance':
+        pr=pick(((0,-4,3,-2),(-4,-2,0,0),(0,3,-2,-4),(0,-2,-4,-2),(-4,3,-2,0),(0,-4,-2,3)));TR={0:(0,3,7),-4:(-4,0,3),3:(3,7,10),-2:(-2,2,5)};SC=(0,2,3,5,7,8,10)
+        rh=[pick(((0,3,6,8,12),(0,3,6,10,12,14),(0,4,6,8,11,14),(0,6,8,12),(0,2,4,8,11),(0,3,8,11,14)))for v in range(2)];tune=[];m=12+pick((3,7,0));
+        for h in range(4):                                       # a question of one bar, its answer, the question again on the next chord, a long last note
+            c=[12+x for x in TR[pr[h//2*1]]]+[24+x for x in TR[pr[h//2*1]]];r_=rh[(0,1,0,1)[h]]
+            for j,a in enumerate(r_):
+                near=[x for x in c if abs(x-m)<=7 and x!=m] or c;step=[12*o+x for o in(1,2) for x in SC if 0<abs(12*o+x-m)<=3]
+                m=pick(near) if a in(0,8) or j==0 else pick(step);m=min(27,max(10,m));e=r_[j+1] if j+1<len(r_) else 16;tune.append((h*16+a,min(e-a,8),m))
+        return dict(bpm=int(r.integers(136,142)),root=int(r.integers(27,34)),prog=pr,tune=tune,lead2=pick(('dul','vib','flt','hrp','kal','piz','gcl','pan')),pad=pick(('vln','cho','ens','stk')),form=int(r.integers(4)))
     if style=='techno':
         e=[(0,3,6,9,14),(2,5,10,13),(3,6,11,14),(0,5,10,15),(2,4,7,10,12,15),(6,9,14),(1,4,7,10,13),(3,7,11,15)];a,b=r.permutation(len(e))[:2]
         return dict(bpm=int(r.integers(131,141)),root=int(r.integers(26,33)),stab=e[a],ch=pick(((0,3,7,10),(0,7,12,15),(0,3,10,14),(0,5,7,12),(0,1,7,12),(0,6,7,12))),st2=e[b],color=pick(('taiko','anvil','choir','bell','drone','clap')),ride=int(r.integers(2)),box=int(r.random()<.35),form=int(r.integers(4)))
@@ -132,8 +141,8 @@ def acid(q,seed,C):
     s.put('air',P.echo(s.b['box'],3*st,.38,4)*.22+P.room(s.b['snare'],.5)*.2+P.room(s.b['rim'],.25)*.3+(P.room(s.b['col'],1.2)*.35)+P.room(s.b['org'],1.)*.3+(P.echo(s.b['vox'],3*st,.5,6)*.7 if 'vox' in s.b else 0),0)
     return finish(s,dict(kick=1.1,snare=.42,hat=.32,rim=.34,sub=.62,box=.62,box2=.3,col=.34,org=.34,vox=.4,air=.4,fx=.32),dict(sub=.95,box=.35,box2=.3,col=.4,air=.4),keys)
 def techno(q,seed,C):
-    s,rng=fresh(q['bpm'],seed);at=s.at;st=s.st;keys=[];r=q['root']+(12 if hz(q['root'])<41 else 0);K=P.kick(max(46,hz(r)) if hz(r)<56 else 49,.17,240,1.1,4.);CL=club.smp('808/cp');hc=club.smp('808/ch');ho=P.hat(.08,7600);RD=club.smp('linn/ride')
-    four(s,rng,K,CL,hc,ho,'techno',keys,8);L=[]
+    s,rng=fresh(q['bpm'],seed);at=s.at;st=s.st;keys=[];r=q['root']+(12 if hz(q['root'])<41 else 0);K=P.drive(P.kick(max(46,hz(r)) if hz(r)<56 else 49,.2,280,1.4,5.5,.46),1.8);CL=club.smp('808/cp');hc=club.smp('808/ch');ho=P.hat(.08,7600);RD=club.smp('linn/ride')
+    four(s,rng,K,CL,hc,ho,'techno',keys,8);s.b['snare']*=.7;L=[]
     for b in range(N):
         if rest(b) or hole(b) or b>=out+4:continue
         for k in range(16):
@@ -167,7 +176,7 @@ def techno(q,seed,C):
     words(s,C,top,[b for b in range(15,out,16)],.6,((0,0),(3,0),(6,0)))
     for d in(A,B,D):swell(s,d)
     s.put('air',P.echo(s.b['stab'],3*st,.5,6,400,5000)*.42+P.room(s.b['stab'],1.6)*.2+P.room(s.b['snare'],.6)*.2+P.room(s.b['rim'],.4)*.25+(P.room(s.b['col'],1.3)*.35 if 'col' in s.b else 0)+(P.echo(s.b['vox'],3*st,.55,7)*.8 if 'vox' in s.b else 0),0)
-    return finish(s,dict(kick=1.22,snare=.36,hat=.34,rim=.24,tom=.3,rum=.62,sub=.6,stab=.46,box=.34,col=.44,vox=.34,air=.42,fx=.34),dict(sub=1.,rum=.95,tom=.7,stab=.45,box=.35,col=.3,air=.55),keys,-10.2,[-4.2,-3.2,-8.2,-12.5,-15.5,-18.5,-21,-23.5,-27])
+    return finish(s,dict(kick=1.45,snare=.36,hat=.42,rim=.14,tom=.3,rum=.8,sub=.6,stab=.36,box=.34,col=.44,vox=.34,air=.42,fx=.34),dict(sub=1.,rum=.95,tom=.7,stab=.45,box=.35,col=.3,air=.55),keys,-10.2,[-4.2,-3.2,-8.2,-12.5,-15.5,-18.5,-21,-23.5,-27])
 def trance(q,seed,C):
     s,rng=fresh(q['bpm'],seed);at=s.at;st=s.st;keys=[];K=P.kick(53,.12,250,1.,3.);CL=P.clap(.12);hc=P.hat(.014,9000);ho=P.hat(.1,7400)
     four(s,rng,K,CL,hc,ho,'trance',keys);NT=[];lift=lambda b:2 if b>=D else 0;TR={0:(0,3,7,12),-4:(-4,0,3,8),3:(3,7,10,15),-2:(-2,2,5,10)};top=q['root']+36;x=np.arange(N);cu=np.interp(x,[0,8,24,32,39,40,56,72,79,80,104,112],[500,1200,2600,900,7000,3000,5000,900,8500,5000,6500,700])
@@ -181,11 +190,13 @@ def trance(q,seed,C):
             y=P.sup(c,16*st/R,det=.011,n=7,cut=(cu[b],cu[b]*1.15),seed=b,rel=.01);g=np.isin((np.arange(y.shape[1])/st).astype(int)%16,(0,1,3,4,6,8,9,11,12,14) if b//8%2 else (0,2,3,5,6,8,10,11,13,14)).astype(float);s.put('pad',y*np.convolve(g,np.ones(260)/260,'same'),at(b,0),.8)
         for k in range(16):                                      # a small bell of sixteenths that climbs
             if z in(1,3,5) and b//8%2==0 or z==4:
-                m=c[(k*3+b)%4]+12;t=np.arange(int(.14*R))/R;s.put('arp',P.svf(P.saw(hz(m)*t)+P.saw(hz(m)*1.006*t),300+cu[b]*np.exp(-t/.05),1.5)[0]*np.exp(-t/.06),at(b,k),.3,(-.5,.5)[k%2])
+                m=c[(k*3+b)%4]+12;t=np.arange(int(.14*R))/R;s.put('arp',P.svf(P.saw(hz(m)*t)+P.saw(hz(m)*1.006*t),300+cu[b]*np.exp(-t/.05),0.8)[0]*np.exp(-t/.06),at(b,k),.3,(-.5,.5)[k%2])
         if rest(b):[s.put('str',P.inst(q['pad'],m-12,16*st/R,.15),at(b,0),.5,p) for m,p in zip(c[:3],(-.4,0,.4))]
         if z in(3,5):[s.put('hat',club.smp('linn/ride'),at(b,k),.25,.35) for k in(0,4,8,12)]
         if b in range(B-4,B-1) or b in range(D-4,D-1):[s.put('snare',CL,at(b,k),.1+.12*(b%4)+.01*k) for k in range(0,16,2 if b%4==0 else 1)]
-    sub,mid=P.bassline(s,NT,'roll');s.put('sub',sub,0);s.put('bass',mid,0);LD=[]
+    LD=[]
+    for i,l,m,g_,c_ in NT:
+        t=np.arange(l)/R;w=np.minimum(1,t/.003)*np.minimum(1,(t[-1]-t)/.01);s.put('sub',np.sin(2*np.pi*hz(m)*t)*w,i,.5*c_);y=sum(P.saw(hz(m+12)*d*t+d) for d in(.996,1.004));s.put('bass',P.svf(y/2,250+1500*c_*np.exp(-t/.045),.9)[0]*w,i,.8)
     for b0 in range(0,out,4):
         z=zone(b0);lead=z in(3,5);soft=z in(2,4)
         if not(lead or soft or b0>=24 and z==1):continue
@@ -198,8 +209,8 @@ def trance(q,seed,C):
     for i,l,n in LD:y=P.sup([n],l/R,det=.014,n=7,cut=(6500,3200),seed=n,rel=.03);s.put('lead',y,i,.8)
     words(s,C,top,[b1+2,b1+4,b2+2,b2+4],.6,((0,7),(6,3)))
     for d in(A,B,D):swell(s,d,4,.4)
-    s.put('air',P.echo(s.b['lead'],3*st,.42,5,500,6500)*.4+P.room(s.b['lead'],2.2)*.35+P.room(s.b['pad'],1.6)*.2+P.room(s.b['real'],1.8)*.4+P.echo(s.b['arp'],3*st,.45)*.4+P.room(s.b['snare'],.8)*.2+(P.room(s.b['vox'],2.)*.7 if 'vox' in s.b else 0),0)
-    return finish(s,dict(kick=1.08,snare=.42,hat=.32,sub=.62,bass=.55,pad=.36,arp=.3,str=.42,real=.42,lead=.5,vox=.35,air=.42,fx=.36),dict(sub=.95,bass=.8,pad=.6,arp=.3,lead=.2,real=.2,air=.4),keys,-10.6,[-6.2,-4.4,-8,-11,-12.5,-14.5,-16,-17.5,-20.5])
+    s.put('air',P.echo(s.b['lead'],3*st,.42,5,500,6500)*.4+P.room(s.b['lead'],2.8)*.55+P.room(s.b['pad'],2.2)*.4+P.room(s.b['real'],1.8)*.4+P.echo(s.b['arp'],3*st,.45)*.4+P.room(s.b['snare'],.8)*.2+(P.room(s.b['vox'],2.)*.7 if 'vox' in s.b else 0),0)
+    return finish(s,dict(kick=1.05,snare=.27,hat=.2,sub=.62,bass=.55,pad=.5,arp=.3,str=.42,real=.42,lead=.68,vox=.35,air=.42,fx=.36),dict(sub=.95,bass=.8,pad=.6,arp=.3,lead=.2,real=.2,air=.4),keys,-10.6,[-6.2,-4.4,-8,-11,-12.5,-14.5,-16,-17.5,-20.5])
 def breaks(q,seed,C):
     s,rng=fresh(q['bpm'],seed);at=s.at;st=s.st;keys=[];K=P.kick(54,.11,220,.9,2.8);SN=P.snare(192,.12,1.1,4);DR=P.DRUM;ph=[P.phrase(DR[a][i]) for a,i in q['ph']];fl=[P.phrase(t) for t in DR['fill']];r=q['root'];top=r+36-(12 if r>31 else 0)
     M={'s':('sn1',1.),'x':('stick',.7),'h':('hc1',.62),'p':('hc2',.45),'o':('ho',.5),'r':('ride',.34),'b':('ride',.36),'t':('tmh',1.),'u':('tmm',1.),'v':('tml',1.),'k':('cajon1',.5)};L=[]
@@ -235,7 +246,7 @@ def breaks(q,seed,C):
 TAB=[('acid',ACID,acid),('techno',TECHNO,techno),('trance',TRANCE,trance),('breaks',BREAKS,breaks)]
 def make(name,seed=1,stems=None):
     if name.startswith('grow-'):
-        st_=name[5:];q=grow(st_,seed);shape(q);print(q);return dict(acid=acid,techno=techno)[st_](q,seed,syll(stems,15*R/q['bpm']))
+        st_=name[5:];q=grow(st_,seed);shape(q);print(q);return dict(acid=acid,techno=techno,trance=trance)[st_](q,seed,syll(stems,15*R/q['bpm']))
     for sty,T,fn in TAB:
         if name in T:
             shape(T[name]);return fn(T[name],seed,syll(stems,15*R/T[name]['bpm']))

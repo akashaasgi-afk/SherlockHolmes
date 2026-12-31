@@ -133,7 +133,7 @@ def make(name,d,seed=1):
                 for j,k in enumerate((0,2,4,6,8,9,10,11,12,13)):s.put('vox',tune(x,p,top+(0,0,3,3,7,7,10,10,12,12)[j],1.1*st),at(b,k,0),.55+.05*j,(-.2,.2)[j%2])
                 continue
             if z==6 and b%2 or z==1 and b%8<1:continue
-            if HK and (b%8 in(0,1,4) or b%4<2 or e%2):
+            if HK and (b%8 in(0,1,4) or b%4<2 or e%2 or z==3):
                 if b%8 in(0,4) and z!=6:                            # one short real phrase that a dancer can shout back; three of them take turns, never a verse
                     y=HK[e%len(HK)];y=y if b%8==0 else y[:,:min(y.shape[1],int(7*st))]*np.minimum(1,np.arange(min(y.shape[1],int(7*st)))[::-1]/900);s.put('say',y,at(b,0),.95 if b%8==0 else .7,-.1)
                     if b%8==4:[s.put('say',y[:,:int(2*st)]*np.minimum(1,np.arange(min(y.shape[1],int(2*st)))[::-1]/300),at(b,k),.55,p) for k,p in((10,-.3),(13,.3),(16,-.2),(19,.2))]
