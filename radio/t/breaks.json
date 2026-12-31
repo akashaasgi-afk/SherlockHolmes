@@ -88,5 +88,28 @@
 "made": "2026-12-30",
 "hot": 39.76,
 "hotof": 150.0
+},
+{
+"id": "breaks-kite",
+"ok": true,
+"title": "The Whole Sky Sings",
+"bpm": 134.732,
+"beat": 7.313,
+"beat0": 0.188,
+"place": 2,
+"sec": 165.0,
+"ts": 4,
+"lang": "en",
+"words": [
+"Run with the wind, hold on to the string",
+"Let the whole sky sing",
+"Run with the wind, hold on to the string",
+"Let the whole sky sing"
+],
+"meaning": "A song about a kite: the stronger the wind, the higher we fly",
+"ce": 7.44,
+"made": "2026-12-31",
+"hot": 130.22,
+"hotof": 165.0
 }
 ]
