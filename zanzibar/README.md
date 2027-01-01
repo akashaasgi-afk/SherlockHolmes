@@ -1,6 +1,6 @@
 Zanzibar Tide Retreat. The page people open is https://zanzibar-tide-retreat.akashaasgi.workers.dev
 The Worker zanzibar-tide-retreat reads index.html and a/ from this folder, counts openings (retreat_opens) and saves questions (retreat_enquiries) in Supabase.
-Rules: no price, no flights, no health promises, no payment until the business in Zanzibar is registered. No token, no gold.
+Rules (his words, 1 Jan 2027 14:50): the planned price is complete, flights and everything included: US$10,000 for one, US$16,000 for two. Waiting list only, no booking and no payment until the business in Zanzibar is registered. No health promises. Not offered with flights to people in the UK or the EU until there is an ATOL licence or the protection their law asks for. Films: Mixkit 1221 and 4465, Stock Video Free License. No token, no gold.
 
 ## Posts (words corrected by Lilith on 1 January 2027: GO with these corrections)
 Path chosen: a village diary with a waiting list. No price in posts, nothing to book, nothing to pay. Pictures: post/cave.jpg, post/horse.jpg, post/gym.jpg style names post-*.jpg.
