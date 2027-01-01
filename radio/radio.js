@@ -210,8 +210,9 @@ class Station extends DJ{
   now(ms=Date.now()){return this.mode==='decks'?(this.set(ms)||[]).filter(x=>ms>=x.start&&ms<Math.min(x.start+x.len*1e3,x.cut)).pop():null}
   cue(lead){this.halt(.3);if(!this.onDecks()){this.mode='live';return super.cue(lead)}
     this.mode='decks';this.id++;if(this.out){const o=this.out,t=this.ac.currentTime;this.out=null;o.gain.setValueAtTime(1,t);o.gain.linearRampToValueAtTime(0,t+.3);setTimeout(()=>o.disconnect(),600)}
-    const ac=this.ac;this.at={ac:ac.currentTime,ms:Date.now()};this.deck=ac.createGain();this.lo=ac.createBiquadFilter();this.lo.type='lowshelf';this.lo.frequency.value=120;this.hi=ac.createBiquadFilter();this.hi.type='highshelf';this.hi.frequency.value=5000;
-    const p=cur().p,lim=x=>Math.max(-5,Math.min(5,x));this.lo.gain.value=lim((p.bass-65)/7);this.hi.gain.value=lim((35-p.dark)/9);this.deck.connect(this.lo).connect(this.hi);
+    const ac=this.ac;this.at={ac:ac.currentTime,ms:Date.now()};this.deck=ac.createGain();this.lo=ac.createBiquadFilter();this.lo.type='lowshelf';this.lo.frequency.value=280;this.hi=ac.createBiquadFilter();this.hi.type='highshelf';this.hi.frequency.value=5000;
+    const p=cur().p,lim=x=>Math.max(-5,Math.min(5,x));this.lo.gain.value=Math.min(2.5,lim((p.bass-65)/7));this.hi.gain.value=lim((35-p.dark)/9);this.deck.connect(this.lo).connect(this.hi);
+    // 1 January 2027: his bass knob lifts the body of the bass too (up to 280 Hz), not only what a phone or a laptop cannot play
     // under 120 Hz left and right become one: a bass in the middle is clear and strong on every loudspeaker (law 2). Two halves that add up to the whole again
     const F=(type,f)=>{const n=ac.createBiquadFilter();n.type=type;n.frequency.value=f;n.Q.value=-3.01;return n},one=ac.createGain();one.channelCount=1;one.channelCountMode='explicit';one.channelInterpretation='speakers';
     this.hi.connect(F('lowpass',120)).connect(F('lowpass',120)).connect(one).connect(this.bus);this.hi.connect(F('highpass',120)).connect(F('highpass',120)).connect(this.bus);this.load()}
