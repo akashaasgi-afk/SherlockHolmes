@@ -1,7 +1,7 @@
 [
 {
 "id": "latin-semilla",
-"ok": true,
+"ok": false,
 "title": "Semilla de sol",
 "bpm": 126.078,
 "beat": 0,
@@ -22,11 +22,12 @@
 "new": "the first latin house song: live montuno piano and trombones",
 "air": "2026-12-31T16:00:00Z",
 "hot": 108.5,
-"hotof": 165.61
+"hotof": 165.61,
+"off": "2027-01-01: a sung AI voice and no hour of its own (law 32)"
 },
 {
 "id": "latin-roda",
-"ok": true,
+"ok": false,
 "title": "Roda da vida",
 "bpm": 126.538,
 "beat": 0,
@@ -47,11 +48,12 @@
 "new": "Portuguese, a samba batucada under a house kick with cuica and cavaquinho",
 "air": "2026-12-31T16:00:00Z",
 "hot": 32.24,
-"hotof": 128.97
+"hotof": 128.97,
+"off": "2027-01-01: a sung AI voice and no hour of its own (law 32)"
 },
 {
 "id": "latin-cumbia",
-"ok": true,
+"ok": false,
 "title": "Río que baila",
 "bpm": 123.496,
 "beat": 0,
@@ -72,6 +74,7 @@
 "new": "mostly instrumental: cumbia rhythm with accordion and gaita flute",
 "air": "2026-12-31T16:00:00Z",
 "hot": 159.36,
-"hotof": 207.94
+"hotof": 207.94,
+"off": "2027-01-01: a sung AI voice and no hour of its own (law 32)"
 }
 ]

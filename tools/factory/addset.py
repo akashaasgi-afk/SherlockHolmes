@@ -18,7 +18,7 @@ for w in sorted(glob.glob(f'{D}/{style}-*.wav'),key=lambda w:int(w.split('-')[-1
     sec=round(len(m)/r-1.2,2);subprocess.run(['ffmpeg','-y','-v','error','-i',w,'-af','loudnorm=I=-11:TP=-2:LRA=9','-ar','44100','-b:a','128k',T+i+'.mp3'],check=True,stdin=subprocess.DEVNULL)
     L.append(dict(id=i,ok=True,title=names.pop(0),bpm=q['bpm'],beat=0,beat0=0,**({'place':place} if place else {}),sec=sec,ts=4,lang='en',words=[],meaning='',new=', '.join(f'{k} {v}' for k,v in q.items() if k not in('bpm','root','scale') and isinstance(v,str)),made=now[:10],air=now));print('ON AIR',i,L[-1]['title'],q['bpm'],'rest',round(run-top,1),'place',place)
 fresh=[t for t in L if t.get('ok') and not t.get('words')]
-if sum(t['sec'] for t in fresh)>1800:
+if sum(t['sec'] for t in fresh)>(3600 if style.startswith('world-') else 1800):                       # a country keeps its sung songs until it has a whole hour without them
     for t in L:
         if t.get('ok') and t.get('words'):t['ok']=False;t['off']='2027-01-01: a sung AI voice, the Architect does not want it in a club style'
 json.dump(L,open(p,'w'),ensure_ascii=False,indent=0);a=[t for t in L if t.get('ok')];print(style,len(a),'records',round(sum(t['sec'] for t in a)/60),'min')

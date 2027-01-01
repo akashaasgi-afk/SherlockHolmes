@@ -1,7 +1,7 @@
 [
 {
 "id": "house-key-under-the-mat",
-"ok": true,
+"ok": false,
 "title": "Key Under the Mat",
 "bpm": 124.076,
 "beat": 0,
@@ -22,11 +22,12 @@
 "new": "the first classic house song: gospel piano and a full choir",
 "air": "2026-12-31T17:00:00Z",
 "hot": 125.73,
-"hotof": 199.23
+"hotof": 199.23,
+"off": "2027-01-01: a sung AI voice and no hour of its own (law 32)"
 },
 {
 "id": "house-hlyab",
-"ok": true,
+"ok": false,
 "title": "Хляб и песен",
 "bpm": 123.028,
 "beat": 0,
@@ -47,11 +48,12 @@
 "new": "Bulgarian, with a hammond organ bass and a kaval melody",
 "air": "2026-12-31T17:00:00Z",
 "hot": 99.49,
-"hotof": 197.03
+"hotof": 197.03,
+"off": "2027-01-01: a sung AI voice and no hour of its own (law 32)"
 },
 {
 "id": "house-fox",
-"ok": true,
+"ok": false,
 "title": "Fox in a Golden Coat",
 "bpm": 125.114,
 "beat": 0,
@@ -72,6 +74,7 @@
 "new": "mostly instrumental: vibraphone and upright bass over a jacking beat",
 "air": "2026-12-31T17:00:00Z",
 "hot": 5.75,
-"hotof": 201.42
+"hotof": 201.42,
+"off": "2027-01-01: a sung AI voice and no hour of its own (law 32)"
 }
 ]

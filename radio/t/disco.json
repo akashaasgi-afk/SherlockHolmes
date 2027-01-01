@@ -1,7 +1,7 @@
 [
 {
 "id": "disco-first-page",
-"ok": true,
+"ok": false,
 "title": "First Page",
 "bpm": 118.61,
 "beat": 0,
@@ -22,11 +22,12 @@
 "new": "the first nu disco song: live strings and four on the floor with open hats",
 "air": "2026-12-31T15:00:00Z",
 "hot": 143.66,
-"hotof": 180.09
+"hotof": 180.09,
+"off": "2027-01-01: a sung AI voice and no hour of its own (law 32)"
 },
 {
 "id": "disco-sole-nuovo",
-"ok": true,
+"ok": false,
 "title": "Sole nuovo",
 "bpm": 124.156,
 "beat": 0,
@@ -47,11 +48,12 @@
 "new": "Italian, with a talkbox-free analog synth arpeggio and a male crooner",
 "air": "2026-12-31T15:00:00Z",
 "hot": 88.92,
-"hotof": 135.31
+"hotof": 135.31,
+"off": "2027-01-01: a sung AI voice and no hour of its own (law 32)"
 },
 {
 "id": "disco-orbit",
-"ok": true,
+"ok": false,
 "title": "Mirrorball Orbit",
 "bpm": 119.514,
 "beat": 0,
@@ -72,6 +74,7 @@
 "new": "mostly instrumental space disco with a flute lead and bongos",
 "air": "2026-12-31T15:00:00Z",
 "hot": 6.02,
-"hotof": 206.84
+"hotof": 206.84,
+"off": "2027-01-01: a sung AI voice and no hour of its own (law 32)"
 }
 ]

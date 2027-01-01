@@ -1,7 +1,7 @@
 [
 {
 "id": "world-in-nayi-subah",
-"ok": true,
+"ok": false,
 "title": "Nayi Subah",
 "bpm": 96.1,
 "beat": 10.214,
@@ -21,11 +21,12 @@
 "made": "2026-12-30",
 "hot": 80.14,
 "hotof": 165.0,
-"era": 6
+"era": 6,
+"off": "resting: this country comes back on 5 February 2027; the files are in git at commit 04cea26, or make an hour without a voice before then"
 },
 {
 "id": "world-in-nacho-re",
-"ok": true,
+"ok": false,
 "title": "Nacho Re",
 "bpm": 113.084,
 "beat": 0.168,
@@ -45,7 +46,8 @@
 "made": "2026-12-30",
 "hot": 127.51,
 "hotof": 165.0,
-"era": 5
+"era": 5,
+"off": "resting: this country comes back on 5 February 2027; the files are in git at commit 04cea26, or make an hour without a voice before then"
 },
 {
 "id": "world-in-dharti-maa",
@@ -122,7 +124,7 @@
 },
 {
 "id": "world-in-bhor",
-"ok": true,
+"ok": false,
 "title": "Bhor",
 "bpm": 60.154,
 "beat": 20.313,
@@ -142,11 +144,12 @@
 "ce": 7.35,
 "made": "2026-12-30",
 "hot": 112.08,
-"hotof": 165.0
+"hotof": 165.0,
+"off": "resting: this country comes back on 5 February 2027; the files are in git at commit 04cea26, or make an hour without a voice before then"
 },
 {
 "id": "world-in-man-ke-aangan",
-"ok": true,
+"ok": false,
 "title": "Man Ke Aangan",
 "bpm": 87.572,
 "beat": 41.573,
@@ -166,11 +169,12 @@
 "ce": 7.49,
 "made": "2026-12-30",
 "hot": 88.16,
-"hotof": 165.0
+"hotof": 165.0,
+"off": "resting: this country comes back on 5 February 2027; the files are in git at commit 04cea26, or make an hour without a voice before then"
 },
 {
 "id": "world-in-jhula",
-"ok": true,
+"ok": false,
 "title": "Jhula",
 "bpm": 99.928,
 "beat": 61.724,
@@ -190,11 +194,12 @@
 "ce": 7.07,
 "made": "2026-12-30",
 "hot": 119.37,
-"hotof": 165.0
+"hotof": 165.0,
+"off": "resting: this country comes back on 5 February 2027; the files are in git at commit 04cea26, or make an hour without a voice before then"
 },
 {
 "id": "world-in-ek-diye-se",
-"ok": true,
+"ok": false,
 "title": "Ek Diye Se",
 "bpm": 96.032,
 "beat": 72.628,
@@ -214,11 +219,12 @@
 "ce": 7.09,
 "made": "2026-12-30",
 "hot": 132.61,
-"hotof": 165.0
+"hotof": 165.0,
+"off": "resting: this country comes back on 5 February 2027; the files are in git at commit 04cea26, or make an hour without a voice before then"
 },
 {
 "id": "world-in-thirke-paon",
-"ok": true,
+"ok": false,
 "title": "Thirke Paon",
 "bpm": 112.998,
 "beat": 29.819,
@@ -238,11 +244,12 @@
 "ce": 7.72,
 "made": "2026-12-30",
 "hot": 131.77,
-"hotof": 165.0
+"hotof": 165.0,
+"off": "resting: this country comes back on 5 February 2027; the files are in git at commit 04cea26, or make an hour without a voice before then"
 },
 {
 "id": "world-in-jaden-purani",
-"ok": true,
+"ok": false,
 "title": "Jaden Purani",
 "bpm": 103.982,
 "beat": 71.607,
@@ -262,11 +269,12 @@
 "ce": 7.38,
 "made": "2026-12-30",
 "hot": 78.53,
-"hotof": 165.0
+"hotof": 165.0,
+"off": "resting: this country comes back on 5 February 2027; the files are in git at commit 04cea26, or make an hour without a voice before then"
 },
 {
 "id": "world-in-rangon-ki-toli",
-"ok": true,
+"ok": false,
 "title": "Rangon Ki Toli",
 "bpm": 136.376,
 "beat": 12.671,
@@ -286,7 +294,8 @@
 "ce": 7.7,
 "made": "2026-12-30",
 "hot": 93.62,
-"hotof": 150.0
+"hotof": 150.0,
+"off": "resting: this country comes back on 5 February 2027; the files are in git at commit 04cea26, or make an hour without a voice before then"
 },
 {
 "id": "world-in-dhol-baje",
@@ -315,7 +324,7 @@
 },
 {
 "id": "world-in-dhol-2",
-"ok": true,
+"ok": false,
 "title": "Dhol Baje",
 "bpm": 144.03,
 "beat": 16.843,
@@ -335,11 +344,12 @@
 "ce": 7.43,
 "made": "2026-12-30",
 "hot": 93.49,
-"hotof": 150.0
+"hotof": 150.0,
+"off": "resting: this country comes back on 5 February 2027; the files are in git at commit 04cea26, or make an hour without a voice before then"
 },
 {
 "id": "world-in-e2-naiya",
-"ok": true,
+"ok": false,
 "title": "Naiya",
 "bpm": 115.154,
 "beat": 0.416,
@@ -360,11 +370,12 @@
 "made": "2026-12-31",
 "hotof": 170.0,
 "hot": 6.67,
-"air": "2026-12-31T14:00:00Z"
+"air": "2026-12-31T14:00:00Z",
+"off": "resting: this country comes back on 5 February 2027; the files are in git at commit 04cea26, or make an hour without a voice before then"
 },
 {
 "id": "world-in-e3-ropni",
-"ok": true,
+"ok": false,
 "title": "Ropni Ke Din",
 "bpm": 152.02,
 "beat": 0.112,
@@ -385,11 +396,12 @@
 "made": "2026-12-31",
 "hotof": 165.0,
 "hot": 87.73,
-"air": "2026-12-31T14:00:00Z"
+"air": "2026-12-31T14:00:00Z",
+"off": "resting: this country comes back on 5 February 2027; the files are in git at commit 04cea26, or make an hour without a voice before then"
 },
 {
 "id": "world-in-e4-saath-2",
-"ok": true,
+"ok": false,
 "title": "Saath Chalo",
 "bpm": 124.218,
 "beat": 44.918,
@@ -410,11 +422,12 @@
 "made": "2026-12-31",
 "hot": 50.71,
 "hotof": 165.0,
-"air": "2026-12-31T14:00:00Z"
+"air": "2026-12-31T14:00:00Z",
+"off": "resting: this country comes back on 5 February 2027; the files are in git at commit 04cea26, or make an hour without a voice before then"
 },
 {
 "id": "world-in-e5-ghunghroo",
-"ok": true,
+"ok": false,
 "title": "Ghunghroo (Ankle Bells)",
 "bpm": 127.728,
 "beat": 0.1,
@@ -435,7 +448,8 @@
 "made": "2026-12-31",
 "hot": 109.08,
 "hotof": 185.57,
-"air": "2026-12-31T14:00:00Z"
+"air": "2026-12-31T14:00:00Z",
+"off": "resting: this country comes back on 5 February 2027; the files are in git at commit 04cea26, or make an hour without a voice before then"
 },
 {
 "id": "world-in-e6-dhoop-2",
@@ -463,7 +477,7 @@
 },
 {
 "id": "world-in-e4-panchhi-2",
-"ok": true,
+"ok": false,
 "title": "Panchhi Re (Hey Little Bird)",
 "bpm": 128.322,
 "beat": 0.1,
@@ -484,7 +498,8 @@
 "made": "2026-12-31",
 "hot": 108.58,
 "hotof": 149.52,
-"air": "2026-12-31T14:00:00Z"
+"air": "2026-12-31T14:00:00Z",
+"off": "resting: this country comes back on 5 February 2027; the files are in git at commit 04cea26, or make an hour without a voice before then"
 },
 {
 "id": "world-in-e2-boond-sagar-2",
@@ -512,7 +527,7 @@
 },
 {
 "id": "world-in-e6-dha-dhin-2",
-"ok": true,
+"ok": false,
 "title": "Dha Dhin Dha (The Tabla Speaks)",
 "bpm": 136.014,
 "beat": 0.1,
@@ -533,7 +548,8 @@
 "made": "2026-12-31",
 "hot": 102.44,
 "hotof": 164.44,
-"air": "2026-12-31T14:00:00Z"
+"air": "2026-12-31T14:00:00Z",
+"off": "resting: this country comes back on 5 February 2027; the files are in git at commit 04cea26, or make an hour without a voice before then"
 },
 {
 "id": "world-in-e5-mela",
@@ -585,7 +601,7 @@
 },
 {
 "id": "world-in-e3-basant",
-"ok": true,
+"ok": false,
 "title": "Basant Aayo (Spring Is Here)",
 "bpm": 112.436,
 "beat": 0.02,
@@ -606,11 +622,12 @@
 "made": "2026-12-31",
 "hot": 121.69,
 "hotof": 196.64,
-"air": "2026-12-31T14:00:00Z"
+"air": "2026-12-31T14:00:00Z",
+"off": "resting: this country comes back on 5 February 2027; the files are in git at commit 04cea26, or make an hour without a voice before then"
 },
 {
 "id": "world-in-e2-chaak",
-"ok": true,
+"ok": false,
 "title": "Ghoome Re Chaak (The Potter's Wheel)",
 "bpm": 104.804,
 "beat": 0.02,
@@ -631,11 +648,12 @@
 "made": "2026-12-31",
 "hot": 167.19,
 "hotof": 204.52,
-"air": "2026-12-31T14:00:00Z"
+"air": "2026-12-31T14:00:00Z",
+"off": "resting: this country comes back on 5 February 2027; the files are in git at commit 04cea26, or make an hour without a voice before then"
 },
 {
 "id": "world-in-e4-rail",
-"ok": true,
+"ok": false,
 "title": "Rail Chali Re (The Train Is Rolling)",
 "bpm": 125.618,
 "beat": 0.02,
@@ -656,11 +674,12 @@
 "made": "2026-12-31",
 "hot": 7.66,
 "hotof": 190.75,
-"air": "2026-12-31T14:00:00Z"
+"air": "2026-12-31T14:00:00Z",
+"off": "resting: this country comes back on 5 February 2027; the files are in git at commit 04cea26, or make an hour without a voice before then"
 },
 {
 "id": "world-in-e5-chaabi",
-"ok": true,
+"ok": false,
 "title": "Taaron Ki Chaabi (The Key to the Stars)",
 "bpm": 116.17,
 "beat": 0.02,
@@ -681,11 +700,12 @@
 "made": "2026-12-31",
 "hot": 154.97,
 "hotof": 189.06,
-"air": "2026-12-31T14:00:00Z"
+"air": "2026-12-31T14:00:00Z",
+"off": "resting: this country comes back on 5 February 2027; the files are in git at commit 04cea26, or make an hour without a voice before then"
 },
 {
 "id": "world-in-e6-mor",
-"ok": true,
+"ok": false,
 "title": "Naache Mor (The Peacock Dances)",
 "bpm": 127.61,
 "beat": 0.02,
@@ -706,6 +726,7 @@
 "made": "2026-12-31",
 "hot": 65.85,
 "hotof": 198.94,
-"air": "2026-12-31T14:00:00Z"
+"air": "2026-12-31T14:00:00Z",
+"off": "resting: this country comes back on 5 February 2027; the files are in git at commit 04cea26, or make an hour without a voice before then"
 }
 ]

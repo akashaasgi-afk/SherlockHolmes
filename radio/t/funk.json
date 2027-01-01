@@ -1,7 +1,7 @@
 [
 {
 "id": "funk-shake-the-dust",
-"ok": true,
+"ok": false,
 "title": "Shake the Dust",
 "bpm": 115.558,
 "beat": 0,
@@ -22,11 +22,12 @@
 "new": "the first funky house song: slap bass and a real horn section",
 "air": "2026-12-31T17:00:00Z",
 "hot": 122.54,
-"hotof": 180.69
+"hotof": 180.69,
+"off": "2027-01-01: a sung AI voice and no hour of its own (law 32)"
 },
 {
 "id": "funk-brass-garden",
-"ok": true,
+"ok": false,
 "title": "Brass Garden",
 "bpm": 114.366,
 "beat": 0,
@@ -47,6 +48,7 @@
 "new": "mostly instrumental: a street brass band with sousaphone as the bass",
 "air": "2026-12-31T17:00:00Z",
 "hot": 50.36,
-"hotof": 205.66
+"hotof": 205.66,
+"off": "2027-01-01: a sung AI voice and no hour of its own (law 32)"
 }
 ]
