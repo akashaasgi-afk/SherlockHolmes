@@ -15,7 +15,7 @@ fieldset{border:0;padding:0;margin:0 0 20px}legend{padding:0;margin-bottom:8px;f
 .pick span{display:block;text-align:center;padding:14px 8px;border:1px solid var(--soft);border-radius:8px;background:#fffdf7}
 .pick input:checked+span{background:var(--ink);color:#fff;border-color:var(--ink)}.pick input:focus-visible+span{outline:3px solid var(--gold);outline-offset:2px}
 button{width:100%;font:700 20px Georgia,serif;padding:18px;border:0;border-radius:8px;background:var(--gold);color:#fff;cursor:pointer}button:disabled{background:#756c59;cursor:default}button:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
-#say{min-height:30px;margin-top:14px}ol{padding-left:24px;margin:0}li{margin-bottom:10px}
+#say{min-height:30px;margin-top:14px}#sh{background:var(--ink);margin-bottom:18px}#sh[hidden]{display:none}ol{padding-left:24px;margin:0}li{margin-bottom:10px}
 footer{border-top:1px solid var(--line);margin-top:44px;padding-top:18px;color:var(--soft);font-size:16px}a{color:var(--gold)}
 </style></head><body><main>
 <div class="bars" aria-hidden="true">
@@ -28,7 +28,7 @@ footer{border-top:1px solid var(--line);margin-top:44px;padding-top:18px;color:v
 <form id="f">
 <fieldset><legend>Which metal?</legend><div class="pick"><label><input type="radio" name="metal" value="gold" checked><span>Gold</span></label><label><input type="radio" name="metal" value="silver"><span>Silver</span></label></div></fieldset>
 <fieldset><legend>How many pieces?</legend><div class="pick"><label><input type="radio" name="n" value="1" checked><span>1</span></label><label><input type="radio" name="n" value="2"><span>2</span></label><label><input type="radio" name="n" value="5"><span>5</span></label><label><input type="radio" name="n" value="10"><span>10</span></label></div></fieldset>
-<button id="b">I would want this</button><div id="say" role="status"></div></form>
+<button id="b">I would want this</button><div id="say" role="status"></div><button id="sh" type="button" hidden>Show it to one friend</button></form>
 <p>This is a wish, not an order. You owe nothing and we owe you no piece. Rules differ from country to country.</p>
 <h2>The plan</h2>
 <ol><li>We count the wishes, by metal and by country.</li><li>We choose a maker and check its papers.</li><li>We publish the full price, delivery time, taxes and terms for your country. Only then can you decide to buy.</li><li>A maker may need a minimum order, possibly about 1,000 pieces. Before anyone pays, the terms will say when and how money is returned if an order does not fill.</li></ol>
@@ -43,7 +43,8 @@ footer{border-top:1px solid var(--line);margin-top:44px;padding-top:18px;color:v
 const f=document.getElementById('f'),b=document.getElementById('b'),s=document.getElementById('say');
 f.addEventListener('submit',async e=>{e.preventDefault();b.disabled=true;s.textContent='Sending.';const d=new FormData(f);
 try{const r=await fetch('/want',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({metal:d.get('metal'),n:+d.get('n')})});const j=await r.json();
-if(j.ok){b.textContent='Counted';s.textContent='Thank you. Your wish is counted. To hear when a price is published, write to us at the address below.'}
+if(j.ok){b.textContent='Counted';s.textContent='Thank you. Your wish is counted. Do you know one person who would want one too?';document.getElementById('sh').hidden=false}
 else{b.disabled=false;s.textContent=j.why||'It was not counted. Please try again.'}}
 catch(_){b.disabled=false;s.textContent='No connection. Please try again.'}});
+document.getElementById('sh').onclick=async e=>{const u=location.origin+'/?s=friend',x='One gram of real gold or silver you can hold in your hand. Nothing is on sale yet. Would you want one?';try{if(navigator.share){await navigator.share({title:'One gram',text:x,url:u})}else{await navigator.clipboard.writeText(x+' '+u);e.target.textContent='Copied. Paste it to your friend.'}}catch(_){if(!navigator.share)s.textContent=u}};
 </script></body></html>
