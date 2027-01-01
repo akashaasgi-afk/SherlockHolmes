@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer"><title>Sign a document</title>
+<style>
+:root{--ink:#1f2a25;--soft:#5d6a63;--line:#d9ddd6;--green:#1f6b4a;--paper:#fff;--bg:#f2f3ee}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Georgia,"Times New Roman",serif}
+main{max-width:760px;margin:0 auto;padding:20px 16px 80px}
+.ui{font-family:system-ui,-apple-system,"Segoe UI",sans-serif}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:22px 20px;margin:0 0 16px}
+h1{font-size:28px;line-height:1.2;margin:0 0 14px;text-wrap:balance}h2{font-size:19px;margin:22px 0 6px}p{margin:0 0 10px}
+.card.ui h2{margin-top:0;font-size:20px}
+label{display:block;font-weight:600;margin:14px 0 5px}input[type=text],select{width:100%;font:inherit;font-size:17px;padding:12px;border:1px solid #9aa59e;border-radius:8px;background:#fff;color:var(--ink)}
+canvas{display:block;width:100%;height:190px;border:2px dashed #9aa59e;border-radius:8px;background:#fff;touch-action:none;cursor:crosshair}
+button,.btn{display:block;width:100%;font:600 18px/1.3 system-ui,sans-serif;padding:16px;border-radius:10px;border:0;background:var(--green);color:#fff;text-align:center;text-decoration:none;cursor:pointer;margin:12px 0 0}
+button.quiet,.btn.quiet{background:#fff;color:var(--ink);border:1px solid #9aa59e;font-size:16px;padding:12px}
+button[disabled]{opacity:.45;cursor:default}button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #e0a526;outline-offset:2px}
+.check{display:flex;gap:10px;align-items:flex-start;font-weight:400}.check input{width:24px;height:24px;flex:none;margin:1px 0 0}
+.sig{display:grid;grid-template-columns:1fr 1fr;gap:16px}.sig>div{border-top:1px solid var(--line);padding-top:10px;font-size:15px;min-width:0;overflow-wrap:anywhere}.sig img{max-width:100%;height:70px;object-fit:contain;object-position:left;display:block}
+.err{color:#a3261d;font-weight:600;min-height:1.4em;margin:10px 0 0}.note{color:var(--soft);font-size:15px}ol{margin:0;padding-left:22px}li{margin:0 0 6px}
+@media(max-width:520px){.sig{grid-template-columns:1fr}}
+</style></head><body><main id="m"><p class="ui">Loading…</p></main>
+<script src="pdf-lib.min.js"></script>
+<script>
+const API='https://fddjxrbatpgydoyifcmo.supabase.co/functions/v1/sign',T=location.hash.slice(1),$=s=>document.querySelector(s),E=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+let D;const B={company:1};
+const L={en:{sign:'Sign here',name:'Your full legal name, as on your ID',room:'Which room is the office? (floor, side, approximate size)',roomph:'For example: second floor, front room, about 10 x 12 feet',right:'You live in this house as',own:'Owner of the house',fam:'Family member, with the owner’s permission',ten:'Tenant, and the landlord agrees',draw:'Draw your signature with your finger or mouse',clear:'Clear and draw again',agree:'I have read the whole agreement, I agree to it and I agree to sign electronically.',go:'Sign the agreement',wait:'Saving…',done:'Your signature is saved',both:'Signed by both of you',bothp:'The agreement is complete. Keep your copy.',pdf:'Download the PDF',waitother:'Waiting for the other signature.',e:{name:'Write your full name.',room:'Describe the room.',right:'Choose how you live in the house.',sig:'Draw your signature in the box.',agree:'Tick the box that you agree.',net:'It did not save. Check the internet and press again.'}},
+bg:{sign:'Твоят подпис',name:'Трите ти имена, както са в паспорта',draw:'Подпиши се в полето с мишката или с пръст',clear:'Изтрий и опитай пак',agree:'Прочетох договора, съгласен съм с него и с това да подпиша електронно.',go:'Подпиши договора',wait:'Записвам…',done:'Подписът ти е записан',both:'Подписан е и от двамата',bothp:'Договорът е готов. Свали своето копие.',pdf:'Свали PDF файла',waitother:'Чака подписа на Мери. Щом тя подпише, този същият линк ще показва готовия договор.',e:{name:'Напиши имената си.',sig:'Подпиши се в полето.',agree:'Сложи отметка, че си съгласен.',net:'Не се записа. Провери интернета и натисни пак.'}}};
+let t=L.en;
+const rich=s=>E(s).replace(/\*\*(.+?)\*\*/g,'<b>$1</b>');
+const day=s=>new Date((s.date||s.at.slice(0,10))+'T12:00:00Z').toLocaleDateString('en-US',{year:'numeric',month:'long',day:'numeric',timeZone:'UTC'});
+const call=async b=>{const r=await fetch(API,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({t:T,...b})});const j=await r.json();if(!r.ok)throw Error(j.error||r.status);return j};
+const sigBlock=k=>{const s=D[k],p=D.parties[k];return `<div><b>${E(p.label)}</b>${p.for?'<br>'+E(p.for):''}${s?`<img alt="Signature of ${E(s.name)}" src="${s.sig}">${E(s.name)}${p.title?', '+E(p.title):''}<br>Signed ${E(day(s))}${s.room?'<br>The Office: '+E(s.room):''}${s.right?'<br>Lives in the house as: '+E(s.right):''}`:'<p class="note">Not signed yet</p>'}</div>`};
+function draw(){t=D.role==='company'?L.bg:L.en;document.documentElement.lang='en';
+ const mine=D[D.role],both=D.company&&D.host;let h='';
+ if(both)h+=`<section class="card ui"><h2>${t.both}</h2><p>${t.bothp}</p><button id="pdf">${t.pdf}</button></section>`;
+ else if(mine)h+=`<section class="card ui"><h2>${t.done}</h2><p>${t.waitother}</p>${D.role==='company'?share():''}<button class="quiet" id="pdf">${t.pdf}</button></section>`;
+ else if(D.role==='company')h+=`<section class="card ui" lang="bg"><h2>Какво подписваш</h2><ol><li>Фирмата ти наема една стая в къщата на Мери за офис.</li><li>Адресът ѝ става американският адрес на фирмата.</li><li>Наемът е 10 долара на месец, от днес, за 12 месеца.</li><li>Тя пази пощата и ти казва за всяко официално писмо.</li><li>Всеки може да го спре с 30 дни предизвестие.</li></ol><p class="note">Целият текст е отдолу на английски, защото го четат американски служби. Полето за подпис е най-долу.</p><a class="btn" href="#" id="down">Към подписа</a></section>`;
+ h+=`<article class="card"><h1>${E(D.title)}</h1>${D.body.map(([k,x])=>k==='h'?`<h2>${E(x)}</h2>`:`<p>${rich(x)}</p>`).join('')}<h2>Signatures</h2><div class="sig">${sigBlock('company')}${sigBlock('host')}</div></article>`;
+ if(!mine)h+=form();$('#m').innerHTML=h;
+ if($('#pdf'))$('#pdf').onclick=pdf;if($('#down'))$('#down').onclick=e=>{e.preventDefault();$('#f').scrollIntoView({behavior:'smooth'})};
+ if($('#copy'))$('#copy').onclick=async()=>{await navigator.clipboard.writeText(hostUrl());$('#copy').textContent='Копирано'};
+ if(!mine)wire()}
+const hostUrl=()=>location.origin+location.pathname+'#'+D.host_token;
+function share(){const m=`Hi Mary, this is the agreement for the office room in your house, for GaiaSpeak Ecosystem LLC. I have signed it. Please read it, write which room it is, and sign with your finger at the bottom: ${hostUrl()}`;return `<a class="btn" target="_blank" rel="noopener" href="https://wa.me/?text=${encodeURIComponent(m)}">Изпрати на Мери по WhatsApp</a><a class="btn quiet" href="mailto:?subject=${encodeURIComponent('Office agreement to sign')}&body=${encodeURIComponent(m)}">Изпрати по имейл</a><button class="quiet" id="copy">Копирай линка за Мери</button>`}
+function form(){const H=D.role==='host',p=D.parties[D.role];return `<section class="card ui" id="f"><h2>${t.sign}</h2><label for="n">${t.name}</label><input type="text" id="n" autocomplete="name" value="${E(p.name)}">${H?`<label for="r">${t.room}</label><input type="text" id="r" maxlength="190" placeholder="${t.roomph}"><label for="o">${t.right}</label><select id="o"><option value=""></option><option>${t.own}</option><option>${t.fam}</option><option>${t.ten}</option></select>`:''}<label>${t.draw}</label><canvas id="c"></canvas><button class="quiet" id="x" type="button">${t.clear}</button><label class="check"><input type="checkbox" id="a"><span>${t.agree}</span></label><p class="err" id="e" role="alert"></p><button id="go">${t.go}</button></section>`}
+function wire(){const c=$('#c'),g=c.getContext('2d');const size=()=>{const r=c.getBoundingClientRect();c.width=r.width*2;c.height=r.height*2;g.scale(2,2);g.lineWidth=2.4;g.lineCap=g.lineJoin='round';g.strokeStyle='#14233f'};size();let on=0,n=0,l;
+ const at=e=>{const r=c.getBoundingClientRect();return[e.clientX-r.left,e.clientY-r.top]};
+ c.onpointerdown=e=>{on=1;l=at(e);c.setPointerCapture(e.pointerId)};c.onpointermove=e=>{if(!on)return;const p=at(e);g.beginPath();g.moveTo(...l);g.lineTo(...p);g.stroke();n+=Math.hypot(p[0]-l[0],p[1]-l[1]);l=p};c.onpointerup=c.onpointercancel=()=>{on=0};
+ $('#x').onclick=()=>{g.clearRect(0,0,c.width,c.height);n=0};
+ $('#go').onclick=async()=>{const er=k=>{$('#e').textContent=t.e[k]};const H=D.role==='host',name=$('#n').value.trim();if(name.length<4)return er('name');if(H&&$('#r').value.trim().length<4)return er('room');if(H&&!$('#o').value)return er('right');if(n<60)return er('sig');if(!$('#a').checked)return er('agree');
+  $('#e').textContent='';const b=$('#go');b.disabled=true;b.textContent=t.wait;const k=document.createElement('canvas');k.width=600;k.height=Math.round(600*c.height/c.width);k.getContext('2d').drawImage(c,0,0,k.width,k.height);
+  const d=new Date(),z=x=>String(x).padStart(2,'0');
+  try{D=await call({sig:k.toDataURL('image/png'),name,agree:true,date:`${d.getFullYear()}-${z(d.getMonth()+1)}-${z(d.getDate())}`,room:H?$('#r').value:undefined,right:H?$('#o').value:undefined});draw();scrollTo({top:0,behavior:'smooth'})}catch(x){if(x.message==='already signed'){D=await call({});return draw()}er('net');b.disabled=false;b.textContent=t.go}}}
+async function makePdf(){const {PDFDocument,StandardFonts,rgb}=PDFLib,doc=await PDFDocument.create();doc.setTitle(D.title);const R=await doc.embedFont(StandardFonts.TimesRoman),Bd=await doc.embedFont(StandardFonts.TimesRomanBold);const W=612,Hh=792,M=64;let pg,y;const safe=s=>String(s).replace(/[^\x20-\x7e\u00a0-\u00ff\u2013\u2014\u2018\u2019\u201c\u201d\u2022\u2026]/g,'?');
+ const np=()=>{pg=doc.addPage([W,Hh]);y=Hh-M};np();
+ const para=(s,z,f0,gap)=>{const w=[];safe(s).split('**').forEach((q,i)=>q.split(/(\s+)/).forEach(x=>x&&w.push([x,i%2?Bd:f0])));let ln=[],lw=0;const fl=()=>{if(y<M+20)np();let x=M;for(const[a,f]of ln){pg.drawText(a,{x,y,size:z,font:f,color:rgb(.1,.14,.12)});x+=f.widthOfTextAtSize(a,z)}y-=z*1.35;ln=[];lw=0};for(const[a,f]of w){const q=f.widthOfTextAtSize(a,z);if(lw+q>W-2*M&&a.trim())fl();if(!ln.length&&!a.trim())continue;ln.push([a,f]);lw+=q}if(ln.length)fl();y-=gap};
+ para(D.title,20,Bd,10);for(const[k,x]of D.body){if(k==='h'){if(y<M+70)np();y-=5;para(x,12.5,Bd,2)}else para(x,11,R,5)}
+ if(y<M+200)np();y-=8;para('Signatures',12.5,Bd,4);const top=y,low=[];for(const[i,k]of['company','host'].entries()){const s=D[k],p=D.parties[k],x=M+i*250;let yy=top;const ln=(a,f=R)=>{let s1=safe(a);while(s1){let n=s1.length;while(f.widthOfTextAtSize(s1.slice(0,n),10)>230)n=s1.lastIndexOf(' ',n-1)>0?s1.lastIndexOf(' ',n-1):n-1;pg.drawText(s1.slice(0,n),{x,y:yy,size:10,font:f});s1=s1.slice(n).trim();yy-=14}};ln(p.label,Bd);if(p.for)ln(p.for);else yy-=14;if(s){const im=await doc.embedPng(s.sig),q=Math.min(200/im.width,60/im.height);pg.drawImage(im,{x,y:yy-52,width:im.width*q,height:im.height*q});yy-=68;ln(s.name+(p.title?', '+p.title:''));ln('Signed '+day(s));if(s.room)ln('The Office: '+s.room);if(s.right)ln('Lives in the house as: '+s.right);ln('Recorded '+s.at.slice(0,19).replace('T',' ')+' UTC')}else{yy-=68;ln('Not signed yet')}low.push(yy)}
+ y=Math.min(...low)-14;pg.drawText('Signed electronically. Text fingerprint (SHA-256): '+D.sha,{x:M,y:Math.max(y,34),size:6.5,font:R,color:rgb(.4,.45,.42)});
+ doc.getPages().forEach((q,i,a)=>q.drawText(`${D.title}, page ${i+1} of ${a.length}`,{x:M,y:22,size:8,font:R,color:rgb(.4,.45,.42)}));return doc.save()}
+async function pdf(){const u=URL.createObjectURL(new Blob([await makePdf()],{type:'application/pdf'})),a=document.createElement('a');a.href=u;a.download=D.title.replace(/\s+/g,'-')+(D.company&&D.host?'-signed':'-draft')+'.pdf';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),6e4)}
+(async()=>{try{if(!/^[0-9a-f]{40}$/.test(T))throw 0;D=await call({});draw()}catch(e){$('#m').innerHTML='<section class="card ui"><h2>This link did not open</h2><p>Please use the complete link you received, or try again in a minute.</p></section>'}})();addEventListener('hashchange',()=>location.reload());
+</script></body></html>
