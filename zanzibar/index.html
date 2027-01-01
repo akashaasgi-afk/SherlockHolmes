@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Zanzibar Tide Retreat, Jambiani</title>
+<meta name="description" content="A slow stay in Jambiani, on the east coast of Zanzibar, shaped by the tide: handpans in a cave pool, horses in the sea, training on the sand. Ask for a place. No payment.">
+<meta property="og:title" content="Zanzibar Tide Retreat"><meta property="og:description" content="Twice a day the sea leaves. Come and walk where it was. Jambiani, Zanzibar."><meta property="og:image" content="https://zanzibar-tide-retreat.akashaasgi.workers.dev/a/low-tide.webp"><meta property="og:type" content="website">
+<link rel="canonical" href="https://zanzibar-tide-retreat.akashaasgi.workers.dev/"><meta name="theme-color" content="#14406f">
+<style>
+@font-face{font-family:AS;font-weight:400;src:url(/a/as400.woff2) format("woff2");font-display:swap}
+@font-face{font-family:AS;font-weight:800;src:url(/a/as800.woff2) format("woff2");font-display:swap}
+@font-face{font-family:AS;font-weight:900;src:url(/a/as900.woff2) format("woff2");font-display:swap}
+:root{--sky:#14406f;--deep:#0d2c4f;--flat:#e6ece8;--lagoon:#a9d3c6;--kanga:#bf1f2c;--sun:#f2b632;--ink:#122a42}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--flat);color:var(--ink);font:400 20px/1.5 AS,"Trebuchet MS",sans-serif}
+img{display:block;width:100%;height:auto}a{color:inherit}
+h1,h2{font-weight:900;line-height:.98;letter-spacing:-.015em;margin:0;text-wrap:balance}
+h2{font-size:clamp(34px,5.4vw,62px)}
+p{margin:0 0 16px;max-width:60ch}
+.in{width:min(1120px,100% - 40px);margin-inline:auto}
+:focus-visible{outline:4px solid var(--sun);outline-offset:3px}
+/* hero */
+.hero{position:relative;min-height:min(94svh,860px);background:var(--sky) url(/a/low-tide.webp) 50% 0/cover;color:#fff;display:flex;flex-direction:column}
+.hero:before{content:"";position:absolute;inset:0;background:linear-gradient(#0d2c4fd9,#0d2c4fb8 55%,#0d2c4f99 72%,#0d2c4f00 92%)}
+.hero>*{position:relative}
+.top{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:22px 0}
+.name{font-weight:900;font-size:22px;line-height:1.05;text-decoration:none}
+.hero h1{font-size:clamp(46px,9.2vw,118px);max-width:10.5em;padding-top:clamp(12px,4vh,48px)}
+.hero p{font-size:clamp(20px,2.2vw,26px);line-height:1.35;margin-top:20px;max-width:34ch}
+.btn{display:inline-block;background:var(--kanga);color:#fff;font:800 20px/1 AS,sans-serif;padding:17px 24px;border:0;border-radius:3px;text-decoration:none;cursor:pointer}
+.btn:hover{background:#9c1722}.top .btn{font-size:17px;padding:12px 16px}
+/* kanga: border, field, saying */
+.kanga{background:var(--kanga);color:#fff;padding:18px 0;background-image:radial-gradient(circle at 50% 0,var(--sun) 0 7px,#0000 7.5px),radial-gradient(circle at 50% 100%,var(--sun) 0 7px,#0000 7.5px);background-size:36px 100%}
+.kanga div{background:var(--flat);color:var(--deep);text-align:center;padding:20px 20px 18px}
+.kanga b{display:block;font-weight:900;font-size:clamp(24px,5vw,54px);line-height:1;letter-spacing:.01em;text-transform:uppercase}
+.kanga span{display:block;margin-top:8px}
+/* tide */
+.tide{background:var(--deep);color:#fff;padding:clamp(56px,8vw,104px) 0 0}
+.tide .in{display:grid;grid-template-columns:1fr 1fr;gap:20px 56px;align-items:end}
+.now{min-height:172px}.now b{font-weight:900;font-size:34px;line-height:1.1;display:block;margin-bottom:8px}
+.now p{margin:0}
+.tide svg{display:block;width:100%;height:clamp(200px,31vw,400px);margin-top:10px}
+.ctl{background:#e9d9ae;color:var(--ink);padding:18px 0 26px}
+.ctl label{display:flex;justify-content:space-between;gap:16px;font-weight:800}
+.ctl input{width:100%;height:44px;accent-color:var(--kanga);margin:0;cursor:pointer}
+.ctl small{font-size:17px}
+/* things */
+.things{padding:clamp(64px,9vw,120px) 0}
+.things h2{max-width:13em;margin-bottom:clamp(32px,5vw,60px)}
+.g{display:grid;grid-template-columns:repeat(12,1fr);gap:clamp(28px,4vw,56px) 28px}
+.g figure{margin:0}.g figcaption{padding-top:12px}.g figcaption b{display:block;font-weight:900;font-size:28px;line-height:1.1;margin-bottom:4px}
+.a{grid-column:1/6}.b{grid-column:6/13}.c{grid-column:1/8}.d{grid-column:8/13}
+.a img{aspect-ratio:4/5;object-fit:cover}.b img{aspect-ratio:5/4.4;object-fit:cover;object-position:50% 46%}
+.c img{aspect-ratio:3/2;object-fit:cover}.d img{aspect-ratio:4/3.9;object-fit:cover}
+/* host */
+.host{background:var(--lagoon)}
+.host .in{display:grid;grid-template-columns:5fr 7fr;gap:0 64px;align-items:center}
+.host img{aspect-ratio:3/4;object-fit:cover}.host .t{padding:56px 0}.host h2{margin-bottom:22px}
+.plain{padding:clamp(60px,8vw,104px) 0 0}
+.plain dl{margin:32px 0 0}.plain dl>div{display:grid;grid-template-columns:4fr 8fr;gap:8px 40px;padding:20px 0;border-top:2px solid var(--ink)}
+.plain dt{font-weight:800;font-size:23px;line-height:1.2}.plain dd{margin:0;max-width:62ch}
+/* ask */
+.ask{padding:clamp(64px,9vw,112px) 0}
+.ask .in{display:grid;grid-template-columns:5fr 7fr;gap:36px 64px}
+form{display:grid;grid-template-columns:1fr 1fr;gap:18px 20px}
+form label{font-weight:800;display:block}form .w{grid-column:1/-1}
+input:not([type=range]),select,textarea{display:block;width:100%;margin-top:6px;font:400 20px/1.3 AS,sans-serif;color:var(--ink);padding:13px 12px;border:2px solid var(--ink);border-radius:3px;background:#fff}
+.hp{position:absolute;left:-9999px}#say{font-weight:800;min-height:30px;margin:0}
+footer{background:var(--deep);color:#dfe9ea;padding:44px 0 56px;font-size:17px}footer p{max-width:90ch}footer a{color:#fff}
+@media(max-width:760px){.tide .in,.host .in,.ask .in{grid-template-columns:1fr}.a,.b,.c,.d{grid-column:1/-1}.plain dl>div{grid-template-columns:1fr}.hero{background-position:60% 40%}.host img{margin-top:0}.host .t{padding:36px 0 48px;order:2}.now{min-height:200px}}
+@media(max-width:460px){form{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style></head><body>
+<header class="hero"><div class="in"><div class="top"><a class="name" href="/">Zanzibar<br>Tide Retreat</a><a class="btn" href="#ask">Ask for a place</a></div>
+<h1>Twice a day the sea leaves. Walk where it was.</h1>
+<p>A slow stay of up to 14 days in Jambiani, a fishing village on the east coast of Zanzibar.</p></div></header>
+
+<div class="kanga"><div><b lang="sw">Haraka haraka haina baraka</b><span>A Swahili saying: hurry, hurry has no blessing.</span></div></div>
+
+<section class="tide" aria-labelledby="th"><div class="in"><h2 id="th">The clock here is the water</h2>
+<div class="now" aria-live="polite"><b id="nt"></b><p id="nd"></p></div></div>
+<svg viewBox="0 0 1440 400" preserveAspectRatio="xMidYMax slice" role="img" aria-label="Side view of the lagoon from the village to the reef. The water rises and falls as you move the slider.">
+<circle id="sun" r="30" fill="#f2b632"/>
+<path id="sea" fill="#5fb7b0"/><path id="sea2" fill="#a9d3c6" opacity=".55"/>
+<g fill="#0a2240"><path d="M92 206C98 150 94 110 108 66L115 68C105 112 108 150 106 206Z"/><path d="M111 68C80 42 52 48 34 74C60 62 86 62 111 70C92 76 76 94 72 120C88 98 100 84 112 72C114 92 124 108 142 118C134 98 124 84 114 70C138 62 160 68 176 88C170 60 144 46 112 66Z"/><path d="M196 250V176L236 150L276 176V250Z"/></g>
+<path d="M0 205C150 205 210 222 300 262C420 306 640 318 860 320C1000 321 1060 318 1110 282C1135 266 1170 268 1190 296C1220 345 1260 400 1290 400H0Z" fill="#e9d9ae"/>
+<g id="boat"><path d="M-62 0H62C50 20 -44 20 -62 0Z" fill="#6d3b1e"/><path d="M-4 -2L30 -112L44 -6Z" fill="#fff"/><path d="M-4 0L32 -116" stroke="#3b2010" stroke-width="4"/></g>
+<g id="walk" fill="#0a2240"><circle cy="-44" r="7"/><path d="M-7 -35H7L10 0H4L0 -14L-4 0H-10Z"/></g>
+</svg>
+<div class="ctl"><div class="in" style="display:block"><label for="h"><span>Move through one day</span><output id="hh"></output></label><input id="h" type="range" min="5" max="22" step="0.25" value="9.5"><small>An example day. Low water comes about 50 minutes later each day, so the plan moves with it.</small></div></div></section>
+
+<section class="things"><div class="in"><h2>What the days are made of</h2><div class="g">
+<figure class="a"><img src="/a/cave.webp" alt="Two people standing in clear cave water, playing handpans" loading="lazy" width="800" height="1201"><figcaption><b>Handpans in a cave pool</b>Fresh water, stone walls, and a sound that stays in the air.</figcaption></figure>
+<figure class="b"><img src="/a/horse.webp" alt="A man riding a dark horse through shallow green sea" loading="lazy" width="720" height="1248"><figcaption><b>A horse, up to its chest in the sea</b>The lagoon is shallow for a long way out, so you ride into it.</figcaption></figure>
+<figure class="c"><img src="/a/dhow.webp" alt="A small wooden outrigger boat with a white sail on a pale lagoon" loading="lazy" width="1200" height="800"><figcaption><b>Out under a sail</b>When the water is back, the village boats go out to the reef.</figcaption></figure>
+<figure class="d"><img src="/a/gym.webp" alt="White wooden weights and benches on the sand under trees beside the sea" loading="lazy" width="1000" height="1000"><figcaption><b>Training on the sand</b>White wooden weights and benches, in the shade, a few steps from the water.</figcaption></figure>
+</div></div></section>
+
+<section class="host"><div class="in"><img src="/a/host.webp" alt="The founder, with a crown of leaves, sitting behind two hand drums" loading="lazy" width="648" height="972"><div class="t"><h2>You stay with someone who lives here</h2>
+<p>The founder made Jambiani his home. He drums, he trains on the beach, he is the man on the horse above.</p>
+<p>This is a small retreat, not a hotel. You eat, swim, walk, drum and rest. You choose how much of it you want, and some days the right amount is nothing.</p></div></div></section>
+
+<section class="plain"><div class="in"><h2>Straight answers</h2><dl>
+<div><dt>Can I book now?</dt><dd>Not yet. We are still setting up the business in Zanzibar, and we take no money before that is finished. Today you can ask for a place, and we will write to you first.</dd></div>
+<div><dt>What does it cost?</dt><dd>The price is not fixed yet. You will get the full price in writing, with what it includes and what it does not, before you decide anything.</dd></div>
+<div><dt>Are flights included?</dt><dd>Plan for your own flight. The airport is Zanzibar, code ZNZ. Please do not buy a ticket until your dates are confirmed in writing.</dd></div>
+<div><dt>Is it a treatment?</dt><dd>No. It is rest, movement, music and the sea. It does not treat illness and it does not replace your doctor.</dd></div>
+<div><dt>Do I need to be fit, or able to swim?</dt><dd>No. At low water the lagoon is for walking. Tell us about anything that matters to you, and we will plan around it.</dd></div>
+<div><dt>And the village?</dt><dd>People work on these flats: seaweed farmers, fishers, boat builders. We go as guests. We ask before taking pictures.</dd></div>
+</dl></div></section>
+
+<section class="ask" id="ask"><div class="in"><div><h2>Ask for a place</h2><p style="margin-top:20px">No payment and no promise on either side. Your answers decide when the first group meets.</p><p>Rather talk? <a href="https://wa.me/255774611837?text=Hello%2C%20I%20saw%20the%20Zanzibar%20Tide%20Retreat%20page." id="wa">Write on WhatsApp</a>.</p></div>
+<form id="f" novalidate>
+<label>Your name<input name="name" autocomplete="name" maxlength="80" required></label>
+<label>Your email<input name="email" type="email" autocomplete="email" maxlength="120" required></label>
+<label>When would you come?<select name="month"><option>I do not know yet</option><option>January to March</option><option>April to June</option><option>July to September</option><option>October to December</option></select></label>
+<label>How long?<select name="days"><option>7 days</option><option selected>14 days</option><option>A weekend</option><option>Longer</option></select></label>
+<label>How many people?<input name="people" type="number" min="1" max="20" value="1" inputmode="numeric"></label>
+<label class="w">What would you come for? (you can leave this empty)<textarea name="note" rows="4" maxlength="1500"></textarea></label>
+<label class="hp" aria-hidden="true">Leave empty<input name="web" tabindex="-1" autocomplete="off"></label>
+<div class="w"><button class="btn" id="b">Send my question</button></div><p id="say" class="w" role="status"></p>
+</form></div></section>
+
+<div class="kanga" aria-hidden="true" style="padding:0;height:36px"></div>
+<footer><div class="in"><p><b>Your data.</b> GaiaSpeak Ecosystem LLC is responsible for it. We keep what you write here only to answer you, and delete it 12 months after our last reply, or sooner if you ask at <a href="mailto:info@gaiaspeakecosystem.com">info@gaiaspeakecosystem.com</a>. We count page openings by country and by link, without cookies and without storing your internet address. Cloudflare and Supabase run the page and the database for us and may process connection data outside your country. You may ask to see, correct or delete your data, and you may complain to the data protection authority where you live.</p>
+<p><b>Photos.</b> Low tide at Paje, next to Jambiani: <a href="https://commons.wikimedia.org/wiki/File:Paje_beach_at_low_tide.jpg">Matt Kieffer</a>, <a href="https://creativecommons.org/licenses/by-sa/2.0/">CC BY-SA 2.0</a>. Boat in Jambiani: <a href="https://commons.wikimedia.org/wiki/File:Course_de_bateaux_Jambiani,_Zanzibar_2.jpg">Cécile Furet</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>. Both resized. The other pictures are our own.</p>
+<p>GaiaSpeak Ecosystem LLC, 30 N Gould St Ste N, Sheridan, WY 82801, USA. Registered in Wyoming, USA, ID 2026-002031977. 1 January 2027.</p></div></footer>
+<script>
+(()=>{const $=i=>document.getElementById(i),h=$('h');
+const P=[[5,'First light','The water still covers the flats. Coffee, and a seat facing east, where the sun comes out of the sea.'],[7,'The sea starts to leave','Slow movement on the beach, then training in the shade while the air is cool.'],[9,'Low water','The lagoon is open. Walk out over the ripples towards the reef, with someone who knows the way back.'],[11.5,'The sea comes back','Shade, food and sleep. Nobody will knock.'],[14,'High water','Swim from the beach, or go out under a sail.'],[16.5,'The long afternoon','The horse, the cave pool, or a walk through the village.'],[19,'Dark','Drums, a fire, and more stars than you remember.'],[21,'Low water again','The reef is a far white line. Listen to it, then sleep.']];
+const lvl=t=>Math.cos((t-15)/12.42*2*Math.PI); // high about 15:00, low about 9:00 and 21:00 in this example
+const bed=[[300,262],[420,300],[640,318],[860,320]];
+function draw(){const t=+h.value,l=lvl(t),y=272-l*42,m=Math.round(t*60);
+$('hh').textContent=String(Math.floor(m/60)).padStart(2,'0')+':'+String(m%60).padStart(2,'0');
+let p=P[0];for(const q of P)if(t>=q[0])p=q;if($('nt').textContent!==p[1]){$('nt').textContent=p[1];$('nd').textContent=p[2]}
+$('sea').setAttribute('d',`M0 ${y}H1440V400H0Z`);$('sea2').setAttribute('d',`M0 ${y}H1440V${y+14}H0Z`);
+const a=(t-6)/12.5*Math.PI;$('sun').setAttribute('cx',1360-Math.max(-.1,Math.min(1.1,(t-6)/12.5))*1150);$('sun').setAttribute('cy',230-Math.sin(a)*190);$('sun').style.opacity=t>5.7&&t<18.9?1:0;
+const by=Math.min(y-4,302);$('boat').setAttribute('transform',`translate(800 ${by}) rotate(${y>296?-9:0})`);
+const day=Math.max(0,Math.min(1,(t-5)/2.5,(20-t)/2.5)),mix=(a,b)=>Math.round(a+(b-a)*day);document.querySelector('.tide').style.background=`rgb(${mix(13,31)},${mix(44,95)},${mix(79,146)})`;const dry=l<-.35;$('walk').style.opacity=dry?1:0;$('walk').setAttribute('transform','translate(620 318) scale(1.5)')}
+h.addEventListener('input',draw);draw();
+const src=new URLSearchParams(location.search).get('s')||'';
+$('f').addEventListener('submit',async e=>{e.preventDefault();const f=e.target,d=Object.fromEntries(new FormData(f)),s=$('say'),b=$('b');
+if(!d.name.trim()){s.textContent='Please write your name.';f.name.focus();return}
+if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(d.email)){s.textContent='Please check your email address, so we can answer you.';f.email.focus();return}
+b.disabled=true;s.textContent='Sending.';
+try{const r=await fetch('/ask',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({...d,people:+d.people||1,src})}),j=await r.json();
+if(j.ok){b.textContent='Sent';s.textContent='We have your question. We will write to '+d.email+'.'}else{b.disabled=false;s.textContent='It was not sent. Write to info@gaiaspeakecosystem.com instead.'}}
+catch(_){b.disabled=false;s.textContent='No connection. Please press the button again.'}});
+})();
+</script></body></html>
