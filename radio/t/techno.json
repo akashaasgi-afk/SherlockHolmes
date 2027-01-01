@@ -400,7 +400,8 @@
 "air": "2027-01-01T11:00:00Z",
 "hot": 84.18,
 "hotof": 201.4,
-"off": "2027-01-01: the drums stood behind the tune (law 35)"
+"off": "2027-01-01: the drums stood behind the tune (law 35)",
+"seed": 302
 },
 {
 "id": "techno-n-303",
@@ -418,7 +419,8 @@
 "made": "2027-01-01",
 "air": "2027-01-01T11:00:00Z",
 "hot": 81.15,
-"hotof": 194.18
+"hotof": 194.18,
+"seed": 303
 },
 {
 "id": "techno-n-304",
@@ -436,7 +438,8 @@
 "made": "2027-01-01",
 "air": "2027-01-01T11:00:00Z",
 "hot": 26.47,
-"hotof": 198.45
+"hotof": 198.45,
+"seed": 304
 },
 {
 "id": "techno-n-305",
@@ -454,6 +457,7 @@
 "made": "2027-01-01",
 "air": "2027-01-01T11:00:00Z",
 "hot": 12.35,
-"hotof": 198.45
+"hotof": 198.45,
+"seed": 305
 }
 ]

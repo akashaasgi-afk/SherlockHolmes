@@ -175,7 +175,7 @@
 "beat": 0,
 "beat0": 0,
 "place": 2,
-"sec": 198.24,
+"sec": 198.2,
 "ts": 4,
 "lang": "en",
 "words": [],
@@ -184,12 +184,15 @@
 "ce": 6.81,
 "made": "2026-12-31",
 "air": "2026-12-31T18:00:00Z",
-"hot": 68.32,
-"hotof": 198.24
+"hot": 15.77,
+"drums": 34.5,
+"mix": "notes on the chord, drums in front",
+"seed": 301,
+"hotof": 198.2
 },
 {
 "id": "trance-f-lark-above-the-clouds",
-"ok": true,
+"ok": false,
 "title": "Lark Above the Clouds",
 "bpm": 138,
 "beat": 0,
@@ -205,11 +208,13 @@
 "made": "2026-12-31",
 "air": "2026-12-31T18:00:00Z",
 "hot": 60.87,
-"hotof": 196.83
+"hotof": 196.83,
+"off": "2027-01-01: the same notes as trance-n-303, which has the corrected bass and the drums in front",
+"seed": 303
 },
 {
 "id": "trance-f-the-whole-sky-says-yes",
-"ok": true,
+"ok": false,
 "title": "The Whole Sky Says Yes",
 "bpm": 136,
 "beat": 0,
@@ -225,11 +230,13 @@
 "made": "2026-12-31",
 "air": "2026-12-31T18:00:00Z",
 "hot": 75.88,
-"hotof": 199.68
+"hotof": 199.68,
+"off": "2027-01-01: the same notes as trance-n-304, which has the corrected bass and the drums in front",
+"seed": 304
 },
 {
 "id": "trance-f-paper-boats-at-sunrise",
-"ok": true,
+"ok": false,
 "title": "Paper Boats at Sunrise",
 "bpm": 139,
 "beat": 0,
@@ -245,7 +252,9 @@
 "made": "2026-12-31",
 "air": "2026-12-31T18:00:00Z",
 "hot": 60.43,
-"hotof": 195.42
+"hotof": 195.42,
+"off": "2027-01-01: the same notes as trance-n-305, which has the corrected bass and the drums in front",
+"seed": 305
 },
 {
 "id": "trance-f-mountain-with-a-window",
@@ -255,7 +264,7 @@
 "beat": 0,
 "beat0": 0,
 "place": 1,
-"sec": 195.42,
+"sec": 195.38,
 "ts": 4,
 "lang": "en",
 "words": [],
@@ -264,8 +273,11 @@
 "ce": 6.87,
 "made": "2026-12-31",
 "air": "2026-12-31T18:00:00Z",
-"hot": 60.43,
-"hotof": 195.42
+"hot": 105.32,
+"drums": 27.2,
+"mix": "notes on the chord, drums in front",
+"seed": 306,
+"hotof": 195.38
 },
 {
 "id": "trance-f-ten-thousand-sails",
@@ -275,7 +287,7 @@
 "beat": 0,
 "beat0": 0,
 "place": 1,
-"sec": 192.68,
+"sec": 192.64,
 "ts": 4,
 "lang": "en",
 "words": [],
@@ -284,9 +296,11 @@
 "ce": 6.88,
 "made": "2026-12-31",
 "air": "2026-12-31T19:00:00Z",
-"hot": 11.91,
-"seed": 143,
-"hotof": 192.68
+"hot": 35.74,
+"seed": 307,
+"drums": 33.4,
+"mix": "notes on the chord, drums in front",
+"hotof": 192.64
 },
 {
 "id": "trance-f-snowdrop-morning",
@@ -296,7 +310,7 @@
 "beat": 0,
 "beat0": 0,
 "place": 1,
-"sec": 195.42,
+"sec": 195.38,
 "ts": 4,
 "lang": "en",
 "words": [],
@@ -305,8 +319,11 @@
 "ce": 6.78,
 "made": "2026-12-31",
 "air": "2026-12-31T19:00:00Z",
-"hot": 74.24,
-"hotof": 195.42
+"hot": 15.54,
+"drums": 37.3,
+"mix": "notes on the chord, drums in front",
+"seed": 308,
+"hotof": 195.38
 },
 {
 "id": "trance-f-up-where-eagles-laugh",
@@ -316,7 +333,7 @@
 "beat": 0,
 "beat0": 0,
 "place": 2,
-"sec": 195.42,
+"sec": 195.38,
 "ts": 4,
 "lang": "en",
 "words": [],
@@ -325,8 +342,11 @@
 "ce": 6.9,
 "made": "2026-12-31",
 "air": "2026-12-31T19:00:00Z",
-"hot": 67.34,
-"hotof": 195.42
+"hot": 119.14,
+"drums": 25.9,
+"mix": "notes on the chord, drums in front",
+"seed": 309,
+"hotof": 195.38
 },
 {
 "id": "trance-f-a-map-of-kind-stars",
@@ -336,7 +356,7 @@
 "beat": 0,
 "beat0": 0,
 "place": 2,
-"sec": 198.24,
+"sec": 198.2,
 "ts": 4,
 "lang": "en",
 "words": [],
@@ -345,8 +365,11 @@
 "ce": 6.75,
 "made": "2026-12-31",
 "air": "2026-12-31T19:00:00Z",
-"hot": 75.33,
-"hotof": 198.24
+"hot": 12.26,
+"drums": 34.7,
+"mix": "notes on the chord, drums in front",
+"seed": 310,
+"hotof": 198.2
 },
 {
 "id": "trance-f-rivers-shaking-hands",
@@ -356,7 +379,7 @@
 "beat": 0,
 "beat0": 0,
 "place": 2,
-"sec": 199.68,
+"sec": 199.65,
 "ts": 4,
 "lang": "en",
 "words": [],
@@ -365,8 +388,11 @@
 "ce": 6.96,
 "made": "2026-12-31",
 "air": "2026-12-31T19:00:00Z",
-"hot": 68.82,
-"hotof": 199.68
+"hot": 14.12,
+"drums": 34.8,
+"mix": "notes on the chord, drums in front",
+"seed": 311,
+"hotof": 199.65
 },
 {
 "id": "trance-f-lift-the-horizon",
@@ -376,7 +402,7 @@
 "beat": 0,
 "beat0": 0,
 "place": 1,
-"sec": 195.42,
+"sec": 195.38,
 "ts": 4,
 "lang": "en",
 "words": [],
@@ -385,8 +411,11 @@
 "ce": 6.65,
 "made": "2026-12-31",
 "air": "2026-12-31T19:00:00Z",
-"hot": 115.68,
-"hotof": 195.42
+"hot": 36.26,
+"drums": 31.5,
+"mix": "notes on the chord, drums in front",
+"seed": 312,
+"hotof": 195.38
 },
 {
 "id": "trance-f-golden-hour-forever",
@@ -396,7 +425,7 @@
 "beat": 0,
 "beat0": 0,
 "place": 2,
-"sec": 199.68,
+"sec": 199.65,
 "ts": 4,
 "lang": "en",
 "words": [],
@@ -405,8 +434,11 @@
 "ce": 6.8,
 "made": "2026-12-31",
 "air": "2026-12-31T19:00:00Z",
-"hot": 61.76,
-"hotof": 199.68
+"hot": 15.88,
+"drums": 33.3,
+"mix": "notes on the chord, drums in front",
+"seed": 313,
+"hotof": 199.65
 },
 {
 "id": "trance-f-new-wings-same-heart",
@@ -416,7 +448,7 @@
 "beat": 0,
 "beat0": 0,
 "place": 1,
-"sec": 198.24,
+"sec": 198.2,
 "ts": 4,
 "lang": "en",
 "words": [],
@@ -425,8 +457,11 @@
 "ce": 6.6,
 "made": "2026-12-31",
 "air": "2026-12-31T19:00:00Z",
-"hot": 117.37,
-"hotof": 198.24
+"hot": 36.79,
+"drums": 33.4,
+"mix": "notes on the chord, drums in front",
+"seed": 314,
+"hotof": 198.2
 },
 {
 "id": "trance-f-lantern",
@@ -436,7 +471,7 @@
 "beat": 0,
 "beat0": 0,
 "place": 1,
-"sec": 194.04,
+"sec": 194.0,
 "ts": 4,
 "lang": "en",
 "words": [],
@@ -445,8 +480,10 @@
 "ce": 6.87,
 "made": "2026-12-31",
 "air": "2026-12-31T19:00:00Z",
-"hot": 135.43,
-"hotof": 194.04
+"hot": 12.0,
+"drums": 34.6,
+"mix": "notes on the chord, drums in front",
+"hotof": 194.0
 },
 {
 "id": "trance-n-302",
@@ -464,7 +501,8 @@
 "made": "2027-01-01",
 "air": "2027-01-01T11:00:00Z",
 "hot": 106.09,
-"hotof": 195.58
+"hotof": 195.58,
+"seed": 302
 },
 {
 "id": "trance-n-303",
@@ -482,7 +520,8 @@
 "made": "2027-01-01",
 "air": "2027-01-01T11:00:00Z",
 "hot": 106.09,
-"hotof": 195.58
+"hotof": 195.58,
+"seed": 303
 },
 {
 "id": "trance-n-304",
@@ -500,7 +539,8 @@
 "made": "2027-01-01",
 "air": "2027-01-01T11:00:00Z",
 "hot": 12.35,
-"hotof": 198.45
+"hotof": 198.45,
+"seed": 304
 },
 {
 "id": "trance-n-305",
@@ -518,6 +558,7 @@
 "made": "2027-01-01",
 "air": "2027-01-01T11:00:00Z",
 "hot": 12.09,
-"hotof": 194.18
+"hotof": 194.18,
+"seed": 305
 }
 ]

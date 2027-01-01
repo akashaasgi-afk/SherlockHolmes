@@ -301,7 +301,8 @@
 "hot": 48.37,
 "hotof": 209.18,
 "mix": "drums lead",
-"drums": 75.0
+"drums": 75.0,
+"seed": 2
 },
 {
 "id": "techhouse-n-3",
@@ -321,7 +322,8 @@
 "hot": 13.33,
 "hotof": 214.14,
 "mix": "drums lead",
-"drums": 81.9
+"drums": 81.9,
+"seed": 3
 },
 {
 "id": "techhouse-n-7",
@@ -341,7 +343,8 @@
 "hot": 66.14,
 "hotof": 212.46,
 "mix": "drums lead",
-"drums": 78.3
+"drums": 78.3,
+"seed": 7
 },
 {
 "id": "techhouse-n-8",
@@ -361,7 +364,8 @@
 "hot": 150.0,
 "hotof": 210.81,
 "mix": "drums lead",
-"drums": 71.5
+"drums": 71.5,
+"seed": 8
 },
 {
 "id": "techhouse-n-9",
@@ -381,7 +385,8 @@
 "hot": 156.19,
 "hotof": 214.14,
 "mix": "drums lead",
-"drums": 79.1
+"drums": 79.1,
+"seed": 9
 },
 {
 "id": "techhouse-n-10",
@@ -401,7 +406,8 @@
 "hot": 126.61,
 "hotof": 212.46,
 "mix": "drums lead",
-"drums": 67.4
+"drums": 67.4,
+"seed": 10
 },
 {
 "id": "techhouse-n-11",
@@ -421,7 +427,8 @@
 "hot": 66.67,
 "hotof": 214.14,
 "mix": "drums lead",
-"drums": 77.5
+"drums": 77.5,
+"seed": 11
 },
 {
 "id": "techhouse-n-12",
@@ -441,7 +448,8 @@
 "hot": 151.18,
 "hotof": 212.46,
 "mix": "drums lead",
-"drums": 72.4
+"drums": 72.4,
+"seed": 12
 },
 {
 "id": "techhouse-n-14",
@@ -461,7 +469,8 @@
 "hot": 14.88,
 "hotof": 209.18,
 "mix": "drums lead",
-"drums": 72.0
+"drums": 72.0,
+"seed": 14
 },
 {
 "id": "techhouse-n-15",
@@ -481,7 +490,8 @@
 "hot": 65.12,
 "hotof": 209.18,
 "mix": "drums lead",
-"drums": 81.3
+"drums": 81.3,
+"seed": 15
 },
 {
 "id": "techhouse-n-16",
@@ -501,7 +511,8 @@
 "hot": 148.84,
 "hotof": 209.18,
 "mix": "drums lead",
-"drums": 69.7
+"drums": 69.7,
+"seed": 16
 },
 {
 "id": "techhouse-n-17",
@@ -521,7 +532,8 @@
 "hot": 157.44,
 "hotof": 215.85,
 "mix": "drums lead",
-"drums": 81.1
+"drums": 81.1,
+"seed": 17
 },
 {
 "id": "techhouse-n-18",
@@ -541,7 +553,8 @@
 "hot": 126.61,
 "hotof": 212.46,
 "mix": "drums lead",
-"drums": 78.7
+"drums": 78.7,
+"seed": 18
 },
 {
 "id": "techhouse-n-20",
@@ -561,7 +574,8 @@
 "hot": 152.56,
 "hotof": 209.18,
 "mix": "drums lead",
-"drums": 66.7
+"drums": 66.7,
+"seed": 20
 },
 {
 "id": "techhouse-n-21",
@@ -581,7 +595,8 @@
 "hot": 151.18,
 "hotof": 212.46,
 "mix": "drums lead",
-"drums": 72.4
+"drums": 72.4,
+"seed": 21
 },
 {
 "id": "techhouse-n-22",
@@ -601,7 +616,8 @@
 "hot": 48.0,
 "hotof": 215.85,
 "mix": "drums lead",
-"drums": 77.0
+"drums": 77.0,
+"seed": 22
 },
 {
 "id": "techhouse-n-23",
@@ -621,6 +637,7 @@
 "hot": 126.72,
 "hotof": 215.85,
 "mix": "drums lead",
-"drums": 72.0
+"drums": 72.0,
+"seed": 23
 }
 ]

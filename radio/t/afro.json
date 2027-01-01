@@ -253,7 +253,8 @@
 "hot": 17.7,
 "hotof": 221.14,
 "mix": "drums lead",
-"drums": 58.5
+"drums": 58.5,
+"seed": 2
 },
 {
 "id": "afro-n-3",
@@ -273,7 +274,8 @@
 "hot": 14.0,
 "hotof": 224.81,
 "mix": "drums lead",
-"drums": 53.0
+"drums": 53.0,
+"seed": 3
 },
 {
 "id": "afro-n-5",
@@ -293,7 +295,8 @@
 "hot": 83.9,
 "hotof": 219.35,
 "mix": "drums lead",
-"drums": 50.9
+"drums": 50.9,
+"seed": 5
 },
 {
 "id": "afro-n-6",
@@ -313,7 +316,8 @@
 "hot": 19.51,
 "hotof": 219.35,
 "mix": "drums lead",
-"drums": 53.7
+"drums": 53.7,
+"seed": 6
 },
 {
 "id": "afro-n-7",
@@ -333,7 +337,8 @@
 "hot": 148.0,
 "hotof": 224.81,
 "mix": "drums lead",
-"drums": 51.2
+"drums": 51.2,
+"seed": 7
 },
 {
 "id": "afro-n-9",
@@ -351,7 +356,8 @@
 "made": "2027-01-01",
 "air": "2027-01-01T02:00:00Z",
 "hot": 83.9,
-"hotof": 219.34
+"hotof": 219.34,
+"seed": 9
 },
 {
 "id": "afro-n-10",
@@ -371,7 +377,8 @@
 "hot": 17.56,
 "hotof": 219.35,
 "mix": "drums lead",
-"drums": 55.3
+"drums": 55.3,
+"seed": 10
 },
 {
 "id": "afro-n-11",
@@ -391,7 +398,8 @@
 "hot": 68.29,
 "hotof": 219.35,
 "mix": "drums lead",
-"drums": 52.4
+"drums": 52.4,
+"seed": 11
 },
 {
 "id": "afro-n-12",
@@ -411,7 +419,8 @@
 "hot": 77.36,
 "hotof": 222.96,
 "mix": "drums lead",
-"drums": 57.6
+"drums": 57.6,
+"seed": 12
 },
 {
 "id": "afro-n-18",
@@ -431,7 +440,8 @@
 "hot": 130.73,
 "hotof": 219.35,
 "mix": "drums lead",
-"drums": 52.8
+"drums": 52.8,
+"seed": 18
 },
 {
 "id": "afro-n-19",
@@ -451,7 +461,8 @@
 "hot": 68.85,
 "hotof": 221.14,
 "mix": "drums lead",
-"drums": 61.2
+"drums": 61.2,
+"seed": 19
 },
 {
 "id": "afro-n-23",
@@ -471,7 +482,8 @@
 "hot": 68.29,
 "hotof": 219.35,
 "mix": "drums lead",
-"drums": 53.0
+"drums": 53.0,
+"seed": 23
 },
 {
 "id": "afro-n-24",
@@ -491,7 +503,8 @@
 "hot": 78.69,
 "hotof": 221.14,
 "mix": "drums lead",
-"drums": 52.0
+"drums": 52.0,
+"seed": 24
 },
 {
 "id": "afro-n-25",
@@ -511,7 +524,8 @@
 "hot": 83.9,
 "hotof": 219.35,
 "mix": "drums lead",
-"drums": 57.5
+"drums": 57.5,
+"seed": 25
 },
 {
 "id": "afro-n-27",
@@ -531,6 +545,7 @@
 "hot": 14.0,
 "hotof": 224.81,
 "mix": "drums lead",
-"drums": 54.6
+"drums": 54.6,
+"seed": 27
 }
 ]

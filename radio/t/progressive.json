@@ -185,7 +185,7 @@
 },
 {
 "id": "progressive-violin-sunrise",
-"ok": true,
+"ok": false,
 "title": "The Violin Opens the Window",
 "bpm": 125,
 "beat": 0,
@@ -201,7 +201,9 @@
 "new": "violin tune over a harp pluck, no words",
 "air": "2026-12-31T19:00:00Z",
 "hot": 74.88,
-"hotof": 217.04
+"hotof": 217.04,
+"off": "2027-01-01: the same notes as progressive-n-4, which has the corrected bass and the drums in front",
+"seed": 4
 },
 {
 "id": "progressive-lantern-bay",
@@ -245,7 +247,8 @@
 "hot": 74.15,
 "hotof": 219.35,
 "mix": "drums lead",
-"drums": 52.7
+"drums": 52.7,
+"seed": 3
 },
 {
 "id": "progressive-n-4",
@@ -265,7 +268,8 @@
 "hot": 74.88,
 "hotof": 215.85,
 "mix": "drums lead",
-"drums": 49.0
+"drums": 49.0,
+"seed": 4
 },
 {
 "id": "progressive-n-5",
@@ -285,7 +289,8 @@
 "hot": 13.55,
 "hotof": 217.58,
 "mix": "drums lead",
-"drums": 52.0
+"drums": 52.0,
+"seed": 5
 },
 {
 "id": "progressive-n-6",
@@ -305,7 +310,8 @@
 "hot": 130.73,
 "hotof": 219.35,
 "mix": "drums lead",
-"drums": 39.4
+"drums": 39.4,
+"seed": 6
 },
 {
 "id": "progressive-n-9",
@@ -325,7 +331,8 @@
 "hot": 13.44,
 "hotof": 215.85,
 "mix": "drums lead",
-"drums": 64.5
+"drums": 64.5,
+"seed": 9
 },
 {
 "id": "progressive-n-10",
@@ -345,7 +352,8 @@
 "hot": 127.62,
 "hotof": 214.14,
 "mix": "drums lead",
-"drums": 47.9
+"drums": 47.9,
+"seed": 10
 },
 {
 "id": "progressive-n-12",
@@ -365,7 +373,8 @@
 "hot": 13.55,
 "hotof": 217.58,
 "mix": "drums lead",
-"drums": 39.4
+"drums": 39.4,
+"seed": 12
 },
 {
 "id": "progressive-n-16",
@@ -385,7 +394,8 @@
 "hot": 150.48,
 "hotof": 214.14,
 "mix": "drums lead",
-"drums": 53.5
+"drums": 53.5,
+"seed": 16
 },
 {
 "id": "progressive-n-19",
@@ -405,7 +415,8 @@
 "hot": 135.24,
 "hotof": 214.14,
 "mix": "drums lead",
-"drums": 46.7
+"drums": 46.7,
+"seed": 19
 },
 {
 "id": "progressive-n-20",
@@ -425,7 +436,8 @@
 "hot": 154.15,
 "hotof": 219.35,
 "mix": "drums lead",
-"drums": 47.2
+"drums": 47.2,
+"seed": 20
 },
 {
 "id": "progressive-n-21",
@@ -445,7 +457,8 @@
 "hot": 13.55,
 "hotof": 217.58,
 "mix": "drums lead",
-"drums": 62.3
+"drums": 62.3,
+"seed": 21
 },
 {
 "id": "progressive-n-22",
@@ -465,7 +478,8 @@
 "hot": 13.44,
 "hotof": 215.85,
 "mix": "drums lead",
-"drums": 57.6
+"drums": 57.6,
+"seed": 22
 },
 {
 "id": "progressive-n-23",
@@ -485,7 +499,8 @@
 "hot": 135.24,
 "hotof": 214.14,
 "mix": "drums lead",
-"drums": 55.4
+"drums": 55.4,
+"seed": 23
 },
 {
 "id": "progressive-n-24",
@@ -505,7 +520,8 @@
 "hot": 150.48,
 "hotof": 214.14,
 "mix": "drums lead",
-"drums": 46.6
+"drums": 46.6,
+"seed": 24
 },
 {
 "id": "progressive-n-27",
@@ -525,6 +541,7 @@
 "hot": 74.15,
 "hotof": 219.35,
 "mix": "drums lead",
-"drums": 38.3
+"drums": 38.3,
+"seed": 27
 }
 ]

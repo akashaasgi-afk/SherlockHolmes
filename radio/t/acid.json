@@ -231,7 +231,8 @@
 "made": "2026-12-31",
 "air": "2026-12-31T18:00:00Z",
 "hot": 66.86,
-"hotof": 194.04
+"hotof": 194.04,
+"seed": 102
 },
 {
 "id": "acid-f-kettle-on-the-moon",
@@ -340,7 +341,7 @@
 },
 {
 "id": "acid-f-elastic-avenue",
-"ok": true,
+"ok": false,
 "title": "Elastic Avenue",
 "bpm": 133,
 "beat": 0,
@@ -356,7 +357,9 @@
 "made": "2026-12-31",
 "air": "2026-12-31T19:00:00Z",
 "hot": 70.38,
-"hotof": 204.15
+"hotof": 204.15,
+"seed": 114,
+"off": "2027-01-01: drums 42, under law 35, and the line beside the organ"
 },
 {
 "id": "acid-f-brass-moon",
@@ -366,7 +369,7 @@
 "beat": 0,
 "beat0": 0,
 "place": 1,
-"sec": 195.42,
+"sec": 195.38,
 "ts": 4,
 "lang": "en",
 "words": [],
@@ -375,8 +378,10 @@
 "ce": 5.9,
 "made": "2026-12-31",
 "air": "2026-12-31T19:00:00Z",
-"hot": 67.34,
-"hotof": 195.42
+"hot": 72.52,
+"drums": 52.8,
+"mix": "notes on the chord, drums in front",
+"hotof": 195.38
 },
 {
 "id": "acid-f-rubber-duck-rocket",
@@ -386,7 +391,7 @@
 "beat": 0,
 "beat0": 0,
 "place": 1,
-"sec": 195.42,
+"sec": 195.38,
 "ts": 4,
 "lang": "en",
 "words": [],
@@ -395,8 +400,11 @@
 "ce": 5.92,
 "made": "2026-12-31",
 "air": "2026-12-31T19:00:00Z",
-"hot": 60.43,
-"hotof": 195.42
+"hot": 105.32,
+"drums": 61.9,
+"mix": "notes on the chord, drums in front",
+"seed": 502,
+"hotof": 195.38
 },
 {
 "id": "acid-f-whistling-antenna",
@@ -406,7 +414,7 @@
 "beat": 0,
 "beat0": 0,
 "place": 1,
-"sec": 204.15,
+"sec": 204.11,
 "ts": 4,
 "lang": "en",
 "words": [],
@@ -415,8 +423,11 @@
 "ce": 5.96,
 "made": "2026-12-31",
 "air": "2026-12-31T19:00:00Z",
-"hot": 63.16,
-"hotof": 204.15
+"hot": 110.08,
+"drums": 54.9,
+"mix": "notes on the chord, drums in front",
+"seed": 507,
+"hotof": 204.11
 },
 {
 "id": "acid-f-dizzy-compass",
@@ -426,7 +437,7 @@
 "beat": 0,
 "beat0": 0,
 "place": 1,
-"sec": 196.83,
+"sec": 196.78,
 "ts": 4,
 "lang": "en",
 "words": [],
@@ -435,8 +446,11 @@
 "ce": 5.89,
 "made": "2026-12-31",
 "air": "2026-12-31T19:00:00Z",
-"hot": 60.87,
-"hotof": 196.83
+"hot": 12.17,
+"drums": 51.1,
+"mix": "notes on the chord, drums in front",
+"seed": 510,
+"hotof": 196.78
 },
 {
 "id": "acid-n-302",
@@ -454,7 +468,8 @@
 "made": "2027-01-01",
 "air": "2027-01-01T11:00:00Z",
 "hot": 106.86,
-"hotof": 197.0
+"hotof": 197.0,
+"seed": 302
 },
 {
 "id": "acid-n-303",
@@ -473,7 +488,8 @@
 "air": "2027-01-01T11:00:00Z",
 "hot": 12.35,
 "hotof": 198.45,
-"off": "2027-01-01: the drums stood behind the tune (law 35)"
+"off": "2027-01-01: the drums stood behind the tune (law 35)",
+"seed": 303
 },
 {
 "id": "acid-n-304",
@@ -492,7 +508,8 @@
 "air": "2027-01-01T11:00:00Z",
 "hot": 72.0,
 "hotof": 192.8,
-"off": "2027-01-01: the drums stood behind the tune (law 35)"
+"off": "2027-01-01: the drums stood behind the tune (law 35)",
+"seed": 304
 },
 {
 "id": "acid-n-305",
@@ -510,6 +527,7 @@
 "made": "2027-01-01",
 "air": "2027-01-01T11:00:00Z",
 "hot": 12.73,
-"hotof": 204.44
+"hotof": 204.44,
+"seed": 305
 }
 ]

@@ -283,7 +283,7 @@
 },
 {
 "id": "minimal-bell-under-ice",
-"ok": true,
+"ok": false,
 "title": "Bell Under the Ice",
 "bpm": 131,
 "beat": 0,
@@ -299,11 +299,13 @@
 "new": "glockenspiel bubble in a loop of 5 over cajon and anvil, French syllables only",
 "air": "2026-12-31T19:00:00Z",
 "hot": 122.75,
-"hotof": 207.19
+"hotof": 207.19,
+"off": "2027-01-01: the same notes as minimal-n-2, which has the corrected bass and the drums in front",
+"seed": 2
 },
 {
 "id": "minimal-harpsichord-ants",
-"ok": true,
+"ok": false,
 "title": "Ants on the Harpsichord",
 "bpm": 126,
 "beat": 0,
@@ -319,7 +321,9 @@
 "new": "harpsichord bubble in a loop of 5, minimal without a word",
 "air": "2026-12-31T19:00:00Z",
 "hot": 127.62,
-"hotof": 215.33
+"hotof": 215.33,
+"off": "2027-01-01: the same notes as minimal-n-10, which has the corrected bass and the drums in front",
+"seed": 10
 },
 {
 "id": "minimal-n-1",
@@ -339,7 +343,8 @@
 "mix": "drums lead",
 "drums": 70.8,
 "hot": 80.62,
-"hotof": 210.8
+"hotof": 210.8,
+"seed": 1
 },
 {
 "id": "minimal-n-2",
@@ -359,7 +364,8 @@
 "mix": "drums lead",
 "drums": 67.8,
 "hot": 42.14,
-"hotof": 205.99
+"hotof": 205.99,
+"seed": 2
 },
 {
 "id": "minimal-n-3",
@@ -379,7 +385,8 @@
 "hot": 46.15,
 "hotof": 207.58,
 "mix": "drums lead",
-"drums": 67.4
+"drums": 67.4,
+"seed": 3
 },
 {
 "id": "minimal-n-4",
@@ -399,7 +406,8 @@
 "mix": "drums lead",
 "drums": 65.8,
 "hot": 46.88,
-"hotof": 210.8
+"hotof": 210.8,
+"seed": 4
 },
 {
 "id": "minimal-n-5",
@@ -418,7 +426,8 @@
 "air": "2027-01-01T04:00:00Z",
 "hot": 81.26,
 "hotof": 212.45,
-"off": "2027-01-01 11:40: waits for the mix with the drums in front"
+"off": "2027-01-01 11:40: waits for the mix with the drums in front",
+"seed": 5
 },
 {
 "id": "minimal-n-6",
@@ -438,7 +447,8 @@
 "mix": "drums lead",
 "drums": 78.7,
 "hot": 125.62,
-"hotof": 210.8
+"hotof": 210.8,
+"seed": 6
 },
 {
 "id": "minimal-n-7",
@@ -457,7 +467,8 @@
 "air": "2027-01-01T04:00:00Z",
 "hot": 66.14,
 "hotof": 212.45,
-"off": "2027-01-01 11:40: waits for the mix with the drums in front"
+"off": "2027-01-01 11:40: waits for the mix with the drums in front",
+"seed": 7
 },
 {
 "id": "minimal-n-8",
@@ -476,7 +487,8 @@
 "air": "2027-01-01T04:00:00Z",
 "hot": 73.12,
 "hotof": 210.8,
-"off": "2027-01-01 11:40: waits for the mix with the drums in front"
+"off": "2027-01-01 11:40: waits for the mix with the drums in front",
+"seed": 8
 },
 {
 "id": "minimal-n-9",
@@ -496,7 +508,8 @@
 "mix": "drums lead",
 "drums": 62.6,
 "hot": 60.92,
-"hotof": 207.57
+"hotof": 207.57,
+"seed": 9
 },
 {
 "id": "minimal-n-10",
@@ -516,7 +529,8 @@
 "mix": "drums lead",
 "drums": 75.5,
 "hot": 127.62,
-"hotof": 214.13
+"hotof": 214.13,
+"seed": 10
 },
 {
 "id": "minimal-n-11",
@@ -536,7 +550,8 @@
 "mix": "drums lead",
 "drums": 72.6,
 "hot": 66.14,
-"hotof": 212.45
+"hotof": 212.45,
+"seed": 11
 },
 {
 "id": "minimal-n-12",
@@ -556,7 +571,8 @@
 "hot": 73.12,
 "hotof": 210.81,
 "mix": "drums lead",
-"drums": 67.2
+"drums": 67.2,
+"seed": 12
 },
 {
 "id": "minimal-n-13",
@@ -576,7 +592,8 @@
 "mix": "drums lead",
 "drums": 70.8,
 "hot": 138.46,
-"hotof": 207.57
+"hotof": 207.57,
+"seed": 13
 },
 {
 "id": "minimal-n-14",
@@ -596,7 +613,8 @@
 "hot": 125.62,
 "hotof": 210.81,
 "mix": "drums lead",
-"drums": 75.1
+"drums": 75.1,
+"seed": 14
 },
 {
 "id": "minimal-n-15",
@@ -616,7 +634,8 @@
 "mix": "drums lead",
 "drums": 66.5,
 "hot": 47.24,
-"hotof": 212.45
+"hotof": 212.45,
+"seed": 15
 },
 {
 "id": "minimal-n-16",
@@ -636,6 +655,7 @@
 "mix": "drums lead",
 "drums": 76.2,
 "hot": 64.62,
-"hotof": 207.57
+"hotof": 207.57,
+"seed": 16
 }
 ]

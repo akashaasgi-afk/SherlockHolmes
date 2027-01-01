@@ -235,7 +235,8 @@
 "hot": 143.65,
 "hotof": 197.01,
 "mix": "drums lead",
-"drums": 66.3
+"drums": 66.3,
+"seed": 1
 },
 {
 "id": "breaks-n-2",
@@ -255,7 +256,8 @@
 "hot": 37.06,
 "hotof": 198.46,
 "mix": "drums lead",
-"drums": 64.6
+"drums": 64.6,
+"seed": 2
 },
 {
 "id": "breaks-n-3",
@@ -275,7 +277,8 @@
 "hot": 108.44,
 "hotof": 199.92,
 "mix": "drums lead",
-"drums": 56.6
+"drums": 56.6,
+"seed": 3
 },
 {
 "id": "breaks-n-4",
@@ -295,7 +298,8 @@
 "hot": 5.41,
 "hotof": 202.92,
 "mix": "drums lead",
-"drums": 56.4
+"drums": 56.4,
+"seed": 4
 },
 {
 "id": "breaks-n-5",
@@ -315,7 +319,8 @@
 "hot": 147.97,
 "hotof": 202.92,
 "mix": "drums lead",
-"drums": 62.4
+"drums": 62.4,
+"seed": 5
 },
 {
 "id": "breaks-n-6",
@@ -335,7 +340,8 @@
 "hot": 37.06,
 "hotof": 198.46,
 "mix": "drums lead",
-"drums": 65.5
+"drums": 65.5,
+"seed": 6
 },
 {
 "id": "breaks-n-7",
@@ -355,7 +361,8 @@
 "hot": 61.31,
 "hotof": 197.01,
 "mix": "drums lead",
-"drums": 64.7
+"drums": 64.7,
+"seed": 7
 },
 {
 "id": "breaks-n-8",
@@ -375,7 +382,8 @@
 "hot": 5.33,
 "hotof": 199.92,
 "mix": "drums lead",
-"drums": 59.8
+"drums": 59.8,
+"seed": 8
 },
 {
 "id": "breaks-n-9",
@@ -395,7 +403,8 @@
 "hot": 126.41,
 "hotof": 206.0,
 "mix": "drums lead",
-"drums": 64.8
+"drums": 64.8,
+"seed": 9
 },
 {
 "id": "breaks-n-10",
@@ -415,7 +424,8 @@
 "hot": 12.63,
 "hotof": 202.92,
 "mix": "drums lead",
-"drums": 58.4
+"drums": 58.4,
+"seed": 10
 },
 {
 "id": "breaks-n-11",
@@ -435,7 +445,8 @@
 "hot": 110.08,
 "hotof": 202.92,
 "mix": "drums lead",
-"drums": 57.4
+"drums": 57.4,
+"seed": 11
 },
 {
 "id": "breaks-n-12",
@@ -455,7 +466,8 @@
 "hot": 51.56,
 "hotof": 199.92,
 "mix": "drums lead",
-"drums": 48.2
+"drums": 48.2,
+"seed": 12
 },
 {
 "id": "breaks-n-13",
@@ -475,7 +487,8 @@
 "hot": 146.87,
 "hotof": 201.41,
 "mix": "drums lead",
-"drums": 65.7
+"drums": 65.7,
+"seed": 13
 },
 {
 "id": "breaks-n-14",
@@ -495,7 +508,8 @@
 "hot": 38.47,
 "hotof": 206.0,
 "mix": "drums lead",
-"drums": 60.5
+"drums": 60.5,
+"seed": 14
 },
 {
 "id": "breaks-n-15",
@@ -515,7 +529,8 @@
 "hot": 110.08,
 "hotof": 202.92,
 "mix": "drums lead",
-"drums": 51.8
+"drums": 51.8,
+"seed": 15
 },
 {
 "id": "breaks-n-16",
@@ -535,7 +550,8 @@
 "hot": 122.67,
 "hotof": 199.92,
 "mix": "drums lead",
-"drums": 57.0
+"drums": 57.0,
+"seed": 16
 },
 {
 "id": "breaks-n-17",
@@ -555,7 +571,8 @@
 "hot": 124.51,
 "hotof": 202.92,
 "mix": "drums lead",
-"drums": 66.8
+"drums": 66.8,
+"seed": 17
 },
 {
 "id": "breaks-n-18",
@@ -575,7 +592,8 @@
 "hot": 5.33,
 "hotof": 199.92,
 "mix": "drums lead",
-"drums": 65.4
+"drums": 65.4,
+"seed": 18
 },
 {
 "id": "breaks-n-19",
@@ -595,6 +613,7 @@
 "hot": 112.0,
 "hotof": 199.92,
 "mix": "drums lead",
-"drums": 64.9
+"drums": 64.9,
+"seed": 19
 }
 ]
