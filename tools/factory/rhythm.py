@@ -5,7 +5,7 @@ This mixes the same record again from its seed: drums up, tunes down, bass with 
   python3 tools/factory/rhythm.py STYLE out.wav SEED"""
 import sys,os,json,fcntl,numpy as np,soundfile as sf
 sys.dont_write_bytecode=True;sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)))
-import produce as P,floor as F,nightset as N
+import produce as P,floor as F,nightset as N,harmony
 DRUMS={'snare','hat','brk','perc','rim','tom','cow','rst','roll'};LOW={'kick','sub','rum'};BASS={'bass','box','slap','warp','reese'}
 GOAL=dict(dnb=45,minimal=65,techhouse=62,breaks=55,deep=35,afro=50,progressive=32,electro=50)
 # how far the drums go up and the tunes down, in dB, for each style: what leads it
@@ -27,10 +27,11 @@ def make(style,seed,extra=0.):
         with open('/tmp/rhythm.lock','w') as l:          # the desk needs 3 GB: one record at a time, so that two can be built side by side
             fcntl.flock(l,fcntl.LOCK_EX);return old(s,b,ducks,keys,loud)
     P.master=m
-    try:return N.make(style,seed)
+    try:
+        with harmony.tuned():return N.make(style,seed)
     finally:P.master=old
 if __name__=='__main__':
     style,out,seed=sys.argv[1],sys.argv[2],int(sys.argv[3]);x=make(style,seed,1.5);v=share(x)
     if v<GOAL[style]:
         print('drums',round(v,1),'below',GOAL[style],'once more');x=make(style,seed,4.);v=share(x)
-    sf.write(out,x,P.R);json.dump({**{k:(list(q) if isinstance(q,tuple) else q) for k,q in N.INFO.items()},'drums':round(float(v),1)},open(out+'.json','w'),default=str);print('READY' if v>=GOAL[style] else 'WEAK',out,'drums',round(v,1))
+    sf.write(out,x,P.R);json.dump({**{k:(list(q) if isinstance(q,tuple) else q) for k,q in N.INFO.items()},'drums':round(float(v),1),**harmony.REPORT},open(out+'.json','w'),default=str);print('READY' if v>=GOAL[style] else 'WEAK',out,'drums',round(v,1))

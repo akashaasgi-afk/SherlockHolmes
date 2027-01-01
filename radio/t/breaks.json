@@ -1,7 +1,7 @@
 [
 {
 "id": "breaks-p-everybody-come",
-"ok": false,
+"ok": true,
 "title": "Everybody Come",
 "bpm": 135,
 "beat": 0.0,
@@ -20,7 +20,8 @@
 "hot": 56.89,
 "hotof": 106.77,
 "voice": "everybody",
-"off": "2027-01-01: a sung AI voice, the Architect does not want it in a club style"
+"air": "2027-01-01T11:00:00Z",
+"human": "the Architect praised this voice himself (30 and 31 December); back on his word of 1 January 11:05: no life, no vocals"
 },
 {
 "id": "breaks-one-sun-one-drum",
@@ -223,7 +224,7 @@
 "bpm": 137,
 "beat": 0,
 "beat0": 0,
-"sec": 197.0,
+"sec": 197.01,
 "ts": 4,
 "lang": "en",
 "words": [],
@@ -232,7 +233,9 @@
 "made": "2027-01-01",
 "air": "2027-01-01T03:00:00Z",
 "hot": 75.33,
-"hotof": 197.0
+"hotof": 197.0,
+"mix": "drums lead",
+"drums": 66.3
 },
 {
 "id": "breaks-n-2",
@@ -241,7 +244,7 @@
 "bpm": 136,
 "beat": 0,
 "beat0": 0,
-"sec": 198.45,
+"sec": 198.46,
 "ts": 4,
 "lang": "en",
 "words": [],
@@ -250,7 +253,9 @@
 "made": "2027-01-01",
 "air": "2027-01-01T03:00:00Z",
 "hot": 12.35,
-"hotof": 198.45
+"hotof": 198.45,
+"mix": "drums lead",
+"drums": 64.6
 },
 {
 "id": "breaks-n-3",
@@ -259,7 +264,7 @@
 "bpm": 135,
 "beat": 0,
 "beat0": 0,
-"sec": 199.91,
+"sec": 199.92,
 "ts": 4,
 "lang": "en",
 "words": [],
@@ -268,7 +273,9 @@
 "made": "2027-01-01",
 "air": "2027-01-01T03:00:00Z",
 "hot": 64.0,
-"hotof": 199.91
+"hotof": 199.91,
+"mix": "drums lead",
+"drums": 56.6
 },
 {
 "id": "breaks-n-4",
@@ -277,7 +284,7 @@
 "bpm": 133,
 "beat": 0,
 "beat0": 0,
-"sec": 202.91,
+"sec": 202.92,
 "ts": 4,
 "lang": "en",
 "words": [],
@@ -286,7 +293,9 @@
 "made": "2027-01-01",
 "air": "2027-01-01T03:00:00Z",
 "hot": 5.41,
-"hotof": 202.91
+"hotof": 202.91,
+"mix": "drums lead",
+"drums": 56.4
 },
 {
 "id": "breaks-n-5",
@@ -295,7 +304,7 @@
 "bpm": 133,
 "beat": 0,
 "beat0": 0,
-"sec": 202.91,
+"sec": 202.92,
 "ts": 4,
 "lang": "en",
 "words": [],
@@ -304,7 +313,9 @@
 "made": "2027-01-01",
 "air": "2027-01-01T03:00:00Z",
 "hot": 77.59,
-"hotof": 202.91
+"hotof": 202.91,
+"mix": "drums lead",
+"drums": 62.4
 },
 {
 "id": "breaks-n-6",
@@ -313,7 +324,7 @@
 "bpm": 136,
 "beat": 0,
 "beat0": 0,
-"sec": 198.45,
+"sec": 198.46,
 "ts": 4,
 "lang": "en",
 "words": [],
@@ -322,7 +333,9 @@
 "made": "2027-01-01",
 "air": "2027-01-01T03:00:00Z",
 "hot": 118.24,
-"hotof": 198.45
+"hotof": 198.45,
+"mix": "drums lead",
+"drums": 65.5
 },
 {
 "id": "breaks-n-7",
@@ -331,7 +344,7 @@
 "bpm": 137,
 "beat": 0,
 "beat0": 0,
-"sec": 197.0,
+"sec": 197.01,
 "ts": 4,
 "lang": "en",
 "words": [],
@@ -340,7 +353,9 @@
 "made": "2027-01-01",
 "air": "2027-01-01T03:00:00Z",
 "hot": 61.31,
-"hotof": 197.0
+"hotof": 197.0,
+"mix": "drums lead",
+"drums": 64.7
 },
 {
 "id": "breaks-n-8",
@@ -349,7 +364,7 @@
 "bpm": 135,
 "beat": 0,
 "beat0": 0,
-"sec": 199.91,
+"sec": 199.92,
 "ts": 4,
 "lang": "en",
 "words": [],
@@ -358,7 +373,9 @@
 "made": "2027-01-01",
 "air": "2027-01-01T03:00:00Z",
 "hot": 140.44,
-"hotof": 199.91
+"hotof": 199.91,
+"mix": "drums lead",
+"drums": 59.8
 },
 {
 "id": "breaks-n-9",
@@ -367,7 +384,7 @@
 "bpm": 131,
 "beat": 0,
 "beat0": 0,
-"sec": 205.99,
+"sec": 206.0,
 "ts": 4,
 "lang": "en",
 "words": [],
@@ -376,7 +393,9 @@
 "made": "2027-01-01",
 "air": "2027-01-01T03:00:00Z",
 "hot": 80.61,
-"hotof": 205.99
+"hotof": 205.99,
+"mix": "drums lead",
+"drums": 64.8
 },
 {
 "id": "breaks-n-10",
@@ -385,7 +404,7 @@
 "bpm": 133,
 "beat": 0,
 "beat0": 0,
-"sec": 202.91,
+"sec": 202.92,
 "ts": 4,
 "lang": "en",
 "words": [],
@@ -394,7 +413,9 @@
 "made": "2027-01-01",
 "air": "2027-01-01T03:00:00Z",
 "hot": 120.9,
-"hotof": 202.91
+"hotof": 202.91,
+"mix": "drums lead",
+"drums": 58.4
 },
 {
 "id": "breaks-n-11",
@@ -403,7 +424,7 @@
 "bpm": 133,
 "beat": 0,
 "beat0": 0,
-"sec": 202.91,
+"sec": 202.92,
 "ts": 4,
 "lang": "en",
 "words": [],
@@ -412,7 +433,9 @@
 "made": "2027-01-01",
 "air": "2027-01-01T03:00:00Z",
 "hot": 63.16,
-"hotof": 202.91
+"hotof": 202.91,
+"mix": "drums lead",
+"drums": 57.4
 },
 {
 "id": "breaks-n-12",
@@ -421,7 +444,7 @@
 "bpm": 135,
 "beat": 0,
 "beat0": 0,
-"sec": 199.91,
+"sec": 199.92,
 "ts": 4,
 "lang": "en",
 "words": [],
@@ -430,7 +453,9 @@
 "made": "2027-01-01",
 "air": "2027-01-01T03:00:00Z",
 "hot": 5.33,
-"hotof": 199.91
+"hotof": 199.91,
+"mix": "drums lead",
+"drums": 48.2
 },
 {
 "id": "breaks-n-13",
@@ -439,7 +464,7 @@
 "bpm": 134,
 "beat": 0,
 "beat0": 0,
-"sec": 201.4,
+"sec": 201.41,
 "ts": 4,
 "lang": "en",
 "words": [],
@@ -448,7 +473,9 @@
 "made": "2027-01-01",
 "air": "2027-01-01T03:00:00Z",
 "hot": 146.87,
-"hotof": 201.4
+"hotof": 201.4,
+"mix": "drums lead",
+"drums": 65.7
 },
 {
 "id": "breaks-n-14",
@@ -457,7 +484,7 @@
 "bpm": 131,
 "beat": 0,
 "beat0": 0,
-"sec": 205.99,
+"sec": 206.0,
 "ts": 4,
 "lang": "en",
 "words": [],
@@ -466,7 +493,9 @@
 "made": "2027-01-01",
 "air": "2027-01-01T03:00:00Z",
 "hot": 12.82,
-"hotof": 205.99
+"hotof": 205.99,
+"mix": "drums lead",
+"drums": 60.5
 },
 {
 "id": "breaks-n-15",
@@ -475,7 +504,7 @@
 "bpm": 133,
 "beat": 0,
 "beat0": 0,
-"sec": 202.91,
+"sec": 202.92,
 "ts": 4,
 "lang": "en",
 "words": [],
@@ -484,7 +513,9 @@
 "made": "2027-01-01",
 "air": "2027-01-01T03:00:00Z",
 "hot": 63.16,
-"hotof": 202.91
+"hotof": 202.91,
+"mix": "drums lead",
+"drums": 51.8
 },
 {
 "id": "breaks-n-16",
@@ -493,7 +524,7 @@
 "bpm": 135,
 "beat": 0,
 "beat0": 0,
-"sec": 199.91,
+"sec": 199.92,
 "ts": 4,
 "lang": "en",
 "words": [],
@@ -502,7 +533,9 @@
 "made": "2027-01-01",
 "air": "2027-01-01T03:00:00Z",
 "hot": 5.33,
-"hotof": 199.91
+"hotof": 199.91,
+"mix": "drums lead",
+"drums": 57.0
 },
 {
 "id": "breaks-n-17",
@@ -511,7 +544,7 @@
 "bpm": 133,
 "beat": 0,
 "beat0": 0,
-"sec": 202.91,
+"sec": 202.92,
 "ts": 4,
 "lang": "en",
 "words": [],
@@ -520,7 +553,9 @@
 "made": "2027-01-01",
 "air": "2027-01-01T03:00:00Z",
 "hot": 77.59,
-"hotof": 202.91
+"hotof": 202.91,
+"mix": "drums lead",
+"drums": 66.8
 },
 {
 "id": "breaks-n-18",
@@ -529,7 +564,7 @@
 "bpm": 135,
 "beat": 0,
 "beat0": 0,
-"sec": 199.91,
+"sec": 199.92,
 "ts": 4,
 "lang": "en",
 "words": [],
@@ -538,7 +573,9 @@
 "made": "2027-01-01",
 "air": "2027-01-01T03:00:00Z",
 "hot": 119.11,
-"hotof": 199.91
+"hotof": 199.91,
+"mix": "drums lead",
+"drums": 65.4
 },
 {
 "id": "breaks-n-19",
@@ -547,7 +584,7 @@
 "bpm": 135,
 "beat": 0,
 "beat0": 0,
-"sec": 199.91,
+"sec": 199.92,
 "ts": 4,
 "lang": "en",
 "words": [],
@@ -556,6 +593,8 @@
 "made": "2027-01-01",
 "air": "2027-01-01T03:00:00Z",
 "hot": 5.33,
-"hotof": 199.91
+"hotof": 199.91,
+"mix": "drums lead",
+"drums": 64.9
 }
 ]
