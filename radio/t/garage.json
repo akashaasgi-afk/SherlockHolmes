@@ -567,7 +567,8 @@
 "new": "bass reese, stab rhodes, lead piz",
 "made": "2027-01-01",
 "air": "2027-01-01T03:00:00Z",
-"hot": 14.55
+"hot": 14.55,
+"hotof": 204.44
 },
 {
 "id": "garage-n-6",
@@ -584,7 +585,8 @@
 "new": "bass warp, stab guitar, lead kal",
 "made": "2027-01-01",
 "air": "2027-01-01T03:00:00Z",
-"hot": 115.56
+"hot": 115.56,
+"hotof": 199.91
 },
 {
 "id": "garage-n-7",
@@ -601,7 +603,8 @@
 "new": "bass organ, stab piano, lead pan",
 "made": "2027-01-01",
 "air": "2027-01-01T03:00:00Z",
-"hot": 77.01
+"hot": 14.33,
+"hotof": 201.4
 },
 {
 "id": "garage-n-8",
@@ -618,7 +621,8 @@
 "new": "bass reese, stab piano, lead dul",
 "made": "2027-01-01",
 "air": "2027-01-01T03:00:00Z",
-"hot": 135.34
+"hot": 140.75,
+"hotof": 202.91
 },
 {
 "id": "garage-n-9",
@@ -635,7 +639,8 @@
 "new": "bass reese, stab rhodes, lead hrp",
 "made": "2027-01-01",
 "air": "2027-01-01T03:00:00Z",
-"hot": 14.12
+"hot": 114.71,
+"hotof": 198.45
 },
 {
 "id": "garage-n-10",
@@ -652,7 +657,8 @@
 "new": "bass warp, stab organ, lead hrp",
 "made": "2027-01-01",
 "air": "2027-01-01T03:00:00Z",
-"hot": 117.29
+"hot": 117.29,
+"hotof": 202.91
 },
 {
 "id": "garage-n-11",
@@ -669,7 +675,8 @@
 "new": "bass reese, stab harp, lead vib",
 "made": "2027-01-01",
 "air": "2027-01-01T03:00:00Z",
-"hot": 75.22
+"hot": 59.1,
+"hotof": 201.4
 },
 {
 "id": "garage-n-12",
@@ -686,7 +693,8 @@
 "new": "bass warp, stab strings, lead piz",
 "made": "2027-01-01",
 "air": "2027-01-01T03:00:00Z",
-"hot": 134.33
+"hot": 12.54,
+"hotof": 201.4
 },
 {
 "id": "garage-n-14",
@@ -703,7 +711,8 @@
 "new": "bass reese, stab organ, lead pan",
 "made": "2027-01-01",
 "air": "2027-01-01T03:00:00Z",
-"hot": 12.54
+"hot": 116.42,
+"hotof": 201.4
 },
 {
 "id": "garage-n-15",
@@ -720,7 +729,8 @@
 "new": "bass organ, stab strings, lead dul",
 "made": "2027-01-01",
 "air": "2027-01-01T03:00:00Z",
-"hot": 12.92
+"hot": 12.92,
+"hotof": 207.57
 },
 {
 "id": "garage-n-16",
@@ -737,7 +747,8 @@
 "new": "bass warp, stab organ, lead dul",
 "made": "2027-01-01",
 "air": "2027-01-01T03:00:00Z",
-"hot": 137.65
+"hot": 114.71,
+"hotof": 198.45
 },
 {
 "id": "garage-n-17",
@@ -754,7 +765,8 @@
 "new": "bass reese, stab strings, lead piz",
 "made": "2027-01-01",
 "air": "2027-01-01T03:00:00Z",
-"hot": 135.34
+"hot": 12.63,
+"hotof": 202.91
 },
 {
 "id": "garage-n-18",
@@ -771,7 +783,8 @@
 "new": "bass organ, stab guitar, lead vib",
 "made": "2027-01-01",
 "air": "2027-01-01T03:00:00Z",
-"hot": 55.52
+"hot": 12.54,
+"hotof": 201.4
 },
 {
 "id": "garage-n-19",
@@ -788,7 +801,8 @@
 "new": "bass reese, stab harp, lead mar",
 "made": "2027-01-01",
 "air": "2027-01-01T03:00:00Z",
-"hot": 135.34
+"hot": 12.63,
+"hotof": 202.91
 },
 {
 "id": "garage-n-20",
@@ -805,7 +819,8 @@
 "new": "bass reese, stab rhodes, lead hrp",
 "made": "2027-01-01",
 "air": "2027-01-01T11:00:00Z",
-"hot": 38.18
+"hot": 38.18,
+"hotof": 204.44
 },
 {
 "id": "garage-n-21",
@@ -822,7 +837,8 @@
 "new": "bass organ, stab harp, lead dul",
 "made": "2027-01-01",
 "air": "2027-01-01T11:00:00Z",
-"hot": 5.33
+"hot": 5.33,
+"hotof": 199.91
 },
 {
 "id": "garage-n-22",
@@ -839,7 +855,8 @@
 "new": "bass warp, stab rhodes, lead pan",
 "made": "2027-01-01",
 "air": "2027-01-01T11:00:00Z",
-"hot": 141.82
+"hot": 12.73,
+"hotof": 204.44
 },
 {
 "id": "garage-n-23",
@@ -856,6 +873,7 @@
 "new": "bass organ, stab organ, lead dul",
 "made": "2027-01-01",
 "air": "2027-01-01T11:00:00Z",
-"hot": 5.54
+"hot": 16.62,
+"hotof": 207.57
 }
 ]

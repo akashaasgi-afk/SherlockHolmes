@@ -250,8 +250,8 @@
 "new": "ask kal, reply mar",
 "made": "2027-01-01",
 "air": "2027-01-01T02:00:00Z",
-"hot": 131.8,
-"hotof": 221.13,
+"hot": 17.7,
+"hotof": 221.14,
 "mix": "drums lead",
 "drums": 58.5
 },
@@ -270,8 +270,8 @@
 "new": "ask hrp, reply oca",
 "made": "2027-01-01",
 "air": "2027-01-01T02:00:00Z",
-"hot": 70.0,
-"hotof": 224.8,
+"hot": 14.0,
+"hotof": 224.81,
 "mix": "drums lead",
 "drums": 53.0
 },
@@ -291,7 +291,7 @@
 "made": "2027-01-01",
 "air": "2027-01-01T02:00:00Z",
 "hot": 83.9,
-"hotof": 219.34,
+"hotof": 219.35,
 "mix": "drums lead",
 "drums": 50.9
 },
@@ -310,8 +310,8 @@
 "new": "ask mar, reply flt",
 "made": "2027-01-01",
 "air": "2027-01-01T02:00:00Z",
-"hot": 130.73,
-"hotof": 219.34,
+"hot": 19.51,
+"hotof": 219.35,
 "mix": "drums lead",
 "drums": 53.7
 },
@@ -330,8 +330,8 @@
 "new": "ask hrp, reply flt",
 "made": "2027-01-01",
 "air": "2027-01-01T02:00:00Z",
-"hot": 70.0,
-"hotof": 224.8,
+"hot": 148.0,
+"hotof": 224.81,
 "mix": "drums lead",
 "drums": 51.2
 },
@@ -368,8 +368,8 @@
 "new": "ask mar, reply flt",
 "made": "2027-01-01",
 "air": "2027-01-01T02:00:00Z",
-"hot": 130.73,
-"hotof": 219.34,
+"hot": 17.56,
+"hotof": 219.35,
 "mix": "drums lead",
 "drums": 55.3
 },
@@ -389,7 +389,7 @@
 "made": "2027-01-01",
 "air": "2027-01-01T02:00:00Z",
 "hot": 68.29,
-"hotof": 219.34,
+"hotof": 219.35,
 "mix": "drums lead",
 "drums": 52.4
 },
@@ -409,7 +409,7 @@
 "made": "2027-01-01",
 "air": "2027-01-01T02:00:00Z",
 "hot": 77.36,
-"hotof": 222.95,
+"hotof": 222.96,
 "mix": "drums lead",
 "drums": 57.6
 },
@@ -429,7 +429,7 @@
 "made": "2027-01-01",
 "air": "2027-01-01T02:00:00Z",
 "hot": 130.73,
-"hotof": 219.34,
+"hotof": 219.35,
 "mix": "drums lead",
 "drums": 52.8
 },
@@ -449,7 +449,7 @@
 "made": "2027-01-01",
 "air": "2027-01-01T03:00:00Z",
 "hot": 68.85,
-"hotof": 221.13,
+"hotof": 221.14,
 "mix": "drums lead",
 "drums": 61.2
 },
@@ -469,7 +469,7 @@
 "made": "2027-01-01",
 "air": "2027-01-01T03:00:00Z",
 "hot": 68.29,
-"hotof": 219.34,
+"hotof": 219.35,
 "mix": "drums lead",
 "drums": 53.0
 },
@@ -488,8 +488,8 @@
 "new": "ask kal, reply flt",
 "made": "2027-01-01",
 "air": "2027-01-01T03:00:00Z",
-"hot": 76.72,
-"hotof": 221.13,
+"hot": 78.69,
+"hotof": 221.14,
 "mix": "drums lead",
 "drums": 52.0
 },
@@ -509,7 +509,7 @@
 "made": "2027-01-01",
 "air": "2027-01-01T03:00:00Z",
 "hot": 83.9,
-"hotof": 219.34,
+"hotof": 219.35,
 "mix": "drums lead",
 "drums": 57.5
 },
@@ -528,8 +528,8 @@
 "new": "ask mar, reply kal",
 "made": "2027-01-01",
 "air": "2027-01-01T03:00:00Z",
-"hot": 70.0,
-"hotof": 224.8,
+"hot": 14.0,
+"hotof": 224.81,
 "mix": "drums lead",
 "drums": 54.6
 }

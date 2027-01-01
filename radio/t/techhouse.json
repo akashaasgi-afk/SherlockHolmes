@@ -298,8 +298,8 @@
 "new": "riff clv, answer pno",
 "made": "2027-01-01",
 "air": "2027-01-01T03:00:00Z",
-"hot": 124.65,
-"hotof": 209.17,
+"hot": 48.37,
+"hotof": 209.18,
 "mix": "drums lead",
 "drums": 75.0
 },
@@ -318,8 +318,8 @@
 "new": "riff ovg, answer vib",
 "made": "2027-01-01",
 "air": "2027-01-01T03:00:00Z",
-"hot": 66.67,
-"hotof": 214.13,
+"hot": 13.33,
+"hotof": 214.14,
 "mix": "drums lead",
 "drums": 81.9
 },
@@ -339,7 +339,7 @@
 "made": "2027-01-01",
 "air": "2027-01-01T03:00:00Z",
 "hot": 66.14,
-"hotof": 212.45,
+"hotof": 212.46,
 "mix": "drums lead",
 "drums": 78.3
 },
@@ -359,7 +359,7 @@
 "made": "2027-01-01",
 "air": "2027-01-01T03:00:00Z",
 "hot": 150.0,
-"hotof": 210.8,
+"hotof": 210.81,
 "mix": "drums lead",
 "drums": 71.5
 },
@@ -378,8 +378,8 @@
 "new": "riff mtr, answer mar",
 "made": "2027-01-01",
 "air": "2027-01-01T03:00:00Z",
-"hot": 152.38,
-"hotof": 214.13,
+"hot": 156.19,
+"hotof": 214.14,
 "mix": "drums lead",
 "drums": 79.1
 },
@@ -399,7 +399,7 @@
 "made": "2027-01-01",
 "air": "2027-01-01T03:00:00Z",
 "hot": 126.61,
-"hotof": 212.45,
+"hotof": 212.46,
 "mix": "drums lead",
 "drums": 67.4
 },
@@ -419,7 +419,7 @@
 "made": "2027-01-01",
 "air": "2027-01-01T03:00:00Z",
 "hot": 66.67,
-"hotof": 214.13,
+"hotof": 214.14,
 "mix": "drums lead",
 "drums": 77.5
 },
@@ -439,7 +439,7 @@
 "made": "2027-01-01",
 "air": "2027-01-01T03:00:00Z",
 "hot": 151.18,
-"hotof": 212.45,
+"hotof": 212.46,
 "mix": "drums lead",
 "drums": 72.4
 },
@@ -458,8 +458,8 @@
 "new": "riff fmp, answer pno",
 "made": "2027-01-01",
 "air": "2027-01-01T03:00:00Z",
-"hot": 124.65,
-"hotof": 209.17,
+"hot": 14.88,
+"hotof": 209.18,
 "mix": "drums lead",
 "drums": 72.0
 },
@@ -479,7 +479,7 @@
 "made": "2027-01-01",
 "air": "2027-01-01T03:00:00Z",
 "hot": 65.12,
-"hotof": 209.17,
+"hotof": 209.18,
 "mix": "drums lead",
 "drums": 81.3
 },
@@ -499,7 +499,7 @@
 "made": "2027-01-01",
 "air": "2027-01-01T03:00:00Z",
 "hot": 148.84,
-"hotof": 209.17,
+"hotof": 209.18,
 "mix": "drums lead",
 "drums": 69.7
 },
@@ -518,8 +518,8 @@
 "new": "riff gmu, answer vib",
 "made": "2027-01-01",
 "air": "2027-01-01T05:00:00Z",
-"hot": 153.6,
-"hotof": 215.84,
+"hot": 157.44,
+"hotof": 215.85,
 "mix": "drums lead",
 "drums": 81.1
 },
@@ -539,7 +539,7 @@
 "made": "2027-01-01",
 "air": "2027-01-01T05:00:00Z",
 "hot": 126.61,
-"hotof": 212.45,
+"hotof": 212.46,
 "mix": "drums lead",
 "drums": 78.7
 },
@@ -558,8 +558,8 @@
 "new": "riff har, answer mar",
 "made": "2027-01-01",
 "air": "2027-01-01T05:00:00Z",
-"hot": 148.84,
-"hotof": 209.17,
+"hot": 152.56,
+"hotof": 209.18,
 "mix": "drums lead",
 "drums": 66.7
 },
@@ -579,7 +579,7 @@
 "made": "2027-01-01",
 "air": "2027-01-01T05:00:00Z",
 "hot": 151.18,
-"hotof": 212.45,
+"hotof": 212.46,
 "mix": "drums lead",
 "drums": 72.4
 },
@@ -598,8 +598,8 @@
 "new": "riff acc, answer hit",
 "made": "2027-01-01",
 "air": "2027-01-01T05:00:00Z",
-"hot": 128.64,
-"hotof": 215.84,
+"hot": 48.0,
+"hotof": 215.85,
 "mix": "drums lead",
 "drums": 77.0
 },
@@ -618,8 +618,8 @@
 "new": "riff ovg, answer sax",
 "made": "2027-01-01",
 "air": "2027-01-01T05:00:00Z",
-"hot": 67.2,
-"hotof": 215.84,
+"hot": 126.72,
+"hotof": 215.85,
 "mix": "drums lead",
 "drums": 72.0
 }

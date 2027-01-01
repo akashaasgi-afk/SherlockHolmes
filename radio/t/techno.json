@@ -417,7 +417,8 @@
 "new": "colour taiko, answer tom",
 "made": "2027-01-01",
 "air": "2027-01-01T11:00:00Z",
-"hot": 81.15
+"hot": 81.15,
+"hotof": 194.18
 },
 {
 "id": "techno-n-304",
@@ -434,7 +435,8 @@
 "new": "colour bell, answer bongo",
 "made": "2027-01-01",
 "air": "2027-01-01T11:00:00Z",
-"hot": 82.94
+"hot": 26.47,
+"hotof": 198.45
 },
 {
 "id": "techno-n-305",
@@ -451,6 +453,7 @@
 "new": "colour anvil, answer clave",
 "made": "2027-01-01",
 "air": "2027-01-01T11:00:00Z",
-"hot": 68.82
+"hot": 12.35,
+"hotof": 198.45
 }
 ]
