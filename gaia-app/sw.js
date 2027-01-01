@@ -1,0 +1,4 @@
+// GaiaSpeak: приема вика на Гая и при затворен ап
+self.addEventListener('install',()=>self.skipWaiting());self.addEventListener('activate',e=>e.waitUntil(clients.claim()));
+self.addEventListener('push',e=>{let d={};try{d=e.data.json()}catch{}e.waitUntil(self.registration.showNotification(String(d.t||'GaiaSpeak'),{body:String(d.b||''),icon:'icon-192.png',badge:'badge.png',tag:String(d.id||'gaia'),renotify:true,requireInteraction:d.lv>1,vibrate:d.lv>1?[600,200,600,200,600,200,600]:[200,100,200],data:{k:String(d.k||'')}}))});
+self.addEventListener('notificationclick',e=>{e.notification.close();const k=e.notification.data?.k||'';e.waitUntil(clients.matchAll({type:'window',includeUncontrolled:true}).then(l=>{for(const c of l)if('focus'in c){c.postMessage({why:k});return c.focus()}return clients.openWindow('/#why='+encodeURIComponent(k))}))});

@@ -197,7 +197,7 @@
 .opt{display:block;width:100%;text-align:left;margin-top:8px;padding:11px 12px;border-radius:10px;border:1px solid var(--border);background:transparent;color:#e9dcff;font-family:inherit;font-size:16px;cursor:pointer}.opt.on{border-color:var(--gold);background:rgba(217,184,108,.16)}.said{margin-top:10px;font-size:17px;color:#f3e3b6;line-height:1.4}
 :focus-visible{outline:2px solid #fff;outline-offset:2px}.app{padding-top:20px}@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.bean{opacity:1}}
 .label{text-transform:none;letter-spacing:.06em;font-size:15px}.reveal,.hint,.moon-info .stat{font-size:17px}footer{font-size:14px;letter-spacing:.02em;line-height:1.5}
-</style></head><body class="is-premium">
+.cal{margin-top:16px;border-top:1px solid var(--border);padding-top:12px}.calh{display:flex;justify-content:space-between;align-items:center}.calh b{color:var(--gold);font-size:19px}.calh button{width:44px;height:44px;border-radius:50%;border:1px solid var(--border);background:transparent;color:#f3e3b6;font-size:24px;cursor:pointer}.calg{display:grid;grid-template-columns:repeat(7,1fr);gap:3px;margin-top:8px;text-align:center}.calg small{color:var(--muted);font-size:13px}.calg button{min-height:54px;padding:3px 0;border:1px solid transparent;border-radius:10px;background:rgba(255,255,255,.04);color:#f3e3b6;font:inherit;font-size:14px;cursor:pointer}.calg button.k{background:rgba(217,184,108,.22)}.calg button.t{border-color:#fff}.calg button.s{border-color:var(--gold);background:rgba(217,184,108,.34)}.calg svg{display:block;width:24px;height:24px;margin:0 auto 1px}#cal-d{min-height:66px;margin-top:10px;font-size:17px;line-height:1.4;color:#e9dcff}</style></head><body class="is-premium">
 <div class="app">
 
   <!-- LANGUAGE SWITCH + PLAN -->
@@ -237,7 +237,7 @@
         <div class="stat" id="moon-next"></div>
       </div>
     </div>
-    <div class="moon-meaning" id="moon-meaning"></div>
+    <div class="moon-meaning" id="moon-meaning"></div><div class="cal"><div class="calh"><button id="cal-p" aria-label="-">‹</button><b id="cal-t"></b><button id="cal-n" aria-label="+">›</button></div><div class="calg" id="cal-g"></div><p id="cal-d" aria-live="polite"></p></div>
   </section>
 
   <!-- BLOCK 2: ORB -->
@@ -314,7 +314,7 @@
     </div>
   </section>
 
-  <footer data-i18n="foot2"></footer>
+  <button class="btn ghost" id="btn-log"></button><footer data-i18n="foot2"></footer>
 </div>
 
 <!-- OVERLAY: TAROT FAN -->
@@ -326,6 +326,7 @@
   <button class="btn ghost close" data-close="tarot-overlay" data-i18n="back">BACK</button>
 </div></div>
 
+<div class="overlay" id="log-overlay"><div class="inner"><h2 id="lg-h"></h2><div class="hint" id="lg-p"></div><div id="lg-l" style="width:100%"></div><button class="btn ghost" id="lg-x" style="max-width:240px;margin-top:18px"></button><button class="btn ghost close" data-close="log-overlay" data-i18n="back">BACK</button></div></div>
 <div class="overlay" id="celtic-overlay"><div class="inner"><h2 id="ce-h"></h2><div class="hint" id="ce-p"></div><div id="ce-list" style="width:100%"></div><button class="btn" id="ce-again" style="max-width:240px;margin-top:18px"></button><button class="btn ghost close" data-close="celtic-overlay" data-i18n="back">BACK</button></div></div>
 <!-- OVERLAY: VIRTUAL BEANS -->
 <div class="overlay" id="bob-overlay"><div class="inner">
