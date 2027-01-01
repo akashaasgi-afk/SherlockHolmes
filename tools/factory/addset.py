@@ -20,5 +20,5 @@ for w in sorted(glob.glob(f'{D}/{style}-*.wav'),key=lambda w:int(w.split('-')[-1
 fresh=[t for t in L if t.get('ok') and not t.get('words')]
 if sum(t['sec'] for t in fresh)>(3600 if style.startswith('world-') else 1800):                       # a country keeps its sung songs until it has a whole hour without them
     for t in L:
-        if t.get('ok') and t.get('words'):t['ok']=False;t['off']='2027-01-01: a sung AI voice, the Architect does not want it in a club style'
+        if t.get('ok') and t.get('words') and not t.get('human'):t['ok']=False;t['off']='2027-01-01: a sung AI voice, the Architect does not want it in a club style'
 json.dump(L,open(p,'w'),ensure_ascii=False,indent=0);a=[t for t in L if t.get('ok')];print(style,len(a),'records',round(sum(t['sec'] for t in a)/60),'min')

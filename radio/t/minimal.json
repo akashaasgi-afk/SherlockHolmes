@@ -111,7 +111,7 @@
 },
 {
 "id": "minimal-h-awake",
-"ok": false,
+"ok": true,
 "title": "The Ground Wakes Up",
 "bpm": 132,
 "beat": 0.0,
@@ -130,11 +130,12 @@
 "place": 7,
 "hot": 116.36,
 "hotof": 176.59,
-"off": "2027-01-01: a sung AI voice, the Architect does not want it in a club style"
+"air": "2027-01-01T11:00:00Z",
+"human": "the Architect praised this voice himself (30 and 31 December); back on his word of 1 January 11:05: no life, no vocals"
 },
 {
 "id": "minimal-h-under",
-"ok": false,
+"ok": true,
 "title": "Under the Floor",
 "bpm": 132,
 "beat": 0.0,
@@ -153,12 +154,12 @@
 "place": 6,
 "hotof": 176.59,
 "hot": 63.64,
-"air": "2026-12-31T14:00:00Z",
-"off": "2027-01-01: a sung AI voice, the Architect does not want it in a club style"
+"air": "2027-01-01T11:00:00Z",
+"human": "the Architect praised this voice himself (30 and 31 December); back on his word of 1 January 11:05: no life, no vocals"
 },
 {
 "id": "minimal-h-rain",
-"ok": false,
+"ok": true,
 "title": "Rain on the Root",
 "bpm": 132,
 "beat": 0.0,
@@ -177,11 +178,12 @@
 "place": 6,
 "hot": 116.36,
 "hotof": 176.59,
-"off": "2027-01-01: a sung AI voice, the Architect does not want it in a club style"
+"air": "2027-01-01T11:00:00Z",
+"human": "the Architect praised this voice himself (30 and 31 December); back on his word of 1 January 11:05: no life, no vocals"
 },
 {
 "id": "minimal-h-atom",
-"ok": false,
+"ok": true,
 "title": "Every Atom Is Dancing",
 "bpm": 132,
 "beat": 0.0,
@@ -200,11 +202,12 @@
 "place": 6,
 "hot": 116.36,
 "hotof": 176.59,
-"off": "2027-01-01: a sung AI voice, the Architect does not want it in a club style"
+"air": "2027-01-01T11:00:00Z",
+"human": "the Architect praised this voice himself (30 and 31 December); back on his word of 1 January 11:05: no life, no vocals"
 },
 {
 "id": "minimal-h-older",
-"ok": false,
+"ok": true,
 "title": "Older than the Mountains",
 "bpm": 132,
 "beat": 0.0,
@@ -223,7 +226,8 @@
 "place": 7,
 "hot": 116.36,
 "hotof": 176.59,
-"off": "2027-01-01: a sung AI voice, the Architect does not want it in a club style"
+"air": "2027-01-01T11:00:00Z",
+"human": "the Architect praised this voice himself (30 and 31 December); back on his word of 1 January 11:05: no life, no vocals"
 },
 {
 "id": "minimal-tres-pasos",
@@ -324,7 +328,7 @@
 "bpm": 128,
 "beat": 0,
 "beat0": 0,
-"sec": 210.8,
+"sec": 210.81,
 "ts": 4,
 "lang": "en",
 "words": [],
@@ -333,7 +337,9 @@
 "made": "2027-01-01",
 "air": "2027-01-01T04:00:00Z",
 "hot": 80.62,
-"hotof": 210.8
+"hotof": 210.8,
+"mix": "drums lead",
+"drums": 70.8
 },
 {
 "id": "minimal-n-2",
@@ -342,7 +348,7 @@
 "bpm": 131,
 "beat": 0,
 "beat0": 0,
-"sec": 205.99,
+"sec": 206.0,
 "ts": 4,
 "lang": "en",
 "words": [],
@@ -351,7 +357,9 @@
 "made": "2027-01-01",
 "air": "2027-01-01T04:00:00Z",
 "hot": 122.75,
-"hotof": 205.99
+"hotof": 205.99,
+"mix": "drums lead",
+"drums": 67.8
 },
 {
 "id": "minimal-n-3",
@@ -360,7 +368,7 @@
 "bpm": 130,
 "beat": 0,
 "beat0": 0,
-"sec": 207.57,
+"sec": 207.58,
 "ts": 4,
 "lang": "en",
 "words": [],
@@ -369,7 +377,9 @@
 "made": "2027-01-01",
 "air": "2027-01-01T04:00:00Z",
 "hot": 46.15,
-"hotof": 207.57
+"hotof": 207.57,
+"mix": "drums lead",
+"drums": 67.4
 },
 {
 "id": "minimal-n-4",
@@ -378,7 +388,7 @@
 "bpm": 128,
 "beat": 0,
 "beat0": 0,
-"sec": 210.8,
+"sec": 210.81,
 "ts": 4,
 "lang": "en",
 "words": [],
@@ -387,11 +397,13 @@
 "made": "2027-01-01",
 "air": "2027-01-01T04:00:00Z",
 "hot": 150.0,
-"hotof": 210.8
+"hotof": 210.8,
+"mix": "drums lead",
+"drums": 65.8
 },
 {
 "id": "minimal-n-5",
-"ok": true,
+"ok": false,
 "title": "Dry Leaves, Quick Feet",
 "bpm": 127,
 "beat": 0,
@@ -405,7 +417,8 @@
 "made": "2027-01-01",
 "air": "2027-01-01T04:00:00Z",
 "hot": 81.26,
-"hotof": 212.45
+"hotof": 212.45,
+"off": "2027-01-01 11:40: waits for the mix with the drums in front"
 },
 {
 "id": "minimal-n-6",
@@ -414,7 +427,7 @@
 "bpm": 128,
 "beat": 0,
 "beat0": 0,
-"sec": 210.8,
+"sec": 210.81,
 "ts": 4,
 "lang": "en",
 "words": [],
@@ -423,11 +436,13 @@
 "made": "2027-01-01",
 "air": "2027-01-01T04:00:00Z",
 "hot": 125.62,
-"hotof": 210.8
+"hotof": 210.8,
+"mix": "drums lead",
+"drums": 78.7
 },
 {
 "id": "minimal-n-7",
-"ok": true,
+"ok": false,
 "title": "Wooden Teeth",
 "bpm": 127,
 "beat": 0,
@@ -441,11 +456,12 @@
 "made": "2027-01-01",
 "air": "2027-01-01T04:00:00Z",
 "hot": 66.14,
-"hotof": 212.45
+"hotof": 212.45,
+"off": "2027-01-01 11:40: waits for the mix with the drums in front"
 },
 {
 "id": "minimal-n-8",
-"ok": true,
+"ok": false,
 "title": "The Tailor's Needle",
 "bpm": 128,
 "beat": 0,
@@ -459,7 +475,8 @@
 "made": "2027-01-01",
 "air": "2027-01-01T04:00:00Z",
 "hot": 73.12,
-"hotof": 210.8
+"hotof": 210.8,
+"off": "2027-01-01 11:40: waits for the mix with the drums in front"
 },
 {
 "id": "minimal-n-9",
@@ -468,7 +485,7 @@
 "bpm": 130,
 "beat": 0,
 "beat0": 0,
-"sec": 207.57,
+"sec": 207.58,
 "ts": 4,
 "lang": "en",
 "words": [],
@@ -477,7 +494,9 @@
 "made": "2027-01-01",
 "air": "2027-01-01T04:00:00Z",
 "hot": 138.46,
-"hotof": 207.57
+"hotof": 207.57,
+"mix": "drums lead",
+"drums": 62.6
 },
 {
 "id": "minimal-n-10",
@@ -486,7 +505,7 @@
 "bpm": 126,
 "beat": 0,
 "beat0": 0,
-"sec": 214.13,
+"sec": 214.14,
 "ts": 4,
 "lang": "en",
 "words": [],
@@ -495,7 +514,9 @@
 "made": "2027-01-01",
 "air": "2027-01-01T04:00:00Z",
 "hot": 127.62,
-"hotof": 214.13
+"hotof": 214.13,
+"mix": "drums lead",
+"drums": 75.5
 },
 {
 "id": "minimal-n-11",
@@ -504,7 +525,7 @@
 "bpm": 127,
 "beat": 0,
 "beat0": 0,
-"sec": 212.45,
+"sec": 212.46,
 "ts": 4,
 "lang": "en",
 "words": [],
@@ -513,7 +534,9 @@
 "made": "2027-01-01",
 "air": "2027-01-01T04:00:00Z",
 "hot": 66.14,
-"hotof": 212.45
+"hotof": 212.45,
+"mix": "drums lead",
+"drums": 72.6
 },
 {
 "id": "minimal-n-12",
@@ -522,7 +545,7 @@
 "bpm": 128,
 "beat": 0,
 "beat0": 0,
-"sec": 210.8,
+"sec": 210.81,
 "ts": 4,
 "lang": "en",
 "words": [],
@@ -531,7 +554,9 @@
 "made": "2027-01-01",
 "air": "2027-01-01T04:00:00Z",
 "hot": 148.12,
-"hotof": 210.8
+"hotof": 210.8,
+"mix": "drums lead",
+"drums": 67.2
 },
 {
 "id": "minimal-n-13",
@@ -540,7 +565,7 @@
 "bpm": 130,
 "beat": 0,
 "beat0": 0,
-"sec": 207.57,
+"sec": 207.58,
 "ts": 4,
 "lang": "en",
 "words": [],
@@ -549,7 +574,9 @@
 "made": "2027-01-01",
 "air": "2027-01-01T04:00:00Z",
 "hot": 138.46,
-"hotof": 207.57
+"hotof": 207.57,
+"mix": "drums lead",
+"drums": 70.8
 },
 {
 "id": "minimal-n-14",
@@ -558,7 +585,7 @@
 "bpm": 128,
 "beat": 0,
 "beat0": 0,
-"sec": 210.8,
+"sec": 210.81,
 "ts": 4,
 "lang": "en",
 "words": [],
@@ -567,7 +594,9 @@
 "made": "2027-01-01",
 "air": "2027-01-01T04:00:00Z",
 "hot": 125.62,
-"hotof": 210.8
+"hotof": 210.8,
+"mix": "drums lead",
+"drums": 75.1
 },
 {
 "id": "minimal-n-15",
@@ -576,7 +605,7 @@
 "bpm": 127,
 "beat": 0,
 "beat0": 0,
-"sec": 212.45,
+"sec": 212.46,
 "ts": 4,
 "lang": "en",
 "words": [],
@@ -585,7 +614,9 @@
 "made": "2027-01-01",
 "air": "2027-01-01T04:00:00Z",
 "hot": 66.14,
-"hotof": 212.45
+"hotof": 212.45,
+"mix": "drums lead",
+"drums": 66.5
 },
 {
 "id": "minimal-n-16",
@@ -594,7 +625,7 @@
 "bpm": 130,
 "beat": 0,
 "beat0": 0,
-"sec": 207.57,
+"sec": 207.58,
 "ts": 4,
 "lang": "en",
 "words": [],
@@ -603,6 +634,8 @@
 "made": "2027-01-01",
 "air": "2027-01-01T04:00:00Z",
 "hot": 64.62,
-"hotof": 207.57
+"hotof": 207.57,
+"mix": "drums lead",
+"drums": 76.2
 }
 ]
