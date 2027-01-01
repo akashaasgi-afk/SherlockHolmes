@@ -1,7 +1,7 @@
 [
 {
 "id": "world-jp-asa-no-hikari",
-"ok": true,
+"ok": false,
 "title": "朝の光",
 "bpm": 96.15,
 "beat": 15.205,
@@ -21,11 +21,12 @@
 "made": "2026-12-30",
 "hot": 127.53,
 "hotof": 165.0,
-"era": 4
+"era": 4,
+"off": "2027-01-01: the hour of Japan has 60 minutes without a sung machine voice (law 32); file in git at 04cea26"
 },
 {
 "id": "world-jp-matsuri",
-"ok": true,
+"ok": false,
 "title": "祭りの夜",
 "bpm": 118.136,
 "beat": 0.264,
@@ -45,11 +46,12 @@
 "made": "2026-12-30",
 "hot": 118.09,
 "hotof": 165.0,
-"era": 5
+"era": 5,
+"off": "2027-01-01: the hour of Japan has 60 minutes without a sung machine voice (law 32); file in git at 04cea26"
 },
 {
 "id": "world-jp-ippo",
-"ok": true,
+"ok": false,
 "title": "一歩から",
 "bpm": 106.02,
 "beat": 2.34,
@@ -69,7 +71,8 @@
 "made": "2026-12-30",
 "hot": 104.21,
 "hotof": 165.0,
-"era": 6
+"era": 6,
+"off": "2027-01-01: the hour of Japan has 60 minutes without a sung machine voice (law 32); file in git at 04cea26"
 },
 {
 "id": "world-jp-umi",
@@ -97,7 +100,7 @@
 },
 {
 "id": "world-jp-odorou",
-"ok": true,
+"ok": false,
 "title": "大地と踊ろう",
 "bpm": 126.43,
 "beat": 11.714,
@@ -117,11 +120,12 @@
 "made": "2026-12-30",
 "hot": 121.81,
 "hotof": 160.0,
-"era": 6
+"era": 6,
+"off": "2027-01-01: the hour of Japan has 60 minutes without a sung machine voice (law 32); file in git at 04cea26"
 },
 {
 "id": "world-jp-e6-nanakorobi",
-"ok": true,
+"ok": false,
 "title": "七転び八起き",
 "bpm": 131.73,
 "beat": 3.976,
@@ -141,11 +145,12 @@
 "ce": 7.11,
 "made": "2026-12-30",
 "hot": 133.33,
-"hotof": 165.0
+"hotof": 165.0,
+"off": "2027-01-01: the hour of Japan has 60 minutes without a sung machine voice (law 32); file in git at 04cea26"
 },
 {
 "id": "world-jp-e5-fuku-odori",
-"ok": true,
+"ok": false,
 "title": "福おどり",
 "bpm": 118.054,
 "beat": 0.172,
@@ -165,11 +170,12 @@
 "ce": 7.41,
 "made": "2026-12-30",
 "hot": 105.89,
-"hotof": 165.0
+"hotof": 165.0,
+"off": "2027-01-01: the hour of Japan has 60 minutes without a sung machine voice (law 32); file in git at 04cea26"
 },
 {
 "id": "world-jp-e1-hatsuhi",
-"ok": true,
+"ok": false,
 "title": "初日の光",
 "bpm": 60.03,
 "beat": 8.452,
@@ -189,11 +195,12 @@
 "ce": 7.01,
 "made": "2026-12-30",
 "hot": 84.41,
-"hotof": 140.0
+"hotof": 140.0,
+"off": "2027-01-01: the hour of Japan has 60 minutes without a sung machine voice (law 32); file in git at 04cea26"
 },
 {
 "id": "world-jp-e4-ano-oka",
-"ok": true,
+"ok": false,
 "title": "あの丘へ",
 "bpm": 84.498,
 "beat": 0.56,
@@ -213,11 +220,12 @@
 "ce": 7.5,
 "made": "2026-12-30",
 "hot": 15.47,
-"hotof": 165.0
+"hotof": 165.0,
+"off": "2027-01-01: the hour of Japan has 60 minutes without a sung machine voice (law 32); file in git at 04cea26"
 },
 {
 "id": "world-jp-e3-umi-no-megumi",
-"ok": true,
+"ok": false,
 "title": "海の恵み",
 "bpm": 99.984,
 "beat": 0.484,
@@ -237,11 +245,12 @@
 "ce": 7.48,
 "made": "2026-12-30",
 "hot": 142.11,
-"hotof": 165.0
+"hotof": 165.0,
+"off": "2027-01-01: the hour of Japan has 60 minutes without a sung machine voice (law 32); file in git at 04cea26"
 },
 {
 "id": "world-jp-e2-wakamatsu",
-"ok": true,
+"ok": false,
 "title": "若松",
 "bpm": 87.186,
 "beat": 0.288,
@@ -261,11 +270,12 @@
 "ce": 7.73,
 "made": "2026-12-30",
 "hot": 58.1,
-"hotof": 150.0
+"hotof": 150.0,
+"off": "2027-01-01: the hour of Japan has 60 minutes without a sung machine voice (law 32); file in git at 04cea26"
 },
 {
 "id": "world-jp-e5-tako",
-"ok": true,
+"ok": false,
 "title": "凧よ舞え",
 "bpm": 116.006,
 "beat": 0,
@@ -287,11 +297,12 @@
 "new": "kite song with kazoo-like children answers, clarinet and tsuzumi",
 "air": "2026-12-31T15:00:00Z",
 "hot": 130.34,
-"hotof": 190.33
+"hotof": 190.33,
+"off": "2027-01-01: the hour of Japan has 60 minutes without a sung machine voice (law 32); file in git at 04cea26"
 },
 {
 "id": "world-jp-e3-mochi",
-"ok": true,
+"ok": false,
 "title": "餅つきの歌",
 "bpm": 108.126,
 "beat": 0.252,
@@ -313,11 +324,12 @@
 "new": "a rice pounding work rhythm with wooden mallets as the drum",
 "air": "2026-12-31T15:00:00Z",
 "hot": 146.75,
-"hotof": 200.0
+"hotof": 200.0,
+"off": "2027-01-01: the hour of Japan has 60 minutes without a sung machine voice (law 32); file in git at 04cea26"
 },
 {
 "id": "world-jp-e6-mezame",
-"ok": true,
+"ok": false,
 "title": "目覚めの太鼓",
 "bpm": 130.07,
 "beat": 0,
@@ -339,7 +351,8 @@
 "new": "mostly instrumental: three taiko players talking with a rock band",
 "air": "2026-12-31T15:00:00Z",
 "hot": 68.27,
-"hotof": 206.66
+"hotof": 206.66,
+"off": "2027-01-01: the hour of Japan has 60 minutes without a sung machine voice (law 32); file in git at 04cea26"
 },
 {
 "id": "world-Japan-n-1",
@@ -592,5 +605,77 @@
 "air": "2027-01-01T05:00:00Z",
 "hot": 153.51,
 "hotof": 208.37
+},
+{
+"id": "world-Japan-n-0",
+"ok": true,
+"title": "朝の笛と鉦",
+"bpm": 137,
+"beat": 0,
+"beat0": 0,
+"sec": 211.02,
+"ts": 4,
+"lang": "ja",
+"words": [],
+"meaning": "Morning flute and gong",
+"new": "kind festival, lead rec, answer sha",
+"made": "2027-01-01",
+"air": "2027-01-01T05:00:00Z",
+"hot": 124.38,
+"hotof": 211.02
+},
+{
+"id": "world-Japan-n-3",
+"ok": true,
+"title": "稲を運ぶ道",
+"bpm": 114,
+"beat": 0,
+"beat0": 0,
+"sec": 219.75,
+"ts": 4,
+"lang": "ja",
+"words": [],
+"meaning": "The road that carries the rice",
+"new": "kind work dance, lead rec, answer sha",
+"made": "2027-01-01",
+"air": "2027-01-01T05:00:00Z",
+"hot": 115.79,
+"hotof": 219.75
+},
+{
+"id": "world-Japan-n-12",
+"ok": true,
+"title": "屋台の走り",
+"bpm": 129,
+"beat": 0,
+"beat0": 0,
+"sec": 209.17,
+"ts": 4,
+"lang": "ja",
+"words": [],
+"meaning": "The running festival cart",
+"new": "kind festival, lead rec, answer sha",
+"made": "2027-01-01",
+"air": "2027-01-01T05:00:00Z",
+"hot": 161.86,
+"hotof": 209.17
+},
+{
+"id": "world-Japan-n-15",
+"ok": true,
+"title": "樽をたたけ",
+"bpm": 117,
+"beat": 0,
+"beat0": 0,
+"sec": 214.13,
+"ts": 4,
+"lang": "ja",
+"words": [],
+"meaning": "Beat the barrel",
+"new": "kind work dance, lead rec, answer sha",
+"made": "2027-01-01",
+"air": "2027-01-01T05:00:00Z",
+"hot": 112.82,
+"hotof": 214.13
 }
 ]
