@@ -234,7 +234,7 @@
 "bpm": 123,
 "beat": 0,
 "beat0": 0,
-"sec": 219.34,
+"sec": 219.35,
 "ts": 4,
 "lang": "en",
 "words": [],
@@ -243,7 +243,9 @@
 "made": "2027-01-01",
 "air": "2027-01-01T03:00:00Z",
 "hot": 68.29,
-"hotof": 219.34
+"hotof": 219.34,
+"mix": "drums lead",
+"drums": 52.7
 },
 {
 "id": "progressive-n-4",
@@ -252,7 +254,7 @@
 "bpm": 125,
 "beat": 0,
 "beat0": 0,
-"sec": 215.84,
+"sec": 215.85,
 "ts": 4,
 "lang": "en",
 "words": [],
@@ -261,7 +263,9 @@
 "made": "2027-01-01",
 "air": "2027-01-01T03:00:00Z",
 "hot": 74.88,
-"hotof": 215.84
+"hotof": 215.84,
+"mix": "drums lead",
+"drums": 49.0
 },
 {
 "id": "progressive-n-5",
@@ -270,7 +274,7 @@
 "bpm": 124,
 "beat": 0,
 "beat0": 0,
-"sec": 217.57,
+"sec": 217.58,
 "ts": 4,
 "lang": "en",
 "words": [],
@@ -279,7 +283,9 @@
 "made": "2027-01-01",
 "air": "2027-01-01T03:00:00Z",
 "hot": 83.23,
-"hotof": 217.57
+"hotof": 217.57,
+"mix": "drums lead",
+"drums": 52.0
 },
 {
 "id": "progressive-n-6",
@@ -288,7 +294,7 @@
 "bpm": 123,
 "beat": 0,
 "beat0": 0,
-"sec": 219.34,
+"sec": 219.35,
 "ts": 4,
 "lang": "en",
 "words": [],
@@ -297,7 +303,9 @@
 "made": "2027-01-01",
 "air": "2027-01-01T03:00:00Z",
 "hot": 130.73,
-"hotof": 219.34
+"hotof": 219.34,
+"mix": "drums lead",
+"drums": 39.4
 },
 {
 "id": "progressive-n-9",
@@ -306,7 +314,7 @@
 "bpm": 125,
 "beat": 0,
 "beat0": 0,
-"sec": 215.84,
+"sec": 215.85,
 "ts": 4,
 "lang": "en",
 "words": [],
@@ -315,7 +323,9 @@
 "made": "2027-01-01",
 "air": "2027-01-01T03:00:00Z",
 "hot": 151.68,
-"hotof": 215.84
+"hotof": 215.84,
+"mix": "drums lead",
+"drums": 64.5
 },
 {
 "id": "progressive-n-10",
@@ -324,7 +334,7 @@
 "bpm": 126,
 "beat": 0,
 "beat0": 0,
-"sec": 214.13,
+"sec": 214.14,
 "ts": 4,
 "lang": "en",
 "words": [],
@@ -333,7 +343,9 @@
 "made": "2027-01-01",
 "air": "2027-01-01T03:00:00Z",
 "hot": 127.62,
-"hotof": 214.13
+"hotof": 214.13,
+"mix": "drums lead",
+"drums": 47.9
 },
 {
 "id": "progressive-n-12",
@@ -342,7 +354,7 @@
 "bpm": 124,
 "beat": 0,
 "beat0": 0,
-"sec": 217.57,
+"sec": 217.58,
 "ts": 4,
 "lang": "en",
 "words": [],
@@ -351,7 +363,9 @@
 "made": "2027-01-01",
 "air": "2027-01-01T03:00:00Z",
 "hot": 75.48,
-"hotof": 217.57
+"hotof": 217.57,
+"mix": "drums lead",
+"drums": 39.4
 },
 {
 "id": "progressive-n-16",
@@ -360,7 +374,7 @@
 "bpm": 126,
 "beat": 0,
 "beat0": 0,
-"sec": 214.13,
+"sec": 214.14,
 "ts": 4,
 "lang": "en",
 "words": [],
@@ -369,7 +383,9 @@
 "made": "2027-01-01",
 "air": "2027-01-01T03:00:00Z",
 "hot": 74.29,
-"hotof": 214.13
+"hotof": 214.13,
+"mix": "drums lead",
+"drums": 53.5
 },
 {
 "id": "progressive-n-19",
@@ -378,7 +394,7 @@
 "bpm": 126,
 "beat": 0,
 "beat0": 0,
-"sec": 214.13,
+"sec": 214.14,
 "ts": 4,
 "lang": "en",
 "words": [],
@@ -387,7 +403,9 @@
 "made": "2027-01-01",
 "air": "2027-01-01T03:00:00Z",
 "hot": 135.24,
-"hotof": 214.13
+"hotof": 214.13,
+"mix": "drums lead",
+"drums": 46.7
 },
 {
 "id": "progressive-n-20",
@@ -396,7 +414,7 @@
 "bpm": 123,
 "beat": 0,
 "beat0": 0,
-"sec": 219.34,
+"sec": 219.35,
 "ts": 4,
 "lang": "en",
 "words": [],
@@ -405,7 +423,9 @@
 "made": "2027-01-01",
 "air": "2027-01-01T03:00:00Z",
 "hot": 154.15,
-"hotof": 219.34
+"hotof": 219.34,
+"mix": "drums lead",
+"drums": 47.2
 },
 {
 "id": "progressive-n-21",
@@ -414,7 +434,7 @@
 "bpm": 124,
 "beat": 0,
 "beat0": 0,
-"sec": 217.57,
+"sec": 217.58,
 "ts": 4,
 "lang": "en",
 "words": [],
@@ -423,7 +443,9 @@
 "made": "2027-01-01",
 "air": "2027-01-01T03:00:00Z",
 "hot": 152.9,
-"hotof": 217.57
+"hotof": 217.57,
+"mix": "drums lead",
+"drums": 62.3
 },
 {
 "id": "progressive-n-22",
@@ -432,7 +454,7 @@
 "bpm": 125,
 "beat": 0,
 "beat0": 0,
-"sec": 215.84,
+"sec": 215.85,
 "ts": 4,
 "lang": "en",
 "words": [],
@@ -441,7 +463,9 @@
 "made": "2027-01-01",
 "air": "2027-01-01T03:00:00Z",
 "hot": 128.64,
-"hotof": 215.84
+"hotof": 215.84,
+"mix": "drums lead",
+"drums": 57.6
 },
 {
 "id": "progressive-n-23",
@@ -450,7 +474,7 @@
 "bpm": 126,
 "beat": 0,
 "beat0": 0,
-"sec": 214.13,
+"sec": 214.14,
 "ts": 4,
 "lang": "en",
 "words": [],
@@ -459,7 +483,9 @@
 "made": "2027-01-01",
 "air": "2027-01-01T03:00:00Z",
 "hot": 135.24,
-"hotof": 214.13
+"hotof": 214.13,
+"mix": "drums lead",
+"drums": 55.4
 },
 {
 "id": "progressive-n-24",
@@ -468,7 +494,7 @@
 "bpm": 126,
 "beat": 0,
 "beat0": 0,
-"sec": 214.13,
+"sec": 214.14,
 "ts": 4,
 "lang": "en",
 "words": [],
@@ -477,7 +503,9 @@
 "made": "2027-01-01",
 "air": "2027-01-01T03:00:00Z",
 "hot": 74.29,
-"hotof": 214.13
+"hotof": 214.13,
+"mix": "drums lead",
+"drums": 46.6
 },
 {
 "id": "progressive-n-27",
@@ -486,7 +514,7 @@
 "bpm": 123,
 "beat": 0,
 "beat0": 0,
-"sec": 219.34,
+"sec": 219.35,
 "ts": 4,
 "lang": "en",
 "words": [],
@@ -495,6 +523,8 @@
 "made": "2027-01-01",
 "air": "2027-01-01T03:00:00Z",
 "hot": 138.54,
-"hotof": 219.34
+"hotof": 219.34,
+"mix": "drums lead",
+"drums": 38.3
 }
 ]
