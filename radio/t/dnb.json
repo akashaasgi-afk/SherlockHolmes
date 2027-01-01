@@ -277,8 +277,8 @@
 "new": "lead vln",
 "made": "2027-01-01",
 "air": "2027-01-01T04:00:00Z",
-"hot": 135.0,
-"hotof": 197.16,
+"hot": 4.09,
+"hotof": 197.17,
 "mix": "drums lead",
 "drums": 64.0,
 "off": "2027-01-01: the Architect does not want our own drum and bass"
@@ -298,8 +298,8 @@
 "new": "lead vln",
 "made": "2027-01-01",
 "air": "2027-01-01T04:00:00Z",
-"hot": 136.55,
-"hotof": 199.42,
+"hot": 4.14,
+"hotof": 199.43,
 "mix": "drums lead",
 "drums": 64.6,
 "off": "2027-01-01: the Architect does not want our own drum and bass"
@@ -319,8 +319,8 @@
 "new": "lead flt",
 "made": "2027-01-01",
 "air": "2027-01-01T04:00:00Z",
-"hot": 81.85,
-"hotof": 200.57,
+"hot": 4.16,
+"hotof": 200.58,
 "mix": "drums lead",
 "drums": 72.4,
 "off": "2027-01-01: the Architect does not want our own drum and bass"
@@ -340,8 +340,8 @@
 "new": "lead vln",
 "made": "2027-01-01-2",
 "air": "2027-01-01T05:00:00Z",
-"hot": 137.34,
-"hotof": 200.57,
+"hot": 4.16,
+"hotof": 200.58,
 "mix": "drums lead",
 "drums": 48.8,
 "off": "2027-01-01: the Architect does not want our own drum and bass"
@@ -361,8 +361,8 @@
 "new": "lead clr",
 "made": "2027-01-01-2",
 "air": "2027-01-01T05:00:00Z",
-"hot": 124.8,
-"hotof": 198.29,
+"hot": 79.54,
+"hotof": 198.3,
 "mix": "drums lead",
 "drums": 49.6,
 "off": "2027-01-01: the Architect does not want our own drum and bass"
@@ -382,8 +382,8 @@
 "new": "lead tru",
 "made": "2027-01-01-2",
 "air": "2027-01-01T05:00:00Z",
-"hot": 125.52,
-"hotof": 199.42,
+"hot": 129.66,
+"hotof": 199.43,
 "mix": "drums lead",
 "drums": 51.7,
 "off": "2027-01-01: the Architect does not want our own drum and bass"
@@ -403,8 +403,8 @@
 "new": "lead flt",
 "made": "2027-01-01-2",
 "air": "2027-01-01T05:00:00Z",
-"hot": 118.64,
-"hotof": 197.16,
+"hot": 121.36,
+"hotof": 197.17,
 "mix": "drums lead",
 "drums": 45.6,
 "off": "2027-01-01: the Architect does not want our own drum and bass"
@@ -424,8 +424,8 @@
 "new": "lead har",
 "made": "2027-01-01-2",
 "air": "2027-01-01T05:00:00Z",
-"hot": 75.43,
-"hotof": 198.29,
+"hot": 4.11,
+"hotof": 198.3,
 "mix": "drums lead",
 "drums": 47.4,
 "off": "2027-01-01: the Architect does not want our own drum and bass"
@@ -445,8 +445,8 @@
 "new": "lead mar",
 "made": "2027-01-01-2",
 "air": "2027-01-01T05:00:00Z",
-"hot": 75.86,
-"hotof": 199.42,
+"hot": 4.14,
+"hotof": 199.43,
 "mix": "drums lead",
 "drums": 51.1,
 "off": "2027-01-01: the Architect does not want our own drum and bass"
@@ -466,8 +466,8 @@
 "new": "lead flt",
 "made": "2027-01-01-2",
 "air": "2027-01-01T05:00:00Z",
-"hot": 118.64,
-"hotof": 197.16,
+"hot": 4.09,
+"hotof": 197.17,
 "mix": "drums lead",
 "drums": 51.8,
 "off": "2027-01-01: the Architect does not want our own drum and bass"
@@ -487,8 +487,8 @@
 "new": "lead tru",
 "made": "2027-01-01-2",
 "air": "2027-01-01T05:00:00Z",
-"hot": 81.85,
-"hotof": 200.57,
+"hot": 126.24,
+"hotof": 200.58,
 "mix": "drums lead",
 "drums": 49.3,
 "off": "2027-01-01: the Architect does not want our own drum and bass"
@@ -508,8 +508,8 @@
 "new": "lead sax",
 "made": "2027-01-01-2",
 "air": "2027-01-01T05:00:00Z",
-"hot": 4.09,
-"hotof": 197.16,
+"hot": 80.45,
+"hotof": 197.17,
 "mix": "drums lead",
 "drums": 64.2,
 "off": "2027-01-01: the Architect does not want our own drum and bass"
@@ -530,7 +530,7 @@
 "made": "2027-01-01-2",
 "air": "2027-01-01T05:00:00Z",
 "hot": 4.11,
-"hotof": 198.29,
+"hotof": 198.3,
 "mix": "drums lead",
 "drums": 64.5,
 "off": "2027-01-01: the Architect does not want our own drum and bass"
@@ -550,8 +550,8 @@
 "new": "lead tru",
 "made": "2027-01-01-2",
 "air": "2027-01-01T05:00:00Z",
-"hot": 126.24,
-"hotof": 200.57,
+"hot": 4.16,
+"hotof": 200.58,
 "mix": "drums lead",
 "drums": 52.0,
 "off": "2027-01-01: the Architect does not want our own drum and bass"
@@ -571,8 +571,8 @@
 "new": "lead clr",
 "made": "2027-01-01-2",
 "air": "2027-01-01T05:00:00Z",
-"hot": 75.86,
-"hotof": 199.42,
+"hot": 125.52,
+"hotof": 199.43,
 "mix": "drums lead",
 "drums": 56.2,
 "off": "2027-01-01: the Architect does not want our own drum and bass"
@@ -592,8 +592,8 @@
 "new": "lead clr",
 "made": "2027-01-01-2",
 "air": "2027-01-01T05:00:00Z",
-"hot": 124.09,
-"hotof": 197.16,
+"hot": 4.09,
+"hotof": 197.17,
 "mix": "drums lead",
 "drums": 48.5,
 "off": "2027-01-01: the Architect does not want our own drum and bass"
@@ -613,8 +613,8 @@
 "new": "lead clr",
 "made": "2027-01-01-2",
 "air": "2027-01-01T05:00:00Z",
-"hot": 135.0,
-"hotof": 197.16,
+"hot": 23.18,
+"hotof": 197.17,
 "mix": "drums lead",
 "drums": 56.4,
 "off": "2027-01-01: the Architect does not want our own drum and bass"
@@ -638,7 +638,9 @@
 "meaning": "A record by FuriousStereo, CC BY 2.5",
 "human": "the Architect, 1 January 2027: this is good",
 "made": "2027-01-01",
-"air": "2027-01-01T16:00:00Z"
+"air": "2027-01-01T16:00:00Z",
+"hot": 84.02,
+"hotof": 197.11
 },
 {
 "id": "people-chump-change-east-feat-deserved",
@@ -659,7 +661,9 @@
 "meaning": "A record by Chump Change, CC BY 4.0",
 "human": "the Architect, 1 January 2027: this is good",
 "made": "2027-01-01",
-"air": "2027-01-01T16:00:00Z"
+"air": "2027-01-01T16:00:00Z",
+"hot": 46.52,
+"hotof": 244.26
 },
 {
 "id": "people-switchbladedisco-reflections-on-the-metro-line",
@@ -680,7 +684,9 @@
 "meaning": "A record by switchbladedisco, CC BY 2.5",
 "human": "the Architect, 1 January 2027: this is good",
 "made": "2027-01-01",
-"air": "2027-01-01T16:00:00Z"
+"air": "2027-01-01T16:00:00Z",
+"hot": 375.2,
+"hotof": 481.19
 },
 {
 "id": "people-tekno-eddy-depart",
@@ -701,7 +707,9 @@
 "meaning": "A record by Tekno_Eddy, CC BY 2.5",
 "human": "the Architect, 1 January 2027: this is good",
 "made": "2027-01-01",
-"air": "2027-01-01T16:00:00Z"
+"air": "2027-01-01T16:00:00Z",
+"hot": 179.32,
+"hotof": 231.3
 },
 {
 "id": "people-morr-morr-s-ruff-produckshunz-dub",
@@ -722,7 +730,9 @@
 "meaning": "A record by Morr, CC BY 2.5",
 "human": "the Architect, 1 January 2027: this is good",
 "made": "2027-01-01",
-"air": "2027-01-01T16:00:00Z"
+"air": "2027-01-01T16:00:00Z",
+"hot": 24.04,
+"hotof": 389.73
 },
 {
 "id": "people-mongrel-groovin-artefact",
@@ -743,7 +753,9 @@
 "meaning": "A record by Mongrel, CC BY 3.0",
 "human": "the Architect, 1 January 2027: this is good",
 "made": "2027-01-01",
-"air": "2027-01-01T16:00:00Z"
+"air": "2027-01-01T16:00:00Z",
+"hot": 15.56,
+"hotof": 287.86
 },
 {
 "id": "people-enay-tapiador-xound",
@@ -764,6 +776,8 @@
 "meaning": "A record by ENAY & Tapiador, CC BY 4.0",
 "human": "the Architect, 1 January 2027: this is good",
 "made": "2027-01-01",
-"air": "2027-01-01T16:00:00Z"
+"air": "2027-01-01T16:00:00Z",
+"hot": 125.92,
+"hotof": 485.29
 }
 ]

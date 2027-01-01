@@ -21,6 +21,11 @@ RIFF=dict(
  drag=[(0,6,0,-5),(8,1,0,None),(11,4,3,7),(16,1,0,None),(18,1,0,None),(20,6,-2,5),(29,2,7,None)],
  hopp=[(0,1,0,None),(3,1,0,None),(5,1,7,None),(8,2,0,None),(11,1,12,None),(13,2,10,None),(17,1,0,None),(20,1,3,None),(21,1,5,None),(24,2,0,None),(27,1,12,None),(30,2,-5,None)],
  deepq=[(0,5,0,None),(7,2,-5,None),(10,4,0,-5),(16,3,0,None),(22,2,3,None),(25,2,5,3),(28,3,0,None)])
+HOME={0,2,3,5,7,8,10};BASS={}                                       # law 39: the riffs are written for a minor chord, but the chords a step and two steps below home are major: there 3 and 10 half tones above the root stood a half tone beside the chord
+def own(m,o):
+    """the bass note m of a riff over the chord on o: a tone that is strange to the key, or a half tone under a tone of the chord, moves to the nearest tone of that chord"""
+    c={x%12 for x in CH[o]};p=(o+m)%12;bad=p not in c and (p not in HOME or (p+1)%12 in c or (p-1)%12 in c);BASS['notes']=BASS.get('notes',0)+1;BASS['moved']=BASS.get('moved',0)+bad
+    return m if not bad or os.environ.get('GAIA_FIT')=='0' else m+min((d for d in range(-4,5) if (p+d)%12 in c),key=lambda d:(abs(d),-d))
 TABLE=dict(
  comein=dict(bpm=132,sw=.60,kit=1,bass='organ',riff=('bump','roll'),move='climb',stab='organ',spark='vib',four=0,up=3),
  bread=dict(bpm=134,sw=.58,kit=0,bass='warp',riff=('talk','skip'),move='dark',stab='brass',spark=None,four=1,up=0),
@@ -101,6 +106,7 @@ def make(name,d,seed=1):
             if a//16!=b%2:continue
             k=a%16
             if b%8==7 and k>=10:continue
+            m=own(m,o);g=None if g is None else own(g,o)
             NT.append((at(b,k),int(l*st*.86),base+o+m-(12 if base+o+m>base+17 else 0),None if g is None else base+o+g,.55+.45*(k%4!=0),l))
     lowest=lambda m:m+12 if hz(m)<38 else m
     if q['bass']=='organ':
