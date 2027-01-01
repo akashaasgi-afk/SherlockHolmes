@@ -1,8 +1,8 @@
 {
- "song": "acid-turn-with-the-earth",
- "bpm": 139.996,
+ "song": "acid-f-elastic-avenue",
+ "bpm": 133,
  "beats": 8,
- "at": 94.46040824023542,
+ "at": 14.4361,
  "hue": 130,
  "tint": "#d8ff5e",
  "url": "https://sherlock.gaiaspeakecosystem.com/radio/?s=r-acid",
@@ -15,11 +15,11 @@
   [
    "dance",
    "Her own song",
-   "Turn with the Earth"
+   "Elastic Avenue"
   ],
   [
    "peace",
-   "140 beats a minute",
+   "133 beats a minute",
    "Feel it"
   ],
   [
@@ -28,7 +28,7 @@
    "24 hours a day"
   ],
   [
-   "wave",
+   "heart",
    "12 styles",
    "around the clock"
   ]
@@ -39,5 +39,28 @@
  ],
  "cta": "Come and dance",
  "sub": "Scan and listen free",
- "address": "sherlock.gaiaspeakecosystem.com/radio"
+ "address": "sherlock.gaiaspeakecosystem.com/radio",
+ "hook": [
+  [
+   "heart",
+   0.9,
+   1.0
+  ],
+  [
+   "peace",
+   0.9,
+   1.35
+  ],
+  [
+   "kiss",
+   2.0,
+   1.0
+  ],
+  [
+   "dance",
+   1.5,
+   1.35
+  ]
+ ],
+ "small": "Ad. Radio run by GaiaSpeak Ecosystem LLC (Wyoming). Made with AI."
 }

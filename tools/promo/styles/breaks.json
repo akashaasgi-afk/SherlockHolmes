@@ -1,25 +1,25 @@
 {
- "song": "breaks-one-sun-one-drum",
- "bpm": 134.384,
+ "song": "breaks-n-8",
+ "bpm": 135,
  "beats": 8,
- "at": 105.77868686748424,
+ "at": 142.2222,
  "hue": 60,
  "tint": "#ffe14a",
  "url": "https://sherlock.gaiaspeakecosystem.com/radio/?s=r-breaks",
  "scenes": [
   [
-   "wave",
+   "heart",
    "DJ Gaia plays",
    "BREAKBEAT"
   ],
   [
    "groove",
    "Her own song",
-   "One Sun One Drum"
+   "Popcorn Machine"
   ],
   [
    "dance",
-   "134 beats a minute",
+   "135 beats a minute",
    "Feel it"
   ],
   [
@@ -39,5 +39,29 @@
  ],
  "cta": "Come and dance",
  "sub": "Scan and listen free",
- "address": "sherlock.gaiaspeakecosystem.com/radio"
+ "address": "sherlock.gaiaspeakecosystem.com/radio",
+ "hook": [
+  [
+   "kiss",
+   2.0,
+   1.35
+  ],
+  [
+   "dance",
+   1.0,
+   1.0
+  ],
+  [
+   "peace",
+   0.9,
+   1.35
+  ],
+  [
+   "heart",
+   0.9,
+   1.0
+  ]
+ ],
+ "small": "Ad. Radio run by GaiaSpeak Ecosystem LLC (Wyoming). Made with AI.",
+ "cvol": 0.34
 }

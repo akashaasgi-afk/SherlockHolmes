@@ -1,8 +1,8 @@
 {
- "song": "progressive-two-wings-live",
- "bpm": 126.074,
+ "song": "progressive-n-16",
+ "bpm": 126,
  "beats": 8,
- "at": 40.244521725335915,
+ "at": 152.381,
  "hue": -70,
  "tint": "#a9ffe0",
  "url": "https://sherlock.gaiaspeakecosystem.com/radio/?s=r-progressive",
@@ -15,10 +15,10 @@
   [
    "dance",
    "Her own song",
-   "Two Wings"
+   "Ships Without Anchors"
   ],
   [
-   "wave",
+   "heart",
    "126 beats a minute",
    "Feel it"
   ],
@@ -34,10 +34,34 @@
   ]
  ],
  "end": [
-  "wave",
+  "heart",
   "peace"
  ],
  "cta": "Come and dance",
  "sub": "Scan and listen free",
- "address": "sherlock.gaiaspeakecosystem.com/radio"
+ "address": "sherlock.gaiaspeakecosystem.com/radio",
+ "hook": [
+  [
+   "ear",
+   0.9,
+   1.35
+  ],
+  [
+   "heart",
+   0.9,
+   1.0
+  ],
+  [
+   "dance",
+   1.5,
+   1.35
+  ],
+  [
+   "peace",
+   0.9,
+   1.0
+  ]
+ ],
+ "small": "Ad. Radio run by GaiaSpeak Ecosystem LLC (Wyoming). Made with AI.",
+ "cvol": 0.26
 }

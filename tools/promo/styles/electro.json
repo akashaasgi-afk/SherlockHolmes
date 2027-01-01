@@ -1,8 +1,8 @@
 {
- "song": "electro-p-i-am-electric",
- "bpm": 130,
+ "song": "electro-n-4",
+ "bpm": 127,
  "beats": 8,
- "at": 127.38461538461539,
+ "at": 15.1181,
  "hue": -120,
  "tint": "#7df0ff",
  "url": "https://sherlock.gaiaspeakecosystem.com/radio/?s=r-electro",
@@ -15,11 +15,11 @@
   [
    "groove",
    "Her own song",
-   "I Am Electric"
+   "Circuit of Fireflies"
   ],
   [
    "peace",
-   "130 beats a minute",
+   "127 beats a minute",
    "Feel it"
   ],
   [
@@ -39,5 +39,28 @@
  ],
  "cta": "Come and dance",
  "sub": "Scan and listen free",
- "address": "sherlock.gaiaspeakecosystem.com/radio"
+ "address": "sherlock.gaiaspeakecosystem.com/radio",
+ "hook": [
+  [
+   "dance",
+   1.0,
+   1.35
+  ],
+  [
+   "ear",
+   0.9,
+   1.0
+  ],
+  [
+   "kiss",
+   2.0,
+   1.35
+  ],
+  [
+   "peace",
+   0.9,
+   1.0
+  ]
+ ],
+ "small": "Ad. Radio run by GaiaSpeak Ecosystem LLC (Wyoming). Made with AI."
 }

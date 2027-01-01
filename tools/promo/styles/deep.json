@@ -1,8 +1,8 @@
 {
- "song": "deep-closer-to-the-light-live",
- "bpm": 124.056,
+ "song": "deep-n-30",
+ "bpm": 124,
  "beats": 8,
- "at": 91.02267827432773,
+ "at": 61.9355,
  "hue": -40,
  "tint": "#9fd8ff",
  "url": "https://sherlock.gaiaspeakecosystem.com/radio/?s=r-deep",
@@ -15,15 +15,15 @@
   [
    "heart",
    "Her own song",
-   "Closer to the Light"
+   "Velvet Staircase"
   ],
   [
-   "groove",
+   "ear",
    "124 beats a minute",
    "Feel it"
   ],
   [
-   "wave",
+   "heart",
    "Free on the radio",
    "24 hours a day"
   ],
@@ -39,5 +39,29 @@
  ],
  "cta": "Come and dance",
  "sub": "Scan and listen free",
- "address": "sherlock.gaiaspeakecosystem.com/radio"
+ "address": "sherlock.gaiaspeakecosystem.com/radio",
+ "hook": [
+  [
+   "peace",
+   0.9,
+   1.35
+  ],
+  [
+   "kiss",
+   2.0,
+   1.0
+  ],
+  [
+   "ear",
+   0.9,
+   1.35
+  ],
+  [
+   "dance",
+   1.5,
+   1.0
+  ]
+ ],
+ "small": "Ad. Radio run by GaiaSpeak Ecosystem LLC (Wyoming). Made with AI.",
+ "cvol": 0.18
 }
