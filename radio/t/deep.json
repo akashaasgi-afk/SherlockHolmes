@@ -237,7 +237,7 @@
 },
 {
 "id": "deep-n-9",
-"ok": true,
+"ok": false,
 "title": "Sunday Under the Plane Tree",
 "bpm": 122,
 "beat": 0,
@@ -254,7 +254,8 @@
 "hot": 84.59,
 "hotof": 221.13,
 "mix": "bass fights the chord",
-"drums": 37.8
+"drums": 37.8,
+"off": "2027-01-01: the bass stands against the chord"
 },
 {
 "id": "deep-n-11",
@@ -378,7 +379,7 @@
 },
 {
 "id": "deep-n-22",
-"ok": true,
+"ok": false,
 "title": "Copper Evening",
 "bpm": 123,
 "beat": 0,
@@ -394,7 +395,8 @@
 "hot": 130.73,
 "hotof": 219.34,
 "mix": "bass fights the chord",
-"drums": 37.9
+"drums": 37.9,
+"off": "2027-01-01: the bass stands against the chord"
 },
 {
 "id": "deep-n-24",
