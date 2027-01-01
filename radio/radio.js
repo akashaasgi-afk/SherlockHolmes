@@ -190,7 +190,7 @@ class Station extends DJ{
   // The order is calculated from Monday 00:00 of the listener, so everyone in one time zone hears the same. A song counts from the hour it went on air (`air`), so a new one never changes the past.
   set(ms){const h=Math.floor(ms/HOUR);if(this.force||draft[super.where(ms).style]){const k='r'+h+this.force+JSON.stringify(draft);if(!this.plans.has(k))this.plans.set(k,this.hour(h,new Map(),true));return this.plans.get(k)}
     const l=h*HOUR-zone(h*HOUR),a=h-((Math.floor(l/864e5)+3)%7*24+Math.floor(l/HOUR)%24),id=a+order.join();let c=this.ch?.id===id?this.ch:null;
-    if(!c){c={id,to:a-1,last:new Map()};for(let k=1;k<6;k++)for(const t of this.lib[super.where((a-k)*HOUR+1e3).style]||[])if(!c.last.has(sung(t)))c.last.set(sung(t),(a-k)*HOUR);this.ch=c;for(const k of this.plans.keys())if(k[0]!=='r'&&!(+k>=h-1&&+k<=h))this.plans.delete(k)}
+    if(!c){c={id,to:a-1,last:new Map()};for(let k=1;k<6;k++)for(const t of this.lib[super.where((a-k)*HOUR+1e3).style]||[])if(!c.last.has(sung(t)))c.last.set(sung(t),(a-k)*HOUR);this.ch=c;for(const k of this.plans.keys())if(k[0]!=='r'&&(!(+k>=h-1&&+k<=h)||this.plans.get(k)?.[0]?.s===undefined||!this.force&&super.where(+k*HOUR+1e3).style!=='world'&&this.plans.get(k)[0].s!==super.where(+k*HOUR+1e3).style))this.plans.delete(k)}
     while(c.to<h){const k=++c.to,g=String(k),p=this.plans.get(g);if(p)for(const x of p)c.last.set(sung(x.t),x.start);else this.plans.set(g,this.hour(k,c.last))}
     return this.plans.get(String(h))}
   // new songs came: the hour that is playing stays as it is, the coming hours are planned again

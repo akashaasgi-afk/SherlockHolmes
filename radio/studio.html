@@ -40,7 +40,7 @@ textarea,#msg{width:100%;font:16px/1.4 "Golos Text",system-ui,sans-serif;padding
 <section class="b" id="snd"><div><h2>Съобщение по звук</h2><p>Едното устройство издава звука, другото го чува и показва какво носи. Отваряш страницата и на двете.</p><div class="two">
 <div><label for="msg"><b>Какво да пратя</b></label><input id="msg" maxlength="120" value="https://gaiaspeakecosystem.com"><div class="bar" style="margin-top:12px"><button id="tx" class="go">Прати със звук</button></div><p id="ts" role="status"></p></div>
 <div><b>Какво чух</b><div id="got">Още нищо</div><div class="bar"><button id="rx">Слушай</button></div><p id="rs" role="status"></p></div></div></div></section>
-</div><script src="dj.js?v=9"></script><script id="core" src="core.js?v=20d4b759"></script><script src="radio.js?v=20d4b759"></script>
+</div><script src="dj.js?v=9"></script><script id="core" src="core.js?v=8b28ce05"></script><script src="radio.js?v=8b28ce05"></script>
 <script>{
 const KN=[['speed','Скорост'],['dark','Тъмнина'],['bass','Бас'],['drums','Барабани'],['perc','Перкусии'],['melody','Мелодия'],['vocal','Вокали'],['echo','Екот'],['grit','Мръсотия'],['swing','Люлеене']],VO={all:'всички гласове',whisper:'шепот',talk:'говор',robot:'робот',choir:'пеещ хор',earth:'послания от Майката Земя',divine:'послания от Господ',wisdom:'мъдрости',dance:'танцови призиви'},MO={dark:'мрачно',hypnotic:'хипнотично',warm:'топло',happy:'радостно'};
 let token='',pending=null,rules=[],busy=false;try{token=sessionStorage.gaiaToken||''}catch{}

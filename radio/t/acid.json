@@ -1,7 +1,7 @@
 [
 {
 "id": "acid-p-every-step-is-a-prayer",
-"ok": true,
+"ok": false,
 "title": "Every Step Is a Prayer",
 "bpm": 140,
 "beat": 0.0,
@@ -19,11 +19,12 @@
 "made": "2026-12-30",
 "hot": 128.57,
 "hotof": 178.39,
-"voice": "turn"
+"voice": "turn",
+"off": "2027-01-01: a sung AI voice, the Architect does not want it in a club style"
 },
 {
 "id": "acid-turn-with-the-earth",
-"ok": true,
+"ok": false,
 "title": "Turn with the Earth",
 "bpm": 139.996,
 "beat": 87.603,
@@ -42,11 +43,12 @@
 "beat0": 0.172,
 "hot": 97.89,
 "hotof": 160.0,
-"voice": "turn"
+"voice": "turn",
+"off": "2027-01-01: a sung AI voice, the Architect does not want it in a club style"
 },
 {
 "id": "acid-spiral-up",
-"ok": true,
+"ok": false,
 "title": "Spiral Up",
 "bpm": 140.016,
 "beat": 24.029,
@@ -67,11 +69,12 @@
 "hotof": 150.0,
 "tool": "turn8.py",
 "hot": 51.45,
-"air": "2026-12-31T14:00:00Z"
+"air": "2026-12-31T14:00:00Z",
+"off": "2027-01-01: a sung AI voice, the Architect does not want it in a club style"
 },
 {
 "id": "acid-let-the-ground-speak",
-"ok": true,
+"ok": false,
 "title": "Let the Ground Speak",
 "bpm": 139.988,
 "beat": 0.05,
@@ -91,11 +94,12 @@
 "made": "2026-12-30",
 "hot": 6.91,
 "hotof": 107.02,
-"voice": "drum"
+"voice": "drum",
+"off": "2027-01-01: a sung AI voice, the Architect does not want it in a club style"
 },
 {
 "id": "acid-honeybee",
-"ok": true,
+"ok": false,
 "title": "Honeybee",
 "bpm": 138.04,
 "beat": 0.1,
@@ -115,11 +119,12 @@
 "made": "2026-12-31",
 "hot": 139.19,
 "hotof": 178.76,
-"air": "2026-12-31T14:00:00Z"
+"air": "2026-12-31T14:00:00Z",
+"off": "2027-01-01: a sung AI voice, the Architect does not want it in a club style"
 },
 {
 "id": "acid-drop-by-drop",
-"ok": true,
+"ok": false,
 "title": "Drop by Drop",
 "bpm": 140.016,
 "beat": 0.1,
@@ -139,11 +144,12 @@
 "made": "2026-12-31",
 "hot": 142.37,
 "hotof": 168.57,
-"air": "2026-12-31T14:00:00Z"
+"air": "2026-12-31T14:00:00Z",
+"off": "2027-01-01: a sung AI voice, the Architect does not want it in a club style"
 },
 {
 "id": "acid-sunbeam",
-"ok": true,
+"ok": false,
 "title": "Slide on a Sunbeam",
 "bpm": 139.914,
 "beat": 0,
@@ -163,7 +169,8 @@
 "made": "2026-12-31",
 "hot": 162.96,
 "hotof": 193.4,
-"air": "2026-12-31T14:00:00Z"
+"air": "2026-12-31T14:00:00Z",
+"off": "2027-01-01: a sung AI voice, the Architect does not want it in a club style"
 },
 {
 "id": "acid-f-bamboo",

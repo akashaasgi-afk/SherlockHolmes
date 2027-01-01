@@ -24,7 +24,7 @@
 },
 {
 "id": "techno-earth-is-the-drum",
-"ok": true,
+"ok": false,
 "title": "Earth Is the Drum",
 "bpm": 135.976,
 "beat": 23.309,
@@ -43,11 +43,12 @@
 "beat0": 0.364,
 "hot": 102.73,
 "hotof": 150.0,
-"voice": "drum"
+"voice": "drum",
+"off": "2027-01-01: a sung AI voice, the Architect does not want it in a club style"
 },
 {
 "id": "techno-ring-the-morning",
-"ok": true,
+"ok": false,
 "title": "Ring the Morning",
 "bpm": 135.804,
 "beat": 0.44,
@@ -67,11 +68,12 @@
 "hot": 110.01,
 "steady": 1,
 "hotof": 150.0,
-"air": "2026-12-31T14:00:00Z"
+"air": "2026-12-31T14:00:00Z",
+"off": "2027-01-01: a sung AI voice, the Architect does not want it in a club style"
 },
 {
 "id": "techno-dawn-machine",
-"ok": true,
+"ok": false,
 "title": "Dawn Machine",
 "bpm": 135.054,
 "beat": 81.761,
@@ -89,11 +91,12 @@
 "made": "2026-12-29",
 "beat0": 0.016,
 "hot": 88.87,
-"hotof": 150.0
+"hotof": 150.0,
+"off": "2027-01-01: a sung AI voice, the Architect does not want it in a club style"
 },
 {
 "id": "techno-this-floor-is-a-cathedral",
-"ok": true,
+"ok": false,
 "title": "This Floor Is a Cathedral",
 "bpm": 135.062,
 "beat": 64.103,
@@ -111,7 +114,8 @@
 "made": "2026-12-29",
 "beat0": 0.132,
 "hot": 69.43,
-"hotof": 150.0
+"hotof": 150.0,
+"off": "2027-01-01: a sung AI voice, the Architect does not want it in a club style"
 },
 {
 "id": "techno-s-mountain",
