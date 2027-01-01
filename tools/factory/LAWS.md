@@ -53,6 +53,25 @@ His words: "A song, a voice, a style that was played must never be played again 
 30. **New styles** (`disco`, `latin`, `funk`, `house`) have no hour yet, so they are not heard. With 60 minutes of music of its own a style may ask the Architect for an hour.
 31. **When a style has more than 60 minutes, its oldest songs leave first.**
 
+## THE SECOND GREAT LAW: no false voice (the Architect, 1 January 2027, 02:15, live, on the deep hour)
+His words: "Pure rubbish. I told you to take the electronic vocal away, it is very false. It does not fit the style at all. Who watches, who approved?"
+32. **No voice made by a machine in a club style**: no singing model, no cut syllables. The only voice is his own recording, seldom.
+33. **Who approved it: the machine ears.** They had given the sung deep songs 7 to 10 of 10 for style. So `gaia_hear` and `ear.py` may find faults, they may never approve. The lesson and the numbers decide before the air, his ear after it.
+34. **What was read must be heard.** Every run turns one lesson into code and writes it here.
+
+### Used: what was read, what it became, where to hear it
+| Read | Became (file) | Hear it |
+|---|---|---|
+| Laws 3, 14, 17: changes on the line of 8 bars, a mix is 32 beats | every form in `floor.py`, `nightset.py` changes only on bars 8, 16, 24...; the player mixes over 32 beats | every club hour |
+| Law 5 (Witek): a little surprise makes people dance | kick straight, chords and bass off the beat | deep 14:00: the chord never falls on the kick |
+| Law 7: swing is a pattern | deep 57 to 60, minimal 55 to 62, garage 58 to 62, electro 50 | deep against electro |
+| Law 8: weak sixteenths softer | shaker and hats in four loudnesses | afro 15:00 |
+| Law 10: four chords are enough | deep and progressive walk two or four chords with sevenths and ninths | deep, progressive 16:00 |
+| Law 12: three against four | hand drums in circles of 3, 5, 7 steps over 16 | minimal, afro, all rests |
+| Laws 2, 20, 24: bass in the middle, between the kicks | `bassline`, side chain in `P.master`, mono under 120 Hz in the player | everywhere |
+| Law 23: what makes each style | electro 808 and a broken kick; breaks a live drummer pattern; garage without the second and fourth kick | electro 18:00 or 06:00, breaks 17:00, garage 19:00 |
+| His word on techno: a rest never sleeps | `awake()` in `nightset.py`: hands roll, a low heart goes on, a snare climbs for four bars | the break in the middle of every record |
+
 ## The books
 - [OMT] Open Music Theory, version 2, CC BY-SA 4.0: https://viva.pressbooks.pub/openmusictheory/ (PDF: /open/download?type=pdf, about 355,000 words). Read so far: drumbeats, form in popular music, four-chord schemas, pentatonic, metrical dissonance. Next: modal schemas, melody.
 - [Witek] Syncopation, body-movement and pleasure in groove music, 2014, CC BY: https://pmc.ncbi.nlm.nih.gov/articles/PMC3989225/
