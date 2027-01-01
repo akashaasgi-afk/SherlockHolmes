@@ -1,7 +1,7 @@
 [
 {
 "id": "dnb-p-let-the-river-carry-you",
-"ok": true,
+"ok": false,
 "title": "Let the River Carry You",
 "bpm": 174,
 "beat": 0.0,
@@ -19,11 +19,12 @@
 "made": "2026-12-30",
 "hot": 75.86,
 "hotof": 121.48,
-"voice": "river"
+"voice": "river",
+"off": "2027-01-01: a sung AI voice, law 32"
 },
 {
 "id": "dnb-rivers-remember",
-"ok": true,
+"ok": false,
 "title": "Rivers Remember",
 "bpm": 173.868,
 "beat": 16.68,
@@ -42,11 +43,12 @@
 "beat0": 0.116,
 "hot": 136.77,
 "hotof": 165.0,
-"voice": "river"
+"voice": "river",
+"off": "2027-01-01: a sung AI voice, law 32"
 },
 {
 "id": "dnb-p-hold-on-to-the-light",
-"ok": true,
+"ok": false,
 "title": "Hold On to the Light",
 "bpm": 173.859,
 "beat": 0.232,
@@ -63,11 +65,12 @@
 "ce": 7.35,
 "made": "2026-12-30",
 "hot": 107.91,
-"hotof": 163.2
+"hotof": 163.2,
+"off": "2027-01-01: a sung AI voice, law 32"
 },
 {
 "id": "dnb-p-run-like-the-rain",
-"ok": true,
+"ok": false,
 "title": "Run Like the Rain",
 "bpm": 172.136,
 "beat": 0.05,
@@ -84,11 +87,12 @@
 "ce": 6.87,
 "made": "2026-12-30",
 "hot": 60.0,
-"hotof": 143.5
+"hotof": 143.5,
+"off": "2027-01-01: a sung AI voice, law 32"
 },
 {
 "id": "dnb-thunder-learning-to-sing",
-"ok": true,
+"ok": false,
 "title": "Thunder Learning to Sing",
 "bpm": 173.626,
 "beat": 0.216,
@@ -108,11 +112,12 @@
 "made": "2026-12-30",
 "tool": "steady.py+redrum.py",
 "hot": 44.45,
-"hotof": 150.0
+"hotof": 150.0,
+"off": "2027-01-01: a sung AI voice, law 32"
 },
 {
 "id": "dnb-ten-thousand-birds",
-"ok": true,
+"ok": false,
 "title": "Ten Thousand Birds",
 "bpm": 173.126,
 "beat": 0.1,
@@ -132,11 +137,12 @@
 "made": "2026-12-30",
 "tool": "steady.py+redrum.py",
 "hot": 99.91,
-"hotof": 150.0
+"hotof": 150.0,
+"off": "2027-01-01: a sung AI voice, law 32"
 },
 {
 "id": "dnb-flower-in-the-stone",
-"ok": true,
+"ok": false,
 "title": "Flower Breaking Through the Stone",
 "bpm": 173.918,
 "beat": 0.954,
@@ -157,11 +163,12 @@
 "tool": "redrum.py",
 "hot": 121.7,
 "hotof": 162.32,
-"air": "2026-12-31T14:00:00Z"
+"air": "2026-12-31T14:00:00Z",
+"off": "2027-01-01: a sung AI voice, law 32"
 },
 {
 "id": "dnb-sun-is-a-drum",
-"ok": true,
+"ok": false,
 "title": "The Sun Is a Drum",
 "bpm": 173.688,
 "beat": 0.14,
@@ -182,11 +189,12 @@
 "tool": "redrum.py",
 "hot": 120.36,
 "hotof": 167.94,
-"air": "2026-12-31T14:00:00Z"
+"air": "2026-12-31T14:00:00Z",
+"off": "2027-01-01: a sung AI voice, law 32"
 },
 {
 "id": "dnb-fathers-tree",
-"ok": true,
+"ok": false,
 "title": "My Father's Tree",
 "bpm": 173.604,
 "beat": 0.378,
@@ -207,7 +215,8 @@
 "tool": "redrum.py",
 "hot": 87.13,
 "hotof": 167.91,
-"air": "2026-12-31T14:00:00Z"
+"air": "2026-12-31T14:00:00Z",
+"off": "2027-01-01: a sung AI voice, law 32"
 },
 {
 "id": "dnb-f-swallows-over-the-motorway",
