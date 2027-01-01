@@ -139,7 +139,7 @@ def afro(seed,d):
     sub,mid=P.bassline(s,L,'roll');s.put('sub',sub,0);s.put('bass',f(mid,'low',600,2),0);sing(s,H,C,top,'afro')
     for d_ in(F.A,F.B,F.D):F.swell(s,d_,2,.22)
     s.put('air',P.echo(s.b['ask'],3*st,.42,5)*.35+P.room(s.b['perc'],.6)*.22+(P.room(s.b['rep'],1.6)*.4 if 'rep' in s.b else 0)+(P.room(s.b['vox'],1.4)*.35+P.echo(s.b['vox'],4*st,.4,4)*.25 if 'vox' in s.b else 0),0)
-    return F.finish(s,dict(kick=1.,snare=.26,hat=.24,perc=.74,sub=.78,bass=.6,ask=.56,rep=.44,pad=.3,vox=.66,air=.42,fx=.26),dict(sub=.9,bass=.5,ask=.12,pad=.5,air=.35),keys,-10.8)
+    return F.finish(s,dict(kick=1.,snare=.26,hat=.24,perc=.74 if seed<=18 else .6,sub=.78,bass=.6,ask=.56,rep=.44,pad=.3,vox=.66,air=.42,fx=.26),dict(sub=.9,bass=.5,ask=.12,pad=.5,air=.35),keys,-10.8)
 def progressive(seed,d):
     rng0=np.random.default_rng(seed*3571);pick=lambda L:L[int(rng0.integers(len(L)))];bpm=int(rng0.integers(123,127));F.shape(dict(form=seed%4));s,rng=start(bpm,seed,.5);at=s.at;st=s.st;H,C,key=voice(d,st)
     root=low(24+(key if key is not None else int(rng0.integers(12))));top=root+24+(12 if root<33 else 0);sc=(0,2,3,5,7,8,10);pro=pick(((0,-4,3,-2),(0,-2,-4,-2),(0,3,-4,-2),(0,-4,-2,3)));TR={0:(0,3,7,10),-4:(-4,0,3,7),3:(3,7,10,14),-2:(-2,2,5,9)};LD=pick(('vln','ens','sax','flt','clr','std','har'));PL=pick(('dul','hrp','pan','kal','vib','gtr','mtr','piz'));keys=[]
