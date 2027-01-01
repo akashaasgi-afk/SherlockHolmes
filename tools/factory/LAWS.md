@@ -69,6 +69,8 @@ His words: "Electronic beeping, no sync, no rhythm, no bass, no life, no vocals.
 39. **M The bass belongs to the chord** (the Architect, 1 January 2027, 12:38: "complete dissonance, no life, I do not approve them"). Never dice for the bass. `harmony.py` corrects it, `notes.py STYLE SEED` proves it: bass outside the key 0%, bass a half tone against the chord 0%. Read in: Open Music Theory (chord tones on strong beats, scales). Before: deep up to 30%, electro up to 65%.
 40. **One record first.** No new batches. One model record of a style, from one lesson, until the Architect says yes; then more in its spirit. Approved by him so far: techno (`technoset.py`, 31 December) and the records marked `"human"`. Numbers only find faults.
 
+41. **No drum and bass of ours for now** (the Architect, 1 January 2027, 15:00: "do not play it, it is terrible, this style is very complicated"). `model_dnb.py` is refused. The hours 11:00 and 23:00 play breakbeat. Basis for the next try: real records and sound packs by people with a CC BY licence, `dnb_originals.json`, always with the author's name. Never cut sounds from a record without such a licence.
+
 ### Used: what was read, what it became, where to hear it
 | Read | Became (file) | Hear it |
 |---|---|---|

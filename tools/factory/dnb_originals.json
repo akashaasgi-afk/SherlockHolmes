@@ -1,0 +1,121 @@
+{
+ "why": "The Architect, 1 January 2027, 15:00: for drum and bass take real originals and copy their sounds and style. Only records whose licence (CC BY) allows playing, cutting and selling with the name of the author. He chooses by number; nothing is on air before that.",
+ "records": [
+  {
+   "n": 1,
+   "title": "Rainha do Sol - F-Stereo 2007 remix",
+   "artist": "FuriousStereo",
+   "licence": "http://creativecommons.org/licenses/by/2.5/",
+   "page": "https://ccmixter.org/files/FuriousStereo/9328",
+   "file": "FuriousStereo_-_Rainha_do_Sol_-_F-Stereo_2007_remix.mp3",
+   "bpm": 181.0
+  },
+  {
+   "n": 2,
+   "title": "East (feat. Deserved)",
+   "artist": "Chump Change",
+   "licence": "http://creativecommons.org/licenses/by/4.0/",
+   "page": "https://archive.org/details/yarn014",
+   "file": "02-Chump_Change-East_feat._Deserved.mp3",
+   "bpm": 160.0
+  },
+  {
+   "n": 3,
+   "title": "Reflections On The Metro Line",
+   "artist": "switchbladedisco",
+   "licence": "http://creativecommons.org/licenses/by/2.5/",
+   "page": "https://ccmixter.org/files/switchbladedisco/9675",
+   "file": "switchbladedisco_-_Reflections_On_The_Metro_Line.mp3",
+   "bpm": 175.0
+  },
+  {
+   "n": 4,
+   "title": "Depart",
+   "artist": "Tekno_Eddy",
+   "licence": "http://creativecommons.org/licenses/by/2.5/",
+   "page": "https://ccmixter.org/files/Tekno_Eddy/14488",
+   "file": "Tekno_Eddy_-_Depart.mp3",
+   "bpm": 170.5
+  },
+  {
+   "n": 5,
+   "title": "Morr's Ruff Produckshunz Dub",
+   "artist": "Morr",
+   "licence": "http://creativecommons.org/licenses/by/2.5/",
+   "page": "https://ccmixter.org/files/Morr/9749",
+   "file": "Morr_-_Morr_s_Ruff_Produckshunz_Dub.mp3",
+   "bpm": 170.5
+  },
+  {
+   "n": 6,
+   "title": "Groovin' artefact",
+   "artist": "Mongrel",
+   "licence": "http://creativecommons.org/licenses/by/3.0/nl/",
+   "page": "https://archive.org/details/onmp124",
+   "file": "05Mongrel_Groovinartefact.mp3",
+   "bpm": 170.5
+  },
+  {
+   "n": 7,
+   "title": "Confusion",
+   "artist": "Aldi Sokken",
+   "licence": "http://creativecommons.org/licenses/by/3.0/nl/",
+   "page": "https://archive.org/details/onmp118",
+   "file": "02AldiSokken_Confusion.mp3",
+   "bpm": 160.0
+  },
+  {
+   "n": 8,
+   "title": "Xound",
+   "artist": "ENAY & Tapiador",
+   "licence": "https://creativecommons.org/licenses/by/4.0/",
+   "page": "https://archive.org/details/apo015-ENAY_Tapiador-Xound",
+   "file": "apo015-ENAY_Tapiador-Xound.mp3",
+   "bpm": 173.5
+  }
+ ],
+ "sound_packs": [
+  {
+   "title": "Nym Junglist Drums",
+   "artist": "PorchCat",
+   "licence": "http://creativecommons.org/licenses/by/2.5/",
+   "page": "https://ccmixter.org/files/PorchCat/5252"
+  },
+  {
+   "title": "Jungle Beat (Dry)",
+   "artist": "Andrew Meredith",
+   "licence": "http://creativecommons.org/licenses/by/2.5/",
+   "page": "https://ccmixter.org/files/andymeredith/7407"
+  },
+  {
+   "title": "Dirty Transformer: Full Beat 2",
+   "artist": "pjburnhill",
+   "licence": "http://creativecommons.org/licenses/by/2.5/",
+   "page": "https://ccmixter.org/files/pjburnhill/6325"
+  },
+  {
+   "title": "Rainha do Sol - Jungle n Dnb samples pack",
+   "artist": "FuriousStereo",
+   "licence": "http://creativecommons.org/licenses/by/2.5/",
+   "page": "https://ccmixter.org/files/FuriousStereo/9353"
+  },
+  {
+   "title": "Mauris Auctor Loops",
+   "artist": "disharmonic",
+   "licence": "http://creativecommons.org/licenses/by/2.5/",
+   "page": "https://ccmixter.org/files/disharmonic/2979"
+  },
+  {
+   "title": "Dismember the name loops (beats, basses & synths)",
+   "artist": "Gerador Zero",
+   "licence": "http://creativecommons.org/licenses/by/2.5/",
+   "page": "https://ccmixter.org/files/geradorzero/4966"
+  },
+  {
+   "title": "Nym Junglist Synth",
+   "artist": "PorchCat",
+   "licence": "http://creativecommons.org/licenses/by/2.5/",
+   "page": "https://ccmixter.org/files/PorchCat/5250"
+  }
+ ]
+}
