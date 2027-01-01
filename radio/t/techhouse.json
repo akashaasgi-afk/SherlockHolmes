@@ -1,7 +1,7 @@
 [
 {
 "id": "techhouse-p-move-with-the-earth",
-"ok": false,
+"ok": true,
 "title": "Move with the Earth",
 "bpm": 128,
 "beat": 0.0,
@@ -19,8 +19,8 @@
 "made": "2026-12-31",
 "hot": 65.62,
 "hotof": 107.05,
-"air": "2026-12-31T14:00:00Z",
-"off": "2027-01-01: a sung AI voice, the Architect does not want it in a club style"
+"air": "2027-01-01T11:00:00Z",
+"human": "the Architect praised this voice himself (30 and 31 December); back on his word of 1 January 11:05: no life, no vocals"
 },
 {
 "id": "techhouse-shake-the-morning",
@@ -290,7 +290,7 @@
 "bpm": 129,
 "beat": 0,
 "beat0": 0,
-"sec": 209.17,
+"sec": 209.18,
 "ts": 4,
 "lang": "en",
 "words": [],
@@ -299,7 +299,9 @@
 "made": "2027-01-01",
 "air": "2027-01-01T03:00:00Z",
 "hot": 124.65,
-"hotof": 209.17
+"hotof": 209.17,
+"mix": "drums lead",
+"drums": 75.0
 },
 {
 "id": "techhouse-n-3",
@@ -308,7 +310,7 @@
 "bpm": 126,
 "beat": 0,
 "beat0": 0,
-"sec": 214.13,
+"sec": 214.14,
 "ts": 4,
 "lang": "en",
 "words": [],
@@ -317,7 +319,9 @@
 "made": "2027-01-01",
 "air": "2027-01-01T03:00:00Z",
 "hot": 66.67,
-"hotof": 214.13
+"hotof": 214.13,
+"mix": "drums lead",
+"drums": 81.9
 },
 {
 "id": "techhouse-n-7",
@@ -326,7 +330,7 @@
 "bpm": 127,
 "beat": 0,
 "beat0": 0,
-"sec": 212.45,
+"sec": 212.46,
 "ts": 4,
 "lang": "en",
 "words": [],
@@ -335,7 +339,9 @@
 "made": "2027-01-01",
 "air": "2027-01-01T03:00:00Z",
 "hot": 66.14,
-"hotof": 212.45
+"hotof": 212.45,
+"mix": "drums lead",
+"drums": 78.3
 },
 {
 "id": "techhouse-n-8",
@@ -344,7 +350,7 @@
 "bpm": 128,
 "beat": 0,
 "beat0": 0,
-"sec": 210.8,
+"sec": 210.81,
 "ts": 4,
 "lang": "en",
 "words": [],
@@ -353,7 +359,9 @@
 "made": "2027-01-01",
 "air": "2027-01-01T03:00:00Z",
 "hot": 150.0,
-"hotof": 210.8
+"hotof": 210.8,
+"mix": "drums lead",
+"drums": 71.5
 },
 {
 "id": "techhouse-n-9",
@@ -362,7 +370,7 @@
 "bpm": 126,
 "beat": 0,
 "beat0": 0,
-"sec": 214.13,
+"sec": 214.14,
 "ts": 4,
 "lang": "en",
 "words": [],
@@ -371,7 +379,9 @@
 "made": "2027-01-01",
 "air": "2027-01-01T03:00:00Z",
 "hot": 152.38,
-"hotof": 214.13
+"hotof": 214.13,
+"mix": "drums lead",
+"drums": 79.1
 },
 {
 "id": "techhouse-n-10",
@@ -380,7 +390,7 @@
 "bpm": 127,
 "beat": 0,
 "beat0": 0,
-"sec": 212.45,
+"sec": 212.46,
 "ts": 4,
 "lang": "en",
 "words": [],
@@ -389,7 +399,9 @@
 "made": "2027-01-01",
 "air": "2027-01-01T03:00:00Z",
 "hot": 126.61,
-"hotof": 212.45
+"hotof": 212.45,
+"mix": "drums lead",
+"drums": 67.4
 },
 {
 "id": "techhouse-n-11",
@@ -398,7 +410,7 @@
 "bpm": 126,
 "beat": 0,
 "beat0": 0,
-"sec": 214.13,
+"sec": 214.14,
 "ts": 4,
 "lang": "en",
 "words": [],
@@ -407,7 +419,9 @@
 "made": "2027-01-01",
 "air": "2027-01-01T03:00:00Z",
 "hot": 66.67,
-"hotof": 214.13
+"hotof": 214.13,
+"mix": "drums lead",
+"drums": 77.5
 },
 {
 "id": "techhouse-n-12",
@@ -416,7 +430,7 @@
 "bpm": 127,
 "beat": 0,
 "beat0": 0,
-"sec": 212.45,
+"sec": 212.46,
 "ts": 4,
 "lang": "en",
 "words": [],
@@ -425,7 +439,9 @@
 "made": "2027-01-01",
 "air": "2027-01-01T03:00:00Z",
 "hot": 151.18,
-"hotof": 212.45
+"hotof": 212.45,
+"mix": "drums lead",
+"drums": 72.4
 },
 {
 "id": "techhouse-n-14",
@@ -434,7 +450,7 @@
 "bpm": 129,
 "beat": 0,
 "beat0": 0,
-"sec": 209.17,
+"sec": 209.18,
 "ts": 4,
 "lang": "en",
 "words": [],
@@ -443,7 +459,9 @@
 "made": "2027-01-01",
 "air": "2027-01-01T03:00:00Z",
 "hot": 124.65,
-"hotof": 209.17
+"hotof": 209.17,
+"mix": "drums lead",
+"drums": 72.0
 },
 {
 "id": "techhouse-n-15",
@@ -452,7 +470,7 @@
 "bpm": 129,
 "beat": 0,
 "beat0": 0,
-"sec": 209.17,
+"sec": 209.18,
 "ts": 4,
 "lang": "en",
 "words": [],
@@ -461,7 +479,9 @@
 "made": "2027-01-01",
 "air": "2027-01-01T03:00:00Z",
 "hot": 65.12,
-"hotof": 209.17
+"hotof": 209.17,
+"mix": "drums lead",
+"drums": 81.3
 },
 {
 "id": "techhouse-n-16",
@@ -470,7 +490,7 @@
 "bpm": 129,
 "beat": 0,
 "beat0": 0,
-"sec": 209.17,
+"sec": 209.18,
 "ts": 4,
 "lang": "en",
 "words": [],
@@ -479,7 +499,9 @@
 "made": "2027-01-01",
 "air": "2027-01-01T03:00:00Z",
 "hot": 148.84,
-"hotof": 209.17
+"hotof": 209.17,
+"mix": "drums lead",
+"drums": 69.7
 },
 {
 "id": "techhouse-n-17",
@@ -488,7 +510,7 @@
 "bpm": 125,
 "beat": 0,
 "beat0": 0,
-"sec": 215.84,
+"sec": 215.85,
 "ts": 4,
 "lang": "en",
 "words": [],
@@ -497,7 +519,9 @@
 "made": "2027-01-01",
 "air": "2027-01-01T05:00:00Z",
 "hot": 153.6,
-"hotof": 215.84
+"hotof": 215.84,
+"mix": "drums lead",
+"drums": 81.1
 },
 {
 "id": "techhouse-n-18",
@@ -506,7 +530,7 @@
 "bpm": 127,
 "beat": 0,
 "beat0": 0,
-"sec": 212.45,
+"sec": 212.46,
 "ts": 4,
 "lang": "en",
 "words": [],
@@ -515,7 +539,9 @@
 "made": "2027-01-01",
 "air": "2027-01-01T05:00:00Z",
 "hot": 126.61,
-"hotof": 212.45
+"hotof": 212.45,
+"mix": "drums lead",
+"drums": 78.7
 },
 {
 "id": "techhouse-n-20",
@@ -524,7 +550,7 @@
 "bpm": 129,
 "beat": 0,
 "beat0": 0,
-"sec": 209.17,
+"sec": 209.18,
 "ts": 4,
 "lang": "en",
 "words": [],
@@ -533,7 +559,9 @@
 "made": "2027-01-01",
 "air": "2027-01-01T05:00:00Z",
 "hot": 148.84,
-"hotof": 209.17
+"hotof": 209.17,
+"mix": "drums lead",
+"drums": 66.7
 },
 {
 "id": "techhouse-n-21",
@@ -542,7 +570,7 @@
 "bpm": 127,
 "beat": 0,
 "beat0": 0,
-"sec": 212.45,
+"sec": 212.46,
 "ts": 4,
 "lang": "en",
 "words": [],
@@ -551,7 +579,9 @@
 "made": "2027-01-01",
 "air": "2027-01-01T05:00:00Z",
 "hot": 151.18,
-"hotof": 212.45
+"hotof": 212.45,
+"mix": "drums lead",
+"drums": 72.4
 },
 {
 "id": "techhouse-n-22",
@@ -560,7 +590,7 @@
 "bpm": 125,
 "beat": 0,
 "beat0": 0,
-"sec": 215.84,
+"sec": 215.85,
 "ts": 4,
 "lang": "en",
 "words": [],
@@ -569,7 +599,9 @@
 "made": "2027-01-01",
 "air": "2027-01-01T05:00:00Z",
 "hot": 128.64,
-"hotof": 215.84
+"hotof": 215.84,
+"mix": "drums lead",
+"drums": 77.0
 },
 {
 "id": "techhouse-n-23",
@@ -578,7 +610,7 @@
 "bpm": 125,
 "beat": 0,
 "beat0": 0,
-"sec": 215.84,
+"sec": 215.85,
 "ts": 4,
 "lang": "en",
 "words": [],
@@ -587,6 +619,8 @@
 "made": "2027-01-01",
 "air": "2027-01-01T05:00:00Z",
 "hot": 67.2,
-"hotof": 215.84
+"hotof": 215.84,
+"mix": "drums lead",
+"drums": 72.0
 }
 ]

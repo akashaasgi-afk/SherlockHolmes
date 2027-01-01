@@ -59,6 +59,13 @@ His words: "Pure rubbish. I told you to take the electronic vocal away, it is ve
 33. **Who approved it: the machine ears.** They had given the sung deep songs 7 to 10 of 10 for style. So `gaia_hear` and `ear.py` may find faults, they may never approve. The lesson and the numbers decide before the air, his ear after it.
 34. **What was read must be heard.** Every run turns one lesson into code and writes it here.
 
+## THE THIRD GREAT LAW: the sounds define the style, and the drums lead (the Architect, 1 January 2027, 11:05, live, on the drum and bass hour)
+His words: "Electronic beeping, no sync, no rhythm, no bass, no life, no vocals. Who made it, who approved it? I want a very clear difference between the styles: the sounds must define the style as a whole. That is the criterion."
+35. **M Drums in front.** Share of the energy above 250 Hz that is drums (`share` in `rhythm.py`). He liked: techno 70, minimal of 30 December 76, tech house 66, garage 65, breaks 53, drum and bass 35. That hour had drum and bass 25, minimal 48, deep and progressive 22, trance 16. Lowest for the air: techno, garage, minimal, tech house 60; breaks, acid, electro, afro 50; drum and bass 42; deep 35; progressive 30; trance 25. Below it = mix again with `rhythm.py STYLE out.wav SEED`.
+36. **M The bass has a body.** Of the whole sound at most about 65% lies under 120 Hz and at least 20% at 120 to 400 Hz. With more than that under 120 Hz a phone or a laptop plays only the tunes: that was the beeping.
+37. **Five seconds.** Somebody who hears five seconds names the style. The sound that leads: drum and bass a rolling acoustic break; breaks a chopped one; techno the kick with its rumble; tech house the rolling bass and dry percussion; minimal the small percussion, never a bleep; garage the swung two-step; electro the 808; acid the 303; trance the big tune; deep the warm chord; afro the hand drums; progressive the slowly opening sound.
+38. **One complaint is about what he hears, not about everything.** His word on the false voice was about the deep hour; we took the voices off twelve styles, also records he had praised himself. A record he praised carries `"human"` in its list and leaves the air only on his own word.
+
 ### Used: what was read, what it became, where to hear it
 | Read | Became (file) | Hear it |
 |---|---|---|
