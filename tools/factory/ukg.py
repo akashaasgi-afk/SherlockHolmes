@@ -58,8 +58,8 @@ def tune(x,p,note,n):
 def organ(m,sec,lo=True):
     t=np.arange(int(sec*R))/R;p=hz(m)*t;x=sum(a*np.sin(2*np.pi*p*h) for h,a in((1,1),(2,.75),(3,.42),(4,.28),(6,.12)))*(.35+.65*np.exp(-t/.09))+.25*np.exp(-t/.004)*np.sin(2*np.pi*900*t);return P.drive(x/2.2,1.8)*np.minimum(1,t/.002)*np.minimum(1,(t[-1]-t)/.012)
 def make(name,d,seed=1):
-    q=TABLE[name];rng=P.rng=np.random.default_rng(seed);N=112;s=P.Song(q['bpm'],N,.5);st=s.st;sw=(q['sw']-.5)*2;S=P.load(d);V=P.voice(S['vocals']);root=P.keyof(S['vocals']+.5*S['other']);C=pieces(V,st);HK=[]
-    for a_,z_,e_ in sorted(P.phrases(V,.7),key=lambda q:-q[2]*min(1,(q[1]-q[0])/R)):
+    q=TABLE[name];rng=P.rng=np.random.default_rng(seed);N=112;s=P.Song(q['bpm'],N,.5);st=s.st;sw=(q['sw']-.5)*2;S=P.load(d) if d else None;V=P.voice(S['vocals']) if d else None;root=P.keyof(S['vocals']+.5*S['other']) if d else q['root'];C=pieces(V,st) if d else [];HK=[]
+    for a_,z_,e_ in sorted(P.phrases(V,.7) if d else [],key=lambda q:-q[2]*min(1,(q[1]-q[0])/R)):
         if (z_-a_)<2.4*R or len(HK)<1:
             y=V[:,a_:min(z_,a_+int(26*st))].copy();y[:,-2400:]*=np.linspace(1,0,2400);HK.append(y/(abs(y).max()+1e-9))
         if len(HK)==3:break
@@ -155,7 +155,7 @@ def make(name,d,seed=1):
         n=int(2*16*st);w=rng.standard_normal((2,n));t=np.arange(n)/n;y=np.stack([P.svf(c,400+8000*t**2,1.6)[1] for c in w])*t**2*.35;s.put('fx',y,at(d_,0)-n)
     for k in('snare','rim','hat'):x=s.b[k];g=abs(x).max();s.b[k]=.7*x+.45*np.round(np.repeat(x[:,::2],2,1)[:,:x.shape[1]]/g*48)/48*g      # crunch of an old sampler
     v=s.b['vox'];v=.55*f(f(v,'high',220),'low',6000,2)+(f(s.b['say'],'high',160) if 'say' in s.b else 0);s.b['vox']=v;s.b.pop('say',None);s.put('air',P.echo(v,3*st,.42,5,500,5000)*.5+P.room(v,.9)*.28+P.room(s.b.get('stab',s.bus('stab')),.8)*.3+P.room(s.b['snare'],.3)*.16+P.room(s.b.get('spark',s.bus('spark')),1.)*.3,0)
-    s.falls=[(at(b1,0),at(b1+4,0),.27),(at(b1+4,0),at(B-1,0),.4),(at(b2,0),at(D-1,0),.34)]
+    s.falls=[(at(b1,0),at(b1+4,0),.27),(at(b1+4,0),at(B-1,0),.4),(at(b2,0),at(D-1,0),.34)] if d else []
     return P.master(s,dict(kick=1.05,snare=.62,rim=.4,hat=.4,sub=.8,bass=.62,stab=.36,spark=.24,vox=.56,air=.42,fx=.35),dict(sub=.75,bass=.5,stab=.4,air=.45,vox=.12,spark=.2),keys,-10.8)
 if __name__=='__main__':
     x=make(sys.argv[1],sys.argv[2],int(sys.argv[4]) if len(sys.argv)>4 else 1);sf.write(sys.argv[3],x,R);print(sys.argv[3],round(len(x)/R,1),'s')

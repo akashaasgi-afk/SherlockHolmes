@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """The night shift, 1 January 2027, 02:15, the Architect on the deep hour: "pure rubbish, take the electronic vocal away, it is false and does not fit the style. When do you start to use what you read?"
 So: every club style is built from the lessons, with NO voice at all, in the spirit he confirmed (technoset.py: a rest never sleeps). Seed = record, the same seed gives the same record.
-  python3 tools/factory/nightset.py STYLE out.wav SEED      STYLE = deep electro breaks (built here), minimal techhouse afro progressive (groove.py without a voice), dnb trance acid (floor.py)
+  python3 tools/factory/nightset.py STYLE out.wav SEED      STYLE = deep electro breaks garage (built here, garage on ukg.py), minimal techhouse afro progressive (groove.py without a voice), dnb trance acid (floor.py)
 What each lesson became, so that it can be heard and checked:
  law 3, 14  a part comes or goes only on the line of 8 bars; the mix of two records lasts 32 beats
  law 5      the kick holds the floor, the surprise sits in bass, chords and hands (middle syncopation)
@@ -15,7 +15,7 @@ import sys,os,numpy as np,soundfile as sf
 sys.dont_write_bytecode=True;sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)))
 import produce as P,club,floor as F,groove as G
 R=P.R;hz=P.hz;f=P.f;smp=club.smp;INFO=G.INFO
-HANDS=dict(deep=('conga','bongol'),minimal=('cajon1','clave'),techhouse=('linn/conga-h','conga'),afro=('dar2','quinto'),progressive=('conga','bongoh'),electro=('808/mc25','808/hc25'),breaks=('conga','quinto'),dnb=('conga','quinto'))
+HANDS=dict(garage=('linn/stick-h','bongoh'),deep=('conga','bongol'),minimal=('cajon1','clave'),techhouse=('linn/conga-h','conga'),afro=('dar2','quinto'),progressive=('conga','bongoh'),electro=('808/mc25','808/hc25'),breaks=('conga','quinto'),dnb=('conga','quinto'))
 def awake(style,seed):
     """a rest never sleeps (his word on techno): hands roll in threes over the four, a low heart goes on, the last four bars climb into the drop"""
     old=F.finish
@@ -109,10 +109,19 @@ def breaks(seed):
     while k<32:
         d=int(pick((1,2,2,3)));rf.append((k,d,0 if k%16==0 else int(pick((0,0,12,10,7,3,5,-2)))));k+=d+int(pick((1,1,2,2,3)))
     q=dict(bpm=int(r.integers(131,138)),root=int(r.integers(28,34)),ph=tuple(al[i] for i in r.permutation(len(al))[:4]),bass=pick(('slp','ebf','upb')),horn=pick(('brs','tbn','sax','tru')),gtr=pick(('gmu','ovg','clv','fmp')),riff=rf,form=seed%4);INFO.update({a:q[a] for a in('bpm','root','bass','horn','gtr')});F.shape(q);return F.breaks(q,seed,[])
+def garage(seed):
+    import ukg
+    r=np.random.default_rng(seed*5923);pick=lambda L:L[int(r.integers(len(L)))];k=list(ukg.RIFF);i=r.permutation(len(k))[:2];fm=int(r.integers(3))
+    q=dict(bpm=int(r.integers(130,137)),sw=pick((.58,.6,.61,.62)),kit=seed%3,bass=('organ','warp','reese')[int(r.integers(3))],riff=(k[i[0]],k[i[1]]),move=pick(list(ukg.MOVE)),stab=pick(('organ','rhodes','piano','strings','guitar','harp','organ')),spark=pick(('vib','kal','mar','pan','piz','hrp','dul')),four=seed%2,up=0,form=fm,root=int(r.integers(12)))
+    F.N=112;F.A,F.b1,F.B,F.b2,F.D,F.out=((8,32,40,72,76,104),(8,40,44,68,76,104),(8,24,32,64,68,104))[fm];INFO.update(bpm=q['bpm'],root=q['root'],bass=q['bass'],stab=q['stab'],lead=q['spark'],form=fm);ukg.TABLE['n']=q;old=P.master
+    def m(s,bus,duck,keys,loud=-10.8):P.master=old;return F.finish(s,bus,duck,keys,loud)
+    P.master=m
+    try:return ukg.make('n',None,seed)
+    finally:P.master=old
 def make(style,seed):
     INFO.clear();old=awake(style,seed)
     try:
-        if style in('deep','electro','breaks'):return globals()[style](seed)
+        if style in('deep','electro','breaks','garage'):return globals()[style](seed)
         if style in('minimal','techhouse','afro','progressive'):return getattr(G,style)(seed,None)
         q=F.grow(style,seed);F.shape(q);INFO.update(bpm=q['bpm'],root=q['root'],lead=q.get('lead2',q.get('color')));return getattr(F,style)(q,seed,[])
     finally:F.finish=old
