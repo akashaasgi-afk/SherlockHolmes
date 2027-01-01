@@ -310,10 +310,12 @@ def dnb(q,seed,C):
             if z==5:s.put('saw',P.sup([nn],l*st*.95/R,det=.012,n=5,cut=(4200,1800),seed=nn,rel=.03),at(b,a%16),.5)
     words(s,C,top,[b for b in range(A+2,out,8)],.65,((0,0),(3,3),(6,7)))
     for d in(A,B,D):swell(s,d)
+    for k_,c_ in(('keys',210),('pad',260),('ans',150),('lead',180)):                # the chords and the tune leave the low middle to the bass (ears on 219, 220, 227, 231: crowded there)
+        if k_ in s.b:s.b[k_]=f(s.b[k_],'high',c_,2)
     s.b['brk']=.7*s.b['brk']+.5*P.crush(s.b['brk'],2.6,150,8500)
     if 'ans' not in s.b:s.put('ans',np.zeros((2,10)),0)
     s.put('air',P.room(s.b['ans'],.6)*.25+P.room(s.b['snare'],.5)*.16+P.echo(s.b['lead'],3*st,.42,5)*.4+P.room(s.b['lead'],1.6)*.3+P.room(s.b['keys'],1.6)*.35+(P.echo(s.b['vox'],3*st,.5,6)*.6 if 'vox' in s.b else 0),0)
-    return finish(s,dict(kick=1.05,snare=.78,hat=.3,brk=.36,perc=.25,sub=.85,bass=.5,keys=.42,ans=.55,pad=.32,lead=.5,saw=.22,vox=.4,air=.45,fx=.34),dict(sub=.8,bass=.5,keys=.25,pad=.45,lead=.1,air=.3,brk=.1,saw=.2),keys,-10.4)
+    return finish(s,dict(kick=1.05,snare=.78,hat=.3,brk=.36,perc=.25,sub=.85,bass=.5,keys=.42,ans=.55,pad=.32,lead=.5,saw=.22,vox=.4,air=.45,fx=.34),dict(sub=.97,bass=.72,keys=.3,pad=.6,lead=.1,air=.4,brk=.15,saw=.3,ans=.2),keys,-10.4,[-5.4,-3.6,-9.2,-13.2,-13.8,-16,-17.5,-19.,-22.5])
 TAB=[('acid',ACID,acid),('techno',TECHNO,techno),('trance',TRANCE,trance),('breaks',BREAKS,breaks)]
 def make(name,seed=1,stems=None):
     if name.startswith('grow-'):

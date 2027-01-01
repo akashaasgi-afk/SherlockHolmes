@@ -42,13 +42,22 @@ def make(seed):
     nb=bars//8;mid=pick(('T','T','S'));F=['I','A','A','B',mid,'A','B','M','F','F'];
     while len(F)<nb:F.insert(3 if len(F)%2 else -2,'A' if len(F)%2 else 'F') if len(F)<12 else F.insert(5,pick(('S','T','B')))
     F=F[:nb-1]+['O'] if len(F)>=nb else F
-    BIG=(lambda x:x/abs(x).max())(np.pad(smp('tai',.66),(0,0)));OD=smp('tup',.72);MD=smp('tai',1.12);SH=smp('frames',1.5);WD=smp('wood');W2=smp('wood2');KN=smp('agoh',1.5);CLP=smp('clap1');sh=pick((("x.xxx.xxx.xxx.xx"),("x.x.xxx.x.xxx.x."),("xxx.xxx.xxx.xxxx"),("x..xx.x.x..xx.xx")));A1,A2,_=DR[kind];keys=[];ost=[pick(sc)+pick((0,0,12)) for _ in range(pick((6,8,8,12)))];ost[0]=0;rif=sorted(r.choice(range(1,16),6,replace=False).tolist())+[];rif=[0]+rif;rn=[0]+[pick(sc)-pick((0,0,12)) for _ in rif[1:]]
+    HIT={};DP=[P.phrase(P.DRUM[a][i]) for a,i in(('soul',int(r.integers(4))),('funk',int(r.integers(4))))];KIT={'s':('sn1',.9),'x':('stick',.5),'h':('hc1',.42),'p':('hc2',.34),'o':('ho',.34),'r':('ride',.3),'b':('ride',.3),'t':('tmh',.8),'u':('tmm',.8),'v':('tml',.8),'k':('tml',.0)};BIG=(lambda x:x/abs(x).max())(np.pad(smp('tai',.66),(0,0)));OD=smp('tup',.72);MD=smp('tai',1.12);SH=smp('frames',1.5);WD=smp('wood');W2=smp('wood2');KN=smp('agoh',1.5);CLP=smp('clap1');sh=pick((("x.xxx.xxx.xxx.xx"),("x.x.xxx.x.xxx.x."),("xxx.xxx.xxx.xxxx"),("x..xx.x.x..xx.xx")));A1,A2,_=DR[kind];keys=[];ost=[pick(sc)+pick((0,0,12)) for _ in range(pick((6,8,8,12)))];ost[0]=0;rif=sorted(r.choice(range(1,16),6,replace=False).tolist())+[];rif=[0]+rif;rn=[0]+[pick(sc)-pick((0,0,12)) for _ in rif[1:]]
+    def strike(X,v):
+        """a skin is not a machine: a soft stroke is dark, a hard one is bright, and no two strokes have the same tone"""
+        q=int(round(4*min(1,max(0,v)))),int(rng.integers(5));K=(id(X),)+q
+        if K not in HIT:
+            w=1+(q[1]-2)*.011;y=np.interp(np.arange(0,len(X)-1,w),np.arange(len(X)),X);HIT[K]=f(y,'low',(900,1500,2800,5200,11000)[q[0]],2)*(1,1,.97,1.03,1)[q[1]]
+        return HIT[K]
     def big(b,k,g,pan=0.):
-        i=at(b,k);s.put('odo',BIG,i,g,pan);s.put('odo',OD,i,g*.7,pan)
+        i=at(b,k);s.put('odo',strike(BIG,g),i,g,pan-.08);s.put('odo',strike(OD,g),i+int(.006*R),g*.7,pan+.12)
         if g>.75:keys.append(i)
+    def drummer(b,w,v):
+        for t,x,g in DP[w]:
+            if (b%4)*16<=t<(b%4)*16+16 and x in KIT and KIT[x][1]:s.put('snr',strike(P.one(KIT[x][0]),.35+.65*g),int((b*16+t-(b%4)*16)*st),KIT[x][1]*(.35+.65*g)*v,{'h':-.25,'o':.2,'r':.3,'t':.35,'v':-.35}.get(x,0))
     def roll(b,k0,k1,a,z,X,pan=0.):
         q=k0;d=2.
-        while q<k1:u=(q-k0)/(k1-k0);s.put('tai',X,int((b*16+q)*st),a+(z-a)*u,pan+.3*(-1)**int(q*2));q+=max(.5,d*(1-u))
+        while q<k1:u=(q-k0)/(k1-k0);s.put('tai',strike(X,a+(z-a)*u),int((b*16+q)*st),a+(z-a)*u,pan+.3*(-1)**int(q*2));q+=max(.5,d*(1-u))
     def theme(b,inst,TT,tr,g,pan,bus='led'):
         for a,l,m in TT[(b//2)%4]:
             if a//16!=b%2:continue
@@ -70,16 +79,16 @@ def make(seed):
             for k,c in enumerate(pat):
                 if last and k>=8 and z not in'MI':break
                 if c=='D':big(b,k,g*(1 if k==0 else .86))
-                elif c=='d':s.put('tai',MD,at(b,k),.8*g*(.85+.25*rng.random()),.22)
+                elif c=='d':v=.8*g*(.55+.5*rng.random());s.put('tai',strike(MD,v),at(b,k),v,.22)
                 elif c=='k':s.put('wod',WD,at(b,k),.62*g,-.3)
             if last and z not in'MI':roll(b,8,16,.25,1.,MD)
         if z=='T' or z=='M':                                                # the drums talk: one asks, one answers
             lo=j%4<2;K=[x for x in range(16) if ((x*(3 if lo else 5)+e*7+j%2*3)%8)<(4 if z=='T' else 2)]
-            for k in K:s.put('tai',MD if lo else SH,at(b,k),(.75 if k%4==0 else .5)*(.8+.35*rng.random())*(1 if z=='T' else .8),-.4 if lo else .4)
+            for k in K:s.put('tai',strike(MD if lo else SH,(.9 if k%4==0 else .3+.4*rng.random())),at(b,k),(.75 if k%4==0 else .5)*(.8+.35*rng.random())*(1 if z=='T' else .8),-.4 if lo else .4)
             if j%4==3:roll(b,8,16,.2,.8,SH,.3)
         if loud and (b>=4):
             for k,c in enumerate(sh):
-                if c=='x' and not(kind==2 and k%2):s.put('shi',SH,at(b,k),(.5,.2,.34,.26)[k%4]*(.8+.35*rng.random())*(.7 if kind in(2,5) else 1),.35)
+                if c=='x' and not(kind==2 and k%2):s.put('shi',strike(SH,(.9,.35,.7,.5)[k%4]),at(b,k),(.5,.2,.34,.26)[k%4]*(.8+.35*rng.random())*(.7 if kind in(2,5) else 1),.35)
         elif z in'IMSO' and kind!=2:[s.put('shi',SH,at(b,k),(.3 if k%8==0 else .16)*(.8+.3*rng.random()),.35) for k in range(0,16,2)]
         if kind in(0,4) and loud:[s.put('kne',KN,at(b,k),v,-.45) for k,v in((0,.3),(4,.2),(6,.14),(8,.3),(12,.2),(14,.14))]
         if kind==3 and loud:[s.put('clp',CLP,at(b,k),.42,.1) for k in((4,12) if b%2 else (4,10,12))];[s.put('wod',W2,at(b,k),.5,.4) for k in(2,6,10,14)]
@@ -92,7 +101,7 @@ def make(seed):
                 m=ost[(b*16+k)//(1 if z in'BF' and kind==2 else 2)%len(ost)];s.put('acc',pluck('kot',root+m+(o if kind==5 else 0)+(12 if k%8==6 else 0),.7),at(b,k),(.5 if k%4==0 else .33)*(.8+.3*rng.random())*(.7 if kind==5 else 1)*(1.5 if z=='I' else 1),-.3+.2*(k%3))
             if last or j==3 and kind==2:
                 Q=[12*q+x for q in(1,0,-1) for x in sc[::-1]][:10];[s.put('acc',pluck('kot',root+12+x,.9),at(b,12)+int(i*.42*st),.3+.02*i,.3-.06*i) for i,x in enumerate(Q)]
-        if kind in(2,4,0,3) and z in'ABFS' and b%2==0:s.put('bas',P.inst('upb' if kind!=0 else 'ebf',root-12-(12 if root-12>43 else 0)+(5 if j==4 and z=='B' else 0),12*st/R,.3),at(b,0),.8);s.put('bas',P.inst('upb' if kind!=0 else 'ebf',root-12-(12 if root-12>43 else 0)+7,4*st/R,.1),at(b,10 if kind!=3 else 12),.55)
+        if kind in(2,4,0,3) and z in'ABFS' and b%2==0:s.put('bas',P.inst('upb' if kind!=0 else 'ebf',root-12-(12 if root-12>43 else 0)+(5 if j==4 and z=='B' else 0),12*st/R,.3),at(b,0),.8);s.put('bas',P.inst('upb' if kind!=0 else 'ebf',root-12-(12 if root-12>43 else 0)+7,4*st/R,.1),at(b,10 if kind!=3 else 12),.55);kind in(0,3) and [s.put('bas',P.inst('upb',root-12-(12 if root-12>43 else 0)+m,3*st/R,.08),at(b+1,k),v) for k,m,v in((0,0,.8),(6,7,.55),(8,0,.7),(14,-2 if 10 in sc else 7,.5))]
         if kind==1 and z in'IM':
             for k in range(0,16):s.put('acc',pluck('sha',root+ost[k%len(ost)],.22,0,.04),at(b,k),(.75 if k%4==0 else .5)*(.8+.3*rng.random()),-.2)
         if kind==1 and z not in'IMT':
@@ -100,16 +109,14 @@ def make(seed):
             for k in((0,3,6,8,10,12,14) if z in'BF' else (0,6,8,14)):s.put('bas',P.inst('ebf',n,1.8*st/R,.03),at(b,k),.9 if k in(0,8) else .7)
             for k in((0,3,6,10) if z!='F' else (0,2,3,6,8,10,11,14)):
                 for m,p in((0,-.55),(7,-.45),(12,.5)):s.put('gtr',P.inst('ovg' if z in'BF' else 'gmu',n+12+m,(2.6 if z in'BF' else .8)*st/R,.03),at(b,k),.5,p)
-            for k in(4,12):s.put('snr',D_,at(b,k),.95)
-            for k in range(0,16,2):s.put('shi',P.one('ride' if z=='F' else 'hc1'),at(b,k),.3 if k%4 else .42,-.3)
+            drummer(b,1,1. if z!='F' else 1.15)
             if j==0:s.put('snr',P.one('crash'),at(b,0),.4,.3)
         if kind==5 and z not in'IT':
             n=root-12+o;n-=12*(n>43);ch=(0,4,7,11,14) if o%12 in(0,5) else (0,3,7,10,14)
             for k,l in(((0,3),(6,2),(10,4)) if b%2 else ((0,5),(7,2),(11,3))):[s.put('gtr',P.inst('fmp',root+o+m,l*st/R,.1),at(b,k),.34,p) for m,p in zip(ch,(-.4,-.2,0,.2,.4))]
-            for k,m in((0,0),(3,0),(6,12),(8,7),(10,0),(11,10 if 3 in ch else 7),(14,12)):s.put('bas',P.inst('slp',n+m,1.3*st/R,.04),at(b,k),.85 if k%8==0 else .6)
+            for k,m in((0,0),(3,0),(6,12),(8,7),(10,0),(11,10 if 3 in ch else 7),(14,12)):s.put('bas',P.inst('upb',n+m,1.8*st/R,.05),at(b,k),.95 if k%8==0 else .7)
             if z!='M':
-                for k in(4,12):s.put('snr',P.one('sn2'),at(b,k),.8)
-                for k in range(16):s.put('shi',P.one('hc1'),at(b,k),(.4,.14,.3,.18)[k%4],-.3)
+                drummer(b,0,.9)
         # the tune: first alone, then together an octave apart, in the rest the other instrument has it
         tr=0
         if z=='A':theme(b,LD,T,tr,.9,.05)
@@ -122,7 +129,7 @@ def make(seed):
         if z=='O' and last:big(b,0,1.);break
     for k in('kick','vox'):s.put(k,np.zeros((2,10)),0)
     wet=lambda k,a,g:P.room(s.b[k],a)*g if k in s.b else 0
-    s.put('air',wet('led',2.,.22)+wet('an2',1.6,.26)+wet('acc',1.2,.22)+wet('odo',1.6,.2)+wet('tai',1.1,.25)+wet('wod',1.2,.3)+wet('kne',1.5,.2)+wet('shi',.5,.15)+wet('snr',.7,.15),0)
+    s.put('air',wet('led',2.,.22)+wet('an2',1.6,.26)+wet('acc',1.2,.22)+wet('odo',2.2,.34)+wet('tai',1.8,.42)+wet('wod',1.6,.36)+wet('kne',1.5,.2)+wet('shi',.5,.15)+wet('snr',.7,.15),0)
     s.want=[-9.5,-5.6,-7,-7.8,-8.8,-11,-14,-17.5,-22] if kind not in(1,5) else [-5.5,-4.2,-7.8,-10.5,-12.5,-14,-16,-18.5,-22]
     return P.master(s,dict(odo=1.,tai=.66,shi=.52,wod=.56,kne=1.,clp=.6,acc=.64,bas=.62,gtr=.36,snr=.55,led=.38 if LD!='sha' else .46,an2=.46,air=.5),dict(bas=.45,gtr=.25,acc=.15,air=.2),keys,-11.2)
 if __name__=='__main__':
