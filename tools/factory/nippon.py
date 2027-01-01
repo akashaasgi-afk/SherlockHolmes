@@ -10,16 +10,23 @@ Every tune grows from the seed: no song of anybody is copied."""
 import sys,os,json,numpy as np,soundfile as sf
 sys.dont_write_bytecode=True;sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)))
 import produce as P,club
-R=P.R;hz=P.hz;f=P.f;smp=club.smp;INFO={}
+R=P.R;hz=P.hz;f=P.f;smp=club.smp;INFO={};VAR=np.random.default_rng(1)
 def src(i,m):h=hz(m);n=min(P.PITCH[i],key=lambda q:abs(np.log(q[1]/h)));return P.one(n[0]),h/n[1]
 def blow(i,m,sec,rng,slide=True):
     """a wind note as long as it must be: the steady middle of the recording goes round, the pitch slides in from below and shakes late"""
     x,r=src(i,m);n=int(sec*R);t=np.arange(n)/R;c=np.zeros(n)
     if slide:c-=(1.6 if rng.random()<.4 else .7)*np.exp(-t/.045)
     c+=.28*np.sin(2*np.pi*5.1*t+1)*np.clip((t-.38)/.5,0,1);c-=.9*np.clip((t-sec+.09)/.09,0,1)*(rng.random()<.5);p=np.cumsum(r*2**(c/12));a,b=int(.45*R),min(len(x)-10,int(1.25*R));L=b-a;w=int(.12*R)
-    y=x.copy();k=np.linspace(0,1,w);y[b-w:b]=x[b-w:b]*(1-k)**.5+x[a-w:a]*k**.5;q=np.where(p<b,p,a+(p-a)%L);o=np.interp(q,np.arange(len(y)),y);e=np.minimum(1,t/.02)*np.minimum(1,(t[-1]-t)/.07)*(.72+.28*np.clip(t/.5,0,1));return o*e
+    y=x.copy();k=np.linspace(0,1,w);y[b-w:b]=x[b-w:b]*(1-k)**.5+x[a-w:a]*k**.5;q=np.where(p<b,p,a+(p-a)%L);o=np.interp(q,np.arange(len(y)),y);e=np.minimum(1,t/.02)*np.minimum(1,(t[-1]-t)/.07)*(.72+.28*np.clip(t/.5,0,1))
+    # the breath of the player: air round the tone, a puff at the start, more air when the note is soft; the level of the tone is never quite still
+    w=rng.standard_normal(n);h=hz(m);br=f(w,'band',(h*.9,min(9000,h*5)),2);br/=abs(br).max()+1e-9;lv=abs(o).max()+1e-9
+    sl=np.interp(t,np.arange(0,sec+.3,.11),1+.1*rng.standard_normal(len(np.arange(0,sec+.3,.11))));return (o*sl+lv*br*(.13+.5*np.exp(-t/.035)))*e
 def pluck(i,m,sec,bend=0.,rel=.12):
-    x,r=src(i,m);n=int(min(sec,1.7/max(r,.5))*R);t=np.arange(n)/R;c=bend*np.clip((t-.09)/.07,0,1)*np.exp(-np.maximum(0,t-.3)/.25);y=np.interp(np.cumsum(r*2**(c/12)),np.arange(len(x)),x,right=0);k=min(n,int(rel*R));y[-k:]*=np.linspace(1,0,k);return y
+    x,r=src(i,m);r*=2**(VAR.normal(0,.05)/12);n=int(min(sec,1.7/max(r,.5))*R);t=np.arange(n)/R;c=bend*np.clip((t-.09)/.07,0,1)*np.exp(-np.maximum(0,t-.3)/.25);y=np.interp(np.cumsum(r*2**(c/12)),np.arange(len(x)),x,right=0);k=min(n,int(rel*R));y[-k:]*=np.linspace(1,0,k)
+    # no two strokes alike: another place on the string (a comb), another hardness (dark or bright), the plectrum on the skin, the wood of the body
+    d=max(2,int(R/hz(m)*VAR.uniform(.09,.3)));y[d:]-=.55*y[:-d].copy();y=f(y,'low',float(np.clip(VAR.normal(6200 if i=='sha' else 4800,1500),2200,10000)),1);a=abs(y).max()+1e-9
+    c=int(.022*R);tick=VAR.standard_normal(c)*np.exp(-np.arange(c)/R/.004);y[:c]+=a*(.34 if i=='sha' else .14)*f(tick,'band',(500,4200),2)[:len(y[:c])]
+    b=f(y,'band',(170,420),2);return (y+.7*b)/a*.8
 def tune(r,sc,lo,hi,rh):
     """four parts of two bars: A, A with another end, B higher, A with the home note"""
     Q=[12*o+x for o in(-1,0,1,2) for x in sc if lo<=12*o+x<=hi];home=[j for j,x in enumerate(Q) if x%12==0];fifth=[j for j,x in enumerate(Q) if x%12==7]
@@ -34,7 +41,7 @@ def tune(r,sc,lo,hi,rh):
     a=part(home[len(home)//2],rh[:2],fifth);e=[x for x in a if x[0]<16]+part(min(home[-1],len(Q)-3),(rh[0],rh[1]),home)[len(rh[0]):];b=part(min(len(Q)-1,home[-1]+1),rh[2:4],fifth);e[-1]=(e[-1][0],e[-1][1],min((Q[j] for j in home),key=lambda x:abs(x-e[-2][2])));return [a,e,b,e]
 DR={0:("D...d.k.d...D...","D.d.d.k.D.d.D.dk",.0),1:("D.....D.D...D.k.","D..D..D.D..D.D.d",.0),2:("D.......d.....d.","D.....d.d...k.d.",.0),3:("D..kd..kD..kd.dk","D..kD..kd.dkD.D.",.0),4:("D..d..D.k.d.D.dk","D.ddD.ddk.k.D.D.",.0),5:("D.........D.....","D.....D...D...d.",.0)}
 def make(seed):
-    kind=seed%6;r=np.random.default_rng(seed*9973);pick=lambda L:L[int(r.integers(len(L)))]
+    global VAR;VAR=np.random.default_rng(seed*31);kind=seed%6;r=np.random.default_rng(seed*9973);pick=lambda L:L[int(r.integers(len(L)))]
     bpm=int(r.integers(*((126,139),(134,149),(98,109),(110,121),(120,133),(106,117))[kind]));sw=(.54,.5,.5,.64,.5,.55)[kind];bars=8*max(10,round(212/(240/bpm)/8));s=P.Song(bpm,bars,sw);P.rng=np.random.default_rng(seed);rng=P.rng;at=s.at;st=s.st
     sc=((0,3,5,7,10),pick(((0,2,3,7,8),(0,3,5,7,10))),(0,1,5,7,8),pick(((0,3,5,7,10),(0,2,5,7,9))),pick(((0,1,5,7,8),(0,3,5,7,10))),(0,2,4,7,9))[kind];root=int(r.integers(50,57));root-=12*(root>=56)
     RH=[(0,4,6,8,12),(0,3,6,8,12),(0,4,8,10,12,14),(0,2,4,8,12),(0,6,8,12),(0,4,7,8,12),(0,2,4,6,8,12)];SL=[(0,8),(0,6,8),(0,4,8),(0,8,12),(0,12)];rh=[pick(SL if kind in(2,4) else RH) for _ in range(4)];T=tune(r,sc,-5,17,rh);T2=tune(r,sc,-5,17,[pick(SL) for _ in range(4)])
