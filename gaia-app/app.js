@@ -20,7 +20,7 @@ const CPT=CAMS.flatMap(([n,x,y,c,s])=>Array.from({length:Math.round(c/22)},()=>[
 const ON={people:1,tsunami:1,flood:1,storm:1,light:1,quake:1,volcano:1,fire:0,power:1,net:1,cam:0,sun:1};
 $('radio').onclick=e=>{const b=e.currentTarget,on=b.getAttribute('aria-pressed')!=='true';b.setAttribute('aria-pressed',on);$('rt').textContent=on?L.on:L.radio};
 const NEED={en:'I need',bg:'Трябва ми',es:'Necesito',sw:'Nahitaji'};
-function nt(t){$('nt').firstElementChild.textContent=t;$('nt').setAttribute('font-size',Math.min(54,300/Math.max(4,t.length)));$('need').setAttribute('aria-label',t)}
+function nt(t){$('nt').firstElementChild.textContent=t.replace(/^I /,'l ');$('nt').setAttribute('font-size',Math.min(54,300/Math.max(4,t.length)));$('need').setAttribute('aria-label',t)}
 function setLang(k){lg=k;L=LANG[k];U=L.u;try{localStorage.setItem('gaia-lang',k)}catch{}document.documentElement.lang=k;
  $('lg').textContent=k.toUpperCase();$('lg').setAttribute('aria-label',U.lang);$('lb').textContent=L.layers;$('rt').textContent=$('radio').getAttribute('aria-pressed')==='true'?L.on:L.radio;
  if(!ring)nt(NEED[k]);$('sol').textContent=zoom<.3?X().e:X().s;$('note').textContent=self.__RT&&/^gaia-app\./.test(location.hostname)?RT[k].jp:U.note;$('pc').hidden=true;
