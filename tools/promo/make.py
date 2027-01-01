@@ -13,10 +13,10 @@ css='''<style>*{box-sizing:border-box;margin:0}body{width:1080px;height:1920px;f
 .n{position:absolute;left:0;right:0;top:78px;font-size:30px;font-weight:700;letter-spacing:.14em}
 .e{position:absolute;left:0;right:0;top:985px;height:935px;background:linear-gradient(transparent,#12062b 18%)}.e img{width:430px;border-radius:28px;margin-top:135px}.c{font-size:62px;font-weight:900;margin-top:20px}.u{font-size:35px;font-weight:700;color:TINT;margin-top:8px}.k{position:absolute;left:50%;top:1012px;transform:translateX(-50%);white-space:nowrap;background:#ffe14a;color:#1a0423;border-radius:99px;padding:14px 38px;font-size:38px;font-weight:800;box-shadow:0 0 50px #ffe14a88}.a{position:absolute;left:0;right:0;top:1660px;font-size:26px;font-weight:600;opacity:.85}</style>'''
 css=css.replace('TINT',S.get('tint','#ffd9a0'))
-N='<div class="n">GAIASPEAK IN SOUND WAVES</div>';A='<div class="a">DJ, voice and music made with AI</div>'
-E=html.escape
+N='<div class="n">GAIASPEAK IN SOUND WAVES</div>';E=html.escape
+A='<div class="a">'+E(S.get('small','DJ, voice and music made with AI'))+'</div>'
 pages=[css+N+f'<div class="t"><div class="s">{E(a)}</div><div class="b">{E(b)}</div></div>'+A for _,a,b in S['scenes']]
-pages.append(css+N+f'<div class="t"><div class="b" style="font-size:80px">{E(S["cta"])}</div></div><div class="e"><img src="qr.png"><div class="c">{E(S["sub"])}</div><div class="u">{E(S["address"])}</div></div>')
+pages.append(css+N+f'<div class="t"><div class="b" style="font-size:80px">{E(S["cta"])}</div></div><div class="e"><img src="qr.png"><div class="c">{E(S["sub"])}</div><div class="u">{E(S["address"])}</div></div>'+(A.replace('class="a"','class="a" style="top:1785px"') if S.get('small') else ''))
 pages.append(css+'<div class="k">))) Sound code playing now (((</div>')   # shown only while the code sounds
 from playwright.sync_api import sync_playwright
 with sync_playwright() as p:
