@@ -66,6 +66,9 @@ His words: "Electronic beeping, no sync, no rhythm, no bass, no life, no vocals.
 37. **Five seconds.** Somebody who hears five seconds names the style. The sound that leads: drum and bass a rolling acoustic break; breaks a chopped one; techno the kick with its rumble; tech house the rolling bass and dry percussion; minimal the small percussion, never a bleep; garage the swung two-step; electro the 808; acid the 303; trance the big tune; deep the warm chord; afro the hand drums; progressive the slowly opening sound.
 38. **One complaint is about what he hears, not about everything.** His word on the false voice was about the deep hour; we took the voices off twelve styles, also records he had praised himself. A record he praised carries `"human"` in its list and leaves the air only on his own word.
 
+39. **M The bass belongs to the chord** (the Architect, 1 January 2027, 12:38: "complete dissonance, no life, I do not approve them"). Never dice for the bass. `harmony.py` corrects it, `notes.py STYLE SEED` proves it: bass outside the key 0%, bass a half tone against the chord 0%. Read in: Open Music Theory (chord tones on strong beats, scales). Before: deep up to 30%, electro up to 65%.
+40. **One record first.** No new batches. One model record of a style, from one lesson, until the Architect says yes; then more in its spirit. Approved by him so far: techno (`technoset.py`, 31 December) and the records marked `"human"`. Numbers only find faults.
+
 ### Used: what was read, what it became, where to hear it
 | Read | Became (file) | Hear it |
 |---|---|---|
