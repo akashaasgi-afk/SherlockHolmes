@@ -132,7 +132,9 @@
 "new": "shape 0, taiko and no answers",
 "made": "2026-12-31",
 "air": "2026-12-31T20:00:00Z",
-"human": "his order and choice of the spirit"
+"human": "his order and choice of the spirit",
+"hot": 68.32,
+"hotof": 198.24
 },
 {
 "id": "techno-s-northwind",
@@ -149,7 +151,9 @@
 "new": "shape 0, choir and no answers",
 "made": "2026-12-31",
 "air": "2026-12-31T20:00:00Z",
-"human": "his order and choice of the spirit"
+"human": "his order and choice of the spirit",
+"hot": 141.49,
+"hotof": 202.63
 },
 {
 "id": "techno-s-foundry",
@@ -166,7 +170,9 @@
 "new": "shape 1, anvil and brake answers",
 "made": "2026-12-31",
 "air": "2026-12-31T20:00:00Z",
-"human": "his order and choice of the spirit"
+"human": "his order and choice of the spirit",
+"hot": 122.59,
+"hotof": 195.41
 },
 {
 "id": "techno-s-pulse",
@@ -183,7 +189,9 @@
 "new": "shape 2, drone and conga answers",
 "made": "2026-12-31",
 "air": "2026-12-31T20:00:00Z",
-"human": "his order and choice of the spirit"
+"human": "his order and choice of the spirit",
+"hot": 82.94,
+"hotof": 199.68
 },
 {
 "id": "techno-s-thunder",
@@ -200,7 +208,9 @@
 "new": "shape 3, taiko and tom answers",
 "made": "2026-12-31",
 "air": "2026-12-31T20:00:00Z",
-"human": "his order and choice of the spirit"
+"human": "his order and choice of the spirit",
+"hot": 123.48,
+"hotof": 196.82
 },
 {
 "id": "techno-s-temple",
@@ -217,7 +227,9 @@
 "new": "shape 1, choir and clave answers",
 "made": "2026-12-31",
 "air": "2026-12-31T20:00:00Z",
-"human": "his recorded voice inside the track; his order and choice of the spirit"
+"human": "his recorded voice inside the track; his order and choice of the spirit",
+"hot": 82.34,
+"hotof": 198.24
 },
 {
 "id": "techno-s-comet",
@@ -234,7 +246,9 @@
 "new": "shape 4, bell and kal answers",
 "made": "2026-12-31",
 "air": "2026-12-31T20:00:00Z",
-"human": "his order and choice of the spirit"
+"human": "his order and choice of the spirit",
+"hot": 149.14,
+"hotof": 194.04
 },
 {
 "id": "techno-s-engine",
@@ -251,7 +265,9 @@
 "new": "shape 2, clap and cow answers",
 "made": "2026-12-31",
 "air": "2026-12-31T20:00:00Z",
-"human": "his order and choice of the spirit"
+"human": "his order and choice of the spirit",
+"hot": 81.15,
+"hotof": 195.41
 },
 {
 "id": "techno-s-caravan",
@@ -268,7 +284,9 @@
 "new": "shape 4, taiko and dar answers",
 "made": "2026-12-31",
 "air": "2026-12-31T20:00:00Z",
-"human": "his order and choice of the spirit"
+"human": "his order and choice of the spirit",
+"hot": 154.67,
+"hotof": 201.14
 },
 {
 "id": "techno-s-waves",
@@ -285,7 +303,9 @@
 "new": "shape 3, drone and agogo answers",
 "made": "2026-12-31",
 "air": "2026-12-31T20:00:00Z",
-"human": "his recorded voice inside the track; his order and choice of the spirit"
+"human": "his recorded voice inside the track; his order and choice of the spirit",
+"hot": 53.91,
+"hotof": 196.82
 },
 {
 "id": "techno-s-glacier",
@@ -302,7 +322,9 @@
 "new": "shape 0, bell and mar answers",
 "made": "2026-12-31",
 "air": "2026-12-31T20:00:00Z",
-"human": "his order and choice of the spirit"
+"human": "his order and choice of the spirit",
+"hot": 139.41,
+"hotof": 199.68
 },
 {
 "id": "techno-s-bonfire",
@@ -319,7 +341,9 @@
 "new": "shape 1, anvil and bongo answers",
 "made": "2026-12-31",
 "air": "2026-12-31T20:00:00Z",
-"human": "his order and choice of the spirit"
+"human": "his order and choice of the spirit",
+"hot": 82.34,
+"hotof": 198.24
 },
 {
 "id": "techno-s-roots",
@@ -336,7 +360,9 @@
 "new": "shape 2, choir and did answers",
 "made": "2026-12-31",
 "air": "2026-12-31T20:00:00Z",
-"human": "his order and choice of the spirit"
+"human": "his order and choice of the spirit",
+"hot": 81.15,
+"hotof": 195.41
 },
 {
 "id": "techno-s-morning",
@@ -353,6 +379,8 @@
 "new": "shape 4, bell and tbn answers",
 "made": "2026-12-31",
 "air": "2026-12-31T20:00:00Z",
-"human": "his order and choice of the spirit"
+"human": "his order and choice of the spirit",
+"hot": 151.3,
+"hotof": 196.82
 }
 ]
