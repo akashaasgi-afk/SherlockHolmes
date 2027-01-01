@@ -119,11 +119,15 @@ def garage(seed):
     try:return ukg.make('n',None,seed)
     finally:P.master=old
 def make(style,seed):
-    INFO.clear();old=awake(style,seed)
+    INFO.clear()
+    if style=='techno':                                          # his measure: technoset.py with a row grown from rules, answers and all
+        import technoset as Z
+        r=np.random.default_rng(seed*911);q=F.grow('techno',seed);F.shape(dict(form=0));q.update(seed=seed,form=int(r.integers(5)),add=('brake','conga','tom','clave','kal','cow','dar','agogo','mar','bongo','did')[int(r.integers(11))]);Z.T['n']=q;INFO.update(bpm=q['bpm'],root=q['root'],colour=q['color'],answer=q['add'],stab=q['stab']);return Z.make('n')
+    old=awake(style,seed)
     try:
         if style in('deep','electro','breaks','garage'):return globals()[style](seed)
         if style in('minimal','techhouse','afro','progressive'):return getattr(G,style)(seed,None)
         q=F.grow(style,seed);F.shape(q);INFO.update(bpm=q['bpm'],root=q['root'],lead=q.get('lead2',q.get('color')));return getattr(F,style)(q,seed,[])
     finally:F.finish=old
 if __name__=='__main__':
-    a=sys.argv;x=make(a[1],int(a[3]));sf.write(a[2],x,R);import json;json.dump({k:(list(v) if isinstance(v,tuple) else v) for k,v in INFO.items()},open(a[2]+'.json','w'),default=str);print(a[2],round(len(x)/R,1),'s',INFO,flush=True)
+    a=sys.argv;x=make(a[1],int(a[3]));INFO['marks']=[F.A,F.b1,F.B,F.b2,F.D,F.out];INFO['marks']=[F.A,F.b1,F.B,F.b2,F.D,F.out];sf.write(a[2],x,R);import json;json.dump({k:(list(v) if isinstance(v,tuple) else v) for k,v in INFO.items()},open(a[2]+'.json','w'),default=str);print(a[2],round(len(x)/R,1),'s',INFO,flush=True)
