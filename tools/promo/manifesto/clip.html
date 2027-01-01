@@ -1,0 +1,15 @@
+<!DOCTYPE html><meta charset=utf-8><style>*{box-sizing:border-box;margin:0}body{width:1080px;height:1920px;background:#0b0a08;color:#f4ecd8;font-family:Montserrat;overflow:hidden;position:relative;text-align:center}
+#g{position:absolute;inset:0}#l{position:absolute;left:140px;top:210px;width:800px;height:800px}#x{position:absolute;left:60px;right:60px;top:1060px;height:520px;display:grid;place-items:center}#x div{font-size:104px;font-weight:900;line-height:1.06;text-wrap:balance}#x i{font-style:normal;color:#e6c464}
+#q{position:absolute;left:330px;top:1290px;width:420px;border-radius:26px}#u{position:absolute;left:0;right:0;top:1725px;font-size:33px;font-weight:700;color:#e6c464}.n{position:absolute;left:0;right:0;top:96px;font-size:31px;font-weight:700;letter-spacing:.2em}.ft{position:absolute;left:20px;right:20px;bottom:66px;font-size:25px;font-weight:500;color:#b3a88e}</style>
+<canvas id=g width=1080 height=1920></canvas><div class=n>GAIASPEAK MANIFESTO</div><img id=l src=logo.svg><div id=x></div><img id=q src=qr.svg><div id=u>sherlock.gaiaspeakecosystem.com/manifesto</div><div class=ft>Ad. GaiaSpeak Ecosystem LLC (Wyoming). Voice made with AI. These are our goals.</div>
+<script>
+const S=['The future belongs to <i>awake souls</i>','No algorithm of <i>outrage</i>','No feed made for <i>addiction</i>','Only content that <i>lifts the world</i>','Courage. Growth. <i>Care for the forgotten</i>','Animals. Forests. <i>Oceans</i>','No investor who <i>takes control</i>','Built to <i>outlast</i> its builders','Read our manifesto'];
+const C=['#c9a84c','#a33a2a','#7a4bb0','#e0b94a','#d9784a','#3f9a6a','#4a7fb5','#c9a84c','#c9a84c'],c=document.getElementById('g').getContext('2d'),$=i=>document.getElementById(i),e=x=>x<0?0:x>1?1:1-(1-x)**3;
+const P=[...Array(150)].map((_,k)=>{const f=a=>{const r=Math.sin(k*a)*1e4;return r-Math.floor(r)};return [f(97.3)*1080,f(41.7)*1920,1.5+f(13.1)*4,30+f(7.7)*90]});
+function draw(t,T){let i=0;while(i<8&&t>=T[i+1][0]-.1)i++;const u=t-(i?T[i][0]-.1:0),a=i?e(u/.22):1,end=i==8;
+c.fillStyle='#0b0a08';c.fillRect(0,0,1080,1920);const G=c.createRadialGradient(540,610,60,540,610,1000);G.addColorStop(0,C[i]+(i?'88':'77'));G.addColorStop(1,'#0b0a0800');c.globalAlpha=.55+.45*a;c.fillStyle=G;c.fillRect(0,0,1080,1920);c.globalAlpha=1;
+for(const[x,y,r,v]of P){const Y=(y-t*v+19200)%1920;c.globalAlpha=.25+.3*Math.sin(t*2+x);c.fillStyle='#f4ecd8';c.beginPath();c.arc(x+Math.sin(t+y)*14,Y,r,0,7);c.fill()}c.globalAlpha=1;
+for(let k=0;k<4;k++){const w=(t*.4+k/4)%1;c.strokeStyle=C[i];c.globalAlpha=(1-w)*.6;c.lineWidth=5;c.beginPath();c.arc(540,610,360+w*420,0,7);c.stroke()}c.globalAlpha=1;
+const z=(i%2?1.16:1)+u*.035+(i?.14*(1-e(u/.35)):0);$('l').style.transform=end?`translateY(-40px) scale(${.95+u*.01})`:`scale(${z}) rotate(${(i%2?1:-1)*(1-a)*3}deg)`;
+$('x').style.top=end?'985px':'1060px';$('x').style.height=end?'260px':'520px';$('x').innerHTML=`<div style="opacity:${a};transform:scale(${1.18-.18*a})">${S[i]}</div>`;$('q').style.opacity=$('u').style.opacity=end?a:0}
+</script>
