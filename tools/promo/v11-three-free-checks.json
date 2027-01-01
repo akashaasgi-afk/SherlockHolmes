@@ -1,0 +1,30 @@
+{
+ "film": "noir.mp4",
+ "music": "music-jz.mp3",
+ "mvol": 0.6,
+ "voice": "am_onyx",
+ "speed": 1.0,
+ "pitch": -1,
+ "bass": 3,
+ "gap": 0.22,
+ "code": "V04",
+ "url": "https://sherlock.gaiaspeakecosystem.com/?s=v11#company-checks",
+ "small": "Sherlock Holmes Investigations is a trading name of GaiaSpeak Ecosystem LLC (Wyoming), 30 N Gould St, Sheridan, WY 82801, USA. info@gaiaspeakecosystem.com. Made with AI. Not connected with Companies House.",
+ "lines": [
+  {"say": "Paying a deposit to a UK company? Three free checks first.", "cap": "Paying a deposit?<br><i>3 free checks first</i>", "film": [9.2, 11.2]},
+  {"say": "Open the free Companies House register, and type the name.", "cap": "Open the free<br><i>Companies House register</i>", "film": [3.2, 5.2]},
+  {"say": "One. Is the company active?", "cap": "1. Is the company<br><i>active</i>?", "film": [5.2, 6.6]},
+  {"say": "Two. Are its accounts overdue?", "cap": "2. Are its accounts<br><i>overdue</i>?", "film": [6.6, 7.8]},
+  {"say": "Three. Who are the directors, and since when?", "cap": "3. Who are the directors,<br>and <i>since when</i>?", "film": [7.8, 9.0]},
+  {"say": "Want a person to read it with you? That is our work.", "cap": "Want a person to<br><i>read it with you</i>?", "film": [11.4, 14.0]}
+ ],
+ "endsay": "Bring us your question.",
+ "endfilm": [12.0, 14.6],
+ "title": "Check before you pay",
+ "sub": "Sherlock Holmes Investigations",
+ "cta": "Scan and ask",
+ "address": "sherlock.gaiaspeakecosystem.com",
+ "note": "The register is public and free to search yourself. Our company check: £100 including all taxes, for one UK company, whatever the result. The report shows what is registered. It is not a guarantee of trustworthiness. Sherlock Holmes Investigations is a trading name of GaiaSpeak Ecosystem LLC (Wyoming), 30 N Gould St, Sheridan, WY 82801, USA. info@gaiaspeakecosystem.com. Made with AI. Not connected with Companies House.",
+ "captop": 1230,
+ "foot": 1480
+}

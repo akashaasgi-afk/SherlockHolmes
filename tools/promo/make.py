@@ -1,5 +1,6 @@
 """Vertical promo clip (1080x1920) of DJ Gaia, cut on the beat of her own song. All free.
-python3 make.py SPEC.json OUT.mp4   spec: song, bpm, at (first beat, sec), url, scenes [[clip, small, BIG]], end [clips], cta, sub, address"""
+python3 make.py SPEC.json OUT.mp4   spec: song, bpm, at (first beat, sec), url, scenes [[clip, small, BIG]], end [clips], cta, sub, address
+hook (optional): [[clip, start sec, zoom], ...] = quick shots on the beat in place of the picture of the first scene, each starts inside the move and pushes in; the first words stand from frame 1"""
 import json,subprocess,sys,tempfile,pathlib,html
 import segno
 R=pathlib.Path(__file__).resolve().parents[2]/'radio'
@@ -29,12 +30,19 @@ for i,c in enumerate(clips):
     cmd+=['-i',str(R/f'dj-{c}.mp4')]
     # the clip is 8 beats in 4 s; stretched to 8 beats of the song. Soft copy behind, sharp picture in front with melted edges
     f.append(f"[{i}:v]setpts=PTS*{seg/4:.6f},fps=30,trim=duration={seg:.5f},setpts=PTS-STARTPTS,split[x{i}][y{i}];[x{i}]scale=270:480:force_original_aspect_ratio=increase,crop=270:480,boxblur=14:2,scale=1080:1920,eq=brightness=-0.16{HUE}[z{i}];[y{i}]scale=1180:-2:flags=lanczos,crop=1080:1500,format=yuva420p,geq=lum='lum(X,Y)':cb='cb(X,Y)':cr='cr(X,Y)':a='255*min(1,min(Y/150,(1500-Y)/190))'[w{i}];[z{i}][w{i}]overlay=0:330,format=yuv420p[v{i}]")
+H=S.get('hook',[])
+if H:   # every clip begins and ends in a blurred step between two moves, so a shot must start at 0.5 s or later and end before 3.4 s of the clip
+    w=seg/len(H);f[0]='[0:v]nullsink'
+    for j,(c,a,z) in enumerate(H):
+        x=f"movie='{R/f'dj-{c}.mp4'}',trim=start={a},setpts=(PTS-STARTPTS)*{seg/4:.6f},fps=30,trim=duration={w:.5f},setpts=PTS-STARTPTS,split[hx{j}][hy{j}];[hx{j}]scale=270:480:force_original_aspect_ratio=increase,crop=270:480,boxblur=14:2,scale=1080:1920,eq=brightness=-0.16{HUE}[hz{j}];"
+        f.append(x+f"[hy{j}]scale=2360:-2:flags=lanczos,crop=2160:3000:100:30,zoompan=z='{z}*(1+0.10*on/{w*30:.3f})':x='(iw-iw/zoom)*0.52':y='(ih-ih/zoom)*0.10':d=1:s=1080x1500:fps=30,format=yuva420p,geq=lum='lum(X,Y)':cb='cb(X,Y)':cr='cr(X,Y)':a='255*min(1,min(Y/150,(1500-Y)/190))'[hw{j}];[hz{j}][hw{j}]overlay=0:330,format=yuv420p,setsar=1[h{j}]")
+    f.append(''.join(f'[h{j}]' for j in range(len(H)))+f'concat=n={len(H)}:v=1:a=0,trim=duration={seg:.5f},setpts=PTS-STARTPTS[v0]')
 f.append(''.join(f'[v{i}]' for i in range(n))+f'concat=n={n}:v=1:a=0[c0]')
 k=len(S['scenes'])
 for i in range(k+1):
     cmd+=['-loop','1','-framerate','30','-t',f'{tot:.4f}','-i',str(d/f'{i}.png')]
     a=i*seg;z=tot if i==k else (i+1)*seg
-    f.append(f"[{n+i}:v]format=rgba,fade=in:st={a:.4f}:d=0.2:alpha=1[o{i}];[c{i}][o{i}]overlay=0:0:enable='between(t,{a:.4f},{z-.001:.4f})'[c{i+1}]")
+    f.append(f"[{n+i}:v]format=rgba{'' if H and i==0 else f',fade=in:st={a:.4f}:d=0.2:alpha=1'}[o{i}];[c{i}][o{i}]overlay=0:0:enable='between(t,{a:.4f},{z-.001:.4f})'[c{i+1}]")
 # the code: ggwave AUDIBLE_NORMAL, because the networks cut everything above about 16 kHz and the high code of the radio dies there
 CT=[k*seg+.25,(k+1)*seg-.25];CL=1.6
 cmd+=['-loop','1','-framerate','30','-t',f'{tot:.4f}','-i',str(d/f'{k+1}.png')]

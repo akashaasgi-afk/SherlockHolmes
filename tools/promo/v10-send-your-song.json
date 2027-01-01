@@ -1,0 +1,21 @@
+{
+ "song": "techno-s-waves",
+ "bpm": 138,
+ "beats": 8,
+ "at": 139.1304,
+ "tint": "#ffd9a0",
+ "url": "https://sherlock.gaiaspeakecosystem.com/radio/?s=v10",
+ "hook": [["heart", 0.9, 1.35], ["kiss", 2.0, 1.0], ["peace", 0.9, 1.35], ["dance", 1.5, 1.0]],
+ "scenes": [
+  ["dance", "Did you make a song?", "Send it to DJ Gaia"],
+  ["peace", "On the radio page, tap", "Send your song"],
+  ["ear", "Gaia listens first", "Fitting songs go on air"],
+  ["heart", "It stays yours", "You keep all your rights"],
+  ["dance", "Free both ways", "You pay nothing, we pay nothing"]
+ ],
+ "end": ["kiss", "peace"],
+ "cta": "Send us your song",
+ "sub": "Scan and send it",
+ "address": "sherlock.gaiaspeakecosystem.com/radio",
+ "cvol": 0.22
+}
