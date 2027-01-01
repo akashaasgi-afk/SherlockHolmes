@@ -118,8 +118,9 @@ def garage(seed):
     P.master=m
     try:return ukg.make('n',None,seed)
     finally:P.master=old
+AHEAD=dict(garage=.68,acid=.68,trance=.46,techno=.01)               # the drums in front, see front() in produce.py ; the techno set he loved measures .42 (technoset.py engine)
 def make(style,seed):
-    INFO.clear()
+    INFO.clear();P.FRONT=AHEAD.get(style) if os.environ.get('GAIA_FRONT')!='0' else None
     if style=='techno':                                          # his measure: technoset.py with a row grown from rules, answers and all
         import technoset as Z
         r=np.random.default_rng(seed*911);q=F.grow('techno',seed);F.shape(dict(form=0));q.update(seed=seed,form=int(r.integers(5)),add=('brake','conga','tom','clave','kal','cow','dar','agogo','mar','bongo','did')[int(r.integers(11))]);Z.T['n']=q;INFO.update(bpm=q['bpm'],root=q['root'],colour=q['color'],answer=q['add'],stab=q['stab']);return Z.make('n')

@@ -385,7 +385,7 @@
 },
 {
 "id": "techno-n-302",
-"ok": true,
+"ok": false,
 "title": "Hammer and Honey",
 "bpm": 134,
 "beat": 0,
@@ -399,7 +399,8 @@
 "made": "2027-01-01",
 "air": "2027-01-01T11:00:00Z",
 "hot": 84.18,
-"hotof": 201.4
+"hotof": 201.4,
+"off": "2027-01-01: the drums stood behind the tune (law 35)"
 },
 {
 "id": "techno-n-303",
@@ -416,8 +417,7 @@
 "new": "colour taiko, answer tom",
 "made": "2027-01-01",
 "air": "2027-01-01T11:00:00Z",
-"hot": 81.15,
-"hotof": 194.18
+"hot": 81.15
 },
 {
 "id": "techno-n-304",
@@ -434,8 +434,7 @@
 "new": "colour bell, answer bongo",
 "made": "2027-01-01",
 "air": "2027-01-01T11:00:00Z",
-"hot": 82.94,
-"hotof": 198.45
+"hot": 82.94
 },
 {
 "id": "techno-n-305",
@@ -452,7 +451,6 @@
 "new": "colour anvil, answer clave",
 "made": "2027-01-01",
 "air": "2027-01-01T11:00:00Z",
-"hot": 68.82,
-"hotof": 198.45
+"hot": 68.82
 }
 ]

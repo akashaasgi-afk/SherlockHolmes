@@ -94,6 +94,17 @@ def keyof(x):
 import scipy.fft as sfft
 from scipy.signal import oaconvolve
 conv=lambda a,k,mode:oaconvolve(a,k,mode)          # the same sums, but five times faster on a long song
+FRONT=None                                                        # share of the drums above 250 Hz that a style asks for (nightset.py sets it); None = measure only
+BEAT=('kick','snare','hat','rim','tom','perc','brk','rst','cow','roll','break');FLOOR=('sub','rum','vox','fx','bass','slap')
+def front(s,bus,goal):
+    """rhythm first (the Architect, 1 January 2027, 11:05: "electronic beeping, no rhythm"): above 250 Hz, where a phone plays, the drums hold at least this share. Drums go up and tunes down by the same step, at most 9.5 dB each; kick, sub and bass stay"""
+    w=slice(int(s.n*.28),int(s.n*.9));E={}
+    for k,x in s.b.items():
+        y=f((x if x.ndim==1 else x.mean(0))[w],'high',250,2)*bus.get(k,1);E[k]=float((y**2).mean())
+    tune=[k for k in E if k not in BEAT and k not in FLOOR];hit=[k for k in E if k in BEAT and k!='kick'];sh=lambda g:(E.get('kick',0)+g*g*sum(E[k] for k in hit))/(E.get('kick',0)+g*g*sum(E[k] for k in hit)+sum(E[k] for k in tune)/g/g+sum(E.get(k,0) for k in FLOOR if k!='fx')+1e-12)
+    g=1.
+    while goal and sh(g)<goal and g<3.:g*=1.02
+    print('drums above 250 Hz',round(sh(1.),2),'->',round(sh(g),2),'step',round(20*np.log10(g),1),'dB');return {**{k:g for k in hit},**{k:1/g for k in tune}}
 def master(s,bus,ducks,keys,loud=-10.5):
     n=s.n;d=np.ones(n);L=int(.17*R);sh=1-np.exp(-np.arange(L)/R/.055)
     for i in keys:
@@ -104,13 +115,14 @@ def master(s,bus,ducks,keys,loud=-10.5):
     gain=conv(np.pad(gain,2400,mode='edge'),np.ones(4801)/4801,'valid')[:n]
     # the message is always heard: while the voice sounds, everything that lives in its range steps back
     u=np.abs(s.b['vox']).max(0);u=conv(u,np.ones(4800)/4800,'same');u=np.clip(u/(np.percentile(u[u>1e-4],70)+1e-9),0,1) if (u>1e-4).any() else u
+    fg=front(s,bus,FRONT)
     for k,x in s.b.items():
-        a=ducks.get(k,0);y=x*bus.get(k,1)*(1-a+a*d)
+        a=ducks.get(k,0);y=x*bus.get(k,1)*(1-a+a*d)*fg.get(k,1)
         if k not in('vox','kick','sub','snare','fx','rum','roll'):
             z=f(y,'band',(350,5000),2);y=y-z*u*.6
         mix+=y*(1.55*(.35+.65*gain) if k=='vox' else gain)
     for _ in range(3):
-        q=mix[:,int(n*.3):int(n*.5)].mean(0);L_=sfft.next_fast_len(len(q),True);F=np.abs(sfft.rfft(q,L_))**2;fr=np.fft.rfftfreq(L_,1/R);E=np.array([20,60,120,250,500,1000,2000,4000,8000,16000]);have=np.array([F[(fr>=a)&(fr<b)].sum() for a,b in zip(E,E[1:])]);have=10*np.log10(have/have.sum()+1e-9);want=np.array(getattr(s,'want',[-5.,-3.6,-8,-12,-14,-16.5,-18,-19.5,-22.5]));g=np.clip(want-have,-8,9)
+        q=mix[:,int(n*.3):int(n*.5)].mean(0);L_=sfft.next_fast_len(len(q),True);F=np.abs(sfft.rfft(q,L_))**2;fr=np.fft.rfftfreq(L_,1/R);E=np.array([20,60,120,250,500,1000,2000,4000,8000,16000]);have=np.array([F[(fr>=a)&(fr<b)].sum() for a,b in zip(E,E[1:])]);have=10*np.log10(have/have.sum()+1e-9);want=np.array(getattr(s,'want',[-5.,-3.6,-8,-12,-14,-16.5,-18,-19.5,-22.5]));want=want+(np.array([-1.,-.6,1.6,1.4,.6,.4,0,0,0]) if FRONT else 0);g=np.clip(want-have,-8,9)
         c=np.sqrt(E[1:]*E[:-1]);nf=sfft.next_fast_len(n,True);fq=np.fft.rfftfreq(nf,1/R);G=10**(np.interp(np.log(np.maximum(fq,1)),np.log(c),g)/20);mix=np.stack([sfft.irfft(sfft.rfft(c,nf)*G,nf)[:n] for c in mix])
     print('last tone correction',np.round(g,1))
     lo=f(mix,'low',120,2);mix=mix-lo+lo.mean(0);mix=f(mix,'high',28,2)

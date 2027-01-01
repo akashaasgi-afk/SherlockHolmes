@@ -66,6 +66,11 @@ def grow(style,seed):
 def shape(q):
     global A,b1,B,b2,D,out,N;N=q.get('N',112);A,b1,B,b2,D,out=FORMS[q.get('form',0)] if N==112 else ((8,40,48,80,88,136),(16,48,56,96,100,136),(8,48,56,88,92,132),(16,56,60,92,100,136))[q.get('form',0)]
 def fresh(bpm,seed):P.rng=np.random.default_rng(seed);s=P.Song(bpm,N,.5);return s,P.rng
+def fit(m,chord):
+    """law 39 for the tune: a note a half tone beside the chord that sounds now moves to the nearest tone of that chord; a note that only colours it stays"""
+    c={x%12 for x in chord}
+    if m%12 in c or not((m+1)%12 in c or (m-1)%12 in c):return m
+    return m+min((d for d in range(-4,5) if (m+d)%12 in c),key=lambda d:(abs(d),-d))
 def box(s,notes,cut,q=4.8,dirt=2.3):
     """a 303: notes (start, length, midi, slide from, accent). Three poles, envelope into the filter, accent opens it wider and shorter"""
     n=s.n;fr=np.zeros(n);g=np.zeros(n);c=np.full(n,200.)
@@ -115,7 +120,7 @@ def acid(q,seed,C):
     s,rng=fresh(q['bpm'],seed);at=s.at;st=s.st;keys=[];K=P.kick(52,.15,230,1.,3.2);CL=club.smp(('808/cp','linn/snare-h','808/cp')[q['kit']]);hc=P.hat(.016,8600);ho=P.hat(.09,7200);RM=club.smp('808/rs')
     four(s,rng,K,CL,hc,ho,'acid',keys);x=np.arange(s.n)/(16*st)            # bars
     cut=350+np.interp(x,[0,6,16,30,32,36,39.5,40,56,70,72,76,79.5,80,96,104,112],[150,500,900,2600,700,1500,4200,1200,2000,4200,600,1500,4800,2200,4800,3000,300])
-    L1,L2=[],[];base=q['root']+12;T=story(q,seed);l3=[q['lines'][0][(5*k+3)%16] for k in range(16)];l3[0]=0;ac3=tuple(sorted({(a+3)%16 for a in q['acc']}|{0}))
+    L1,L2=[],[];base=q['root']+12;q=dict(q,lines=tuple([None if x is None else fit(x,(0,3,7,10)) for x in l] for l in q['lines']),l2=[None if x is None else fit(x,(0,3,7,10)) for x in q['l2']]);T=story(q,seed);l3=[q['lines'][0][(5*k+3)%16] for k in range(16)];l3[0]=0;ac3=tuple(sorted({(a+3)%16 for a in q['acc']}|{0}))
     for b in range(N):
         if hole(b) and b!=D-1:continue
         z=zone(b);l=q['lines'][(b//8)%2 if z<5 else (b//4)%2];w_=T(b);SL,AC=q['slide'],q['acc']
@@ -231,7 +236,7 @@ def trance(q,seed,C):
         for a,l,m in q['tune']:
             b=b0+a//16
             if hole(b) or z==1 and a>=32 or (b0//8)%4==3 and a%8 and lead and z==3:continue
-            n=top-12+m+lift(b)
+            m=fit(m,TR[q['prog'][(b//2)%4]]);n=top-12+m+lift(b)
             if lead and not(w_==2 and a>=32):LD.append((at(b,a%16),int(l*st*.94),n))
             if w_ is not None:
                 ct=[top+lift(b)+x+o for x in TR[q['prog'][(b//2)%4]][:3] for o in(-12,0,12)]
