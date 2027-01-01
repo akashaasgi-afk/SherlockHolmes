@@ -306,6 +306,7 @@ def dnb(q,seed,C):
             if last and play and x=='s' and g>.5:s.put('snare',SN,i,.8*g)
         if play and b>=4 and b<out+4:
             for a,l,m,sl in ([(0,6,0,False),(6,3,12,True),(10,6,[-2,3][b%2],True)] if T(b)==2 else q['riff'][(b%2)+2*(z==3 or z==5 and (T(b) in(0,1) or not turn and e%2))]):
+                m=m if (o+m)%12 in {x%12 for x in TR[o]} else 0      # the bass and its answer play only tones of the chord (1 January 2027: 'complete dissonance')
                 if T(b)==0 and b%4>=2 and (a>=6 or b%4==3):        # the bass calls for two bars, a real instrument answers
                     s.put('ans',P.inst(AN,r0+24+o+(m if m<12 else 12),max(.18,l*st/R*.9),.05),at(b,a),.9*(.7+.3*(a%4!=0)),.15 if a%4 else -.15)
                     if a>=8 or b%4==3 and a:continue
@@ -333,7 +334,9 @@ def dnb(q,seed,C):
         for a,l,m in q['tune']:
             b=b0+a//16
             if hole(b) or b>=out:continue
-            nn=top-12+m+q['prog'][(b//4)%4]*0;s.put('lead',P.inst(q['lead2'],nn,max(.35,l*st/R),.1),at(b,a%16),.85,.1)
+            nn=top-12+m;ct={(top+x)%12 for x in TR[q['prog'][(b//4)%4]]}
+            if nn%12 not in ct and (a%4==0 or l>=4 or (nn+1)%12 in ct or (nn-1)%12 in ct):nn+=min((x for x in range(-6,7) if (nn+x)%12 in ct),key=abs)      # long and strong notes of the tune belong to the chord
+            s.put('lead',P.inst(q['lead2'],nn,max(.35,l*st/R),.1),at(b,a%16),.85,.1)
             if z==5:s.put('saw',P.sup([nn],l*st*.95/R,det=.012,n=5,cut=(4200,1800),seed=nn,rel=.03),at(b,a%16),.5)
     words(s,C,top,[b for b in range(A+2,out,8)],.65,((0,0),(3,3),(6,7)))
     for d in(A,B,D):swell(s,d)
