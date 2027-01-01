@@ -1,0 +1,259 @@
+{
+ "why": "Sampler of 1 January 2027, evening, 20 real records of ten styles, CC BY. He names the numbers; python3 tools/factory/people.py add STYLE picks.json puts them on air with the name of the author.",
+ "sampler": [
+  {
+   "n": 1,
+   "style": "minimal",
+   "title": "05-Sven Laux - Hoy & Monk (Keinzweiter Remix)",
+   "artist": "Sven Laux",
+   "licence": "http://creativecommons.org/licenses/by/3.0/",
+   "page": "https://archive.org/details/miniatura031SvenLaux-HoyMonkEp",
+   "url": "https://archive.org/download/miniatura031SvenLaux-HoyMonkEp/05-svenLaux-HoyMonkkeinzweiterRemix.mp3",
+   "bpm": 125
+  },
+  {
+   "n": 2,
+   "style": "minimal",
+   "title": "Don't look at the DJ, just dance",
+   "artist": "ZZZZZ",
+   "licence": "http://creativecommons.org/licenses/by/3.0/",
+   "page": "https://archive.org/details/onmp192",
+   "url": "https://archive.org/download/onmp192/102_ZZZZZ_Dont_look_at_the_DJ_just_dance.mp3",
+   "bpm": 125
+  },
+  {
+   "n": 3,
+   "style": "techhouse",
+   "title": "Thank you, ladies & gentlemen",
+   "artist": "ZZZZZ",
+   "licence": "http://creativecommons.org/licenses/by/3.0/",
+   "page": "https://archive.org/details/onmp215a",
+   "url": "https://archive.org/download/onmp215a/208_ZZZZZ_Thank_you_ladies_and_gentlemen.mp3",
+   "bpm": 125
+  },
+  {
+   "n": 4,
+   "style": "techhouse",
+   "title": "Skone keutel",
+   "artist": "Mr.DeVo!",
+   "licence": "http://creativecommons.org/licenses/by/4.0/",
+   "page": "https://archive.org/details/onmp230",
+   "url": "https://archive.org/download/onmp230/10_Mr_DeVo_Skone_keutel.mp3",
+   "bpm": 128
+  },
+  {
+   "n": 5,
+   "style": "deep",
+   "title": "Deep End(Humdrm remix)",
+   "artist": "Natashas",
+   "licence": "http://creativecommons.org/licenses/by/3.0/",
+   "page": "https://archive.org/details/onmp115",
+   "url": "https://archive.org/download/onmp115/08Natashas_DeepEndHumdrmremix.mp3",
+   "bpm": 120
+  },
+  {
+   "n": 6,
+   "style": "deep",
+   "title": "Emergence vs Accension",
+   "artist": "medicisoundsystem",
+   "licence": "http://creativecommons.org/licenses/by/3.0/",
+   "page": "https://ccmixter.org/files/medicisoundsystem/30478",
+   "url": "https://ccmixter.org/content/medicisoundsystem/medicisoundsystem_-_Emergence_vs_Accension.mp3",
+   "bpm": 123
+  },
+  {
+   "n": 7,
+   "style": "afro",
+   "title": "07-Sven Laux - Hoy & Monk (Crek & Sirous Remix)",
+   "artist": "Sven Laux",
+   "licence": "http://creativecommons.org/licenses/by/3.0/",
+   "page": "https://archive.org/details/miniatura031SvenLaux-HoyMonkEp",
+   "url": "https://archive.org/download/miniatura031SvenLaux-HoyMonkEp/07-svenLaux-HoyMonkcrekSirousRemix.mp3",
+   "bpm": 126
+  },
+  {
+   "n": 8,
+   "style": "afro",
+   "title": "Funk'd up",
+   "artist": "Oilboy's aftersun",
+   "licence": "http://creativecommons.org/licenses/by/3.0/",
+   "page": "https://archive.org/details/onmp204",
+   "url": "https://archive.org/download/onmp204/07_Oilboys_aftersun_Funk_d_up.mp3",
+   "bpm": 125
+  },
+  {
+   "n": 9,
+   "style": "progressive",
+   "title": "salutem",
+   "artist": "klaus pp & sloxxx",
+   "licence": "http://creativecommons.org/licenses/by/4.0/",
+   "page": "https://archive.org/details/unfound88",
+   "url": "https://archive.org/download/unfound88/unfound88_10_-_klaus_pp_and_sloxxx_-_salutem.mp3",
+   "bpm": 122
+  },
+  {
+   "n": 10,
+   "style": "progressive",
+   "title": "Feel the pressure",
+   "artist": "Mr.DeVo!",
+   "licence": "http://creativecommons.org/licenses/by/4.0/",
+   "page": "https://archive.org/details/onmp230",
+   "url": "https://archive.org/download/onmp230/07_Mr_DeVo_Feel_the_pressure.mp3",
+   "bpm": 127
+  },
+  {
+   "n": 11,
+   "style": "breaks",
+   "title": "Friemeltje(demo)",
+   "artist": "Tramrail",
+   "licence": "http://creativecommons.org/licenses/by/3.0/",
+   "page": "https://archive.org/details/onmp149",
+   "url": "https://archive.org/download/onmp149/06_Tramrail_Friemeltjedemo.mp3",
+   "bpm": 136
+  },
+  {
+   "n": 12,
+   "style": "breaks",
+   "title": "Rock Beating",
+   "artist": "Geosuphat",
+   "licence": "http://creativecommons.org/licenses/by/3.0/",
+   "page": "https://archive.org/details/GSP-AP_Collection_V1-4",
+   "url": "https://archive.org/download/GSP-AP_Collection_V1-4/02-Rock_Beating-v1.mp3",
+   "bpm": 140
+  },
+  {
+   "n": 13,
+   "style": "electro",
+   "title": "He's mine",
+   "artist": "Practitune",
+   "licence": "http://creativecommons.org/licenses/by/3.0/",
+   "page": "https://archive.org/details/onmp163",
+   "url": "https://archive.org/download/onmp163/16_Practitune_Hesmine.mp3",
+   "bpm": 130
+  },
+  {
+   "n": 14,
+   "style": "electro",
+   "title": "Dino Latino",
+   "artist": "Geosuphat",
+   "licence": "http://creativecommons.org/licenses/by/3.0/",
+   "page": "https://archive.org/details/GSP-AP_Collection_V1-4",
+   "url": "https://archive.org/download/GSP-AP_Collection_V1-4/18-Dino_Latino_v2.mp3",
+   "bpm": 120
+  },
+  {
+   "n": 15,
+   "style": "garage",
+   "title": "Facial art",
+   "artist": "F5",
+   "licence": "http://creativecommons.org/licenses/by/3.0/",
+   "page": "https://archive.org/details/onmp192",
+   "url": "https://archive.org/download/onmp192/109_F5_Facial_art.mp3",
+   "bpm": 135
+  },
+  {
+   "n": 16,
+   "style": "garage",
+   "title": "Look What The Wind Blew In(Straight Component remix)",
+   "artist": "Woopekken on Babbochjas",
+   "licence": "http://creativecommons.org/licenses/by/3.0/",
+   "page": "https://archive.org/details/onmp180",
+   "url": "https://archive.org/download/onmp180/09_Woopekken_on_Babbochjas_Look_What_The_Wind_Blew_In_Straight_Component_remix.mp3",
+   "bpm": 138
+  },
+  {
+   "n": 17,
+   "style": "acid",
+   "title": "Lost The Plot (original mix)",
+   "artist": "Beat Doctor",
+   "licence": "http://creativecommons.org/licenses/by/3.0/",
+   "page": "https://archive.org/details/tou253",
+   "url": "https://archive.org/download/tou253/tou253a.mp3",
+   "bpm": 127
+  },
+  {
+   "n": 18,
+   "style": "acid",
+   "title": "Party On Planet Jupiter Remix",
+   "artist": "Ivek",
+   "licence": "http://creativecommons.org/licenses/by/3.0/",
+   "page": "https://archive.org/details/stroboskop-label013",
+   "url": "https://archive.org/download/stroboskop-label013/Stroboskop013_Nisiru_Party_On_Planet_Jupiter_Ivek_Remix_320kbit.mp3",
+   "bpm": 120
+  },
+  {
+   "n": 19,
+   "style": "trance",
+   "title": "Earth Core",
+   "artist": "Aquatone",
+   "licence": "http://creativecommons.org/licenses/by/4.0/",
+   "page": "https://archive.org/details/aquatone-mental-images",
+   "url": "https://archive.org/download/aquatone-mental-images/10.Earth%20Core.mp3",
+   "bpm": 140.00200000000132
+  },
+  {
+   "n": 20,
+   "style": "trance",
+   "title": "Dr.Love",
+   "artist": "Oilboy's aftersun",
+   "licence": "http://creativecommons.org/licenses/by/3.0/nl/",
+   "page": "https://archive.org/details/onmp142",
+   "url": "https://archive.org/download/onmp142/08Oilboysaftersun_DrLove.mp3",
+   "bpm": 136.0000000000032
+  }
+ ],
+ "more": {
+  "trance": [
+   {
+    "title": "Earth Core",
+    "artist": "Aquatone",
+    "lic": "http://creativecommons.org/licenses/by/4.0/",
+    "page": "https://archive.org/details/aquatone-mental-images",
+    "url": "https://archive.org/download/aquatone-mental-images/10.Earth%20Core.mp3",
+    "bpm": 140.00200000000132,
+    "steady": 0.091,
+    "score": 0.92
+   },
+   {
+    "title": "Dr.Love",
+    "artist": "Oilboy's aftersun",
+    "lic": "http://creativecommons.org/licenses/by/3.0/",
+    "page": "https://archive.org/details/onmp152",
+    "url": "https://archive.org/download/onmp152/06_Oilboysaftersun_DrLove.mp3",
+    "bpm": 136.0000000000032,
+    "steady": 0.098,
+    "score": 0.54
+   },
+   {
+    "title": "Dr.Love",
+    "artist": "Oilboy's aftersun",
+    "lic": "http://creativecommons.org/licenses/by/3.0/nl/",
+    "page": "https://archive.org/details/onmp142",
+    "url": "https://archive.org/download/onmp142/08Oilboysaftersun_DrLove.mp3",
+    "bpm": 136.0000000000032,
+    "steady": 0.099,
+    "score": 0.53
+   },
+   {
+    "title": "Tribal Echo (JMD remake)",
+    "artist": "DJ Rise",
+    "lic": "http://creativecommons.org/licenses/by/3.0/",
+    "page": "https://archive.org/details/tou255",
+    "url": "https://archive.org/download/tou255/tou255a.mp3",
+    "bpm": 137.00600000000176,
+    "steady": 0.148,
+    "score": 0.52
+   },
+   {
+    "title": "Mars needs women",
+    "artist": "Mr.DeVo! vs Practitune",
+    "lic": "http://creativecommons.org/licenses/by/3.0/",
+    "page": "https://archive.org/details/onmp178",
+    "url": "https://archive.org/download/onmp178/07_Mr_DeVo_vs_Practitune_Mars_needs_women.mp3",
+    "bpm": 142.0020000000043,
+    "steady": 0.114,
+    "score": 0.49
+   }
+  ]
+ }
+}
