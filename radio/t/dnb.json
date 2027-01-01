@@ -70,7 +70,7 @@
 },
 {
 "id": "dnb-p-run-like-the-rain",
-"ok": true,
+"ok": false,
 "title": "Run Like the Rain",
 "bpm": 172.136,
 "beat": 0.05,
@@ -89,7 +89,8 @@
 "hot": 60.0,
 "hotof": 143.5,
 "air": "2027-01-01T11:00:00Z",
-"human": "the Architect praised this voice himself (30 and 31 December); back on his word of 1 January 11:05: no life, no vocals"
+"human": "the Architect praised this voice himself (30 and 31 December); back on his word of 1 January 11:05: no life, no vocals",
+"off": "2027-01-01: the Architect does not want our own drum and bass"
 },
 {
 "id": "dnb-thunder-learning-to-sing",
@@ -263,7 +264,7 @@
 },
 {
 "id": "dnb-n-202",
-"ok": true,
+"ok": false,
 "title": "Swift Over Stone",
 "bpm": 176,
 "beat": 0,
@@ -279,11 +280,12 @@
 "hot": 135.0,
 "hotof": 197.16,
 "mix": "drums lead",
-"drums": 64.0
+"drums": 64.0,
+"off": "2027-01-01: the Architect does not want our own drum and bass"
 },
 {
 "id": "dnb-n-217",
-"ok": true,
+"ok": false,
 "title": "Ninety Bicycles",
 "bpm": 174,
 "beat": 0,
@@ -299,11 +301,12 @@
 "hot": 136.55,
 "hotof": 199.42,
 "mix": "drums lead",
-"drums": 64.6
+"drums": 64.6,
+"off": "2027-01-01: the Architect does not want our own drum and bass"
 },
 {
 "id": "dnb-n-218",
-"ok": true,
+"ok": false,
 "title": "Waterfall Express",
 "bpm": 173,
 "beat": 0,
@@ -319,11 +322,12 @@
 "hot": 81.85,
 "hotof": 200.57,
 "mix": "drums lead",
-"drums": 72.4
+"drums": 72.4,
+"off": "2027-01-01: the Architect does not want our own drum and bass"
 },
 {
 "id": "dnb-n-219",
-"ok": true,
+"ok": false,
 "title": "Falcon on the Ring Road",
 "bpm": 173,
 "beat": 0,
@@ -339,11 +343,12 @@
 "hot": 137.34,
 "hotof": 200.57,
 "mix": "drums lead",
-"drums": 48.8
+"drums": 48.8,
+"off": "2027-01-01: the Architect does not want our own drum and bass"
 },
 {
 "id": "dnb-n-220",
-"ok": true,
+"ok": false,
 "title": "Rain Runs Uphill",
 "bpm": 175,
 "beat": 0,
@@ -359,11 +364,12 @@
 "hot": 124.8,
 "hotof": 198.29,
 "mix": "drums lead",
-"drums": 49.6
+"drums": 49.6,
+"off": "2027-01-01: the Architect does not want our own drum and bass"
 },
 {
 "id": "dnb-n-222",
-"ok": true,
+"ok": false,
 "title": "Letters in the Slipstream",
 "bpm": 174,
 "beat": 0,
@@ -379,11 +385,12 @@
 "hot": 125.52,
 "hotof": 199.42,
 "mix": "drums lead",
-"drums": 51.7
+"drums": 51.7,
+"off": "2027-01-01: the Architect does not want our own drum and bass"
 },
 {
 "id": "dnb-n-223",
-"ok": true,
+"ok": false,
 "title": "Heron Takes the Motorway",
 "bpm": 176,
 "beat": 0,
@@ -399,11 +406,12 @@
 "hot": 118.64,
 "hotof": 197.16,
 "mix": "drums lead",
-"drums": 45.6
+"drums": 45.6,
+"off": "2027-01-01: the Architect does not want our own drum and bass"
 },
 {
 "id": "dnb-n-224",
-"ok": true,
+"ok": false,
 "title": "Copper Kettle Rocket",
 "bpm": 175,
 "beat": 0,
@@ -419,11 +427,12 @@
 "hot": 75.43,
 "hotof": 198.29,
 "mix": "drums lead",
-"drums": 47.4
+"drums": 47.4,
+"off": "2027-01-01: the Architect does not want our own drum and bass"
 },
 {
 "id": "dnb-n-226",
-"ok": true,
+"ok": false,
 "title": "Tunnel Full of Daylight",
 "bpm": 174,
 "beat": 0,
@@ -439,11 +448,12 @@
 "hot": 75.86,
 "hotof": 199.42,
 "mix": "drums lead",
-"drums": 51.1
+"drums": 51.1,
+"off": "2027-01-01: the Architect does not want our own drum and bass"
 },
 {
 "id": "dnb-n-227",
-"ok": true,
+"ok": false,
 "title": "Seven Rivers at Once",
 "bpm": 176,
 "beat": 0,
@@ -459,11 +469,12 @@
 "hot": 118.64,
 "hotof": 197.16,
 "mix": "drums lead",
-"drums": 51.8
+"drums": 51.8,
+"off": "2027-01-01: the Architect does not want our own drum and bass"
 },
 {
 "id": "dnb-n-229",
-"ok": true,
+"ok": false,
 "title": "The Lighthouse Sprint",
 "bpm": 173,
 "beat": 0,
@@ -479,11 +490,12 @@
 "hot": 81.85,
 "hotof": 200.57,
 "mix": "drums lead",
-"drums": 49.3
+"drums": 49.3,
+"off": "2027-01-01: the Architect does not want our own drum and bass"
 },
 {
 "id": "dnb-n-230",
-"ok": true,
+"ok": false,
 "title": "Saxophone on the Roof Rack",
 "bpm": 176,
 "beat": 0,
@@ -499,11 +511,12 @@
 "hot": 4.09,
 "hotof": 197.16,
 "mix": "drums lead",
-"drums": 64.2
+"drums": 64.2,
+"off": "2027-01-01: the Architect does not want our own drum and bass"
 },
 {
 "id": "dnb-n-231",
-"ok": true,
+"ok": false,
 "title": "Wind Turbine Lullaby in Reverse",
 "bpm": 175,
 "beat": 0,
@@ -519,11 +532,12 @@
 "hot": 4.11,
 "hotof": 198.29,
 "mix": "drums lead",
-"drums": 64.5
+"drums": 64.5,
+"off": "2027-01-01: the Architect does not want our own drum and bass"
 },
 {
 "id": "dnb-n-232",
-"ok": true,
+"ok": false,
 "title": "Postcards from the Fast Lane",
 "bpm": 173,
 "beat": 0,
@@ -539,11 +553,12 @@
 "hot": 126.24,
 "hotof": 200.57,
 "mix": "drums lead",
-"drums": 52.0
+"drums": 52.0,
+"off": "2027-01-01: the Architect does not want our own drum and bass"
 },
 {
 "id": "dnb-n-233",
-"ok": true,
+"ok": false,
 "title": "Night Train to the Meadow",
 "bpm": 174,
 "beat": 0,
@@ -559,11 +574,12 @@
 "hot": 75.86,
 "hotof": 199.42,
 "mix": "drums lead",
-"drums": 56.2
+"drums": 56.2,
+"off": "2027-01-01: the Architect does not want our own drum and bass"
 },
 {
 "id": "dnb-n-234",
-"ok": true,
+"ok": false,
 "title": "Kites over the Power Lines",
 "bpm": 176,
 "beat": 0,
@@ -579,11 +595,12 @@
 "hot": 124.09,
 "hotof": 197.16,
 "mix": "drums lead",
-"drums": 48.5
+"drums": 48.5,
+"off": "2027-01-01: the Architect does not want our own drum and bass"
 },
 {
 "id": "dnb-n-235",
-"ok": true,
+"ok": false,
 "title": "Barn Owl at Full Speed",
 "bpm": 176,
 "beat": 0,
@@ -599,6 +616,154 @@
 "hot": 135.0,
 "hotof": 197.16,
 "mix": "drums lead",
-"drums": 56.4
+"drums": 56.4,
+"off": "2027-01-01: the Architect does not want our own drum and bass"
+},
+{
+"id": "people-furiousstereo-rainha-do-sol-f-stereo-2007-remix",
+"ok": true,
+"guest": true,
+"title": "Rainha do Sol - F-Stereo 2007 remix by FuriousStereo",
+"name": "Rainha do Sol - F-Stereo 2007 remix",
+"by": "FuriousStereo",
+"licence": "http://creativecommons.org/licenses/by/2.5/",
+"page": "https://ccmixter.org/files/FuriousStereo/9328",
+"bpm": 180.004,
+"beat": 0.024,
+"beat0": 0.024,
+"sec": 197.11,
+"ts": 4,
+"lang": "",
+"words": [],
+"meaning": "A record by FuriousStereo, CC BY 2.5",
+"human": "the Architect, 1 January 2027: this is good",
+"made": "2027-01-01",
+"air": "2027-01-01T16:00:00Z"
+},
+{
+"id": "people-chump-change-east-feat-deserved",
+"ok": true,
+"guest": true,
+"title": "East (feat. Deserved) by Chump Change",
+"name": "East (feat. Deserved)",
+"by": "Chump Change",
+"licence": "http://creativecommons.org/licenses/by/4.0/",
+"page": "https://archive.org/details/yarn014",
+"bpm": 160.0,
+"beat": 0.02,
+"beat0": 0.02,
+"sec": 244.26,
+"ts": 4,
+"lang": "",
+"words": [],
+"meaning": "A record by Chump Change, CC BY 4.0",
+"human": "the Architect, 1 January 2027: this is good",
+"made": "2027-01-01",
+"air": "2027-01-01T16:00:00Z"
+},
+{
+"id": "people-switchbladedisco-reflections-on-the-metro-line",
+"ok": true,
+"guest": true,
+"title": "Reflections On The Metro Line by switchbladedisco",
+"name": "Reflections On The Metro Line",
+"by": "switchbladedisco",
+"licence": "http://creativecommons.org/licenses/by/2.5/",
+"page": "https://ccmixter.org/files/switchbladedisco/9675",
+"bpm": 174.0,
+"beat": 0.024,
+"beat0": 0.024,
+"sec": 481.19,
+"ts": 4,
+"lang": "",
+"words": [],
+"meaning": "A record by switchbladedisco, CC BY 2.5",
+"human": "the Architect, 1 January 2027: this is good",
+"made": "2027-01-01",
+"air": "2027-01-01T16:00:00Z"
+},
+{
+"id": "people-tekno-eddy-depart",
+"ok": true,
+"guest": true,
+"title": "Depart by Tekno_Eddy",
+"name": "Depart",
+"by": "Tekno_Eddy",
+"licence": "http://creativecommons.org/licenses/by/2.5/",
+"page": "https://ccmixter.org/files/Tekno_Eddy/14488",
+"bpm": 169.998,
+"beat": 0.02,
+"beat0": 0.02,
+"sec": 231.3,
+"ts": 4,
+"lang": "",
+"words": [],
+"meaning": "A record by Tekno_Eddy, CC BY 2.5",
+"human": "the Architect, 1 January 2027: this is good",
+"made": "2027-01-01",
+"air": "2027-01-01T16:00:00Z"
+},
+{
+"id": "people-morr-morr-s-ruff-produckshunz-dub",
+"ok": true,
+"guest": true,
+"title": "Morr's Ruff Produckshunz Dub by Morr",
+"name": "Morr's Ruff Produckshunz Dub",
+"by": "Morr",
+"licence": "http://creativecommons.org/licenses/by/2.5/",
+"page": "https://ccmixter.org/files/Morr/9749",
+"bpm": 170.0,
+"beat": 0.036,
+"beat0": 0.036,
+"sec": 389.73,
+"ts": 4,
+"lang": "",
+"words": [],
+"meaning": "A record by Morr, CC BY 2.5",
+"human": "the Architect, 1 January 2027: this is good",
+"made": "2027-01-01",
+"air": "2027-01-01T16:00:00Z"
+},
+{
+"id": "people-mongrel-groovin-artefact",
+"ok": true,
+"guest": true,
+"title": "Groovin' artefact by Mongrel",
+"name": "Groovin' artefact",
+"by": "Mongrel",
+"licence": "http://creativecommons.org/licenses/by/3.0/nl/",
+"page": "https://archive.org/details/onmp124",
+"bpm": 169.964,
+"beat": 0.024,
+"beat0": 0.024,
+"sec": 287.86,
+"ts": 4,
+"lang": "",
+"words": [],
+"meaning": "A record by Mongrel, CC BY 3.0",
+"human": "the Architect, 1 January 2027: this is good",
+"made": "2027-01-01",
+"air": "2027-01-01T16:00:00Z"
+},
+{
+"id": "people-enay-tapiador-xound",
+"ok": true,
+"guest": true,
+"title": "Xound by ENAY & Tapiador",
+"name": "Xound",
+"by": "ENAY & Tapiador",
+"licence": "https://creativecommons.org/licenses/by/4.0/",
+"page": "https://archive.org/details/apo015-ENAY_Tapiador-Xound",
+"bpm": 171.998,
+"beat": 0.336,
+"beat0": 0.336,
+"sec": 485.29,
+"ts": 4,
+"lang": "",
+"words": [],
+"meaning": "A record by ENAY & Tapiador, CC BY 4.0",
+"human": "the Architect, 1 January 2027: this is good",
+"made": "2027-01-01",
+"air": "2027-01-01T16:00:00Z"
 }
 ]
