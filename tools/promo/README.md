@@ -20,3 +20,8 @@ Rules of the Architect, 31 December 2026: one clip every day; the General makes 
 
 - greet.py: a spoken greeting of Gaia (Kokoro af_heart), big English words with small Bulgarian under them, the song steps back under her voice and lands its strongest moment on one word. v7-greeting.json, 31 December. The lips do not follow the words yet. Do not use the groove clip near the face: its blur looks like a moustache.
 - v6-new-beginning.json: New Year clip, words approved by Lilith and Cerberus; Instagram and TikTok 31 December 16:30, YouTube and LinkedIn 17:00.
+
+## Group lists for the daily Facebook task
+- Radio: Supabase table `radio_waves`.
+- Real 1 gram page (gold and silver, always together): Supabase table `gold_waves`, same columns and the same states. Use it for the service "the real gram" instead of searching from zero. Address: facebook.com/groups/ + group_key. Read the full rules first, write `rules` and `status`, one post per group, in the language of the group, link only to the gram page with `?s=fb-g-...`. Never tokens, never gold.gaiaspeakecosystem.com. Groups that sell gold dust or dore are out: too much fraud there.
+- The pace of new groups stays the one in the task.
