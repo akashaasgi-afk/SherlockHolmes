@@ -1,0 +1,98 @@
+import { createClient } from "jsr:@supabase/supabase-js@2";
+// GaiaSpeak: задна част. Сървърът вижда кой на кого пише и кога, но не и текста: той идва вече заключен.
+const db = createClient(Deno.env.get("SUPABASE_URL")!, Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!, { auth: { persistSession: false } });
+const OK = new Set(["https://gaia-app.akashaasgi.workers.dev"]), te = new TextEncoder(), UU = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/;
+const hex = (b: ArrayBuffer) => [...new Uint8Array(b)].map((x) => x.toString(16).padStart(2, "0")).join("");
+const sha = async (t: string) => hex(await crypto.subtle.digest("SHA-256", te.encode(t)));
+const b64 = (s: string) => Uint8Array.from(atob(s), (c) => c.charCodeAt(0));
+const str = (v: unknown, n: number) => typeof v === "string" ? v.replace(/[\u0000-\u001f\u007f\u202a-\u202e\u2066-\u2069]/g, " ").trim().slice(0, n) : "";
+class E extends Error { constructor(public code: number, m: string) { super(m); } }
+const q = async <T>(p: PromiseLike<{ data: T; error: unknown }>) => { const { data, error } = await p; if (error) { console.error(error); throw new E(500, "server"); } return data; };
+const hit = async (k: string, sec: number, max: number) => { if (!await q(db.rpc("app_hit", { p_k: k, p_sec: sec, p_max: max }))) throw new E(429, "slow"); };
+const jwk = (k: any) => { if (!k || k.kty !== "EC" || k.crv !== "P-256" || !/^[\w-]{43}$/.test(k.x) || !/^[\w-]{43}$/.test(k.y)) throw new E(400, "key"); return { kty: "EC", crv: "P-256", x: k.x, y: k.y }; };
+const LG = ["en", "bg", "es", "sw"], LI = ["red", "white", "green", "blue"], uid = (v: unknown) => { if (typeof v !== "string" || !UU.test(v)) throw new E(400, "id"); return v; };
+const GE = ["m", "f", "o"], GO = ["love", "friend", "travel", "build"], ageOf = (y: number, m: number) => { const d = new Date(); return d.getUTCFullYear() - y - (d.getUTCMonth() + 1 > m ? 0 : 1); };
+const token = () => hex(crypto.getRandomValues(new Uint8Array(20)).buffer);
+async function link(me: string, o: string) { const [a, b] = me < o ? [me, o] : [o, me]; return await q(db.from("app_links").select("a,b,blocked_by").eq("a", a).eq("b", b).maybeSingle()) as any; }
+
+async function join(b: any, ip: string) {
+  await hit("join:all", 600, 200); await hit("join:" + (await sha("gaia" + ip)).slice(0, 24), 600, 10);
+  const t = str(b.token, 64), name = str(b.name, 40); if (!/^[0-9a-f]{40}$/.test(t) || !name || b.adult !== true) throw new E(400, "input");
+  const sign = jwk(b.sign), box = jwk(b.box); await crypto.subtle.importKey("jwk", sign, { name: "ECDSA", namedCurve: "P-256" }, false, ["verify"]); await crypto.subtle.importKey("jwk", box, { name: "ECDH", namedCurve: "P-256" }, false, []);
+  const r = await q(db.rpc("app_join", { p_hash: await sha(t), p_name: name, p_lang: LG.includes(b.lang) ? b.lang : "en", p_sign: sign, p_box: box })); if (!r) throw new E(403, "invite"); return r;
+}
+const ACT: Record<string, (me: string, dev: string, b: any) => Promise<unknown>> = {
+  async sync(me, dev, b) {
+    const after = Number.isSafeInteger(b.after) && b.after >= 0 ? b.after : 0, mine = (Array.isArray(b.mine) ? b.mine : []).filter((x: unknown) => typeof x === "string" && UU.test(x)).slice(0, 100);
+    await q(db.from("app_people").update({ seen_at: new Date().toISOString() }).eq("id", me));
+    const ls = await q(db.from("app_links").select("a,b,blocked_by,via").or(`a.eq.${me},b.eq.${me}`).limit(300)) as any[], ids = ls.map((l) => l.a === me ? l.b : l.a);
+    const [ps, ds, ms, rs] = await Promise.all([q(db.from("app_people").select("id,name,light,area,lang,seen_at").in("id", [me, ...ids])), q(db.from("app_devices").select("id,person,box_key").eq("active", true).in("person", [me, ...ids])),
+      q(db.from("app_msgs").select("id,n,s,s_dev,iv,body,created_at").eq("d", me).eq("d_dev", dev).gt("n", after).order("n").limit(100)), mine.length ? q(db.from("app_msgs").select("id,got_at").eq("s", me).in("id", mine).not("got_at", "is", null)) : []]) as any[];
+    if (ms.length) await q(db.from("app_msgs").update({ got_at: new Date().toISOString() }).eq("d", me).eq("d_dev", dev).is("got_at", null).lte("n", ms[ms.length - 1].n));
+    if (Math.random() < .01) { await db.from("app_msgs").delete().lt("got_at", new Date(Date.now() - 30 * 864e5).toISOString()); await db.from("app_msgs").delete().lt("created_at", new Date(Date.now() - 90 * 864e5).toISOString()); }
+    const dn = ls.some((l) => l.via === "date") ? new Map((await q(db.from("app_dates").select("person,nick").in("person", ls.filter((l) => l.via === "date").map((l) => l.a === me ? l.b : l.a))) as any[]).map((x) => [x.person, x.nick])) : new Map(), viaD = new Set(ls.filter((l) => l.via === "date").map((l) => l.a === me ? l.b : l.a)); for (const p of ps) if (viaD.has(p.id)) { p.name = dn.get(p.id) ?? "♥"; p.area = ""; }
+    const dv = new Map(ds.map((d: any) => [d.person, d])), by = new Map(ls.map((l) => [l.a === me ? l.b : l.a, l.blocked_by]));
+    const out = (p: any) => { const d: any = dv.get(p.id), bl = by.get(p.id); return bl && bl !== me ? { id: p.id, name: p.name, off: 1 } : { id: p.id, name: p.name, light: p.light, area: p.area, lang: p.lang, seen: p.seen_at, dev: d?.id, key: d?.box_key, blocked: bl === me ? 1 : 0 }; };
+    const old = [...new Set(ms.map((m: any) => m.s_dev).filter((x: any) => x && !ds.some((d: any) => d.id === x)))] as string[], ok = old.length ? await q(db.from("app_devices").select("id,person,box_key").in("id", old)) as any[] : [];
+    const os = await q(db.rpc("app_outs_now"));
+    return { outs: os, keys: ok.map((d) => ({ dev: d.id, who: d.person, key: d.box_key })), me: out(ps.find((p: any) => p.id === me)), people: ps.filter((p: any) => p.id !== me).map(out), msgs: ms, got: rs.map((r: any) => r.id) };
+  },
+  async send(me, dev, b) {
+    await hit("send:" + me, 60, 40); const d = uid(b.d), dd = uid(b.dev), id = uid(b.id); if (d === me) throw new E(400, "self");
+    if (typeof b.iv !== "string" || !/^[A-Za-z0-9+/]{16}$/.test(b.iv) || typeof b.body !== "string" || !/^[A-Za-z0-9+/]{24,6000}={0,2}$/.test(b.body)) throw new E(400, "body");
+    const l = await link(me, d); if (!l || l.blocked_by) throw new E(403, "circle");
+    const cur = await q(db.from("app_devices").select("id").eq("person", d).eq("active", true).maybeSingle()) as any; if (cur?.id !== dd) throw new E(409, "device");
+    const { error } = await db.from("app_msgs").insert({ id, s: me, d, s_dev: dev, d_dev: dd, iv: b.iv, body: b.body });
+    if (error && (error as any).code !== "23505") throw new E(500, "server");
+    if (error) { const o = await q(db.from("app_msgs").select("s,d").eq("id", id).maybeSingle()) as any; if (o?.s !== me || o?.d !== d) throw new E(409, "id"); }
+    return { ok: 1 };
+  },
+  async invite(me, _d, b) { await hit("inv:" + me, 86400, 10); const t = token(); await q(db.from("app_invites").insert({ hash: await sha(t), made_by: me, label: str(b.label, 40) })); return { token: t }; },
+  async move(me) { await hit("move:" + me, 3600, 5); const t = token(); await q(db.from("app_invites").insert({ hash: await sha(t), made_by: me, for_person: me, expires_at: new Date(Date.now() + 15 * 6e4).toISOString() })); return { token: t }; },
+  async me(me, _d, b) { const u: any = {}; if (b.name !== undefined) { u.name = str(b.name, 40); if (!u.name) throw new E(400, "name"); } if (LI.includes(b.light)) u.light = b.light; if (b.area !== undefined) u.area = str(b.area, 60); if (LG.includes(b.lang)) u.lang = b.lang; if (Object.keys(u).length) await q(db.from("app_people").update(u).eq("id", me)); return { ok: 1 }; },
+  async block(me, _d, b) { const o = uid(b.who), l = await link(me, o); if (!l) throw new E(404, "circle"); if (l.blocked_by && l.blocked_by !== me) throw new E(403, "circle"); await q(db.from("app_links").update({ blocked_by: b.on ? me : null }).eq("a", l.a).eq("b", l.b)); return { ok: 1 }; },
+  async report(me, _d, b) { await hit("rep:" + me, 86400, 10); const o = uid(b.who), why = str(b.why, 500); if (!why || !await link(me, o)) throw new E(400, "input"); await q(db.from("app_reports").insert({ by_person: me, about: o, why })); return { ok: 1 }; },
+  async out(me, _d, b) { await hit("out:" + me, 3600, 6); const la = Math.round(Number(b.la) * 10) / 10, lo = Math.round(Number(b.lo) * 10) / 10; if (!["power", "net"].includes(b.k) || !(Math.abs(la) <= 90 && Math.abs(lo) <= 180)) throw new E(400, "input"); await q(db.from("app_outs").upsert({ person: me, k: b.k, la, lo, at: new Date().toISOString() }, { onConflict: "person,k" })); return { ok: 1 }; },
+  // запознанства: само пълнолетни, само с изрично съгласие; другите виждат прякор, възраст, зодия и отговори, никога името или мястото
+  async date_get(me) { return { p: await q(db.from("app_dates").select("nick,by,bm,z,cz,life,g,seek,amin,amax,goal,about,ans,on").eq("person", me).maybeSingle()) }; },
+  async date_save(me, _d, b) {
+    await hit("ds:" + me, 3600, 30); const n = (v: unknown, a: number, z: number) => { const x = Number(v); if (!Number.isInteger(x) || x < a || x > z) throw new E(400, "input"); return x; };
+    if (b.consent !== true) throw new E(400, "consent"); const by = n(b.by, 1910, 2100), bm = n(b.bm, 1, 12); if (ageOf(by, bm) < 18) throw new E(403, "adult");
+    const nick = str(b.nick, 24), seek = [...new Set((Array.isArray(b.seek) ? b.seek : []).filter((x: unknown) => GE.includes(x as string)))]; if (!nick || !GE.includes(b.g) || !seek.length || !GO.includes(b.goal)) throw new E(400, "input");
+    if (!Array.isArray(b.ans) || b.ans.length !== 12) throw new E(400, "input"); const ans = b.ans.map((x: unknown) => n(x, 0, 3)), amin = n(b.amin, 18, 99), amax = n(b.amax, amin, 99);
+    await q(db.from("app_dates").upsert({ person: me, nick, by, bm, z: n(b.z, 0, 11), cz: n(b.cz, 0, 11), life: n(b.life, 1, 33), g: b.g, seek, amin, amax, goal: b.goal, about: str(b.about, 300), ans, on: true, consent_at: new Date().toISOString(), at: new Date().toISOString() }, { onConflict: "person" })); return { ok: 1 };
+  },
+  async date_off(me, _d, b) { if (b.sure !== true) throw new E(400, "sure"); await q(db.from("app_dates").delete().eq("person", me)); return { ok: 1 }; },
+  async date_next(me) {
+    await hit("dn:" + me, 3600, 120); const m = await q(db.from("app_dates").select("*").eq("person", me).maybeSingle()) as any; if (!m) throw new E(404, "profile"); const my = ageOf(m.by, m.bm);
+    const [c, sw, ls] = await Promise.all([q(db.from("app_dates").select("*").eq("on", true).neq("person", me).in("g", m.seek).contains("seek", [m.g]).order("at", { ascending: false }).limit(500)), q(db.from("app_swipes").select("b").eq("a", me).limit(5000)), q(db.from("app_links").select("a,b").or(`a.eq.${me},b.eq.${me}`).limit(500))]) as any[];
+    const no = new Set([...sw.map((x: any) => x.b), ...ls.map((l: any) => l.a === me ? l.b : l.a)]);
+    return { l: c.filter((x: any) => { const a = ageOf(x.by, x.bm); return !no.has(x.person) && a >= 18 && a >= m.amin && a <= m.amax && my >= x.amin && my <= x.amax; }).map((x: any) => { const same = x.ans.map((v: number, i: number) => v === m.ans[i] ? i : -1).filter((i: number) => i >= 0), e = (z: number) => z % 4, h = e(x.z) === e(m.z) ? 12 : (e(x.z) + e(m.z)) % 2 === 0 ? 9 : 3; return { pid: x.pid, nick: x.nick, age: ageOf(x.by, x.bm), z: x.z, cz: x.cz, life: x.life, goal: x.goal, about: x.about, ans: x.ans, same, pc: Math.min(99, Math.round(same.length / 12 * 74 + h + (x.goal === m.goal ? 13 : 0))) }; }).sort((a: any, b: any) => b.pc - a.pc).slice(0, 12) };
+  },
+  async date_swipe(me, _d, b) {
+    await hit("sw:" + me, 86400, 200); const mine = await q(db.from("app_dates").select("person,g,seek").eq("person", me).maybeSingle()) as any, o = await q(db.from("app_dates").select("person,nick,on,g,seek").eq("pid", uid(b.pid)).maybeSingle()) as any; if (!mine || !o?.on || o.person === me || !mine.seek.includes(o.g) || !o.seek.includes(mine.g)) throw new E(404, "gone");
+    await q(db.from("app_swipes").upsert({ a: me, b: o.person, yes: b.yes === true }, { onConflict: "a,b" })); if (b.yes !== true) return { ok: 1 };
+    const back = await q(db.from("app_swipes").select("yes").eq("a", o.person).eq("b", me).maybeSingle()) as any; if (!back?.yes) return { ok: 1 };
+    const [x, y] = me < o.person ? [me, o.person] : [o.person, me]; await q(db.from("app_links").upsert({ a: x, b: y, via: "date" }, { onConflict: "a,b", ignoreDuplicates: true })); return { ok: 1, match: o.person, nick: o.nick };
+  },
+  async date_report(me, _d, b) { await hit("rep:" + me, 86400, 10); const o = await q(db.from("app_dates").select("person").eq("pid", uid(b.pid)).maybeSingle()) as any, why = str(b.why, 500); if (!o || !why) throw new E(400, "input"); await q(db.from("app_reports").insert({ by_person: me, about: o.person, why })); await q(db.from("app_swipes").upsert({ a: me, b: o.person, yes: false }, { onConflict: "a,b" })); return { ok: 1 }; },
+  async leave(me, _d, b) { if (b.sure !== true) throw new E(400, "sure"); await q(db.from("app_people").delete().eq("id", me)); return { ok: 1 }; },
+};
+Deno.serve(async (r) => {
+  const o = r.headers.get("origin") ?? "", H: Record<string, string> = { "content-type": "application/json", "cache-control": "no-store", vary: "origin", "x-content-type-options": "nosniff" };
+  if (OK.has(o)) { H["access-control-allow-origin"] = o; H["access-control-allow-headers"] = "content-type,x-dev,x-seq,x-sig"; H["access-control-max-age"] = "86400"; }
+  if (r.method === "OPTIONS") return new Response(null, { status: 204, headers: H });
+  try {
+    if (r.method !== "POST" || (o && !OK.has(o))) throw new E(403, "origin");
+    if (Number(r.headers.get("content-length") ?? 0) > 20000) throw new E(413, "big"); const raw = await r.text(); if (raw.length > 20000) throw new E(413, "big");
+    let b: any; try { b = JSON.parse(raw); } catch { throw new E(400, "json"); } if (!b || typeof b !== "object") throw new E(400, "json");
+    if (b.do === "join") return new Response(JSON.stringify(await join(b, r.headers.get("x-gaia-ip") ?? (r.headers.get("x-forwarded-for") ?? "").split(",")[0])), { headers: H });
+    const dev = r.headers.get("x-dev") ?? "", seq = Number(r.headers.get("x-seq")), sig = r.headers.get("x-sig") ?? ""; if (!UU.test(dev) || !Number.isSafeInteger(seq) || seq < 1 || !/^[A-Za-z0-9+/]{86}==$/.test(sig)) throw new E(401, "sign");
+    const d = await q(db.from("app_devices").select("person,sign_key,active").eq("id", dev).maybeSingle()) as any; if (!d?.active) throw new E(401, "gone");
+    const k = await crypto.subtle.importKey("jwk", d.sign_key, { name: "ECDSA", namedCurve: "P-256" }, false, ["verify"]);
+    if (!await crypto.subtle.verify({ name: "ECDSA", hash: "SHA-256" }, k, b64(sig), te.encode(dev + "." + seq + "." + raw))) throw new E(401, "sign");
+    if (seq > Date.now() + 864e5 || !await q(db.rpc("app_seq", { p_dev: dev, p_seq: seq }))) throw new E(401, "replay");
+    await hit("all:" + dev, 60, 120); const f = Object.hasOwn(ACT, b.do) ? ACT[b.do] : null; if (!f) throw new E(404, "do");
+    return new Response(JSON.stringify(await f(d.person, dev, b)), { headers: H });
+  } catch (e) { const c = e instanceof E ? e.code : 500; if (c === 500) console.error(e instanceof Error ? e.message : "?"); return new Response(JSON.stringify({ error: e instanceof E ? e.message : "server" }), { status: c, headers: H }); }
+});
