@@ -85,7 +85,11 @@ def make(seed):
         N=[];e=beat/n;k=0
         for p in parts:
             N+=[(a+k*16*n,l,m) for a,l,m in(T[0] if p=='A' else T[1])];k+=1
-        y=line(i,turns(N,sc,root+TR[i],e,n,who,np.random.default_rng(seed*100+who+b0)),len(parts)*16*beat);a=s.at(b0,0);s.put(bus,y[:s.n-a],a,g,pan)
+        O=turns(N,sc,root+TR[i],e,n,who,np.random.default_rng(seed*100+who+b0))
+        # a phrase of two bars is one breath: it grows to its middle and the last note lets go; the others follow the leader by a hair and the bellows stay behind the bow
+        if not PLAIN:O=[(t+(0,.009,.016)[who],d,m,v*(.8+.34*np.sin(np.pi*min(1,((t/beat)%4)/3.4)))) for t,d,m,v in O]
+        y=line(i,O,len(parts)*16*beat,(.5,.6,.72)[who],vib=(.16,.1,.02)[who]);a=s.at(b0,0)
+        if who==2:y=f(y,'low',2600,1)*.8;s.put(bus,y[:s.n-a],a,g,pan)
     # form, bars of four beats: 0 drone and drum, 8 jig alone with drum, 24 jig all, 40 rest, 48 reel, 64 reel all, 80 reel with feet and hands, 96 end
     play('led',A1,0,8,J,3,.9,-.12);play('led',A1,0,24,J,3,.85,-.2);play('an2',A2,1,24,J,3,.62,.28);play('an2',A3,2,32,(J[1],J[1]),3,.4,.05,'AA')
     play('an2',A2,1,40,(J[0],J[1]),3,.75,.1,'AA')
