@@ -94,7 +94,7 @@
 },
 {
 "id": "electro-n-1",
-"ok": true,
+"ok": false,
 "title": "Robot Learns to Skip",
 "bpm": 132,
 "beat": 0,
@@ -108,11 +108,12 @@
 "made": "2027-01-01",
 "air": "2027-01-01T03:00:00Z",
 "hot": 78.18,
-"hotof": 204.44
+"hotof": 204.44,
+"off": "2027-01-01: the bass stands against the chord, waits for the new mix"
 },
 {
 "id": "electro-n-2",
-"ok": true,
+"ok": false,
 "title": "Neon Aquarium",
 "bpm": 128,
 "beat": 0,
@@ -126,11 +127,12 @@
 "made": "2027-01-01",
 "air": "2027-01-01T03:00:00Z",
 "hot": 125.62,
-"hotof": 210.8
+"hotof": 210.8,
+"off": "2027-01-01: the bass stands against the chord, waits for the new mix"
 },
 {
 "id": "electro-n-3",
-"ok": true,
+"ok": false,
 "title": "Elevator to Saturn",
 "bpm": 131,
 "beat": 0,
@@ -144,11 +146,12 @@
 "made": "2027-01-01",
 "air": "2027-01-01T03:00:00Z",
 "hot": 69.62,
-"hotof": 205.99
+"hotof": 205.99,
+"off": "2027-01-01: the bass stands against the chord, waits for the new mix"
 },
 {
 "id": "electro-n-4",
-"ok": true,
+"ok": false,
 "title": "Circuit of Fireflies",
 "bpm": 127,
 "beat": 0,
@@ -162,11 +165,12 @@
 "made": "2027-01-01",
 "air": "2027-01-01T03:00:00Z",
 "hot": 73.7,
-"hotof": 212.45
+"hotof": 212.45,
+"off": "2027-01-01: the bass stands against the chord, waits for the new mix"
 },
 {
 "id": "electro-n-5",
-"ok": true,
+"ok": false,
 "title": "Arcade at Low Tide",
 "bpm": 132,
 "beat": 0,
@@ -180,11 +184,12 @@
 "made": "2027-01-01",
 "air": "2027-01-01T03:00:00Z",
 "hot": 78.18,
-"hotof": 204.44
+"hotof": 204.44,
+"off": "2027-01-01: the bass stands against the chord, waits for the new mix"
 },
 {
 "id": "electro-n-6",
-"ok": true,
+"ok": false,
 "title": "The Vending Machine Smiles",
 "bpm": 132,
 "beat": 0,
@@ -198,11 +203,12 @@
 "made": "2027-01-01",
 "air": "2027-01-01T03:00:00Z",
 "hot": 121.82,
-"hotof": 204.44
+"hotof": 204.44,
+"off": "2027-01-01: the bass stands against the chord, waits for the new mix"
 },
 {
 "id": "electro-n-7",
-"ok": true,
+"ok": false,
 "title": "Magnet and Feather",
 "bpm": 128,
 "beat": 0,
@@ -216,11 +222,12 @@
 "made": "2027-01-01",
 "air": "2027-01-01T03:00:00Z",
 "hot": 65.62,
-"hotof": 210.8
+"hotof": 210.8,
+"off": "2027-01-01: the bass stands against the chord, waits for the new mix"
 },
 {
 "id": "electro-n-8",
-"ok": true,
+"ok": false,
 "title": "Satellite Picnic",
 "bpm": 130,
 "beat": 0,
@@ -234,11 +241,12 @@
 "made": "2027-01-01",
 "air": "2027-01-01T03:00:00Z",
 "hot": 145.85,
-"hotof": 207.57
+"hotof": 207.57,
+"off": "2027-01-01: the bass stands against the chord, waits for the new mix"
 },
 {
 "id": "electro-n-9",
-"ok": true,
+"ok": false,
 "title": "Pocket Calculator Parade",
 "bpm": 131,
 "beat": 0,
@@ -252,11 +260,12 @@
 "made": "2027-01-01",
 "air": "2027-01-01T03:00:00Z",
 "hot": 78.78,
-"hotof": 205.99
+"hotof": 205.99,
+"off": "2027-01-01: the bass stands against the chord, waits for the new mix"
 },
 {
 "id": "electro-n-10",
-"ok": true,
+"ok": false,
 "title": "Laser Hopscotch",
 "bpm": 129,
 "beat": 0,
@@ -270,11 +279,12 @@
 "made": "2027-01-01",
 "air": "2027-01-01T03:00:00Z",
 "hot": 124.65,
-"hotof": 209.17
+"hotof": 209.17,
+"off": "2027-01-01: the bass stands against the chord, waits for the new mix"
 },
 {
 "id": "electro-n-11",
-"ok": true,
+"ok": false,
 "title": "Electric Postman",
 "bpm": 131,
 "beat": 0,
@@ -288,11 +298,12 @@
 "made": "2027-01-01",
 "air": "2027-01-01T03:00:00Z",
 "hot": 64.12,
-"hotof": 205.99
+"hotof": 205.99,
+"off": "2027-01-01: the bass stands against the chord, waits for the new mix"
 },
 {
 "id": "electro-n-12",
-"ok": true,
+"ok": false,
 "title": "Static on the Line",
 "bpm": 130,
 "beat": 0,
@@ -306,11 +317,12 @@
 "made": "2027-01-01",
 "air": "2027-01-01T03:00:00Z",
 "hot": 145.85,
-"hotof": 207.57
+"hotof": 207.57,
+"off": "2027-01-01: the bass stands against the chord, waits for the new mix"
 },
 {
 "id": "electro-n-13",
-"ok": true,
+"ok": false,
 "title": "Glowworm Junction",
 "bpm": 131,
 "beat": 0,
@@ -324,11 +336,12 @@
 "made": "2027-01-01",
 "air": "2027-01-01T03:00:00Z",
 "hot": 18.32,
-"hotof": 205.99
+"hotof": 205.99,
+"off": "2027-01-01: the bass stands against the chord, waits for the new mix"
 },
 {
 "id": "electro-n-14",
-"ok": true,
+"ok": false,
 "title": "Battery of Kindness",
 "bpm": 127,
 "beat": 0,
@@ -342,11 +355,12 @@
 "made": "2027-01-01",
 "air": "2027-01-01T03:00:00Z",
 "hot": 126.61,
-"hotof": 212.45
+"hotof": 212.45,
+"off": "2027-01-01: the bass stands against the chord, waits for the new mix"
 },
 {
 "id": "electro-n-15",
-"ok": true,
+"ok": false,
 "title": "Parking Lot Constellation",
 "bpm": 132,
 "beat": 0,
@@ -360,11 +374,12 @@
 "made": "2027-01-01",
 "air": "2027-01-01T03:00:00Z",
 "hot": 63.64,
-"hotof": 204.44
+"hotof": 204.44,
+"off": "2027-01-01: the bass stands against the chord, waits for the new mix"
 },
 {
 "id": "electro-n-16",
-"ok": true,
+"ok": false,
 "title": "Signal Box",
 "bpm": 130,
 "beat": 0,
@@ -378,11 +393,12 @@
 "made": "2027-01-01",
 "air": "2027-01-01T03:00:00Z",
 "hot": 72.0,
-"hotof": 207.57
+"hotof": 207.57,
+"off": "2027-01-01: the bass stands against the chord, waits for the new mix"
 },
 {
 "id": "electro-n-17",
-"ok": true,
+"ok": false,
 "title": "Chrome Butterfly",
 "bpm": 128,
 "beat": 0,
@@ -396,11 +412,12 @@
 "made": "2027-01-01",
 "air": "2027-01-01T03:00:00Z",
 "hot": 80.62,
-"hotof": 210.8
+"hotof": 210.8,
+"off": "2027-01-01: the bass stands against the chord, waits for the new mix"
 },
 {
 "id": "electro-n-18",
-"ok": true,
+"ok": false,
 "title": "Morse Code Garden",
 "bpm": 132,
 "beat": 0,
@@ -414,6 +431,7 @@
 "made": "2027-01-01",
 "air": "2027-01-01T03:00:00Z",
 "hot": 121.82,
-"hotof": 204.44
+"hotof": 204.44,
+"off": "2027-01-01: the bass stands against the chord, waits for the new mix"
 }
 ]
