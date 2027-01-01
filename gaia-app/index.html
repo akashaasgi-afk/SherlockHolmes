@@ -34,7 +34,14 @@ canvas{position:absolute;inset:0;width:100%;height:100%;cursor:grab}
 .row{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
 .layers{position:absolute;right:16px;top:70px;z-index:3;text-align:right}
 .layers div{background:#0d3b41;border-radius:16px;padding:6px 14px;margin-top:6px;text-align:left}
-.layers label{display:flex;gap:10px;align-items:center;min-height:44px}
+.layers label{display:flex;gap:10px;align-items:center;min-height:44px}.layers label span{flex:1}.layers label b{font-size:14px;color:var(--soft)}#lp{max-height:calc(100dvh - 330px);min-height:220px;overflow-y:auto;width:286px;padding:12px 14px;background:#0a2c33f2;overscroll-behavior:contain}@media(min-width:620px){#lp{max-height:calc(min(900px,100dvh - 32px) - 300px)}}#lp h3{font-size:16px;margin:12px 0 4px}#lp h3:first-child{margin-top:0}#lp p{font-size:13px;color:var(--soft);margin:4px 0}
+.seg{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;background:none!important;padding:0!important;margin:0!important}.seg button{min-height:44px;border-radius:10px;background:#071f25;font-size:14px;padding:0 2px}.seg button[aria-pressed=true]{background:#eef6f1;color:#06222a;font-weight:600}
+#lp .tl{display:flex;justify-content:space-between;flex-wrap:wrap;background:none;padding:4px 0 0;font-size:13px}.tl i{flex:0 0 100%;height:8px;border-radius:4px;background:linear-gradient(90deg,#f06fb0,#7a0a8c 20%,#0b62a8 35%,#e9f3fb 48%,#ffffb5 62%,#fd8d3c 80%,#b00020)}
+.sol{z-index:3}#mep{position:absolute;left:16px;top:122px;z-index:3}#mep.ok{border-color:#ffd873}#mep.bad{background:#b3101c;border-color:#ff8b7a;color:#fff}.card a,.it a{color:inherit}
+.al{background:#b4231820;box-shadow:-18px 0 0 #b4231820,18px 0 0 #b4231820}.fc{display:flex;gap:6px;overflow-x:auto;padding:8px 0}.fc div{display:grid;justify-items:center;min-width:62px;font-size:17px}.fc b{font-size:13px;font-weight:600}.fc i{font-style:normal;font-size:24px}.fc small{font-size:12px}.it p.now{font-size:26px;font-weight:700;color:#2a1808}
+.post{padding:16px 0;border-bottom:1.5px solid #6b411266}.post h3{font-size:18px}.post p{font-size:15px;color:#4a2f12}.post video{display:block;width:100%;max-height:64vh;aspect-ratio:4/5;object-fit:cover;border-radius:12px;background:#2a1808;margin-top:10px}.b[data-like][aria-pressed=true]{background:#b3101c;color:#fff;box-shadow:none}
+.wst{position:absolute;right:26px;bottom:40px;z-index:4;border-radius:24px;min-width:104px;box-shadow:0 4px 16px #0009}.wy{list-style:none;padding:0!important}.wy li{display:flex;justify-content:space-between;gap:12px;padding:6px 0}.wy b{font-size:14px;text-align:right;flex:none;max-width:45%}.wy b.y{color:#1c6b32}
+.soulv{position:absolute;inset:0;z-index:14;background:#0d0820;color:#f3e3b6;display:flex;flex-direction:column}.soulv iframe{flex:1;border:0;width:100%;background:#0d0820}.soulv .sh{padding:10px 16px}.soulv h2{font-size:22px}
 input[type=checkbox]{width:22px;height:22px;accent-color:var(--el)}
 @font-face{font-family:Commissioner;font-weight:100 900;font-display:swap;src:url(com-c.woff2);unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}@font-face{font-family:Commissioner;font-weight:100 900;font-display:swap;src:url(com-l.woff2);unicode-range:U+0-0FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215}
 @font-face{font-family:Lobster;src:url(lob-c.woff2);unicode-range:U+0400-04FF}@font-face{font-family:Lobster;src:url(lob-l.woff2);unicode-range:U+0-24F}
@@ -45,8 +52,8 @@ background:url(moon.webp) center/100%;box-shadow:0 0 34px #dfe9ff66,0 0 90px #b9
 .need::before{content:"";position:absolute;inset:0;border-radius:50%;background:radial-gradient(circle at 36% 30%,#ff5347,#d80d1c 55%,#6d030c);mix-blend-mode:multiply;opacity:0;transition:opacity .3s}
 .need.red::before{opacity:1}.need.red{box-shadow:0 0 44px #ff2b3acc,0 0 120px #ff2b3a66}
 .need svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
-.need text{font-family:Lobster,"Commissioner",cursive;fill:#b00412;stroke:#fffdf6;stroke-width:4;paint-order:stroke;stroke-linejoin:round;text-anchor:middle;transition:fill .3s,stroke .3s;user-select:none}
-.need.red text{fill:#fff;stroke:#7a0410}
+.need text{font-family:Lobster,"Commissioner",cursive;fill:#0d0b0a;fill-opacity:.9;text-anchor:middle;user-select:none}
+.need svg{filter:url(#crater)}
 .need.ring{animation:ringm 1s ease-in-out infinite}
 @keyframes ringm{50%{box-shadow:0 0 30px #4fd67a,0 0 0 18px #4fd67a40,0 0 0 40px #4fd67a1f}}
 .hint{position:absolute;left:0;right:0;padding:0 24px;top:20%;text-align:center;z-index:7;pointer-events:none;display:grid;gap:4px}
@@ -66,9 +73,9 @@ svg.sg{fill:none;stroke:currentColor;stroke-width:2;stroke-linejoin:round}svg.sg
 <main id="app">
 <div class="top"><h1>GaiaSpeak</h1><div style="display:flex;gap:8px"><button class="pill" id="lg" aria-label="Language">EN</button><button class="pill" id="radio" aria-pressed="false"><span class="bars"><i></i><i></i><i></i></span><span id="rt">Radio</span></button></div></div>
 <div class="globe" id="globe"><canvas id="gl" aria-hidden="true"></canvas><canvas id="cv"></canvas>
-<button class="pill sol" id="sol" aria-pressed="false"></button><div class="layers"><button class="pill" id="lb" aria-expanded="false">Layers</button><div id="lp" hidden></div></div>
+<button class="pill sol" id="sol" aria-pressed="false"></button><button class="pill" id="mep"></button><div class="layers"><button class="pill" id="lb" aria-expanded="false">Layers</button><div id="lp" hidden></div></div>
 <div class="card" id="pc" hidden></div></div>
-<div class="hint" id="hint" hidden></div><div class="sides" id="sides" hidden></div><div class="sp"></div><div class="pad"><button class="need" id="need"><svg viewBox="0 0 146 146" aria-hidden="true"><path id="smile" d="M8 66Q73 138 138 66" fill="none"/><text id="nt"><textPath href="#smile" startOffset="50%"></textPath></text></svg></button></div>
+<div class="hint" id="hint" hidden></div><div class="sides" id="sides" hidden></div><div class="sp"></div><div class="pad"><button class="need" id="need"><svg viewBox="0 0 146 146" aria-hidden="true"><defs><filter id="crater" x="-10%" y="-10%" width="120%" height="120%"><feTurbulence type="fractalNoise" baseFrequency=".16" numOctaves="3" seed="4" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="1.5" xChannelSelector="R" yChannelSelector="G" result="d"/><feColorMatrix in="n" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 2.2 0 0 -.1" result="m"/><feComposite in="d" in2="m" operator="in" result="w"/><feMerge><feMergeNode in="w"/><feMergeNode in="w"/></feMerge></filter></defs><path id="smile" d="M8 66Q73 138 138 66" fill="none"/><text id="nt"><textPath href="#smile" startOffset="50%"></textPath></text></svg></button></div>
 <nav class="dock" id="dock"></nav>
 <style>
 .sheet{position:absolute;inset:0;z-index:10;color:#2a1808;display:flex;flex-direction:column;background:radial-gradient(120% 46% at 50% 0,color-mix(in srgb,var(--c) 42%,#030f15),#030f15 78%);--ink:#2a1808}
@@ -126,9 +133,10 @@ select{font:inherit;min-height:44px;border:2px solid #0b1c1e;border-radius:12px;
 </style>
 <section class="sheet" id="sheet" hidden role="dialog" aria-modal="true" aria-labelledby="st"></section>
 <section class="call" id="call" hidden></section>
+<section class="soulv" id="soulv" hidden role="dialog" aria-modal="true"></section>
 <section class="city" id="city" hidden role="dialog" aria-modal="true"></section>
 </main>
 <p class="note" id="note"></p>
-<script src="geo.js?v=eb1e910f"></script>
-<script src="lang.js?v=eb1e910f"></script><script src="core.js?v=eb1e910f"></script>
-<script src="app.js?v=eb1e910f"></script></body></html>
+<script src="geo.js?v=4c2a70c1"></script>
+<script src="lang.js?v=4c2a70c1"></script><script src="core.js?v=4c2a70c1"></script>
+<script src="app.js?v=4c2a70c1"></script></body></html>
