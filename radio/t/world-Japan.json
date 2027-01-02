@@ -356,7 +356,7 @@
 },
 {
 "id": "world-Japan-n-0",
-"ok": true,
+"ok": false,
 "title": "朝の笛と鉦",
 "bpm": 137,
 "beat": 0,
@@ -370,11 +370,12 @@
 "made": "2027-01-01-3",
 "air": "2027-01-01T06:00:00Z",
 "hot": 124.38,
-"hotof": 211.02
+"hotof": 211.02,
+"off": "resting: this country comes back on 6 February 2027; the files are in git at commit cbe4960"
 },
 {
 "id": "world-Japan-n-1",
-"ok": true,
+"ok": false,
 "title": "三味線の稲妻",
 "bpm": 145,
 "beat": 0,
@@ -388,11 +389,12 @@
 "made": "2027-01-01-3",
 "air": "2027-01-01T06:00:00Z",
 "hot": 104.28,
-"hotof": 212.66
+"hotof": 212.66,
+"off": "resting: this country comes back on 6 February 2027; the files are in git at commit cbe4960"
 },
 {
 "id": "world-Japan-n-2",
-"ok": true,
+"ok": false,
 "title": "松に雪あかり",
 "bpm": 108,
 "beat": 0,
@@ -406,11 +408,12 @@
 "made": "2027-01-01-3",
 "air": "2027-01-01T06:00:00Z",
 "hot": 157.78,
-"hotof": 214.13
+"hotof": 214.13,
+"off": "resting: this country comes back on 6 February 2027; the files are in git at commit cbe4960"
 },
 {
 "id": "world-Japan-n-3",
-"ok": true,
+"ok": false,
 "title": "稲を運ぶ道",
 "bpm": 114,
 "beat": 0,
@@ -424,11 +427,12 @@
 "made": "2027-01-01-3",
 "air": "2027-01-01T06:00:00Z",
 "hot": 115.79,
-"hotof": 219.75
+"hotof": 219.75,
+"off": "resting: this country comes back on 6 February 2027; the files are in git at commit cbe4960"
 },
 {
 "id": "world-Japan-n-4",
-"ok": true,
+"ok": false,
 "title": "三つの太鼓",
 "bpm": 129,
 "beat": 0,
@@ -442,11 +446,12 @@
 "made": "2027-01-01-3",
 "air": "2027-01-01T06:00:00Z",
 "hot": 161.86,
-"hotof": 209.17
+"hotof": 209.17,
+"off": "resting: this country comes back on 6 February 2027; the files are in git at commit cbe4960"
 },
 {
 "id": "world-Japan-n-5",
-"ok": true,
+"ok": false,
 "title": "夕暮れの駅前",
 "bpm": 106,
 "beat": 0,
@@ -460,11 +465,12 @@
 "made": "2027-01-01-3",
 "air": "2027-01-01T06:00:00Z",
 "hot": 15.85,
-"hotof": 218.16
+"hotof": 218.16,
+"off": "resting: this country comes back on 6 February 2027; the files are in git at commit cbe4960"
 },
 {
 "id": "world-Japan-n-6",
-"ok": true,
+"ok": false,
 "title": "提灯のうねり",
 "bpm": 135,
 "beat": 0,
@@ -478,11 +484,12 @@
 "made": "2027-01-01-3",
 "air": "2027-01-01T06:00:00Z",
 "hot": 126.22,
-"hotof": 214.13
+"hotof": 214.13,
+"off": "resting: this country comes back on 6 February 2027; the files are in git at commit cbe4960"
 },
 {
 "id": "world-Japan-n-7",
-"ok": true,
+"ok": false,
 "title": "風を切る弦",
 "bpm": 141,
 "beat": 0,
@@ -496,11 +503,12 @@
 "made": "2027-01-01-3",
 "air": "2027-01-01T06:00:00Z",
 "hot": 175.32,
-"hotof": 218.67
+"hotof": 218.67,
+"off": "resting: this country comes back on 6 February 2027; the files are in git at commit cbe4960"
 },
 {
 "id": "world-Japan-n-8",
-"ok": true,
+"ok": false,
 "title": "初春の琴",
 "bpm": 105,
 "beat": 0,
@@ -514,11 +522,12 @@
 "made": "2027-01-01-3",
 "air": "2027-01-01T06:00:00Z",
 "hot": 162.29,
-"hotof": 220.23
+"hotof": 220.23,
+"off": "resting: this country comes back on 6 February 2027; the files are in git at commit cbe4960"
 },
 {
 "id": "world-Japan-n-9",
-"ok": true,
+"ok": false,
 "title": "縄をなう手",
 "bpm": 111,
 "beat": 0,
@@ -532,11 +541,12 @@
 "made": "2027-01-01-3",
 "air": "2027-01-01T06:00:00Z",
 "hot": 19.46,
-"hotof": 208.37
+"hotof": 208.37,
+"off": "resting: this country comes back on 6 February 2027; the files are in git at commit cbe4960"
 },
 {
 "id": "world-Japan-n-10",
-"ok": true,
+"ok": false,
 "title": "山びこ太鼓",
 "bpm": 126,
 "beat": 0,
@@ -550,11 +560,12 @@
 "made": "2027-01-01-3",
 "air": "2027-01-01T06:00:00Z",
 "hot": 165.71,
-"hotof": 214.13
+"hotof": 214.13,
+"off": "resting: this country comes back on 6 February 2027; the files are in git at commit cbe4960"
 },
 {
 "id": "world-Japan-n-11",
-"ok": true,
+"ok": false,
 "title": "雨上がりの交差点",
 "bpm": 107,
 "beat": 0,
@@ -568,11 +579,12 @@
 "made": "2027-01-01-3",
 "air": "2027-01-01T06:00:00Z",
 "hot": 159.25,
-"hotof": 216.13
+"hotof": 216.13,
+"off": "resting: this country comes back on 6 February 2027; the files are in git at commit cbe4960"
 },
 {
 "id": "world-Japan-n-12",
-"ok": true,
+"ok": false,
 "title": "屋台の走り",
 "bpm": 129,
 "beat": 0,
@@ -586,11 +598,12 @@
 "made": "2027-01-01-3",
 "air": "2027-01-01T06:00:00Z",
 "hot": 117.21,
-"hotof": 209.17
+"hotof": 209.17,
+"off": "resting: this country comes back on 6 February 2027; the files are in git at commit cbe4960"
 },
 {
 "id": "world-Japan-n-13",
-"ok": true,
+"ok": false,
 "title": "龍のベースライン",
 "bpm": 134,
 "beat": 0,
@@ -604,11 +617,12 @@
 "made": "2027-01-01-3",
 "air": "2027-01-01T06:00:00Z",
 "hot": 112.84,
-"hotof": 215.73
+"hotof": 215.73,
+"off": "resting: this country comes back on 6 February 2027; the files are in git at commit cbe4960"
 },
 {
 "id": "world-Japan-n-14",
-"ok": true,
+"ok": false,
 "title": "梅のひらく音",
 "bpm": 100,
 "beat": 0,
@@ -622,11 +636,12 @@
 "made": "2027-01-01-3",
 "air": "2027-01-01T06:00:00Z",
 "hot": 151.2,
-"hotof": 212.0
+"hotof": 212.0,
+"off": "resting: this country comes back on 6 February 2027; the files are in git at commit cbe4960"
 },
 {
 "id": "world-Japan-n-15",
-"ok": true,
+"ok": false,
 "title": "樽をたたけ",
 "bpm": 117,
 "beat": 0,
@@ -640,11 +655,12 @@
 "made": "2027-01-01-3",
 "air": "2027-01-01T06:00:00Z",
 "hot": 112.82,
-"hotof": 214.13
+"hotof": 214.13,
+"off": "resting: this country comes back on 6 February 2027; the files are in git at commit cbe4960"
 },
 {
 "id": "world-Japan-n-16",
-"ok": true,
+"ok": false,
 "title": "海鳴りの三人",
 "bpm": 120,
 "beat": 0,
@@ -658,11 +674,12 @@
 "made": "2027-01-01-3",
 "air": "2027-01-01T06:00:00Z",
 "hot": 158.0,
-"hotof": 208.8
+"hotof": 208.8,
+"off": "resting: this country comes back on 6 February 2027; the files are in git at commit cbe4960"
 },
 {
 "id": "world-Japan-n-17",
-"ok": true,
+"ok": false,
 "title": "終電まえの灯り",
 "bpm": 111,
 "beat": 0,
@@ -676,6 +693,7 @@
 "made": "2027-01-01-3",
 "air": "2027-01-01T06:00:00Z",
 "hot": 153.51,
-"hotof": 208.37
+"hotof": 208.37,
+"off": "resting: this country comes back on 6 February 2027; the files are in git at commit cbe4960"
 }
 ]

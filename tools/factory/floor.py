@@ -84,7 +84,18 @@ def syll(d,st):
     return ukg.pieces(P.voice(P.load(d)['vocals']),st)
 def swell(s,d_,bars=4,g=.32):
     n=int(bars*16*s.st);w=P.rng.standard_normal((2,n));t=np.arange(n)/n;s.put('fx',np.stack([P.svf(c,300+8500*t**2,1.6)[1] for c in w])*t**2*g,s.at(d_,0)-n)
-def four(s,rng,K,CL,hc,ho,style,keys,clapb=2):
+def turned(s,at,b,w,ho):
+    """the metal of the last drop, techno only (2 January 2027): every eight bars something else keeps the time. 0 an open hat, short then long, its tone climbs bar by bar, over a shaker whose second hit is softer; 1 the ride on the eighths, every second one softer and shorter; 2 only a closed hat in threes, the drums lead; 3 open hat with the ride under it, 6 dB lower"""
+    up=2**((b%8)*.45/12)
+    if w==0:
+        o=[club.smp('808/oh25',.92*up),P.one('ho',1.1*up)]
+        for j,k in enumerate((2,6,10,14)):s.put('hat',o[0][:int((.06 if j%2==0 else .2)*R)]*np.linspace(1,.0,len(o[0][:int((.06 if j%2==0 else .2)*R)]))**.5,at(b,k),.8,.12)
+        for k in range(1,16,2):s.put('hat',club.smp('808/ma') if 0 else P.one('shd'),at(b,k),.5 if k%4==1 else .26,-.35)
+    if w in(1,3):
+        x=club.smp('linn/ride')
+        for k in((0,2,4,6,8,10,12,14) if w==1 else (2,6,10,14)):g=1 if k%4==2 else .55;s.put('hat',x if g==1 else x[:int(.09*R)]*np.linspace(1,0,min(len(x),int(.09*R))),at(b,k),(.62 if w==1 else .3)*g,.3)
+    if w==3:[s.put('hat',ho,at(b,k),.55,.12) for k in(2,6,10,14)]
+def four(s,rng,K,CL,hc,ho,style,keys,clapb=2,T=None):
     """909 floor: kick on every beat, clap, sixteenth hats with loud and soft, an edit at the end of every eight"""
     at=s.at
     for b in range(N):
@@ -92,6 +103,7 @@ def four(s,rng,K,CL,hc,ho,style,keys,clapb=2):
             for k in range(0,12):s.put('snare',CL,at(b,k),.15+.035*k)
             continue
         z=zone(b);e=b//8;last=b%8==7
+        if b%16==0:s.put('fx',club.smp('808/cy2525'),at(b,0),.6 if b else .25)
         if not rest(b):
             for k in(0,4,8,12):
                 if last and (e%3==0 and k==12 or e%3==1 and k>=8):continue
@@ -101,10 +113,11 @@ def four(s,rng,K,CL,hc,ho,style,keys,clapb=2):
             if last:[s.put('snare',CL,at(b,k),.2+.06*j) for j,k in enumerate((9,11,13,14,15))]
         for k in range(16):
             if rest(b) and k%4!=2:continue
-            if b>=2:s.put('hat',hc,at(b,k),(.22,.34,.12,.3)[k%4]*(.8+.35*rng.random()),-.2)
+            v=(.22,.34,.12,.3)[k%4]*(.8+.35*rng.random());w=T(b) if T else None
+            if b>=2:s.put('hat',hc,at(b,k),v*(1 if w is None or w==3 else 0 if w in(0,1) else 1.5 if (b%2*16+k)%3==0 else 0),-.2)
+        if T and T(b) is not None and not rest(b):turned(s,at,b,T(b),ho);continue
         if (b>=4 and not rest(b)) or z==2 and b>=b1+4:
             for k in(2,6,10,14):s.put('hat',ho,at(b,k),(.55 if not rest(b) else .25)*(1 if k!=10 or e%2 else .7),.12)
-        if b%16==0:s.put('fx',club.smp('808/cy2525'),at(b,0),.6 if b else .25)
 def words(s,C,root,bars,g=.6,run=(0,)):
     """one syllable of our own singer, far away, with an echo: never a line, never a verse"""
     for j,b in enumerate(bars):
@@ -161,7 +174,7 @@ def acid(q,seed,C):
     return finish(s,dict(kick=1.1,snare=.42,hat=.32,rim=.34,sub=.62,box=.62,box2=.3,col=.34,org=.34,vox=.4,air=.4,fx=.32),dict(sub=.95,box=.35,box2=.3,col=.4,air=.4),keys)
 def techno(q,seed,C):
     s,rng=fresh(q['bpm'],seed);at=s.at;st=s.st;keys=[];r=q['root']+(12 if hz(q['root'])<41 else 0);T=story(q,seed);K=P.drive(P.kick(max(46,hz(r)) if hz(r)<56 else 49,.2,280,1.4,5.5,.46),1.8);CL=club.smp('808/cp');hc=club.smp('808/ch');ho=P.hat(.08,7600);RD=club.smp('linn/ride')
-    four(s,rng,K,CL,hc,ho,'techno',keys,8);s.b['snare']*=.7;L=[]
+    four(s,rng,K,CL,hc,ho,'techno',keys,8,T);s.b['snare']*=.7;L=[]
     for b in range(N):
         if rest(b) or hole(b) or b>=out+4:continue
         for k in range(16):
@@ -171,7 +184,7 @@ def techno(q,seed,C):
             if k%4:L.append((at(b,k),int(st*.92),r+(0 if not(b%4==3 and k>12) else 3),None,.25+.5*(k%4==2)))
         for k in range(16):                                      # low toms on every sixteenth, filtered: they roll, they are not heard one by one
             s.put('tom',club.smp('808/lt25',1.12 if (k*3+b)%5==0 else .94),at(b,k),(.0,.35,.5,.42)[k%4]*(.8+.3*rng.random()),(-.35,.35)[k%2])
-        if q['ride'] and b>=16 and zone(b)!=6 and b//8%2==0:[s.put('hat',RD,at(b,k),.5 if k%4==2 else .3,.3) for k in range(0,16,2)]
+        if q['ride'] and b>=16 and zone(b)!=6 and b//8%2==0 and T(b) is None:[s.put('hat',RD,at(b,k),.5 if k%4==2 else .3,.3) for k in range(0,16,2)]
         if T(b)==2:[s.put('rim',club.smp(('tai','linn/conga-m')[k%2],1.+.1*(k%3)),at(b,k),1.5*(.55+.5*rng.random()),(-.4,.4)[k%2]) for k in((0,3,6,7,10,13,14) if b%2 else (2,3,6,9,11,14,15))]
         for k in((3,7,10,15) if b//8%2 else (1,6,9,14)):s.put('rim',club.smp(('808/rs','808/cl')[b//16%2]),at(b,k),.5*(.6+.5*rng.random()),(-.45,.45)[k%2])
     sub,mid=P.bassline(s,L,'roll');s.put('rum',f(mid,'low',210,2),0);s.put('sub',sub,0);s.b['tom']=f(s.b['tom'],'low',900,2)
