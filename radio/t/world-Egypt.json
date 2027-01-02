@@ -22,7 +22,7 @@
 "hot": 113.12,
 "hotof": 165.0,
 "era": 5,
-"off": "2027-01-01: a sung AI voice, the Architect does not want it in a club style"
+"off": "2027-01-02: the hour of Egypt has 60 minutes without a sung machine voice (law 32); file in git at cbe4960"
 },
 {
 "id": "world-eg-yalla-norqos",
@@ -47,7 +47,7 @@
 "hot": 88.5,
 "hotof": 165.0,
 "era": 6,
-"off": "2027-01-01: a sung AI voice, the Architect does not want it in a club style"
+"off": "2027-01-02: the hour of Egypt has 60 minutes without a sung machine voice (law 32); file in git at cbe4960"
 },
 {
 "id": "world-eg-nour",
@@ -72,7 +72,7 @@
 "hot": 79.3,
 "hotof": 165.0,
 "era": 5,
-"off": "2027-01-01: a sung AI voice, the Architect does not want it in a club style"
+"off": "2027-01-02: the hour of Egypt has 60 minutes without a sung machine voice (law 32); file in git at cbe4960"
 },
 {
 "id": "world-eg-e2-nuba",
@@ -97,7 +97,7 @@
 "made": "2026-12-30",
 "hot": 103.21,
 "hotof": 165.0,
-"off": "2027-01-01: a sung AI voice, the Architect does not want it in a club style"
+"off": "2027-01-02: the hour of Egypt has 60 minutes without a sung machine voice (law 32); file in git at cbe4960"
 },
 {
 "id": "world-eg-e1-ard",
@@ -122,7 +122,7 @@
 "made": "2026-12-30",
 "hot": 103.37,
 "hotof": 165.0,
-"off": "2027-01-01: a sung AI voice, the Architect does not want it in a club style"
+"off": "2027-01-02: the hour of Egypt has 60 minutes without a sung machine voice (law 32); file in git at cbe4960"
 },
 {
 "id": "world-eg-e3-ward",
@@ -149,7 +149,7 @@
 "steady": 1,
 "hotof": 150.0,
 "air": "2026-12-31T14:00:00Z",
-"off": "2027-01-01: a sung AI voice, the Architect does not want it in a club style"
+"off": "2027-01-02: the hour of Egypt has 60 minutes without a sung machine voice (law 32); file in git at cbe4960"
 },
 {
 "id": "world-eg-e4-sabah",
@@ -176,7 +176,7 @@
 "steady": 1,
 "hotof": 150.0,
 "air": "2026-12-31T14:00:00Z",
-"off": "2027-01-01: a sung AI voice, the Architect does not want it in a club style"
+"off": "2027-01-02: the hour of Egypt has 60 minutes without a sung machine voice (law 32); file in git at cbe4960"
 },
 {
 "id": "world-eg-sotouh",
@@ -214,7 +214,7 @@
 "new": "mode bayati, kind stick dance, lead zur, friends fid+qan, floor saidi, title The Stick Draws a Circle",
 "made": "2027-01-02",
 "air": "2027-01-02T11:00:00Z",
-"hot": 150.0,
+"hot": 143.57,
 "hotof": 206.51
 },
 {
@@ -233,7 +233,7 @@
 "new": "mode nubia, kind Nubian river, lead oud, friends shk+acc, floor nub, title Felucca Wind",
 "made": "2027-01-02",
 "air": "2027-01-02T11:00:00Z",
-"hot": 6.67,
+"hot": 77.78,
 "hotof": 214.13
 },
 {
@@ -347,7 +347,7 @@
 "new": "mode nubia2, kind Nubian river, lead oud, friends qan+shk, floor nub, title Two Palms, One Shadow",
 "made": "2027-01-02",
 "air": "2027-01-02T11:00:00Z",
-"hot": 159.31,
+"hot": 157.24,
 "hotof": 215.97
 },
 {
@@ -366,7 +366,7 @@
 "new": "mode bayati, kind old takht, lead shk, friends oud+qan, floor maqsum, title Mint Tea for the Moon",
 "made": "2027-01-02",
 "air": "2027-01-02T11:00:00Z",
-"hot": 7.06,
+"hot": 148.24,
 "hotof": 226.68
 },
 {
@@ -404,7 +404,7 @@
 "new": "mode hijaz, kind canal lyre, lead oud, friends qan+fid, floor maqsum, title Harbour of a Thousand Nets",
 "made": "2027-01-02",
 "air": "2027-01-02T11:00:00Z",
-"hot": 5.71,
+"hot": 131.43,
 "hotof": 183.66
 },
 {
@@ -423,7 +423,7 @@
 "new": "mode bayati, kind street today, lead fid, friends zur+qan, floor baladi, title The Wedding Found Our Door",
 "made": "2027-01-02",
 "air": "2027-01-02T11:00:00Z",
-"hot": 124.0,
+"hot": 118.0,
 "hotof": 192.8
 },
 {
@@ -442,7 +442,7 @@
 "new": "mode hijaz, kind stick dance, lead zur, friends oud+fid, floor saidi, title Sugar Cane at Noon",
 "made": "2027-01-02",
 "air": "2027-01-02T11:00:00Z",
-"hot": 86.67,
+"hot": 82.22,
 "hotof": 214.13
 },
 {
@@ -461,7 +461,7 @@
 "new": "mode nubia, kind Nubian river, lead qan, friends acc+oud, floor nub, title The Boat Keeps the Beat",
 "made": "2027-01-02",
 "air": "2027-01-02T11:00:00Z",
-"hot": 5.9,
+"hot": 92.46,
 "hotof": 189.65
 },
 {
@@ -537,7 +537,7 @@
 "new": "mode bayati, kind canal lyre, lead qan, friends acc+shk, floor maqsum, title The Lighthouse Claps Along",
 "made": "2027-01-02",
 "air": "2027-01-02T11:00:00Z",
-"hot": 6.21,
+"hot": 155.17,
 "hotof": 215.97
 }
 ]

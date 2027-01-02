@@ -156,13 +156,18 @@ def make(seed):
     HIT={}
     def skin(c,v):
         j=0 if v>.72 else 1 if v>.4 else 2;y=int(rng.integers(4));K=(c,j,y)
-        if K not in HIT:x=G.own(f'egypt/{("dum" if c=="D" else "tek")}{j+1}',(.84 if c=='D' else 1.)*(1+.012*(y-1.5)));HIT[K]=x/abs(x).max()
+        if K not in HIT:x=G.own(f'egypt/{("dum" if c=="D" else "tek")}{j+1}',(.93 if c=='D' else 1.)*(1+.012*(y-1.5)));HIT[K]=x/abs(x).max()
         return HIT[K]
-    dr2=[smp('dar3',1.05),smp('dar2')];big=[G.real('big',.95,.8),G.real('big',1.2,.5)];tup=smp('tup');jin=[smp('linn/tamb'),smp('linn/tamb',1.12)];tar=[smp('frame',.9),smp('frames',1.05)];K8=smp('808/bd2510');SN=smp('linn/snare-h');CP=[smp('clap1'),smp('clap2')];roll=G.own('egypt/roll',1.);roll/=abs(roll).max()
+    dr2=[smp('dar3',1.05),smp('dar2')];big=[G.real('big',1.,.45),G.real('big',1.25,.35)];tup=smp('tup');TB=G.real('tamb1',1.,.3);tar=[smp('frame',.9),smp('frames',1.05)];K8=smp('808/bd2510');SN=smp('linn/snare-h');CP=[smp('clap1'),smp('clap2')];roll=G.own('egypt/roll',1.);roll/=abs(roll).max()
     def crowd(i,v):
         """six pairs of hands in a yard, none of them exactly together and none of them alike"""
         for w in range(6):s.put('clp',f(P.one(('clap1','clap2')[w%2],.86+.055*w),'low',3200+700*w,1),i+int(rng.random()*.024*R),v*(.3+.25*rng.random()),-.6+.24*w)
-    def hand(b,k,c,v,pan=-.12):s.put('drm' if c=='D' else 'tek',skin(c,v),at(b,k),v*(.92+.14*rng.random()),pan if c=='D' else pan+.22)
+    def hand(b,k,c,v,pan=-.12):v=v*(.9+.13*np.sin(2*np.pi*((b%2)*n+k)/(2*n)+seed)+.14*rng.random());s.put('drm' if c=='D' else 'tek',skin(c,v),at(b,k)+(0 if k%(n//2)==0 else int(abs(rng.normal(0,.003))*R)),v,pan if c=='D' else pan+.22)
+    def jing(b,k,v):
+        """a real tambourine: soft ones are dark and short, a finger on the rim; the drum machine of the first take was heard at once"""
+        y=int(rng.integers(5));q=min(3,int(v*6));K=('j',q,y)
+        if K not in HIT:z=np.interp(np.arange(0,len(TB)-1,1+(y-2)*.03),np.arange(len(TB)),TB);HIT[K]=G.cut(f(z,'low',(3800,5500,8000,11000)[q],1),(.07,.1,.16,.26)[q])
+        s.put('rq',HIT[K],at(b,k)+int(rng.normal(0,.0015)*R),v,.42)
     def drum(b,r8,en,solo=0):
         """the pattern, and softly all that a hand does between"""
         last=r8==7;pat=[(k*2,c) for k,c in enumerate(B8[q['d']] if r8%4!=3 else B8['maqsum' if q['d']!='maqsum' else 'baladi'])] if not six else list(enumerate(NUB[(r8//2)%2]));pat=[(k,c) for k,c in pat if c!='.'];sl={k for k,_ in pat};V=(.5,.6,.78,.9,1.)[en]
@@ -179,7 +184,7 @@ def make(seed):
             for j in range(m*2 if r8==7 and (b//8)%2 else m):w=j/(m*2 if (b//8)%2 else m);hand(b,stop+w*m,'T' if j%4!=3 else 'D',.4+.55*w)
         # riqq: all sixteenths, the accents with the drum
         if k0!=1 and (en>=2 or k0 in(2,3)):
-            for k in range(n):s.put('rq',jin[k%2],at(b,k),(.5 if k in sl else .15 if k%2 else .26)*(.8+.35*rng.random())*(.7+.08*en),.42)
+            for k in range(n):jing(b,k,(.5 if k in sl else .12 if k%2 else .24)*(.7+.5*rng.random())*(.7+.08*en))
         if k0==0 and en>=1:
             for k,c in pat:
                 if c=='D':s.put('big',big[0],at(b,k),.95*V,-.05);keys.append(at(b,k))
@@ -191,7 +196,7 @@ def make(seed):
                 for k in(((3,9) if r8%2 else (3,8,9,11)) if six else ((4,12) if r8%2==0 else (4,10,12,14))):crowd(at(b,k),.5*V)
         if k0==5 and en>=2:
             for k,c in pat:
-                if c=='D':s.put('big',K8,at(b,k),.8,0);s.put('big',big[1],at(b,k),.5,0)
+                if c=='D':s.put('big',big[1],at(b,k),.9,0)
             for k in(4,12):crowd(at(b,k),.5)
         if k0==3 and en>=2:[s.put('tek',smp('bongoh' if k%4 else 'bongol'),at(b,k),v*.6,.5) for k,v in((0,.5),(3,.35),(4,.6),(6,.4),(8,.5),(10,.4),(12,.6),(14,.4),(15,.3))]
     def solo(b,r8):
@@ -203,8 +208,8 @@ def make(seed):
             if r8%2 and k<2 and r8!=7:hand(b,k,'T',.3);continue
             if acc or rr.random()<den:hand(b,k,'D' if (acc and rr.random()<.5) or k==0 else 'T',(.95 if acc else .42)*(.85+.3*rng.random()),-.3*w)
             if r8>=6:hand(b,k+.5,'T',.3+.03*k,.3)
-            s.put('rq',jin[k%2],at(b,k),(.42 if k%4==0 else .2)*(.8+.35*rng.random()),.42)
-        if k0==5:[s.put('big',K8,at(b,k),1.,0) for k in(0,4,8,12)]
+            jing(b,k,(.42 if k%4==0 else .18)*(.7+.5*rng.random()))
+        if k0==5:[s.put('big',big[1],at(b,k),.8,0) for k in(0,8)]
         if k0 in(1,4):[crowd(at(b,k),.45) for k in((3,9) if six else (4,12))]
     def ground(b,r8,en,z):
         """home and fifth only. Plucked low string, with the drum"""
@@ -213,7 +218,7 @@ def make(seed):
         for j,(k,c) in enumerate(P_):
             m=(gb if B else hm) if c=='D' else (ft if j%2 else hm);nx=P_[j+1][0] if j+1<len(P_) else n
             if r8==7 and k>=n*5//8:continue
-            s.put('bas',P.inst(I_,m,min(2.6,(nx-k)*.9)*e,.05),at(b,k),(.95 if k==0 else .7)*(.7+.08*en))
+            bs=P.inst(I_,m,min(1.7,(nx-k)*.75)*e,.05);bs=bs*np.exp(-np.arange(len(bs))/R/.16);s.put('bas',string('oud',reg('oud',m+12 if m<43 else m),.5,.6,rng),at(b,k),.5);s.put('bas',bs,at(b,k),(.95 if k==0 else .7)*(.7+.08*en))
         if k0 in(1,4,0) or en>=3:                                                    # an oud or the lyre keeps a small figure going
             F=(0,7,12,7,0,12) if six else (0,7,12,7,0,7,12,7)
             for j,d in enumerate(F):
@@ -253,7 +258,7 @@ def make(seed):
     for k in('led','an2','pad','acc'):s.b[k][:]=f(s.b[k],'high',120,2)
     w=lambda k,a,g:P.room(s.b[k],a)*g
     s.put('air',w('led',1.5,.3)+w('an2',1.5,.34)+w('tek',.8,.24)+w('drm',.8,.16)+w('clp',.8,.3)+w('pad',1.6,.3)+w('acc',.9,.2)+w('rq',.6,.15),0)
-    s.want=[-8.5,-5.4,-6.6,-7.2,-7.8,-8.6,-10.5,-14,-19.5] if k0!=5 else [-6.2,-4.6,-7.2,-8.6,-9.4,-10.4,-12,-15,-19.5]
+    s.b['tek']=(s.b['tek']+.8*f(s.b['tek'],'high',2200,1)).astype(np.float32);s.want=[-13.5,-7.6,-6.4,-6.6,-7.,-7.6,-9.,-12,-17.5] if k0!=5 else [-9,-5.8,-7.,-7.8,-8.4,-9.2,-10.6,-13.2,-18]
     LAST=s;bus=dict(drm=1.5 if k0 in(0,2,3) else 1.9,tek=1.05 if k0 in(0,2,3) else 1.45,big=1.25 if k0==0 else .95,rq=.62,clp=.34,led=.62,an2=.5,acc=.45 if k0 not in(1,4) else .55,bas=.72 if k0 in(3,5) else .5,pad=.4,air=.5)
     return P.master(s,bus,dict(bas=.45,acc=.15,pad=.3,led=.06),keys,-10.8)
 if __name__=='__main__':
