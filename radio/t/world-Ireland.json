@@ -388,7 +388,7 @@
 "lang": "en",
 "words": [],
 "meaning": "",
-"new": "mode minor of five and seven notes, kind reel into reel, lead Highland pipes, friends vln+flt+rec, floor club, bed gtr",
+"new": "mode minor of five and seven notes, kind reel into reel, lead Highland pipes, friends vln+flt+rec, floor band, bed gtr",
 "made": "2027-01-02",
 "air": "2027-01-02T05:00:00Z",
 "hot": 121.97,
@@ -410,7 +410,7 @@
 "new": "mode mixolydian, kind polka into reel, lead Highland pipes, friends acc+fid+flt, floor feet, bed pno",
 "made": "2027-01-02",
 "air": "2027-01-02T05:00:00Z",
-"hot": 146.67,
+"hot": 150.48,
 "hotof": 214.13
 },
 {
@@ -464,10 +464,10 @@
 "lang": "en",
 "words": [],
 "meaning": "",
-"new": "mode mixolydian, kind jig into jig, lead Highland pipes, friends rec+vln+acc, floor club, bed dul",
+"new": "mode mixolydian, kind jig into jig, lead Highland pipes, friends rec+vln+acc, floor feet, bed dul",
 "made": "2027-01-02",
 "air": "2027-01-02T05:00:00Z",
-"hot": 43.64,
+"hot": 152.73,
 "hotof": 222.95
 },
 {
@@ -486,27 +486,8 @@
 "new": "mode major, kind march into jig, lead Highland pipes, friends flt+fid+acc, floor band, bed pno",
 "made": "2027-01-02",
 "air": "2027-01-02T05:00:00Z",
-"hot": 48.89,
+"hot": 175.56,
 "hotof": 249.69
-},
-{
-"id": "world-Ireland-n-9",
-"ok": true,
-"seed": 9,
-"title": "Heather Wire",
-"bpm": 124,
-"beat": 0,
-"beat0": 0,
-"sec": 217.57,
-"ts": 4,
-"lang": "en",
-"words": [],
-"meaning": "",
-"new": "mode minor of five and seven notes, kind reel into strathspey, lead Highland pipes, friends dul+vln+flt, floor club, bed pno",
-"made": "2027-01-02",
-"air": "2027-01-02T05:00:00Z",
-"hot": 120.0,
-"hotof": 217.57
 },
 {
 "id": "world-Ireland-n-10",
@@ -524,7 +505,7 @@
 "new": "mode major, kind hornpipe into reel, lead Highland pipes, friends fid+acc+rec, floor feet, bed hrp",
 "made": "2027-01-02",
 "air": "2027-01-02T05:00:00Z",
-"hot": 142.76,
+"hot": 146.9,
 "hotof": 232.52
 },
 {
@@ -564,25 +545,6 @@
 "air": "2027-01-02T05:00:00Z",
 "hot": 146.25,
 "hotof": 210.8
-},
-{
-"id": "world-Ireland-n-13",
-"ok": true,
-"seed": 13,
-"title": "The Lighthouse Learns to Reel",
-"bpm": 120,
-"beat": 0,
-"beat0": 0,
-"sec": 224.8,
-"ts": 4,
-"lang": "en",
-"words": [],
-"meaning": "",
-"new": "mode dorian, kind jig into reel, lead Highland pipes, friends flt+vln+dul, floor club, bed gtr",
-"made": "2027-01-02",
-"air": "2027-01-02T05:00:00Z",
-"hot": 124.0,
-"hotof": 224.8
 },
 {
 "id": "world-Ireland-n-14",
@@ -635,10 +597,10 @@
 "lang": "en",
 "words": [],
 "meaning": "",
-"new": "mode minor of five and seven notes, kind reel into jig, lead Highland pipes, friends vln+acc+rec, floor club, bed gtr",
+"new": "mode minor of five and seven notes, kind reel into jig, lead Highland pipes, friends vln+acc+rec, floor band, bed gtr",
 "made": "2027-01-02",
 "air": "2027-01-02T05:00:00Z",
-"hot": 58.54,
+"hot": 130.73,
 "hotof": 219.34
 },
 {

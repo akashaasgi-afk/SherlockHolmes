@@ -90,8 +90,8 @@ def fingers(N,e,r):
     return [(a,(o[j+1][0]-a if j+1<len(o) else d),m) if not PLAIN else (a,d,m) for j,(a,d,m) in enumerate(o)]
 def cut(x,sec):n=min(len(x),int(sec*R));x=x[:n].copy();k=min(n,int(.03*R));x[-k:]*=np.linspace(1,0,k);return x/abs(x).max()
 def snare(v,rng):
-    """the high, hard side drum of a pipe band: a real snare, tuned up, short; soft strokes are darker"""
-    x=cut(smp(('sn1','sn2')[int(rng.integers(2))],1.28+.05*rng.random()),.1+.1*v);return cut(f(x,'high',230,2)+.5*v*f(x,'high',3000,2) if v>.5 else f(f(x,'high',230,2),'low',3500+6000*v,1),.2)
+    """side drum: a real snare as it was recorded; soft strokes are darker. Tuned up, cut short and sharpened (second take) it was heard as the noise of an old video game: likeness 40, now 22"""
+    x=cut(smp(('sn1','sn2')[int(rng.integers(4))==0],1.+.03*rng.random()),.4*(.6+.5*v));return cut(f(x,'low',2500+7000*v,1),.5)
 def own(n,rate):
     x=np.frombuffer(subprocess.run(['ffmpeg','-v','error','-i',f'{H}/sounds/{n}.mp3','-ac','1','-ar',str(int(R/rate)),'-f','f32le','-'],capture_output=True,check=True).stdout,np.float32).astype(float);return x[np.argmax(abs(x)>.03*abs(x).max()):]
 def real(n,rate,sec,low=0):
@@ -107,23 +107,23 @@ SH=([('I',),(1,'AA','p',1),(1,'BB','pq',2),(1,'AB','pa',3),('R',1,'AB','ab'),(2,
     [('I',),(1,'AA','ab',2),(1,'BB','abc',2),(1,'AA','pq',3),(1,'BB','pqa',4),('R',1,'AA','ac'),(2,'AA','pq',4),(2,'BB','pqa',4),(2,'AB','ab',3),('R',1,'BB','b'),(2,'AA','pqab',4),(2,'BB','pqab',4),(2,'AB','pqa',4),('O',)],
     [('I',),(1,'AB','pa',2),(2,'AB','pq',3),(1,'AB','pqa',4),('R',2,'AB','bc'),(1,'AA','pq',4),(2,'BB','pqb',4),(1,'BB','ab',3),(2,'AA','pqa',4),('R',1,'AB','a'),(2,'AB','pqa',4),(1,'BB','pqab',4),(2,'AB','pqab',4),('O',)])
 K=('reel','jig','hornpipe','polka','strathspey','march')
-# friends: fid vln fiddles, flt flute, rec whistle, acc accordion, hrp harp, dul dulcimer. bed = what carries them; floor: band side drums and bass drum, feet boards and frame drum, club a straight kick and a synth bass
+# friends: fid vln fiddles, flt flute, rec whistle, acc accordion, hrp harp, dul dulcimer. bed = what carries them; floor: band side drums and bass drum, feet boards and frame drum
 T={1:dict(title='The Gate Stands Open',k=('march','reel'),home=('A','A'),PA=70,bpm=114,fr=('fid','flt','acc'),bed='gtr',floor='band',form=0),
  2:dict(title='Nine Waves of Galway Light',k=('jig','reel'),home=('B','D'),PA=69,bpm=119,fr=('rec','fid','acc'),bed='gtr',floor='feet',form=1),
- 3:dict(title='Copper Hill, Running Feet',k=('reel','reel'),home=('A','B'),PA=71,bpm=122,fr=('vln','flt','rec'),bed='gtr',floor='club',form=2),
+ 3:dict(title='Copper Hill, Running Feet',k=('reel','reel'),home=('A','B'),PA=71,bpm=122,fr=('vln','flt','rec'),bed='gtr',floor='band',form=2),
  4:dict(title='The Long Table',k=('polka','reel'),home=('D','A'),PA=70,bpm=126,fr=('acc','fid','flt'),bed='pno',floor='feet',form=1),
  5:dict(title='Snow on the Drum',k=('strathspey','reel'),home=('A','A'),PA=70,bpm=118,fr=('fid','rec','dul'),bed='hrp',floor='band',form=0),
  6:dict(title='Two Rivers Shake Hands',k=('hornpipe','jig'),home=('D','B'),PA=68,bpm=112,fr=('flt','acc','fid'),bed='gtr',floor='feet',form=2),
- 7:dict(title='Lanterns over the Strand',k=('jig','jig'),home=('E','A'),PA=69,bpm=121,fr=('rec','vln','acc'),bed='dul',floor='club',form=1),
+ 7:dict(title='Lanterns over the Strand',k=('jig','jig'),home=('E','A'),PA=69,bpm=121,fr=('rec','vln','acc'),bed='dul',floor='feet',form=1),
  8:dict(title='The Kind Giant Walks Home',k=('march','jig'),home=('D','D'),PA=70,bpm=108,fr=('flt','fid','acc'),bed='pno',floor='band',form=1),
- 9:dict(title='Heather Wire',k=('reel','strathspey'),home=('B','B'),PA=71,bpm=124,fr=('dul','vln','flt'),bed='pno',floor='club',form=0),
+ 9:dict(title='Heather Wire',k=('reel','strathspey'),home=('B','B'),PA=71,bpm=124,fr=('dul','vln','flt'),bed='pno',floor='band',form=0),
  10:dict(title='A Coat of Green Wind',k=('hornpipe','reel'),home=('A','D'),PA=69,bpm=116,fr=('fid','acc','rec'),bed='hrp',floor='feet',form=0),
  11:dict(title='Twelve Brothers and a Moon',k=('strathspey','jig'),home=('B','A'),PA=70,bpm=115,fr=('vln','flt','acc'),bed='gtr',floor='band',form=2),
  12:dict(title='Stone Boat, Silver Oar',k=('polka','polka'),home=('A','E'),PA=68,bpm=128,fr=('acc','rec','vln'),bed='gtr',floor='feet',form=2),
- 13:dict(title='The Lighthouse Learns to Reel',k=('jig','reel'),home=('D','E'),PA=71,bpm=120,fr=('flt','vln','dul'),bed='gtr',floor='club',form=2),
+ 13:dict(title='The Lighthouse Learns to Reel',k=('jig','reel'),home=('D','E'),PA=71,bpm=120,fr=('flt','vln','dul'),bed='gtr',floor='feet',form=2),
  14:dict(title='Bread, Salt and a Tune',k=('hornpipe','hornpipe'),home=('D','A'),PA=70,bpm=110,fr=('fid','dul','acc'),bed='pno',floor='feet',form=0),
  15:dict(title='Ravens Mind the Morning',k=('march','strathspey'),home=('B','D'),PA=69,bpm=106,fr=('rec','acc','vln'),bed='hrp',floor='band',form=1),
- 16:dict(title='Sparks from the Blue Forge',k=('reel','jig'),home=('E','B'),PA=70,bpm=123,fr=('vln','acc','rec'),bed='gtr',floor='club',form=0),
+ 16:dict(title='Sparks from the Blue Forge',k=('reel','jig'),home=('E','B'),PA=70,bpm=123,fr=('vln','acc','rec'),bed='gtr',floor='band',form=0),
  17:dict(title='The Bridge Hums Back',k=('reel','polka'),home=('D','A'),PA=68,bpm=121,fr=('flt','fid','dul'),bed='pno',floor='band',form=2),
  18:dict(title='Everyone Home by Starlight',k=('jig','hornpipe'),home=('A','D'),PA=71,bpm=117,fr=('acc','rec','fid'),bed='hrp',floor='feet',form=1)}
 LOW=dict(acc=-12,hrp=0,dul=0,fid=0,vln=0,flt=0,rec=0)
@@ -147,7 +147,7 @@ def make(seed):
         if i in('hrp','dul','pno'):
             for a,d,m,v in o:s.put('frd',P.inst(i,m,min(1.2,d+.5),.25),s.at(b0,0)+int(a*R),v*g*.9,pan)
         else:y=E.line(i,o,len(parts)*16*beat,(.5,.6,.72)[w],vib=.12 if i not in('acc','rec') else .03);y=f(y,'low',3000,1)*.85 if i=='acc' else y;s.put('frd',y[:s.n-s.at(b0,0)],s.at(b0,0),g,pan)
-    sn=[[snare(v,rng) for _ in range(5)] for v in(.15,.35,.55,.8,1.)];ten=[real('tomh',v,.45) for v in(.8,.95,1.12)];big=[real('big',.9,.75),real('big',1.25,.35)];HIT=[[[hand(p,v,rng) for _ in range(2)] for v in(.2,.45,.7,1.)] for p in range(4)];kick=cut(P.kick(50,.15,150,.25,1.8)+.5*np.pad(big[1],(0,20000))[:len(P.kick(50,.15,150,.25,1.8))],.4)
+    sn=[[snare(v,rng) for _ in range(5)] for v in(.15,.35,.55,.8,1.)];ten=[real('tomh',v,.45) for v in(.8,.95,1.12)];big=[real('big',.9,.75),real('big',1.25,.35)];HIT=[[[hand(p,v,rng) for _ in range(2)] for v in(.2,.45,.7,1.)] for p in range(4)];kick=real('big',1.1,.45)
     def sd(b,k,v,g=1.,pan=.22):s.put('snare',sn[int(np.clip(round(v*4),0,4))][int(rng.integers(5))],int((b*16+k)*st),v*g*(.94+.12*rng.random()),pan)
     def roll(b,k,n,a,z,g=1.):
         m=max(2,int(n*st/R/.032))
@@ -168,7 +168,7 @@ def make(seed):
         for w,c in enumerate('abc'):
             if c in who:friend(b0,t,parts,q['fr'][w],w if not(rest or not pw) else min(w,1),g*(1,.8,.6)[min(w,2)],(-.35,.4,.1)[w])
         dr=P.f(drones(8*16*st/R+.05,PA),'high',95,2)
-        if not I:s.put('drn',dr*np.minimum(1,np.minimum(np.arange(len(dr)),np.arange(len(dr))[::-1])/(.02*R)),s.at(b0,0),.5 if pw else .3)
+        if not I:s.put('drn',dr*np.minimum(1,np.minimum(np.arange(len(dr)),np.arange(len(dr))[::-1])/(.02*R)),s.at(b0,0),.5 if pw else .2)
         for b in range(b0,b0+8):
             r8=b-b0;pt=parts[r8//4];last=r8==7;left=8-r8;c0,cs=harm(t,r8%4,pt)
             # drums lead
@@ -194,17 +194,6 @@ def make(seed):
                     for k in(4,12):[s.put('clp',smp(c),s.at(b,k)+int(d*R),.6,p) for c,d,p in(('clap1',0,-.3),('clap2',.011,.35))]
                     if (z+seed)%2:[s.put('hat',smp('linn/tamb'),s.at(b,k),.3*(1 if k%8==4 else .55),.5) for k in((0,4,6,8,12,14) if not tri_ else (0,4,8,12))]
                     else:[s.put('hat',smp('stick',1.1),s.at(b,k*1.),.33*(1 if k%8==0 else .6),-.45) for k in((0,3,6,8,11,14) if not tri_ else (0,8/3,4,8,32/3,12))]
-            if q['floor']=='club' and not(I and r8<2):
-                for k in(0,4,8,12):
-                    i=s.at(b,k)
-                    if last and k>=8 and not O:continue
-                    s.put('kick',kick,i,(.7,.75,.95,1.,1.)[en]);keys.append(i)
-                if en>=2:
-                    for k in(4,12):[s.put('clp',smp(c_),s.at(b,k)+int(d_*R),.6,p_) for c_,d_,p_ in(('clap1',0,-.3),('clap2',.011,.35))];sd(b,k,.7,.6,0)
-                    for k in((2,6,10,14) if not tri_ else (8/3,20/3,32/3,44/3)):s.put('hat',smp('linn/tamb'),int((b*16+k)*st),.5,.2)
-                    sc=SCORE[kind][(r8//2+seed)%3];w=16/len(sc)
-                    if en>=3:[sd(b,k*w,int(c)/4,.4,-.3) for k,c in enumerate(sc) if c not in'.r']
-                for k in range(0,16,1 if not tri_ else 4):s.put('hat',smp('hc1' if k%4 else 'hc2'),s.at(b,k),(.3,.12,.2,.14)[k%4]*(.5+.12*en),-.15)
             # the line of eight is heard: two rolls of three paces, or a run into the next part
             if I and r8<2:
                 if r8==0:roll(b,0,7,.5,.95);roll(b,8,7,.5,1.)
@@ -231,11 +220,7 @@ def make(seed):
                         for k in range(n):s.put('gtr',P.inst(bed,lo+A[k%8],.9,.3),int((i0+k*8/n)*st),.55*bg*(1 if k==0 else .75),(-.4,.3)[k%2])
                     n_=fz(ro,33)
                     if en>=1 and not(rest and r8<2):
-                        if q['floor']=='club':
-                            for k in((2,6) if not tri_ else (8/3,20/3)):
-                                s.put('bas',P.inst('ebf',n_,2.2*st/R,.03),int((i0+k)*st),1.)
-                        else:
-                            for k,v in(((0,1.),(4,.75)) if en>=2 else ((0,1.),)):s.put('bas',P.inst('upb',n_ if k==0 or (n_+7)>45 else n_+7,3.4*st/R,.05),int((i0+k)*st),v)
+                        for k,v in(((0,1.),(4,.75)) if en>=2 else ((0,1.),)):s.put('bas',P.inst('upb',n_ if k==0 or (n_+7)>45 else n_+7,3.4*st/R,.05),int((i0+k)*st),v)
     # two rolls, drones on beat five, E on beat seven
     d=drones(28*beat+.03,PA);k=int(.35*R);d[:k]*=np.linspace(0,1,k)**2;d[-960:]*=np.linspace(1,0,960);s.put('drn',P.f(d,'high',95,2),s.at(1,0),.55);s.put('pip',chanter([(0,10*beat+.01,7)],11*beat,PA),s.at(1,8),.8);pipes(4,1,'A',0)
     i=s.at(bars,0);h1=HOME[q['home'][0]][0];m=fz(PA+h1,50)                                   # one last stroke together, and the bag lets go
@@ -244,10 +229,11 @@ def make(seed):
         if k in('pip','frd'):x[:]=f(x,'high',190,2)
     for k in('kick','vox','sho','clp','hat','snare','tom','tai','frd','gtr','bas'):s.put(k,np.zeros((2,10)),0)
     w=lambda k,a,g:P.room(s.b[k],a)*g
-    s.put('air',w('pip',1.,.2)+w('frd',1.2,.28)+w('tai',.7,.22)+w('snare',.8,.22)+w('clp',.9,.25)+w('gtr',.8,.15),0);s.want=[-9.,-5.8,-7.4,-7.8,-7.8,-7.8,-8.6,-12.5,-20.]
+    for k,g_ in(('pip',.5),('drn',.45)):s.b[k]=(s.b[k]+P.room(s.b[k],1.6)*g_).astype(np.float32)                   # the pipes stand in a hall; dry and without loud drones they were heard as a video game
+    s.b['snare']=(s.b['snare']+P.room(s.b['snare'],1.2)*.4).astype(np.float32)
+    s.put('air',w('frd',1.2,.28)+w('tai',.7,.22)+w('clp',.9,.25)+w('gtr',.8,.15),0);s.want=[-9.5,-6.3,-6.8,-6.8,-7.2,-7.6,-9.,-12.8,-20.]
     global LAST;LAST=s
-    bus=dict(kick=1.1,tai=1.9,tom=.95,snare=1.25,sho=.75,clp=.95,hat=1.1,pip=1.2,frd=.5,gtr=.45,bas=.66,drn=1.2,air=.5)
-    if q['floor']=='club':bus.update({k:bus[k]*v for k,v in dict(snare=1.5,tai=1.6,hat=1.7,clp=1.7,kick=1.2,sho=1.5,frd=1.25,pip=.92).items()})
+    bus=dict(kick=1.1,tai=1.9,tom=.95,snare=1.,sho=.75,clp=.95,hat=1.1,pip=1.2,frd=.5,gtr=.45,bas=.66,drn=2.5,air=.5)
     return P.master(s,bus,dict(bas=.55,gtr=.25,drn=.25,pip=.08),keys,-10.5)
 if __name__=='__main__':
     a=sys.argv;x=make(int(a[2]));sf.write(a[1],x,R);json.dump(INFO,open(a[1]+'.json','w'),default=str);print(a[1],round(len(x)/R,1),'s',INFO,flush=True)
