@@ -1,0 +1,26 @@
+{
+ "song": "world-Ireland-n-1",
+ "bpm": 114,
+ "beats": 8,
+ "at": 141.0526,
+ "tint": "#b6f5a8",
+ "hue": 200,
+ "code": "V13",
+ "url": "https://sherlock.gaiaspeakecosystem.com/radio/?s=v13",
+ "hook": [["ear", 0.9, 1.35], ["dance", 1.5, 1.0], ["heart", 0.9, 1.35], ["peace", 0.9, 1.0]],
+ "scenes": [
+  ["ear", "2 January, 18:00, your local time", "The Hour of Ireland"],
+  ["dance", "Scottish Highland bagpipes lead", "Fiddle, flute and drums follow"],
+  ["heart", "One hour in Irish style", "No singing, instrumental tunes only"],
+  ["peace", "Every day at 18:00", "the style of another country"],
+  ["dance", "No account, no app", "Free, day and night"]
+ ],
+ "end": ["kiss", "peace"],
+ "cta": "2 January at 18:00, your local time",
+ "sub": "Scan and listen free",
+ "address": "sherlock.gaiaspeakecosystem.com/radio",
+ "small": "Ad. Radio run by GaiaSpeak Ecosystem LLC (Wyoming). DJ and music made with AI.",
+ "cvol": 0.22,
+ "loud": -15.5,
+ "duck": 0.35
+}
