@@ -93,6 +93,8 @@ Deno.serve(async (r) => {
       const la = b.la == null ? null : Math.round(+b.la * 10) / 10, lo = b.lo == null ? null : Math.round(+b.lo * 10) / 10; if (la != null && !(Math.abs(la) <= 90 && Math.abs(lo!) <= 180)) return J({ error: "place" }, 400);
       if (!await hit("push:all", 86400, 3000)) return J({ error: "slow" }, 429);
       const { error } = await db.from("app_push").upsert({ endpoint: e, p256dh: p, auth: a, la, lo, lang: LG.includes(b.lang) ? b.lang : "en" }, { onConflict: "endpoint" }); if (error) throw error;
+      // проба при затворен ап: звъни след 20 секунди, веднъж
+      if (b.later) { const i = Math.max(0, LG.indexOf(b.lang)), v = await vapid(); (globalThis as any).EdgeRuntime.waitUntil((async () => { await new Promise((y) => setTimeout(y, 20000)); const st = await push({ endpoint: e, p256dh: p, auth: a }, v, { t: ["Gaia is calling you. This is a test", "Гая те вика. Това е проба", "Gaia te llama. Es una prueba", "Gaia anakuita. Hili ni jaribio"][i], b: WD.t2[i], id: "test" + Date.now(), k: "hello", lv: 2 }); await db.from("app_push").update({ sent_at: new Date().toISOString(), fails: st >= 200 && st < 300 ? 0 : 1 }).eq("endpoint", e); })().catch(console.error)); return J({ ok: 1, later: 20 }); }
       const l = Math.max(0, LG.indexOf(b.lang)), st = b.quiet ? 0 : await push({ endpoint: e, p256dh: p, auth: a }, await vapid(), { t: WD.t1[l], b: WD.t2[l], id: "hello", k: "hello", lv: 0 }); return J({ ok: 1, st });
     }
     return J({ error: "do" }, 400);
